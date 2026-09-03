@@ -1,0 +1,19 @@
+{
+  "name": "11hopem-software",
+  "version": "1.0.0",
+  "description": "11 Hopem Software central codebase and React Native solutions",
+  "main": "src/navigation/AppNavigation.js",
+  "scripts": {
+    "start": "react-native start"
+  },
+  "keywords": [
+    "hopem",
+    "11hopem",
+    "software",
+    "react-native",
+    "mobile"
+  ],
+  "author": "Umut Öçgüder <umutocgdr@gmail.com>",
+  "license": "UNLICENSED",
+  "private": true
+}
