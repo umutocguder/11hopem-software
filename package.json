@@ -1,17 +1,24 @@
 {
   "name": "11hopem-software",
   "version": "1.0.0",
-  "description": "11 Hopem Software central codebase and React Native solutions",
-  "main": "src/navigation/AppNavigation.js",
+  "description": "11 Hopem Software Limited Şirketi Resmi Web Sitesi ve Teknoloji Ekosistemi (11hopem.com)",
+  "main": "index.html",
   "scripts": {
-    "start": "react-native start"
+    "dev": "npx -y serve -l 3000 .",
+    "start": "npx -y serve -l 3000 .",
+    "preview": "npx -y serve -l 3000 .",
+    "build": "echo 'Static website ready for 11hopem.com deployment'",
+    "mobile:start": "react-native start"
   },
   "keywords": [
     "hopem",
     "11hopem",
     "software",
-    "react-native",
-    "mobile"
+    "fintech",
+    "iot",
+    "mobile",
+    "ios",
+    "swift"
   ],
   "author": "Umut Öçgüder <umutocgdr@gmail.com>",
   "license": "UNLICENSED",
