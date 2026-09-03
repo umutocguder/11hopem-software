@@ -41,3 +41,58 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [package.json](file:///Users/umut/mycodespaces/11hopem-software/package.json)
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
 - **Mevcut Durum**: Tüm kaynak kodlar modüler hale getirildi, GitHub Private reposuna (`origin main`) pushlanmaya hazır.
+
+### [2026-09-03 17:15] 11 Hopem Software Limited Şirketi Web Sitesi (11hopem.com) ve Marka Mimarisi
+- **Görev ve Amaç**: 11 Hopem Software Limited Şirketi için sıfırdan fütüristik kurumsal web sitesinin (`11hopem.com`) kodlanması, logo ve marka amblemlerinin üretilmesi, CEO Umut Öçgüder portfolyo vitrininin entegrasyonu, tam kapsamlı hukuki altyapının (KVKK, Gizlilik, Çerez, Kullanım Şartları, Künye) hazırlanması ve yayına hazır hale getirilmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Marka Kimliği ve Logo**:
+     - Fütüristik "11" ve "H" kuantum kuadranları amblemi yapay zeka ile üretildi (`assets/images/logo.jpg`).
+     - Ölçeklenebilir, kristal netlikte vektörel SVG logo (`assets/images/logo.svg`) ve web favicon simgesi (`assets/images/favicon.svg`, `favicon.svg`) tasarlandı.
+     - Renk paleti: Siber Mavi (`#06b6d4`), Elektrik İndigo (`#6366f1`), Zümrüt Yeşili (`#10b981`), Derin Lacivert Gece Siyahı (`#07090e`).
+  2. **Kurumsal Web Sitesi (`index.html`)**:
+     - Modern glassmorphism, responsive düzen, ambient arka plan ışıltıları (`assets/css/style.css`).
+     - **Hero Bölümü**: `11hopem.com` resmi alan adı rozeti, "Yüksek Mühendislik" odaklı değer önerisi, 2M+ son kullanıcı metrikleri, "Proje Başlat", "Hizmetleri İncele" ve "WhatsApp Hızlı Hat" butonları.
+     - **Hizmetlerimiz (Core Services)**:
+       - Mobil Uygulama Geliştirme (iOS Swift/SwiftUI, Android Kotlin, React Native).
+       - FinTech, Bankacılık & Güvenli Ödeme Çözümleri (KYC, NFC, Biyometri, Bankacılık Mimarisi).
+       - IoT & Donanım Entegrasyonları (MQTT, BLE, Akıllı Cihazlar, Telemetri).
+       - Web & Bulut Platformları (Next.js, TypeScript, PostgreSQL, Supabase, Docker, AWS).
+       - Kurumsal Mimari, Code Audit (Kod Denetimi) & Danışmanlık.
+       - Özel Kurumsal Yazılım & Dijital Dönüşüm.
+     - **Mühendislik İlkeleri**: Tip güvenliği, sıfır hata toleransı, bankacılık seviyesi güvenlik, otomatize CI/CD.
+     - **CEO & Liderlik Vitrini (Umut Öçgüder)**:
+       - Kurucu & CEO biyografisi, vizyon manifestosu ve kişisel profil bağlantıları (LinkedIn, GitHub, e-posta, telefon).
+       - Şirketin kanıtlanmış referans mirası: İş Bankası / İşCep (2M+ inceleme), Arçelik HomeWhiz (IoT & MQTT), T.C. Çevre Bakanlığı DOA Platformu (KYC & NFC).
+     - **İnteraktif Proje & Teklif Formu**:
+       - Ad Soyad, Şirket, E-posta, Telefon, Hizmet Türü, Bütçe Aralığı ve Proje Detayları alanları.
+       - Form doğrulama, dinamik geri bildirim, WhatsApp entegrasyonu ve kurumsal e-postalar (`info@11hopem.com`, `contact@11hopem.com`).
+     - **İnteraktif Modal ve Çerez Bildirimi (`assets/js/main.js`)**:
+       - Kullanıcıların sayfadan ayrılmadan tüm yasal belgeleri okuyabileceği modal pencereler.
+       - KVKK ve GDPR uyumlu, tercihleri `localStorage`'da saklayan çerez onay çubuğu.
+  3. **Hukuki Dokümanlar ve Yasal Altyapı (`legal/`)**:
+     - `legal/kvkk.html`: 6698 sayılı KVKK Genel Aydınlatma Metni (Veri Sorumlusu: 11 Hopem Software Limited Şirketi).
+     - `legal/gizlilik-politikasi.html`: Gizlilik ve Güvenlik Politikası (NDA, SSL/TLS, fikri mülkiyet koruması).
+     - `legal/cerez-politikasi.html`: Çerez Politikası ve Yönetim Rehberi.
+     - `legal/kullanim-kosullari.html`: Hizmet ve Site Kullanım Koşulları (Ankara Mahkemeleri yetkisi).
+     - `legal/sirket-kunyesi.html`: Şirket Künyesi (LTD. ŞTİ. resmi unvanı, NACE 62.01, Ankara tescili, resmi e-postalar).
+  4. **SEO & Arama Motoru Optimizasyonu**:
+     - `robots.txt` ve `sitemap.xml` `https://11hopem.com` için oluşturuldu.
+     - JSON-LD Organization Schema ve OpenGraph etiketleri tamamlandı.
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
+  - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [assets/images/logo.svg](file:///Users/umut/mycodespaces/11hopem-software/assets/images/logo.svg)
+  - [assets/images/logo.jpg](file:///Users/umut/mycodespaces/11hopem-software/assets/images/logo.jpg)
+  - [assets/images/favicon.svg](file:///Users/umut/mycodespaces/11hopem-software/assets/images/favicon.svg)
+  - [legal/kvkk.html](file:///Users/umut/mycodespaces/11hopem-software/legal/kvkk.html)
+  - [legal/gizlilik-politikasi.html](file:///Users/umut/mycodespaces/11hopem-software/legal/gizlilik-politikasi.html)
+  - [legal/cerez-politikasi.html](file:///Users/umut/mycodespaces/11hopem-software/legal/cerez-politikasi.html)
+  - [legal/kullanim-kosullari.html](file:///Users/umut/mycodespaces/11hopem-software/legal/kullanim-kosullari.html)
+  - [legal/sirket-kunyesi.html](file:///Users/umut/mycodespaces/11hopem-software/legal/sirket-kunyesi.html)
+  - [robots.txt](file:///Users/umut/mycodespaces/11hopem-software/robots.txt)
+  - [sitemap.xml](file:///Users/umut/mycodespaces/11hopem-software/sitemap.xml)
+  - [package.json](file:///Users/umut/mycodespaces/11hopem-software/package.json)
+  - [README.md](file:///Users/umut/mycodespaces/11hopem-software/README.md)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: 11hopem.com kurumsal web sitesi, görsel varlıklar, logo, hukuki altyapı ve CEO profili eksiksiz hazırlandı. GitHub Private reposuna pushlanmaya hazır.
