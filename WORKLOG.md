@@ -239,3 +239,34 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 - **Current State & Verification**:
   - `npm test` executed: 3/3 tests passed with 100% success.
 
+### [2026-09-05 00:52] Kapsamlı Hukuki ve Güvenlik Denetimi (Security & Legal Audit) & İyileştirmeleri
+- **Görev ve Amaç**: Web sitesinin hukuki ve güvenlik açıkları açısından baştan sona denetlenmesi, tespit edilen tüm güvenlik risklerinin ve mevzuat uyumsuzluklarının (KVKK, GDPR, ETK, TTK, OWASP) giderilmesi.
+- **Tespit Edilen Açıklar ve Uygulanan Çözümler**:
+  1. **Hukuki Denetim & İyileştirmeler**:
+     - **KVKK / GDPR Önceden İşaretlenmiş Onay Kutusu İhlali**: Formdaki KVKK onay kutusunun önceden seçili (`checked`) gelmesi, KVKK Kurul Kararları (2019/157, 2020/212) ve GDPR Madde 7 uyarınca "açık rıza"yı hukuken geçersiz kılıyordu ve idari para cezası riski oluşturuyordu. Kutu varsayılan olarak boşaltıldı (`required` ancak seçimsiz); kullanıcının aktif irade beyanı zorunlu kılındı.
+     - **6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun (ETK) İhlal Önlemi**: Toplanan iletişim verilerinin izinsiz reklam veya bülten için kullanılmayacağına dair yasal taahhüt eklendi.
+     - **6102 Sayılı TTK md. 54-63 (Haksız Rekabet) Koruması**: `legal/kullanim-kosullari.html` ve `legal/sirket-kunyesi.html` içine kurucu deneyimlerinin 6102 sayılı TTK md. 54-63 hükümleri çerçevesinde Umut Öçgüder'in geçmiş profesyonel kariyerine dayandığını ve 3. taraf markaların tescilli haklarının saklı olduğunu belirten yasal koruma maddeleri eklendi.
+     - **Şirket Künyesi ve NACE Kodu**: `legal/sirket-kunyesi.html` içerisine NACE 62.01 bilgisayar programlama tanımı ve `kvkk@11hopem.com` resmi tebligat e-posta kanalı eklendi.
+  2. **Siber Güvenlik Denetimi & İyileştirmeler**:
+     - **DOM XSS (Cross-Site Scripting) Açığı**: `assets/js/main.js` içerisinde form gönderim geri bildirimine kullanıcıdan gelen `name` ve `email` değişkenleri doğrudan `innerHTML` ile yazılıyordu (`formFeedback.innerHTML = ...`). `escapeHTML()` sanitizasyon fonksiyonu oluşturularak XSS vektörü tamamen engellendi.
+     - **Reverse Tabnabbing & Opener Zafiyeti**: `target="_blank"` kullanılan harici bağlantılarda `rel="noopener noreferrer"` eksikliği giderildi (WhatsApp butonları, sosyal medya linkleri, modal linkleri). Kötü niyetli yönlendirme ve `window.opener` istismarı engellendi.
+     - **Spam Bot Tuzağı (Honeypot)**: Teklif formuna insan kullanıcıların görmediği gizli bir honeypot alanı (`_hp_security_check`) ve JS seviyesinde bot filtresi eklendi.
+     - **Girdi Doğrulama & Sınırlandırma**: İsim, şirket, e-posta ve mesaj alanlarına `maxlength` (80, 100, 3000 karakter) getirildi; e-posta alanı için RFC 5322 regex doğrulaması eklendi.
+     - **Kurumsal HTTP Güvenlik Başlıkları (`vercel.json`)**: Content-Security-Policy (CSP), Strict-Transport-Security (HSTS - 2 yıl, preload), X-Frame-Options (DENY - Clickjacking koruması), X-Content-Type-Options (nosniff - MIME sniffing koruması), Referrer-Policy, Permissions-Policy başlıkları eklendi.
+  3. **Otomatize Testler**:
+     - `tests/app.test.js` içine güvenlik başlıklarını, KVKK rıza kutusu standartlarını ve harici link güvenliğini denetleyen otomatik testler eklendi; 5/5 test başarıyla geçti.
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [legal/kullanim-kosullari.html](file:///Users/umut/mycodespaces/11hopem-software/legal/kullanim-kosullari.html)
+  - [legal/sirket-kunyesi.html](file:///Users/umut/mycodespaces/11hopem-software/legal/sirket-kunyesi.html)
+  - [vercel.json](file:///Users/umut/mycodespaces/11hopem-software/vercel.json)
+  - [tests/app.test.js](file:///Users/umut/mycodespaces/11hopem-software/tests/app.test.js)
+  - [public/index.html](file:///Users/umut/mycodespaces/11hopem-software/public/index.html)
+  - [public/assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/public/assets/js/main.js)
+  - [public/legal/kullanim-kosullari.html](file:///Users/umut/mycodespaces/11hopem-software/public/legal/kullanim-kosullari.html)
+  - [public/legal/sirket-kunyesi.html](file:///Users/umut/mycodespaces/11hopem-software/public/legal/sirket-kunyesi.html)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: Tüm hukuki ve güvenlik açıkları kapatıldı, testler ve build doğrulandı, GitHub'a pushlanmaya hazır.
+
+
