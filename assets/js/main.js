@@ -366,7 +366,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 9. Smooth scroll for anchor tags
+  // 9. Portfolio Tab Filtering
+  const portfolioTabs = document.querySelectorAll('.portfolio-tab-btn');
+  const projectCards = document.querySelectorAll('.ref-project-card');
+
+  portfolioTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      portfolioTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.getAttribute('data-filter');
+      projectCards.forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // 10. Smooth scroll for anchor tags
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const targetId = this.getAttribute('href');

@@ -64,6 +64,7 @@
       <nav>
         <ul class="nav-menu">
           <li><a href="#hizmetler" class="nav-link">Hizmetlerimiz</a></li>
+          <li><a href="#referanslar" class="nav-link">Referans Projeler</a></li>
           <li><a href="#vakalar" class="nav-link">Vaka Analizleri</a></li>
           <li><a href="#hesaplayici" class="nav-link">Fiyat Hesapla</a></li>
           <li><a href="#surec" class="nav-link">Nasıl Çalışıyoruz?</a></li>
@@ -88,20 +89,25 @@
        ======================================================================== -->
   <section class="hero-section">
     <div class="container hero-content">
-      <div class="hero-domain-badge">
-        <span class="status-dot"></span>
-        <span style="font-weight: 600; font-size: 0.9rem; color: #f1f5f9;">11hopem.com</span>
-        <span style="color: var(--text-dim);">|</span>
-        <span style="font-size: 0.85rem; color: #38bdf8;">11 Hopem Software Limited Şirketi</span>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px;">
+        <div class="hero-domain-badge" style="margin-bottom: 0;">
+          <span class="status-dot"></span>
+          <span style="font-weight: 600; font-size: 0.9rem; color: #f1f5f9;">11hopem.com</span>
+          <span style="color: var(--text-dim);">|</span>
+          <span style="font-size: 0.85rem; color: #38bdf8;">11 Hopem Software Limited Şirketi</span>
+        </div>
+        <div class="banking-badge-strip">
+          🏛️ Eski Kıdemli Banka &amp; FinTek Mühendisi Tarafından Kuruldu
+        </div>
       </div>
 
       <h1 class="hero-title">
         Fikrinizi Milyonların Kullandığı<br>
-        <span class="gradient-text">Yüksek Mühendislik</span> ile İnşa Edin
+        <span class="gradient-text">Banka Seviyesi Mühendislik</span> ile İnşa Edin
       </h1>
 
       <p class="hero-subtitle">
-        Finans devlerinden akıllı nesnelerin internetine (IoT) kadar milyonlarca kullanıcıya ulaşan yüksek performanslı mobil uygulamalar, sıfır hata toleranslı bulut mimarileri ve anahtar teslim kurumsal yazılım sistemleri geliştiriyoruz.
+        Türkiye'nin dev bankacılık ve IoT ekosistemlerinde (İşCep, HomeWhiz, DOA) milyonlarca kullanıcının işlem yaptığı sıfır hata toleranslı mühendislik disiplini; şimdi şirketinizin mobil uygulaması, bulut mimarisi ve dijital ürünleri için hizmetinizde.
       </p>
 
       <div class="hero-cta-group">
@@ -251,6 +257,204 @@
             <span class="service-tag">API Gateway</span>
             <span class="service-tag">Otomasyon</span>
             <span class="service-tag">AI Destekli</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Reference Projects & Proven Ecosystem (Referans Projelerimiz)
+       ======================================================================== -->
+  <section id="referanslar" class="section" style="background: rgba(10, 15, 29, 0.45);">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-tag">MÜHENDİSLİK MİRASIMIZ</span>
+        <h2>Referans Projelerimiz &amp; Deneyimimiz</h2>
+        <p>Eski bir banka ve fintek yazılımcısının kurduğu 11 Hopem Software; milyonlarca aktif kullanıcıya hizmet veren dev ekosistemlerde test edilmiş bir mühendislik birikimine sahiptir.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="portfolio-tabs">
+        <button type="button" class="portfolio-tab-btn active" data-filter="all">Tüm Projeler (9)</button>
+        <button type="button" class="portfolio-tab-btn" data-filter="fintech">Bankacılık &amp; FinTek</button>
+        <button type="button" class="portfolio-tab-btn" data-filter="iot">IoT &amp; Donanım</button>
+        <button type="button" class="portfolio-tab-btn" data-filter="enterprise">Kamu &amp; Kurumsal</button>
+        <button type="button" class="portfolio-tab-btn" data-filter="audit">Kod Denetimleri</button>
+      </div>
+
+      <!-- Reference Grid -->
+      <div class="ref-projects-grid">
+        <!-- 1: İşCep -->
+        <div class="ref-project-card" data-category="fintech">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-fintech">Bankacılık</span>
+              <span class="ref-company">Türkiye İş Bankası / Softtech</span>
+            </div>
+            <h3 class="ref-title">İşCep</h3>
+            <p class="ref-desc">
+              2 milyondan fazla App Store/Play Store incelemesine ve 4.6★ memnuniyet puanına sahip, Türkiye'nin en büyük mobil bankacılık uygulamasında yerel (native) Swift mimarisi geliştirmesi.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">Swift</span>
+            <span class="ref-tech-tag">UIKit</span>
+            <span class="ref-tech-tag">MVVM</span>
+            <span class="ref-tech-tag">Finansal Güvenlik</span>
+          </div>
+        </div>
+
+        <!-- 2: İşbank International -->
+        <div class="ref-project-card" data-category="fintech">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-fintech">Uluslararası Bankacılık</span>
+              <span class="ref-company">Softtech Global</span>
+            </div>
+            <h3 class="ref-title">İşbank International</h3>
+            <p class="ref-desc">
+              İş Bankası'nın İngiltere (Londra), Gürcistan, Kosova ve Irak şubeleri için yerel regülasyonlara ve çoklu para birimi altyapısına uyarlanmış native mobil bankacılık çözümleri.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">Swift</span>
+            <span class="ref-tech-tag">Multi-Tenant</span>
+            <span class="ref-tech-tag">Global FinTech</span>
+          </div>
+        </div>
+
+        <!-- 3: Arçelik HomeWhiz -->
+        <div class="ref-project-card" data-category="iot">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-iot">IoT &amp; Telemetri</span>
+              <span class="ref-company">Arçelik (OBSS)</span>
+            </div>
+            <h3 class="ref-title">HomeWhiz IoT Ekosistemi</h3>
+            <p class="ref-desc">
+              Milyonlarca akıllı beyaz eşyayı telefon üzerinden MQTT protokolü ile yöneten, mikrosaniyeler mertebesinde telemetri ve donanım senkronizasyonu sağlayan IoT mobil altyapısı.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">MQTT</span>
+            <span class="ref-tech-tag">Swift</span>
+            <span class="ref-tech-tag">BLE</span>
+            <span class="ref-tech-tag">Akıllı Donanım</span>
+          </div>
+        </div>
+
+        <!-- 4: DOA -->
+        <div class="ref-project-card" data-category="enterprise">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-gov">Ulusal FinTek &amp; Kamu</span>
+              <span class="ref-company">T.C. Çevre Bakanlığı (DIAS)</span>
+            </div>
+            <h3 class="ref-title">DOA Ulusal Platformu</h3>
+            <p class="ref-desc">
+              Türkiye çapında ulusal geri dönüşüm ve fintek operasyonunu yürüten; NFC kart entegrasyonu, KYC biyometrik yüz doğrulama ve Compositional Layouts içeren dev kamu altyapısı.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">KYC</span>
+            <span class="ref-tech-tag">NFC</span>
+            <span class="ref-tech-tag">SwiftUI</span>
+            <span class="ref-tech-tag">Kamu Güvenliği</span>
+          </div>
+        </div>
+
+        <!-- 5: İş Faktoring & Fiba Faktoring -->
+        <div class="ref-project-card" data-category="fintech">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-fintech">Kurumsal Finans</span>
+              <span class="ref-company">İş Faktoring · Fiba Faktoring</span>
+            </div>
+            <h3 class="ref-title">QR Çek &amp; Finansal Teklif Motoru</h3>
+            <p class="ref-desc">
+              Ticari işletmelerin çeklerini QR kod ile tarayarak anında dijitalleştirdiği ve bankalar arası online teklif toplama süreçlerini yönettiği fintek mobil mimarisi.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">QR Tarama</span>
+            <span class="ref-tech-tag">FinTek</span>
+            <span class="ref-tech-tag">B2B Portalı</span>
+          </div>
+        </div>
+
+        <!-- 6: İş Yatırım & Ünlü & Co -->
+        <div class="ref-project-card" data-category="fintech">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-fintech">Yatırım &amp; Borsa</span>
+              <span class="ref-company">İş Yatırım · Ünlü &amp; Co</span>
+            </div>
+            <h3 class="ref-title">NFC &amp; Uzaktan Müşteri Edinimi</h3>
+            <p class="ref-desc">
+              Yeni nesil kimlik kartlarındaki NFC çiplerini telefonla okuyarak kimlik doğrulama yapan ve şubeye gitmeden WebRTC ile görüntülü görüşmeyle hesap açan yatırım altyapısı.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">NFC Çip</span>
+            <span class="ref-tech-tag">WebRTC</span>
+            <span class="ref-tech-tag">Uzaktan Edinim</span>
+          </div>
+        </div>
+
+        <!-- 7: Triwi Wellness -->
+        <div class="ref-project-card" data-category="enterprise">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-gov">Sağlık &amp; Giyilebilir</span>
+              <span class="ref-company">Triwi Health Tech</span>
+            </div>
+            <h3 class="ref-title">Triwi Sağlık &amp; Wellness</h3>
+            <p class="ref-desc">
+              Kadın sağlığı ve giyilebilir akıllı sensör verilerini işleyen, kullanıcı dostu veri grafikleri ve tele-sağlık bildirimleri sunan mobil sağlık platformu.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">HealthKit</span>
+            <span class="ref-tech-tag">Swift</span>
+            <span class="ref-tech-tag">Giyilebilir Donanım</span>
+          </div>
+        </div>
+
+        <!-- 8: Softtech Kod Denetimleri -->
+        <div class="ref-project-card" data-category="audit">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-audit">Kurumsal Denetim</span>
+              <span class="ref-company">Softtech Ekosistemi</span>
+            </div>
+            <h3 class="ref-title">Büyük Ölçekli Kod Denetimleri</h3>
+            <p class="ref-desc">
+              Nays, Lunafi, Bayındır Sağlık, Paşabahçe, ProEmtia, İş Leasing ve Kayra gibi yüksek hacimli kurumsal uygulamaların mimari analizleri, güvenlik taramaları ve optimizasyonları.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">Code Audit</span>
+            <span class="ref-tech-tag">Güvenlik</span>
+            <span class="ref-tech-tag">Refactoring</span>
+          </div>
+        </div>
+
+        <!-- 9: UTTS & Rotta Frameworks -->
+        <div class="ref-project-card" data-category="iot">
+          <div>
+            <div class="ref-project-top">
+              <span class="ref-badge badge-iot">Otomotiv &amp; Donanım</span>
+              <span class="ref-company">Intetra &amp; DIAS</span>
+            </div>
+            <h3 class="ref-title">UTTS, Fuel and Win &amp; Rotta</h3>
+            <p class="ref-desc">
+              Ulusal Taşıt Tanıma Sistemi (UTTS), araç yakıt otomasyonları ve kurumsal akıllı rota/filo yönetim çerçevelerinin mobil yazılım mimarisi çalışmaları.
+            </p>
+          </div>
+          <div class="ref-tech-list">
+            <span class="ref-tech-tag">Taşıt Tanıma</span>
+            <span class="ref-tech-tag">Akıllı Filo</span>
+            <span class="ref-tech-tag">Swift SDK</span>
           </div>
         </div>
       </div>
@@ -746,28 +950,36 @@
             <img src="https://avatars.githubusercontent.com/u/41467043?v=4" alt="Umut Öçgüder - 11 Hopem Software Kurucu &amp; CEO" class="ceo-avatar-img">
           </div>
           <h3 class="ceo-name">Umut Öçgüder</h3>
-          <p class="ceo-role">Kurucu &amp; CEO / Baş Yazılım Mimarı</p>
+          <p class="ceo-role">Kurucu &amp; CEO / Eski Kıdemli Banka &amp; FinTek Yazılım Mimarı</p>
           <div class="ceo-socials">
             <a href="https://linkedin.com/in/umutocguder" target="_blank" class="ceo-social-link" title="LinkedIn">in</a>
             <a href="https://github.com/umutocguder" target="_blank" class="ceo-social-link" title="GitHub">gh</a>
             <a href="mailto:umutocgdr@gmail.com" class="ceo-social-link" title="E-Posta">✉</a>
             <a href="tel:+905074902605" class="ceo-social-link" title="Telefon">📞</a>
           </div>
+          <div style="margin-top: 16px;">
+            <a href="https://github.com/umutocguder/Resume/raw/main/Click%20For%20Resume.pdf" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem; width: 100%;">
+              <span>📄 Umut Öçgüder CV (PDF) ↓</span>
+            </a>
+          </div>
         </div>
 
         <div class="ceo-content">
           <blockquote class="ceo-quote">
-            "11 Hopem Software'de her satır kod; ölçeklenebilirlik, performans ve tavizsiz güvenlik ilkesiyle yazılır. Amacımız sadece yazılım teslim etmek değil; iş ortaklarımıza geleceğin dijital omurgasını kazandırmaktır."
+            "Bankalarda saniyede binlerce finansal işlemin aktığı, en küçük gecikmenin ya da hatanın telafi edilemeyeceği sistemleri yazarken edindiğimiz sıfır hata ve tavizsiz güvenlik disiplini; 11 Hopem Software'in her satır koduna işlenmiştir."
           </blockquote>
 
           <p class="ceo-bio">
-            Umut Öçgüder; bankacılık, fintek, nesnelerin interneti (IoT) ve kamu projelerinde milyonlarca aktif kullanıcıya ulaşan yüksek ölçekli yerel mobil ve bulut uygulamalarının mimarlığını üstlenmiş deneyimli bir yazılım mühendisidir. Softtech, Arçelik, DIAS ve Intetra gibi sektör lideri kurumlarda en kritik teknik zorlukları çözen projelere liderlik etmiştir.
+            <strong>Umut Öçgüder</strong>; Selçuk Üniversitesi Bilgisayar Mühendisliği mezuniyeti sonrası bankacılık, fintek, nesnelerin interneti (IoT) ve kritik kamu projelerinde milyonlarca aktif kullanıcıya ulaşan yüksek ölçekli yerel mobil ve bulut uygulamalarının mimarlığını üstlenmiş kıdemli bir yazılım mühendisidir. 
+          </p>
+          <p class="ceo-bio" style="margin-top: -16px;">
+            <strong>Softtech</strong> (Türkiye İş Bankası ekosistemi), <strong>Arçelik</strong>, <strong>DIAS</strong> ve <strong>Intetra</strong> gibi dev kurumlarda; İşCep, uluslararası bankacılık şubeleri (İngiltere, Gürcistan, Irak, Kosova), HomeWhiz IoT ağı ve T.C. Çevre Bakanlığı ulusal DOA platformu gibi projelerin çekirdek mobil ve güvenlik mimarisini bizzat kodlamış, Bilmök gibi ulusal teknoloji zirvelerinde girişimcilik ve mühendislik konuşmaları yapmıştır.
           </p>
 
           <div class="proven-track">
             <div class="proven-item">
               <h4>İş Bankası / İşCep</h4>
-              <p>2M+ değerlendirme &amp; 4.6 puanlı Türkiye'nin lider online bankacılık mimarisi geliştirmesi.</p>
+              <p>2M+ değerlendirme &amp; 4.6 puanlı Türkiye'nin lider online bankacılık mimarisi.</p>
             </div>
             <div class="proven-item">
               <h4>Arçelik HomeWhiz</h4>
