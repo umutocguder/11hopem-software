@@ -96,3 +96,39 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [README.md](file:///Users/umut/mycodespaces/11hopem-software/README.md)
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
 - **Mevcut Durum**: 11hopem.com kurumsal web sitesi, görsel varlıklar, logo, hukuki altyapı ve CEO profili eksiksiz hazırlandı. GitHub Private reposuna pushlanmaya hazır.
+
+### [2026-09-04 08:52] Müşteri Kazandıran (Conversion-First) Ajans Web Sitesi Geliştirmesi
+- **Görev ve Amaç**: 11 Hopem Software Limited Şirketi web sitesini MetaLab, STRV ve Thoughtbot gibi dünya devi yazılım ajanslarının dönüşüm modelleriyle yeniden donatmak; kurucuları, CTO'ları ve kurumsal karar vericileri anında ikna edip doğrudan anlaşma kapatacak (high-converting) satış ve mühendislik vitrinine dönüştürmek.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Sosyal Kanıt Bandı (Trust Bar - Above the Fold)**:
+     - İlk ekranda İş Bankası / İşCep, Arçelik HomeWhiz, T.C. Çevre Bakanlığı DOA ve FinTech rozetleri yerleştirildi.
+  2. **Kanıtlanmış Vaka Analizleri (Case Studies - Problem/Çözüm/Metrik)**:
+     - **İş Bankası / İşCep**: 2M+ değerlendirme, 4.6★ kullanıcı memnuniyeti, sıfır gecikmeli native iOS bankacılık mimarisi.
+     - **Arçelik HomeWhiz**: 1M+ bağlı donanım, MQTT protokolü, <100ms donanım tepki süresi.
+     - **T.C. Çevre Bakanlığı DOA**: Türkiye çapında ulusal geri dönüşüm ve fintek altyapısı, KYC & NFC biyometrik doğrulamaları.
+     - **Ölçeklenen Bulut & Web**: %70 daha düşük sunucu maliyeti, Next.js & Supabase, 99+ Lighthouse puanı.
+  3. **İnteraktif Proje Bütçe ve Süre Hesaplayıcı (Interactive Scope & Cost Estimator)**:
+     - Platform seçimi (iOS Native, React Native, Web & Bulut, IoT, Kod Denetimi).
+     - Proje ölçeği seçimi (MVP, Büyüyen Startup, Kurumsal).
+     - Modül seçimi (Biyometrik KYC, Ödeme Geçidi, MQTT Telemetri, Admin Paneli, AI/LLM, Offline-First).
+     - Dinamik canlı bütçe ve teslim süresi hesaplama motoru.
+     - Tek tıkla hesaplanan kapsamı WhatsApp mesajına veya Teklif Formuna otomatik aktarma işlevi.
+  4. **Şeffaf 4 Aşamalı Teslimat Süreci ("Nasıl Çalışıyoruz?")**:
+     - 01 Keşif & Sprint 0 (30 dk seans, 48 saatte sabit teklif).
+     - 02 Mimari & Prototip (1. haftada tıklanabilir UI/UX ve şema).
+     - 03 Haftalık TestFlight Demo (Agile sprintler, cuma günleri çalışan demo).
+     - 04 Lansman & 30 Günlük Kod Garantisi (App Store onayı, sıfır ek maliyet).
+  5. **Karşılaştırma Matrisi (11 Hopem vs. Freelance vs. Klasik Ajans)**:
+     - Mühendislik seviyesi, kod kalitesi, iletişim şeffaflığı, telif hakları ve destek kriterlerinde net üstünlük tablosu.
+  6. **Riskleri Sıfırlayan Müşteri Garantileri**:
+     - 30 Günlük Kod Garantisi, %100 Fikri Mülkiyet (IP), İki Taraflı NDA, Haftalık TestFlight.
+  7. **Lead Magnet: Ücretsiz 30 Dakikalık Teknik Danışmanlık**:
+     - Doğrudan Kurucu & CEO Umut Öçgüder ile 1-e-1 görüşme planlama butonu.
+  8. **Müşteri İkna Edici SSS (FAQ) Akordiyonu**:
+     - Fikri mülkiyet, hata garantisi, bütçe takvimi, devralma (audit), mağaza onayı konularında güven veren detaylı yanıtlar.
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
+  - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: Tüm dönüşüm odaklı bileşenler, hesaplayıcı, vaka analizleri ve SSS test edildi ve doğrulandı. GitHub Private reposuna pushlanmaya hazır.
