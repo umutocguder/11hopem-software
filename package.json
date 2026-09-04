@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "npx -y serve -l 3000 .",
     "start": "npx -y serve -l 3000 .",
-    "preview": "npx -y serve -l 3000 .",
-    "build": "echo 'Static website ready for 11hopem.com deployment'",
+    "preview": "npx -y serve -l 3000 public",
+    "build": "cp -r index.html assets legal favicon.svg robots.txt sitemap.xml public/",
     "mobile:start": "react-native start"
   },
   "keywords": [
