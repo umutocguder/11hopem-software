@@ -116,7 +116,7 @@
         <a href="#iletisim" class="btn btn-secondary">
           <span>✉️ Proje Teklifi İsteyin</span>
         </a>
-        <a href="https://wa.me/905074902605?text=Merhaba%20Umut%20Bey,%2011hopem.com%20üzerinden%20projem%20için%20hızlı%20teknik%20görüşme%20yapmak%20istiyorum." target="_blank" class="btn btn-whatsapp">
+        <a href="https://wa.me/905074902605?text=Merhaba%20Umut%20Bey,%2011hopem.com%20üzerinden%20projem%20için%20hızlı%20teknik%20görüşme%20yapmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
           <span>💬 WhatsApp ile Anında Konuş</span>
         </a>
       </div>
@@ -842,13 +842,13 @@
           <h3 class="ceo-name">Umut Öçgüder</h3>
           <p class="ceo-role">Kurucu &amp; CEO / Eski Kıdemli Banka &amp; FinTek Yazılım Mimarı</p>
           <div class="ceo-socials">
-            <a href="https://linkedin.com/in/umutocguder" target="_blank" class="ceo-social-link" title="LinkedIn">in</a>
-            <a href="https://github.com/umutocguder" target="_blank" class="ceo-social-link" title="GitHub">gh</a>
+            <a href="https://linkedin.com/in/umutocguder" target="_blank" rel="noopener noreferrer" class="ceo-social-link" title="LinkedIn">in</a>
+            <a href="https://github.com/umutocguder" target="_blank" rel="noopener noreferrer" class="ceo-social-link" title="GitHub">gh</a>
             <a href="mailto:umutocgdr@gmail.com" class="ceo-social-link" title="E-Posta">✉</a>
             <a href="tel:+905074902605" class="ceo-social-link" title="Telefon">📞</a>
           </div>
           <div style="margin-top: 16px;">
-            <a href="https://github.com/umutocguder/Resume/raw/main/Click%20For%20Resume.pdf" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem; width: 100%;">
+            <a href="https://github.com/umutocguder/Resume/raw/main/Click%20For%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem; width: 100%;">
               <span>📄 Umut Öçgüder CV (PDF) ↓</span>
             </a>
           </div>
@@ -923,7 +923,7 @@
         Fikrinizin teknik uygulanabilirliğini, en uygun teknoloji yığınını (iOS / Cross / Web) ve maliyet optimizasyonunu bizzat Kurucu &amp; CEO <strong>Umut Öçgüder</strong> ile 30 dakikalık 1-e-1 görüşmede ücretsiz masaya yatırın.
       </p>
       <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-        <a href="https://wa.me/905074902605?text=Merhaba%20Umut%20Bey,%2011hopem.com%20üzerinden%2030%20dakikalık%20ücretsiz%20teknik%20danışmanlık%20için%20uygun%20zamanınızı%20öğrenmek%20istiyorum." target="_blank" class="btn btn-primary" style="padding: 14px 28px;">
+        <a href="https://wa.me/905074902605?text=Merhaba%20Umut%20Bey,%2011hopem.com%20üzerinden%2030%20dakikalık%20ücretsiz%20teknik%20danışmanlık%20için%20uygun%20zamanınızı%20öğrenmek%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 14px 28px;">
           <span>📅 Görüşme Saati Belirleyin (WhatsApp)</span>
         </a>
         <a href="#iletisim" class="btn btn-secondary" style="padding: 14px 28px;">
@@ -1068,24 +1068,30 @@
         <!-- RFQ Form Column -->
         <div>
           <form id="projectQuoteForm" class="contact-form">
+            <!-- Anti-Spam Bot Trap (Honeypot) -->
+            <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+              <label for="formHoneypot">Güvenlik kontrolü (bu alanı boş bırakınız)</label>
+              <input type="text" id="formHoneypot" name="_hp_security_check" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="form-group">
               <label for="formName" class="form-label">Adınız Soyadınız *</label>
-              <input type="text" id="formName" class="form-input" placeholder="Örn: Ahmet Yılmaz" required>
+              <input type="text" id="formName" class="form-input" placeholder="Örn: Ahmet Yılmaz" maxlength="80" required>
             </div>
 
             <div class="form-group">
               <label for="formCompany" class="form-label">Şirket / Kurum Adı</label>
-              <input type="text" id="formCompany" class="form-input" placeholder="Örn: ABC Teknoloji A.Ş.">
+              <input type="text" id="formCompany" class="form-input" placeholder="Örn: ABC Teknoloji A.Ş." maxlength="100">
             </div>
 
             <div class="form-group">
               <label for="formEmail" class="form-label">Kurumsal E-Posta Adresiniz *</label>
-              <input type="email" id="formEmail" class="form-input" placeholder="adiniz@sirketiniz.com" required>
+              <input type="email" id="formEmail" class="form-input" placeholder="adiniz@sirketiniz.com" maxlength="100" required>
             </div>
 
             <div class="form-group">
               <label for="formPhone" class="form-label">Telefon Numaranız</label>
-              <input type="tel" id="formPhone" class="form-input" placeholder="+90 5XX XXX XX XX">
+              <input type="tel" id="formPhone" class="form-input" placeholder="+90 5XX XXX XX XX" maxlength="25">
             </div>
 
             <div class="form-group">
@@ -1113,17 +1119,20 @@
 
             <div class="form-group full-width">
               <label for="formMessage" class="form-label">Proje Detayları ve Hedefleriniz *</label>
-              <textarea id="formMessage" class="form-textarea" placeholder="Hedeflediğiniz uygulamanın ana özellikleri, teslim tarihi ve teknik beklentilerinizi kısaca özetleyin..." required></textarea>
+              <textarea id="formMessage" class="form-textarea" placeholder="Hedeflediğiniz uygulamanın ana özellikleri, teslim tarihi ve teknik beklentilerinizi kısaca özetleyin..." maxlength="3000" required></textarea>
             </div>
 
             <div class="form-group full-width">
               <label class="form-checkbox-label">
-                <input type="checkbox" required checked>
+                <input type="checkbox" id="formKvkkConsent" required>
                 <span>
-                  <a href="#" data-legal-trigger="kvkk" style="color: #06b6d4; text-decoration: underline;">KVKK Aydınlatma Metni</a>'ni ve 
-                  <a href="#" data-legal-trigger="privacy" style="color: #06b6d4; text-decoration: underline;">Gizlilik Politikası</a>'nı okudum, kişisel verilerimin bu kapsamda işlenmesini onaylıyorum.
+                  6698 sayılı KVKK uyarınca <a href="#" data-legal-trigger="kvkk" style="color: #06b6d4; text-decoration: underline;">Aydınlatma Metni</a>'ni ve 
+                  <a href="#" data-legal-trigger="privacy" style="color: #06b6d4; text-decoration: underline;">Gizlilik Politikası</a>'nı okudum, anladım. Kişisel verilerimin bu kapsamda işlenmesini ve talebime ilişkin iletişime geçilmesini onaylıyorum.
                 </span>
               </label>
+              <div style="font-size: 0.78rem; color: #64748b; margin-top: 6px; line-height: 1.5;">
+                🔒 Verileriniz 6563 sayılı ETK ve KVKK uyarınca yalnızca teklif iletişimi için kullanılır, izinsiz reklam veya bülten gönderilmez.
+              </div>
             </div>
 
             <div id="formFeedback" class="form-feedback"></div>

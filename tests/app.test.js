@@ -1,4 +1,11 @@
+/**
+ * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Copyright (c) 2026 11hopem. All rights reserved.
+ * Licensed under 11 Hopem Software Proprietary License.
+ */
+
 const test = require('node:test');
+
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -34,3 +41,37 @@ test('Verify brand theme colors and assets', () => {
   const favicon = fs.readFileSync(faviconPath, 'utf-8');
   assert.ok(favicon.includes('<svg'), 'favicon must be valid SVG');
 });
+
+test('Verify security headers in vercel.json', () => {
+  const vercelPath = path.join(__dirname, '..', 'vercel.json');
+  assert.ok(fs.existsSync(vercelPath), 'vercel.json must exist');
+  const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, 'utf-8'));
+  assert.ok(vercelConfig.headers && vercelConfig.headers.length > 0, 'headers must be defined');
+  const headerKeys = vercelConfig.headers[0].headers.map(h => h.key);
+  assert.ok(headerKeys.includes('X-Frame-Options'), 'X-Frame-Options required');
+  assert.ok(headerKeys.includes('X-Content-Type-Options'), 'X-Content-Type-Options required');
+  assert.ok(headerKeys.includes('Strict-Transport-Security'), 'Strict-Transport-Security required');
+  assert.ok(headerKeys.includes('Content-Security-Policy'), 'Content-Security-Policy required');
+});
+
+test('Verify KVKK consent compliance and security protections in index.html', () => {
+  const indexPath = path.join(__dirname, '..', 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+  
+  // KVKK compliance: checkbox must NOT be pre-ticked
+  assert.ok(!html.includes('id="formKvkkConsent" required checked'), 'KVKK checkbox must not be pre-checked');
+  assert.ok(html.includes('id="formKvkkConsent" required'), 'KVKK consent checkbox must exist');
+  
+  // Honeypot spam trap
+  assert.ok(html.includes('id="formHoneypot"'), 'Honeypot anti-spam trap must exist');
+  
+  // External links safety: all target="_blank" must include rel="noopener noreferrer"
+  const blankLinks = html.match(/<a\s+[^>]*target=["']_blank["'][^>]*>/gi) || [];
+  for (const link of blankLinks) {
+    assert.ok(
+      link.includes('rel="noopener noreferrer"') || link.includes("rel='noopener noreferrer'"),
+      `Link missing rel="noopener noreferrer": ${link}`
+    );
+  }
+});
+
