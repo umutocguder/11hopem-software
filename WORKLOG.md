@@ -192,4 +192,25 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [public/index.html](file:///Users/umut/mycodespaces/11hopem-software/public/index.html)
   - [public/assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/public/assets/css/style.css)
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
-- **Mevcut Durum**: Hukuki ve etik gereksinimler eksiksiz karşılandı. Kodlar git commit & push için hazır.
+- **Mevcut Durum**: Hukuki ve etik gereksinimler eksiksiz karşılandı. Kodlar GitHub Private reposuna pushlandı.
+
+### [2026-09-04 09:25] Fiyatlandırma ve Hesaplayıcı Bölümünün Kaldırılması & Vercel Dağıtımı
+- **Görev ve Amaç**: Kullanıcının talebi doğrultusunda sitedeki interaktif fiyat/bütçe ve süre hesaplayıcı (`#hesaplayici`) bölümünün tamamen kaldırılması, butonların ve menü yönlendirmelerinin doğrudan ücretsiz teknik danışmanlık ve kurumsal iletişim teklif formuna bağlanması, Vercel üzerinde canlı yayının güncellenmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **HTML Temizliği (`index.html` & `public/index.html`)**:
+     - Menüdeki *"Fiyat Hesapla"* linki kaldırıldı.
+     - Header aksiyon butonu *"✉️ Proje Başlat"* olarak revize edilip `#iletisim` formuna bağlandı.
+     - Hero CTA alanındaki hesaplayıcı butonu kaldırılarak *"📅 30 Dk Ücretsiz Danışmanlık"* ve *"✉️ Proje Teklifi İsteyin"* butonları ön plana çıkarıldı.
+     - `<section id="hesaplayici">` bloğu (tüm platform/ölçek/modül hesaplama kartları) tamamen silindi.
+  2. **JavaScript Temizliği (`assets/js/main.js` & `public/assets/js/main.js`)**:
+     - `platformData`, `scaleData`, `featureCosts`, `recalculateEstimate()` ve hesaplayıcı buton event listener'ları kod tabanından temizlendi.
+  3. **Canlı Dağıtım & Doğrulama**:
+     - Vercel üzerinde canlı dağıtım güncellendi: `https://temporary-swift-mesa-b50e43i.vercel.app`.
+     - Yerel sunucuda (`http://localhost:3001`) doğrulamalar yapıldı (`HTTP 200 OK`, hesaplayıcı DOM'dan tamamen kalktı).
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [public/index.html](file:///Users/umut/mycodespaces/11hopem-software/public/index.html)
+  - [public/assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/public/assets/js/main.js)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: Fiyatlandırma tamamen kaldırıldı, Vercel canlıda ve GitHub Private reposuna pushlanmaya hazır.
