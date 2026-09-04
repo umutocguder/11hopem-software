@@ -132,3 +132,31 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
 - **Mevcut Durum**: Tüm dönüşüm odaklı bileşenler, hesaplayıcı, vaka analizleri ve SSS test edildi ve doğrulandı. GitHub Private reposuna pushlanmaya hazır.
+
+### [2026-09-04 08:56] Bankacılık Geçmişi Mirası, Referans Projeler Vitrini ve Vercel Hazırlığı
+- **Görev ve Amaç**: Kullanıcının talebi doğrultusunda şirketin kurumsal kimliğine "Eski Bir Banka ve FinTek Yazılımcısının Kurduğu Şirket" otorite ve güven açısının eklenmesi, tüm geçmiş kurumsal referans projelerin (İşCep, İşbank International, Arçelik HomeWhiz, DOA, İş Faktoring, İş Yatırım, Triwi, Softtech Kod Denetimleri, UTTS/Rotta) filtrelenebilir bir portföy vitrinine dönüştürülmesi, CEO Umut Öçgüder'in akademik ve kariyer CV detaylarının (Selçuk Üniversitesi Bilgisayar Mühendisliği, doğrudan CV PDF linki) siteye entegre edilmesi ve kodun Vercel üzerinde yayına alınması.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Banka Mirası Rozeti & Konumlandırma**:
+     - Hero alanına *"Eski Kıdemli Banka & FinTek Mühendisi Tarafından Kuruldu"* rozeti ve bankacılık seviyesinde mühendislik vurgusu eklendi.
+  2. **Referans Projeler Vitrini (`#referanslar`)**:
+     - 9 büyük referans proje kategorilere ayrıldı: *Bankacılık & FinTek*, *IoT & Donanım*, *Kamu & Kurumsal*, *Kod Denetimleri*.
+     - İnteraktif sekme filtreleme JavaScript lojiği (`assets/js/main.js`) ile anlık kategori süzme özelliği sağlandı.
+     - **İşCep**: 2M+ inceleme, 4.6★ memnuniyet, Türkiye'nin lider online bankacılığı.
+     - **İşbank International**: İngiltere, Gürcistan, Kosova, Irak şubeleri native bankacılık çekirdeği.
+     - **Arçelik HomeWhiz**: 1M+ cihaz, MQTT protokolü, düşük gecikmeli BLE telemetri.
+     - **T.C. Çevre Bakanlığı DOA**: Ulusal ölçekte geri dönüşüm ve fintek altyapısı, NFC kart ve KYC biyometrik doğrulama.
+     - **İş Faktoring & Fiba Faktoring**: QR çek okuma ve online teklif motoru.
+     - **İş Yatırım & Ünlü & Co**: NFC çipli kimlik okuma ve WebRTC görüntülü uzaktan müşteri edinimi.
+     - **Triwi**: Giyilebilir sensörler ve kadın sağlığı wellness mobil uygulaması.
+     - **Softtech Kod Denetimleri**: Nays, Lunafi, Bayındır Sağlık, Paşabahçe, ProEmtia, İş Leasing, Kayra sistem denetimleri.
+     - **Akıllı Çerçeveler**: UTTS (Ulusal Taşıt Tanıma Sistemi), Fuel and Win, Rotta Frameworks.
+  3. **CEO Biyografi & CV Zenginleştirmesi**:
+     - Umut Öçgüder unvanı *"Kurucu & CEO / Eski Kıdemli Banka & FinTek Yazılım Mimarı"* olarak konumlandırıldı.
+     - Selçuk Üniversitesi Bilgisayar Mühendisliği mezuniyeti, Softtech, Arçelik, DIAS ve Intetra kariyeri eklendi.
+     - Doğrudan `📄 Umut Öçgüder CV (PDF)` indirme/görüntüleme butonu entegre edildi.
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
+  - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: Referans projeler ve bankacılık mirası eksiksiz entegre edildi. Git commit/push ve Vercel deploy aşamasına geçiliyor.
