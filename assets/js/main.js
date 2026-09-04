@@ -202,7 +202,171 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Smooth scroll for anchor tags
+  // 7. Interactive Project Scope & Cost Estimator Engine
+  const platformCards = document.querySelectorAll('.platform-option');
+  const scaleCards = document.querySelectorAll('.scale-option');
+  const featureCheckboxes = document.querySelectorAll('.feature-check-input');
+  const priceDisplay = document.getElementById('calcPriceDisplay');
+  const timelineDisplay = document.getElementById('calcTimelineDisplay');
+  const calcWhatsAppBtn = document.getElementById('calcWhatsAppBtn');
+  const calcFillFormBtn = document.getElementById('calcFillFormBtn');
+
+  const platformData = {
+    ios: { name: 'iOS Native (Swift & SwiftUI)', baseMin: 180000, baseMax: 280000, weeksMin: 4, weeksMax: 7 },
+    cross: { name: 'Çapraz Platform (React Native & Expo)', baseMin: 190000, baseMax: 290000, weeksMin: 5, weeksMax: 8 },
+    web: { name: 'Full-Stack Web & Bulut (Next.js)', baseMin: 140000, baseMax: 220000, weeksMin: 3, weeksMax: 6 },
+    iot: { name: 'IoT & Donanım Haberleşme (MQTT/BLE)', baseMin: 220000, baseMax: 350000, weeksMin: 6, weeksMax: 10 },
+    audit: { name: 'Mimari Analiz & Kod Denetimi (Audit)', baseMin: 80000, baseMax: 140000, weeksMin: 2, weeksMax: 4 }
+  };
+
+  const scaleData = {
+    mvp: { name: 'MVP / Hızlı Başlangıç', multiplier: 1.0, weeksBonus: 0 },
+    scale: { name: 'Büyüyen Startup / Kapsamlı Ürün', multiplier: 1.5, weeksBonus: 4 },
+    enterprise: { name: 'Kurumsal / Yüksek Trafikli Sistem', multiplier: 2.2, weeksBonus: 8 }
+  };
+
+  const featureCosts = {
+    auth: { name: 'Biyometrik & KYC Doğrulama', cost: 35000 },
+    payment: { name: 'FinTech & Güvenli Ödeme Geçidi', cost: 45000 },
+    realtime: { name: 'MQTT & Canlı Telemetri / WebSocket', cost: 40000 },
+    admin: { name: 'Özel Yönetim (Admin) Paneli', cost: 50000 },
+    ai: { name: 'Yapay Zeka (AI / LLM) Entegrasyonu', cost: 60000 },
+    offline: { name: 'Offline-First Veri Senkronizasyonu', cost: 30000 }
+  };
+
+  let selectedPlatform = 'ios';
+  let selectedScale = 'mvp';
+
+  function formatTL(num) {
+    return new Intl.NumberFormat('tr-TR').format(Math.round(num)) + ' TL';
+  }
+
+  function recalculateEstimate() {
+    if (!priceDisplay || !timelineDisplay) return;
+
+    const plat = platformData[selectedPlatform] || platformData.ios;
+    const scl = scaleData[selectedScale] || scaleData.mvp;
+
+    let featureTotal = 0;
+    const selectedFeatureNames = [];
+
+    featureCheckboxes.forEach(cb => {
+      if (cb.checked && featureCosts[cb.value]) {
+        featureTotal += featureCosts[cb.value].cost;
+        selectedFeatureNames.push(featureCosts[cb.value].name);
+      }
+    });
+
+    const minPrice = (plat.baseMin * scl.multiplier) + featureTotal;
+    const maxPrice = (plat.baseMax * scl.multiplier) + (featureTotal * 1.2);
+    const minWeeks = plat.weeksMin + scl.weeksBonus;
+    const maxWeeks = plat.weeksMax + scl.weeksBonus;
+
+    priceDisplay.textContent = `${formatTL(minPrice)} - ${formatTL(maxPrice)}`;
+    timelineDisplay.textContent = `${minWeeks} - ${maxWeeks} Hafta`;
+
+    // Return current calculation state
+    return {
+      platform: plat.name,
+      scale: scl.name,
+      features: selectedFeatureNames,
+      price: `${formatTL(minPrice)} - ${formatTL(maxPrice)}`,
+      timeline: `${minWeeks} - ${maxWeeks} Hafta`
+    };
+  }
+
+  // Event listeners for platforms
+  platformCards.forEach(card => {
+    card.addEventListener('click', () => {
+      platformCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedPlatform = card.getAttribute('data-platform');
+      recalculateEstimate();
+    });
+  });
+
+  // Event listeners for scale
+  scaleCards.forEach(card => {
+    card.addEventListener('click', () => {
+      scaleCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedScale = card.getAttribute('data-scale');
+      recalculateEstimate();
+    });
+  });
+
+  // Event listeners for feature checkboxes
+  featureCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      const parentItem = cb.closest('.feature-check-item');
+      if (parentItem) {
+        if (cb.checked) {
+          parentItem.classList.add('selected');
+        } else {
+          parentItem.classList.remove('selected');
+        }
+      }
+      recalculateEstimate();
+    });
+  });
+
+  // WhatsApp transfer button
+  if (calcWhatsAppBtn) {
+    calcWhatsAppBtn.addEventListener('click', () => {
+      const current = recalculateEstimate();
+      const featuresText = current.features.length > 0 ? current.features.join(', ') : 'Temel Çekirdek Özellikler';
+      const msg = `Merhaba Umut Bey / 11 Hopem Software, 11hopem.com üzerinden proje bütçesi hesapladım:\n\n• Platform: ${current.platform}\n• Proje Ölçeği: ${current.scale}\n• İstenen Modüller: ${featuresText}\n• Tahmini Bütçe: ${current.price}\n• Tahmini Süre: ${current.timeline}\n\nBu projenin detaylarını ve yol haritasını görüşmek istiyorum.`;
+      window.open(`https://wa.me/905074902605?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+  }
+
+  // Transfer to contact form button
+  if (calcFillFormBtn) {
+    calcFillFormBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const current = recalculateEstimate();
+      const featuresText = current.features.length > 0 ? current.features.join(', ') : 'Standart Modüller';
+      
+      const formService = document.getElementById('formService');
+      const formMessage = document.getElementById('formMessage');
+
+      if (formService) {
+        if (selectedPlatform === 'ios' || selectedPlatform === 'cross') formService.value = 'Mobil Uygulama (iOS / Android)';
+        else if (selectedPlatform === 'iot') formService.value = 'IoT & Donanım Entegrasyonu';
+        else if (selectedPlatform === 'web') formService.value = 'Web & Bulut Platformları';
+        else if (selectedPlatform === 'audit') formService.value = 'Mimari Analiz & Kod Denetimi';
+      }
+
+      if (formMessage) {
+        formMessage.value = `[HESAPLAYICI ÖZETİ]\nPlatform: ${current.platform}\nÖlçek: ${current.scale}\nModüller: ${featuresText}\nHesaplanan Tahmini Bütçe: ${current.price}\n\nEk Proje Notlarım: `;
+      }
+
+      const contactSection = document.getElementById('iletisim');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          if (formMessage) formMessage.focus();
+        }, 600);
+      }
+    });
+  }
+
+  // 8. FAQ Accordion handling
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    if (question) {
+      question.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        faqItems.forEach(i => i.classList.remove('active'));
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    }
+  });
+
+  // 9. Smooth scroll for anchor tags
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const targetId = this.getAttribute('href');
@@ -221,3 +385,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
