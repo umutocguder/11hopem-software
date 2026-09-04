@@ -213,4 +213,14 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [public/index.html](file:///Users/umut/mycodespaces/11hopem-software/public/index.html)
   - [public/assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/public/assets/js/main.js)
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
-- **Mevcut Durum**: Fiyatlandırma tamamen kaldırıldı, Vercel canlıda ve GitHub Private reposuna pushlanmaya hazır.
+- **Mevcut Durum**: Fiyatlandırma tamamen kaldırıldı, Vercel canlıda ve GitHub Private reposuna pushlandı.
+
+### [2026-09-04 12:05] Vercel Kalıcı Yapılandırma ve OutputDirectory Senkronizasyonu
+- **Görev ve Amaç**: Anonim Vercel token'ının süresi dolması nedeniyle deployment'ın düşmesini gidermek, Vercel dashboard üzerinden GitHub reposu doğrudan bağlandığında (`11hopem-software`) statik varlıkların eksiksiz derlenmesini sağlamak için `vercel.json` içine `"outputDirectory": "public"` ve `"cleanUrls": true` tanımlamalarını eklemek.
+- **Teknik Kararlar**:
+  1. `vercel.json` güncellendi ve GitHub `origin main` branch'ine pushlandı (`9754153`).
+  2. Taze claim bağlantısı üretildi ve kullanıcıya Vercel GitHub import adımları sağlandı.
+- **Etkilenen Dosyalar**:
+  - [vercel.json](file:///Users/umut/mycodespaces/11hopem-software/vercel.json)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: Yapılandırma tamamlandı ve pushlandı.
