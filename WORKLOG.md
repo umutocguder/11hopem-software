@@ -133,8 +133,8 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
 - **Mevcut Durum**: Tüm dönüşüm odaklı bileşenler, hesaplayıcı, vaka analizleri ve SSS test edildi ve doğrulandı. GitHub Private reposuna pushlanmaya hazır.
 
-### [2026-09-04 08:56] Bankacılık Geçmişi Mirası, Referans Projeler Vitrini ve Vercel Hazırlığı
-- **Görev ve Amaç**: Kullanıcının talebi doğrultusunda şirketin kurumsal kimliğine "Eski Bir Banka ve FinTek Yazılımcısının Kurduğu Şirket" otorite ve güven açısının eklenmesi, tüm geçmiş kurumsal referans projelerin (İşCep, İşbank International, Arçelik HomeWhiz, DOA, İş Faktoring, İş Yatırım, Triwi, Softtech Kod Denetimleri, UTTS/Rotta) filtrelenebilir bir portföy vitrinine dönüştürülmesi, CEO Umut Öçgüder'in akademik ve kariyer CV detaylarının (Selçuk Üniversitesi Bilgisayar Mühendisliği, doğrudan CV PDF linki) siteye entegre edilmesi ve kodun Vercel üzerinde yayına alınması.
+### [2026-09-04 08:56] Bankacılık Geçmişi Mirası, Referans Projeler Vitrini ve Vercel Canlı Dağıtımı
+- **Görev ve Amaç**: Şirketin kurumsal kimliğine "Eski Bir Banka ve FinTek Yazılımcısının Kurduğu Şirket" otorite ve güven açısının eklenmesi, tüm geçmiş kurumsal referans projelerin (İşCep, İşbank International, Arçelik HomeWhiz, DOA, İş Faktoring, İş Yatırım, Triwi, Softtech Kod Denetimleri, UTTS/Rotta) filtrelenebilir bir portföy vitrinine dönüştürülmesi, CEO Umut Öçgüder'in akademik ve kariyer CV detaylarının (Selçuk Üniversitesi Bilgisayar Mühendisliği, doğrudan CV PDF linki) siteye entegre edilmesi ve projenin Vercel üzerinde başarıyla canlıya alınması.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   1. **Banka Mirası Rozeti & Konumlandırma**:
      - Hero alanına *"Eski Kıdemli Banka & FinTek Mühendisi Tarafından Kuruldu"* rozeti ve bankacılık seviyesinde mühendislik vurgusu eklendi.
@@ -154,9 +154,17 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
      - Umut Öçgüder unvanı *"Kurucu & CEO / Eski Kıdemli Banka & FinTek Yazılım Mimarı"* olarak konumlandırıldı.
      - Selçuk Üniversitesi Bilgisayar Mühendisliği mezuniyeti, Softtech, Arçelik, DIAS ve Intetra kariyeri eklendi.
      - Doğrudan `📄 Umut Öçgüder CV (PDF)` indirme/görüntüleme butonu entegre edildi.
+  4. **Vercel Canlı Dağıtımı & Yapılandırması**:
+     - `vercel.json` oluşturuldu; filesystem tabanlı temiz rota (`cleanUrls: true`) yapılandırıldı.
+     - `package.json` build betiği `public/` dizinine statik varlıkları eksiksiz senkronize edecek şekilde güncellendi.
+     - Vercel üzerinde canlı yayına alındı: **https://temporary-swift-mesa-b50e43i.vercel.app**
+     - Sahiplenme (Claim) URL'si: **https://vercel.com/claim-deployment?code=2c83a887-e484-49b2-bf69-a1a7571069da**
+     - HTTP 200, SSL/TLS, tüm alt sayfalar (`/legal/kvkk.html`) ve stiller test edildi.
 - **Etkilenen Dosyalar**:
   - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
   - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
   - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [vercel.json](file:///Users/umut/mycodespaces/11hopem-software/vercel.json)
+  - [package.json](file:///Users/umut/mycodespaces/11hopem-software/package.json)
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
-- **Mevcut Durum**: Referans projeler ve bankacılık mirası eksiksiz entegre edildi. Git commit/push ve Vercel deploy aşamasına geçiliyor.
+- **Mevcut Durum**: Tüm geliştirmeler tamamlandı, Vercel'de canlıya alındı, testler başarılı. Kodlar GitHub Private reposuna pushlanmaya hazır.
