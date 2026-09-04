@@ -8,6 +8,7 @@
     "start": "npx -y serve -l 3000 .",
     "preview": "npx -y serve -l 3000 public",
     "build": "cp -r index.html assets legal favicon.svg robots.txt sitemap.xml public/",
+    "test": "node --test 'tests/**/*.test.js'",
     "mobile:start": "react-native start"
   },
   "keywords": [
