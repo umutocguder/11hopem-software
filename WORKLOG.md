@@ -167,4 +167,29 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [vercel.json](file:///Users/umut/mycodespaces/11hopem-software/vercel.json)
   - [package.json](file:///Users/umut/mycodespaces/11hopem-software/package.json)
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
-- **Mevcut Durum**: Tüm geliştirmeler tamamlandı, Vercel'de canlıya alındı, testler başarılı. Kodlar GitHub Private reposuna pushlanmaya hazır.
+- **Mevcut Durum**: Tüm geliştirmeler tamamlandı, Vercel'de canlıya alındı, testler başarılı. Kodlar GitHub Private reposuna pushlandı.
+
+### [2026-09-04 09:20] Haksız Rekabeti Önleme, Kurucu Ekip Deneyimi Konumlandırması ve Şeffaflık Feragatnamesi
+- **Görev ve Amaç**: TTK haksız rekabet ve tüketiciyi yanıltıcı beyan hükümlerine karşı mutlak hukuki ve etik koruma sağlamak; şirketin "biz yaptık" gibi algılanabilecek ifadelerini "Kurucu Ekip Deneyimi / Kurucumuzun Bizzat Mimarisinde ve Geliştirmesinde Yer Aldığı Projeler" standardına taşımak, özneyi şirket tüzel kişiliğinden kurucu mühendis Umut Öçgüder'in şahsi katkısına çevirmek ve yasal şeffaflık beyanı eklemek.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **"Referanslar" Yerine "Kurucu Ekip Deneyimi" Ayrımı**:
+     - Menü ve sayfa başlığı *"Kurucu Ekip Deneyimi & Katkı Sağladığımız Projeler"* (`#kurucu-deneyimi`) olarak revize edildi (geriye dönük uyumluluk için `#referanslar` çapası korundu).
+     - Hero ve güven çubuğu *"Bize Güven Veren Kurucu Tecrübesi & Katkı Sağlanan Ekosistemler"* olarak güncellendi.
+  2. **Şahsi Katkı ve Rol Vurgusu (`.ref-role-box`)**:
+     - 9 proje kartının her birine `👤 Kurucu Katkısı: [Unvan / Kurum]` rozeti eklendi.
+     - Metinler *"Kurucumuz Umut Öçgüder, Softtech bünyesinde İşCep projesinde yerel Swift mimarisi ve finansal akış geliştirmelerinde kıdemli yazılım geliştirici olarak görev almıştır"* standardına getirildi.
+     - Arçelik HomeWhiz, T.C. Çevre Bakanlığı DOA, İş Faktoring, İş Yatırım, Triwi, Softtech Kod Denetimleri ve UTTS/Rotta için kurum ve şahsi rol ayrımı kristal netlikte yapıldı.
+  3. **Hukuki Bilgilendirme ve Şeffaflık Beyanı (`.legal-disclaimer-box`)**:
+     - Projeler alanının altına kurumsal bir feragatname eklendi: İş Bankası / İşCep, Arçelik, Softtech, DIAS vb. markaların tescilli haklarının ilgili kurumlara ait olduğu; bu projelerin kurucunun istihdam ve danışmanlık kapsamındaki geçmiş mühendislik deneyimleri olduğu ve 11 Hopem Software Ltd. Şti.'nin bu birikimi bağımsız olarak sunduğu hukuki güvence altına alındı.
+  4. **Vaka Analizleri ve SSS Düzeltmeleri**:
+     - `#vakalar` bölümünde "Mühendislik Çözümümüz" etiketleri *"Kurucumuzun Sağladığı Mühendislik Katkısı"* olarak güncellendi.
+     - SSS mağaza onay sorusundaki "geliştirdiğimiz tüm uygulamalar" ifadesi *"kurucumuzun mimarisinde veya geliştirmesinde yer aldığı uygulamalar"* olarak düzeltildi.
+  5. **Canlı ve Yerel Doğrulama**:
+     - Yerel HTTP sunucusu (port 3001) ve Vercel canlı dağıtımı güncellendi (`https://temporary-swift-mesa-b50e43i.vercel.app`).
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
+  - [public/index.html](file:///Users/umut/mycodespaces/11hopem-software/public/index.html)
+  - [public/assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/public/assets/css/style.css)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: Hukuki ve etik gereksinimler eksiksiz karşılandı. Kodlar git commit & push için hazır.
