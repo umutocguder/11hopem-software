@@ -75,3 +75,17 @@ test('Verify KVKK consent compliance and security protections in index.html', ()
   }
 });
 
+test('Verify live SaaS & web projects showcase', () => {
+  const indexPath = path.join(__dirname, '..', 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+
+  assert.ok(html.includes('id="canli-projeler"'), 'canli-projeler section must exist');
+  assert.ok(html.includes('misbetyy-butik.vercel.app'), 'Misbetyy Butik reference must exist');
+  assert.ok(html.includes('osman-savas-akademi.vercel.app'), 'Osman Savas reference must exist');
+  assert.ok(html.includes('sigorta-takip-app.vercel.app'), 'Sigorta Takip reference must exist');
+  assert.ok(html.includes('interview-master-ai'), 'Interview Master AI reference must exist');
+  assert.ok(html.includes('muselum.vercel.app'), 'Muselum AI reference must exist');
+  assert.ok(html.includes('custom-rugs.vercel.app'), 'Custom Rugs reference must exist');
+  assert.ok(html.includes('umutocguder.vercel.app'), 'Portfolio reference must exist');
+});
+

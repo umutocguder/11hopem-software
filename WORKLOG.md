@@ -269,4 +269,44 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
 - **Mevcut Durum**: Tüm hukuki ve güvenlik açıkları kapatıldı, testler ve build doğrulandı, GitHub'a pushlanmaya hazır.
 
+### [2026-09-09 11:00] Canlı Dijital Ürünler & SaaS Referans Vitrini Entegrasyonu ve Sürekli Güncelleme Kuralı
+- **Görev ve Amaç**: Umut Öçgüder'in geliştirdiği tüm canlı web siteleri, SaaS platformları ve dijital ürünlerin referanslarının (`misbetyy-butik`, `osman-savas-akademi`, `sigorta-takip-app`, `interview-master-ai`, `muselum`, `custom-rugs`, `umutocguder`, `zootech`, `kurs-yonetim-sistemi`) 11 Hopem Software ana sayfasına eklenmesi; kategori filtreleme altyapısının kurulması; yeni proje eklendikçe sitenin otomatik güncellenmesini garanti eden kuralın sisteme işlenmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Canlı Projeler Bölümü (`#canli-projeler`)**:
+     - `index.html` içine `#hizmetler` sonrasına bağımsız, filtreli ve animasyonlu canlı ürün vitrini eklendi.
+     - Projeler:
+       - **Misbetyy Butik & Marka Stüdyosu** (`https://misbetyy-butik.vercel.app`) — Next.js 15, React 19, Supabase, Tailwind.
+       - **Osman Savaş Akademi** (`https://osman-savas-akademi.vercel.app`) — Next.js, Video Streaming, Online Deneme Sınavı Motoru.
+       - **Sigorta Takip & WhatsApp CRM** (`https://sigorta-takip-app.vercel.app`) — Next.js, PWA, WhatsApp API.
+       - **Interview Master AI** (`https://interview-master-ai-umutocgdrs-projects.vercel.app`) — Next.js, Google Gemini API, Yapay Zekâ Koçu.
+       - **Muselum AI Doküman & Zihin Haritası** (`https://muselum.vercel.app`) — Next.js, AI/NLP, Canvas Mindmap.
+       - **Custom Rugs & Merch Studio** (`https://custom-rugs.vercel.app`) — Next.js, Görsel Tasarım Motoru, Print-on-Demand.
+       - **Umut Öçgüder Kişisel Vitrin** (`https://umutocguder.vercel.app`) — Next.js, React, TypeScript.
+       - **Zootech Saha Satış & GPS Takip** — Swift, SwiftUI, iPadOS Native, Supabase, CoreLocation.
+       - **Kurs & Dershane Yönetim Sistemi** — Electron, Node.js, SQLite/PostgreSQL Masaüstü ERP.
+     - Her karta canlı sinyal noktası (`.pulse-dot` yeşil ışıma), kategori rozeti, teknoloji etiketleri ve güvenli `target="_blank" rel="noopener noreferrer"` doğrudan ziyaret butonu eklendi.
+  2. **Kategori Filtreleme Geliştirmesi (`assets/js/main.js`)**:
+     - Filtreleme mantığı bölüm (`closest('section')`) bazında izole edildi; canlı projeler ve kurumsal deneyimler sekmeleri birbirini ezmeden bağımsız filtrelenir hale getirildi.
+  3. **Tasarım & CSS (`assets/css/style.css`)**:
+     - `.live-project-card`, `.live-badge`, `.pulse-dot`, `.live-btn`, kategori rozet renkleri tanımlandı.
+  4. **Kalıcı Kural Entegrasyonu**:
+     - `AGENTS.md` içine Madde 3 ("Canlı Proje ve Referans Vitrini Güncelleme Kuralı") eklendi.
+     - `/Users/umut/ai-context/kurallar/yeni-proje-11hopem-referans-guncelleme.md` dosyası oluşturuldu ve `00-oku-once.md` indeksine işlendi.
+  5. **Otomatik Testler (`tests/app.test.js`)**:
+     - Canlı referansların ve bağlantıların varlığını doğrulayan 6. test eklendi; 6/6 test başarıyla geçti.
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
+  - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [tests/app.test.js](file:///Users/umut/mycodespaces/11hopem-software/tests/app.test.js)
+  - [public/index.html](file:///Users/umut/mycodespaces/11hopem-software/public/index.html)
+  - [public/assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/public/assets/css/style.css)
+  - [public/assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/public/assets/js/main.js)
+  - [AGENTS.md](file:///Users/umut/mycodespaces/11hopem-software/AGENTS.md)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+  - [/Users/umut/ai-context/kurallar/yeni-proje-11hopem-referans-guncelleme.md](file:///Users/umut/ai-context/kurallar/yeni-proje-11hopem-referans-guncelleme.md)
+  - [/Users/umut/ai-context/kurallar/00-oku-once.md](file:///Users/umut/ai-context/kurallar/00-oku-once.md)
+- **Mevcut Durum**: Tüm geliştirmeler derlendi, test edildi ve canlıya dağıtıma hazır.
+
+
 

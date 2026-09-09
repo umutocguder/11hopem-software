@@ -249,22 +249,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 9. Portfolio Tab Filtering
-  const portfolioTabs = document.querySelectorAll('.portfolio-tab-btn');
-  const projectCards = document.querySelectorAll('.ref-project-card');
+  // 9. Scoped Tab Filtering for Portfolio & References
+  document.querySelectorAll('.portfolio-tabs').forEach(tabContainer => {
+    const parentSection = tabContainer.closest('section');
+    if (!parentSection) return;
+    const tabs = tabContainer.querySelectorAll('.portfolio-tab-btn');
+    const cards = parentSection.querySelectorAll('.ref-project-card, .live-project-card');
 
-  portfolioTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      portfolioTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
 
-      const filter = tab.getAttribute('data-filter');
-      projectCards.forEach(card => {
-        if (filter === 'all' || card.getAttribute('data-category') === filter) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+        const filter = tab.getAttribute('data-filter');
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
       });
     });
   });
