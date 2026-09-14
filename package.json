@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "11 Hopem Software Limited Şirketi Resmi Web Sitesi ve Teknoloji Ekosistemi (11hopem.com)",
   "main": "index.html",
+  "type": "module",
   "scripts": {
     "dev": "npx -y serve -l 3000 .",
     "start": "npx -y serve -l 3000 .",

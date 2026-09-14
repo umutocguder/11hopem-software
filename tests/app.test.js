@@ -4,11 +4,14 @@
  * Licensed under 11 Hopem Software Proprietary License.
  */
 
-const test = require('node:test');
+import test from 'node:test';
+import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const assert = require('node:assert');
-const fs = require('node:fs');
-const path = require('node:path');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 test('Verify legal documents presence', () => {
   const legalDir = path.join(__dirname, '..', 'legal');
