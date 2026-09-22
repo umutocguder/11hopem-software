@@ -308,5 +308,41 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [/Users/umut/ai-context/kurallar/00-oku-once.md](file:///Users/umut/ai-context/kurallar/00-oku-once.md)
 - **Mevcut Durum**: Tüm geliştirmeler derlendi, test edildi ve canlıya dağıtıma hazır.
 
+### [2026-09-22 10:15] Çok Dilli (TR / EN) Dinamik Yerelleştirme ve Konum Algılama Altyapısı
+- **Görev ve Amaç**: Kullanıcının "tr eng desteği getir sayfaya girdiği yere göre" talebi doğrultusunda; web sitesine ziyaretçinin coğrafi konumu, tarayıcı dili ve saat dilimine göre otomatik Türkçe/İngilizce dil tespiti getirilmesi; masaüstü ve mobilde şık `[ 🇹🇷 TR | 🇬🇧 EN ]` manuel geçiş düğmesi eklenmesi; tüm başlık, açıklama, canlı proje, kurumsal deneyim, vaka analizi, mühendislik ilkeleri, SSS, form ve yasal modal metinlerinin tam kapsamlı yerelleştirilmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Çeviri Sözlüğü Mimarisi (`assets/js/translations.js`)**:
+     - 183 anahtardan oluşan tam pariteli Türkçe (`tr`) ve İngilizce (`en`) sözlüğü oluşturuldu.
+     - `globalThis`, `window` ve `module.exports` destekli evrensel modül yapısı kuruldu.
+  2. **Dil Algılama ve Durum Yönetimi (`assets/js/main.js`)**:
+     - **Öncelik 1**: Kullanıcının daha önceki manuel tercihi (`localStorage.getItem('11hopem_lang')`).
+     - **Öncelik 2**: URL parametresi (`?lang=tr` veya `?lang=en`).
+     - **Öncelik 3**: Tarayıcı dil listesi (`navigator.languages`) ve saat dilimi analizi (`Intl.DateTimeFormat().resolvedOptions().timeZone` -> `Istanbul` kontrolü).
+     - **Öncelik 4 (Arka Plan Asenkron)**: Uluslararası ziyaretçiler için harici Geo-IP servisi (`freeipapi.com`) ile engellemesiz ülke kodu teyidi.
+  3. **Dinamik DOM Çeviri Motoru (`setLanguage`)**:
+     - `html[lang]` niteliği, `document.title` ve meta description dinamik güncellenir.
+     - `data-i18n` etiketine sahip 175+ DOM elemanı ve `data-i18n-placeholder` etiketine sahip 5 form alanı anında güncellenir.
+     - Sayfa yenilenmesine gerek kalmadan anlık geçiş sağlanır.
+     - Yasal metin modalları (KVKK, Gizlilik, Çerez, Koşullar, Künye), form doğrulama uyarıları ve WhatsApp dinamik mesaj şablonu seçili dile uyarlanır.
+  4. **Arayüz & Dil Seçici (`assets/css/style.css`, `index.html`)**:
+     - Masaüstü header navigasyonunda ve mobil çekmece menüsünde modern cam efektli `.lang-switcher` bileşeni konumlandırıldı.
+  5. **Otomatik Testler (`tests/app.test.js`)**:
+     - TR ve EN sözlükleri arasında 1-e-1 anahtar paritesini (eksik anahtar olmamasını) doğrulayan test eklendi.
+     - `index.html` üzerindeki tüm `data-i18n` ve placeholder etiketlerinin sözlükte eksiksiz karşılığı olduğunu denetleyen test eklendi.
+     - Test paketi 10/10 başarıyla geçti.
+- **Etkilenen Dosyalar**:
+  - [assets/js/translations.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/translations.js)
+  - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [tests/app.test.js](file:///Users/umut/mycodespaces/11hopem-software/tests/app.test.js)
+  - [public/assets/js/translations.js](file:///Users/umut/mycodespaces/11hopem-software/public/assets/js/translations.js)
+  - [public/assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/public/assets/js/main.js)
+  - [public/assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/public/assets/css/style.css)
+  - [public/index.html](file:///Users/umut/mycodespaces/11hopem-software/public/index.html)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: Tüm testler ve build başarılı, Vercel prod dağıtımına ve git commit/push aşamasına hazır.
+
+
 
 
