@@ -92,3 +92,61 @@ test('Verify live SaaS & web projects showcase', () => {
   assert.ok(html.includes('umutocguder.vercel.app'), 'Portfolio reference must exist');
 });
 
+test('Verify Multi-Language (TR/EN) dictionary parity and structure', async () => {
+  const { default: vm } = await import('node:vm');
+  const translationsPath = path.join(__dirname, '..', 'assets', 'js', 'translations.js');
+  assert.ok(fs.existsSync(translationsPath), 'translations.js must exist');
+
+  const code = fs.readFileSync(translationsPath, 'utf-8');
+  vm.runInThisContext(code);
+
+  const dict = globalThis.I18N_TRANSLATIONS;
+  assert.ok(dict, 'I18N_TRANSLATIONS must be defined');
+  assert.ok(dict.tr, 'Turkish translations dictionary must exist');
+  assert.ok(dict.en, 'English translations dictionary must exist');
+
+  const trKeys = Object.keys(dict.tr);
+  const enKeys = Object.keys(dict.en);
+
+  assert.ok(trKeys.length >= 150, `TR dictionary must have at least 150 keys (found ${trKeys.length})`);
+  assert.ok(enKeys.length >= 150, `EN dictionary must have at least 150 keys (found ${enKeys.length})`);
+
+  // Assert complete parity: every key in tr exists in en and vice versa
+  for (const key of trKeys) {
+    assert.ok(dict.en[key] !== undefined, `Key '${key}' exists in TR but missing in EN dictionary`);
+  }
+  for (const key of enKeys) {
+    assert.ok(dict.tr[key] !== undefined, `Key '${key}' exists in EN but missing in TR dictionary`);
+  }
+});
+
+test('Verify Multi-Language HTML markup, language switchers, and script execution', () => {
+  const indexPath = path.join(__dirname, '..', 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+
+  // Verify language switcher presence
+  assert.ok(html.includes('lang-switcher'), 'Language switcher container must exist');
+  assert.ok(html.includes('data-lang="tr"'), 'TR language button must exist');
+  assert.ok(html.includes('data-lang="en"'), 'EN language button must exist');
+
+  // Verify scripts order
+  const trScriptIdx = html.indexOf('/assets/js/translations.js');
+  const mainScriptIdx = html.indexOf('/assets/js/main.js');
+  assert.ok(trScriptIdx !== -1, 'translations.js must be included in index.html');
+  assert.ok(mainScriptIdx !== -1, 'main.js must be included in index.html');
+  assert.ok(trScriptIdx < mainScriptIdx, 'translations.js must be loaded before main.js');
+
+  // Verify that all data-i18n keys in index.html exist in dictionary
+  const dict = globalThis.I18N_TRANSLATIONS;
+  const i18nMatches = [...html.matchAll(/data-i18n=["']([^"']+)["']/g)].map(m => m[1]);
+  const placeholderMatches = [...html.matchAll(/data-i18n-placeholder=["']([^"']+)["']/g)].map(m => m[1]);
+
+  assert.ok(i18nMatches.length >= 150, `index.html must have at least 150 data-i18n tags (found ${i18nMatches.length})`);
+
+  for (const key of [...i18nMatches, ...placeholderMatches]) {
+    assert.ok(dict.tr[key] !== undefined, `HTML data-i18n tag '${key}' missing in TR translations`);
+    assert.ok(dict.en[key] !== undefined, `HTML data-i18n tag '${key}' missing in EN translations`);
+  }
+});
+
+

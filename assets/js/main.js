@@ -1,10 +1,126 @@
 /**
  * 11 Hopem Software Limited Şirketi (11hopem.com)
- * Core Interactive Scripts
+ * Core Interactive Scripts & Multi-Language (TR / EN) Engine
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Header scroll state
+  // ========================================================================
+  // 1. Language State & Detection Engine
+  // ========================================================================
+  let currentLang = 'tr';
+
+  function detectPreferredLanguage() {
+    // Priority 1: User's saved preference
+    const saved = localStorage.getItem('11hopem_lang');
+    if (saved === 'tr' || saved === 'en') return saved;
+
+    // Priority 2: URL parameter e.g. ?lang=en or ?lang=tr
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlLang = urlParams.get('lang');
+    if (urlLang === 'tr' || urlLang === 'en') return urlLang;
+
+    // Priority 3: Browser language & Timezone heuristic
+    const navLangs = navigator.languages || [navigator.language || navigator.userLanguage || ''];
+    const hasTurkish = navLangs.some(l => (l || '').toLowerCase().startsWith('tr'));
+    const timeZone = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+
+    if (hasTurkish || timeZone.includes('istanbul')) {
+      return 'tr';
+    }
+
+    // Default to English for international visitors
+    return 'en';
+  }
+
+  function detectGeoLocationAsync() {
+    if (localStorage.getItem('11hopem_lang')) return;
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('lang')) return;
+
+    fetch('https://freeipapi.com/api/json')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.countryCode) {
+          const isTurkey = data.countryCode.toUpperCase() === 'TR';
+          const geoLang = isTurkey ? 'tr' : 'en';
+          if (geoLang !== currentLang && !localStorage.getItem('11hopem_lang')) {
+            setLanguage(geoLang, false);
+          }
+        }
+      })
+      .catch(() => {
+        // Fallback silently to browser/timezone heuristics
+      });
+  }
+
+  function setLanguage(lang, saveToStorage = true) {
+    if (!window.I18N_TRANSLATIONS || !window.I18N_TRANSLATIONS[lang]) return;
+    currentLang = lang;
+
+    if (saveToStorage) {
+      localStorage.setItem('11hopem_lang', lang);
+    }
+
+    // 1. Update HTML tag
+    document.documentElement.lang = lang;
+
+    // 2. Update Page Title and Meta Description
+    const dict = window.I18N_TRANSLATIONS[lang];
+    if (dict.meta_title) document.title = dict.meta_title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && dict.meta_desc) metaDesc.setAttribute('content', dict.meta_desc);
+
+    // 3. Update Elements with data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) {
+        if (dict[key].includes('<') && dict[key].includes('>')) {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      }
+    });
+
+    // 4. Update Elements with data-i18n-placeholder
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key] !== undefined) {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+
+    // 5. Update Switcher Buttons active state
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      if (btn.getAttribute('data-lang') === lang) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+      } else {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+      }
+    });
+  }
+
+  // Initialize Language
+  const initialLang = detectPreferredLanguage();
+  setLanguage(initialLang, false);
+  detectGeoLocationAsync();
+
+  // Attach language switcher listeners
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetLang = btn.getAttribute('data-lang');
+      if (targetLang && targetLang !== currentLang) {
+        setLanguage(targetLang, true);
+      }
+    });
+  });
+
+  // ========================================================================
+  // 2. Header Scroll State
+  // ========================================================================
   const header = document.querySelector('.header');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
@@ -14,7 +130,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 2. Mobile menu toggle
+  // ========================================================================
+  // 3. Mobile Menu Toggle
+  // ========================================================================
   const mobileToggle = document.querySelector('.mobile-toggle');
   const navMenu = document.querySelector('.nav-menu');
   if (mobileToggle && navMenu) {
@@ -31,7 +149,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Modal management (KVKK, Privacy, Cookies, Terms, Impressum)
+  // ========================================================================
+  // 4. Modal Management (KVKK, Privacy, Cookies, Terms, Impressum)
+  // ========================================================================
   const modalOverlay = document.getElementById('legalModal');
   const modalTitle = document.getElementById('modalTitle');
   const modalBody = document.getElementById('modalBody');
@@ -39,67 +159,127 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalDismiss = document.getElementById('modalDismiss');
 
   const legalContents = {
-    kvkk: {
-      title: '6698 Sayılı KVKK Aydınlatma Metni',
-      content: `
-        <h4>Veri Sorumlusu: 11 Hopem Software Limited Şirketi</h4>
-        <p>11 Hopem Software Limited Şirketi (“11 Hopem”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu sıfatıyla; kişisel verilerinizi hukuka ve dürüstlük kurallarına uygun olarak işlemekteyiz.</p>
-        <h4>İşlenen Veriler</h4>
-        <p>İletişim ve teklif formları vasıtasıyla paylaştığınız Ad, Soyad, E-posta, Telefon, Şirket adı ve proje açıklaması bilgileri, tarafınıza yazılım hizmeti ve teklif sunulması amacıyla işlenir.</p>
-        <h4>Haklarınız</h4>
-        <p>KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltme, silinmesini talep etme haklarına sahipsiniz. Taleplerinizi <strong>kvkk@11hopem.com</strong> adresine iletebilirsiniz.</p>
-        <p><a href="/legal/kvkk.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
-      `
+    tr: {
+      kvkk: {
+        title: '6698 Sayılı KVKK Aydınlatma Metni',
+        content: `
+          <h4>Veri Sorumlusu: 11 Hopem Software Limited Şirketi</h4>
+          <p>11 Hopem Software Limited Şirketi (“11 Hopem”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu sıfatıyla; kişisel verilerinizi hukuka ve dürüstlük kurallarına uygun olarak işlemekteyiz.</p>
+          <h4>İşlenen Veriler</h4>
+          <p>İletişim ve teklif formları vasıtasıyla paylaştığınız Ad, Soyad, E-posta, Telefon, Şirket adı ve proje açıklaması bilgileri, tarafınıza yazılım hizmeti ve teklif sunulması amacıyla işlenir.</p>
+          <h4>Haklarınız</h4>
+          <p>KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltme, silinmesini talep etme haklarına sahipsiniz. Taleplerinizi <strong>kvkk@11hopem.com</strong> adresine iletebilirsiniz.</p>
+          <p><a href="/legal/kvkk.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
+        `
+      },
+      privacy: {
+        title: 'Gizlilik ve Güvenlik Politikası',
+        content: `
+          <h4>Veri Gizliliği Taahhüdümüz</h4>
+          <p>11 Hopem Software Limited Şirketi, 11hopem.com kullanıcılarının ve iş ortaklarının gizliliğine mutlak saygı duyar. Verileriniz endüstri standardı 256-bit SSL/TLS şifreleme ile güvence altına alınır.</p>
+          <h4>Proje ve Fikri Mülkiyet Gizliliği</h4>
+          <p>Müşterilerimizle imzaladığımız Gizlilik Sözleşmesi (NDA) çerçevesinde; kaynak kodlar, iş mantığı, API anahtarları ve stratejik veriler %100 gizlilik prensibiyle izole sunucularda saklanır.</p>
+          <p><a href="/legal/gizlilik-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
+        `
+      },
+      cookie: {
+        title: 'Çerez (Cookie) Politikası',
+        content: `
+          <h4>Çerezlerin Kullanımı</h4>
+          <p>11hopem.com web sitemizde; sitenin düzgün çalışması için zorunlu teknik çerezler ve kullanıcı deneyimini iyileştirmeye yönelik anonim analitik çerezler kullanılmaktadır.</p>
+          <h4>Çerez Yönetimi</h4>
+          <p>Tarayıcınızın ayarlarından veya aşağıdaki çerez tercih bildiriminden dilediğiniz zaman çerez ayarlarınızı değiştirebilirsiniz.</p>
+          <p><a href="/legal/cerez-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
+        `
+      },
+      terms: {
+        title: 'Hizmet ve Kullanım Koşulları',
+        content: `
+          <h4>11 Hopem Software Kullanım Şartları</h4>
+          <p>11hopem.com web sitesini ziyaret eden tüm kullanıcılar sitenin telif hakları, kullanım kuralları ve güvenlik standartlarına uymayı kabul eder.</p>
+          <h4>Fikri Mülkiyet</h4>
+          <p>Sitede yer alan tüm tasarımlar, logo, marka ismi ve teknik içerikler 11 Hopem Software Limited Şirketi'ne aittir.</p>
+          <p><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
+        `
+      },
+      kunye: {
+        title: 'Şirket Künyesi ve Yasal Bilgiler',
+        content: `
+          <h4>11 Hopem Software Limited Şirketi</h4>
+          <p><strong>Kurucu &amp; CEO:</strong> Umut Öçgüder</p>
+          <p><strong>Faaliyet (NACE 62.01):</strong> Bilgisayar Programlama, Mobil &amp; Web Platformları, FinTech, IoT Sistemleri</p>
+          <p><strong>Merkez:</strong> Ankara, Türkiye</p>
+          <p><strong>Resmi Web Sitesi:</strong> https://11hopem.com</p>
+          <p><strong>E-posta:</strong> info@11hopem.com | contact@11hopem.com</p>
+          <p><strong>Telefon:</strong> +90 (507) 490 26 05</p>
+          <p><a href="/legal/sirket-kunyesi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Künye Sayfasını Aç →</a></p>
+        `
+      }
     },
-    privacy: {
-      title: 'Gizlilik ve Güvenlik Politikası',
-      content: `
-        <h4>Veri Gizliliği Taahhüdümüz</h4>
-        <p>11 Hopem Software Limited Şirketi, 11hopem.com kullanıcılarının ve iş ortaklarının gizliliğine mutlak saygı duyar. Verileriniz endüstri standardı 256-bit SSL/TLS şifreleme ile güvence altına alınır.</p>
-        <h4>Proje ve Fikri Mülkiyet Gizliliği</h4>
-        <p>Müşterilerimizle imzaladığımız Gizlilik Sözleşmesi (NDA) çerçevesinde; kaynak kodlar, iş mantığı, API anahtarları ve stratejik veriler %100 gizlilik prensibiyle izole sunucularda saklanır.</p>
-        <p><a href="/legal/gizlilik-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
-      `
-    },
-    cookie: {
-      title: 'Çerez (Cookie) Politikası',
-      content: `
-        <h4>Çerezlerin Kullanımı</h4>
-        <p>11hopem.com web sitemizde; sitenin düzgün çalışması için zorunlu teknik çerezler ve kullanıcı deneyimini iyileştirmeye yönelik anonim analitik çerezler kullanılmaktadır.</p>
-        <h4>Çerez Yönetimi</h4>
-        <p>Tarayıcınızın ayarlarından veya aşağıdaki çerez tercih bildiriminden dilediğiniz zaman çerez ayarlarınızı değiştirebilirsiniz.</p>
-        <p><a href="/legal/cerez-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
-      `
-    },
-    terms: {
-      title: 'Hizmet ve Kullanım Koşulları',
-      content: `
-        <h4>11 Hopem Software Kullanım Şartları</h4>
-        <p>11hopem.com web sitesini ziyaret eden tüm kullanıcılar sitenin telif hakları, kullanım kuralları ve güvenlik standartlarına uymayı kabul eder.</p>
-        <h4>Fikri Mülkiyet</h4>
-        <p>Sitede yer alan tüm tasarımlar, logo, marka ismi ve teknik içerikler 11 Hopem Software Limited Şirketi'ne aittir.</p>
-        <p><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
-      `
-    },
-    kunye: {
-      title: 'Şirket Künyesi ve Yasal Bilgiler',
-      content: `
-        <h4>11 Hopem Software Limited Şirketi</h4>
-        <p><strong>Kurucu &amp; CEO:</strong> Umut Öçgüder</p>
-        <p><strong>Faaliyet (NACE 62.01):</strong> Bilgisayar Programlama, Mobil &amp; Web Platformları, FinTech, IoT Sistemleri</p>
-        <p><strong>Merkez:</strong> Ankara, Türkiye</p>
-        <p><strong>Resmi Web Sitesi:</strong> https://11hopem.com</p>
-        <p><strong>E-posta:</strong> info@11hopem.com | contact@11hopem.com</p>
-        <p><strong>Telefon:</strong> +90 (507) 490 26 05</p>
-        <p><a href="/legal/sirket-kunyesi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Künye Sayfasını Aç →</a></p>
-      `
+    en: {
+      kvkk: {
+        title: 'KVKK & GDPR Compliance Statement',
+        content: `
+          <h4>Data Controller: 11 Hopem Software LLC</h4>
+          <p>11 Hopem Software LLC (“11 Hopem”) acts as Data Controller under Turkish Data Protection Law No. 6698 (KVKK) and the General Data Protection Regulation (GDPR). We process personal data lawfully and transparently.</p>
+          <h4>Processed Data</h4>
+          <p>Data provided via quotation forms (Name, Email, Phone, Company, Project Details) is processed solely to assess engineering feasibility and deliver software development proposals.</p>
+          <h4>Your Rights</h4>
+          <p>You retain full rights to query, correct, or request deletion of your records anytime. Direct requests to <strong>kvkk@11hopem.com</strong>.</p>
+          <p><a href="/legal/kvkk.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Document in New Page →</a></p>
+        `
+      },
+      privacy: {
+        title: 'Privacy & Security Policy',
+        content: `
+          <h4>Our Privacy Commitment</h4>
+          <p>11 Hopem Software LLC strictly protects client and partner privacy. All web traffic is encrypted with industry-standard 256-bit SSL/TLS protocols.</p>
+          <h4>Source Code & Intellectual Property Confidentiality</h4>
+          <p>Under our Non-Disclosure Agreement (NDA), client source code, business architectures, and API secrets are stored with 100% confidentiality on isolated environments.</p>
+          <p><a href="/legal/gizlilik-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Document in New Page →</a></p>
+        `
+      },
+      cookie: {
+        title: 'Cookie & Tracking Policy',
+        content: `
+          <h4>Use of Cookies</h4>
+          <p>11hopem.com uses necessary technical cookies for site operation and anonymous analytical cookies to continuously improve system responsiveness.</p>
+          <h4>Cookie Preferences</h4>
+          <p>You can modify your cookie settings anytime through your web browser preferences.</p>
+          <p><a href="/legal/cerez-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Document in New Page →</a></p>
+        `
+      },
+      terms: {
+        title: 'Terms of Service & Usage',
+        content: `
+          <h4>11 Hopem Software Terms of Use</h4>
+          <p>All visitors to 11hopem.com agree to comply with our copyright terms, ethical guidelines, and system security standards.</p>
+          <h4>Intellectual Property</h4>
+          <p>All designs, code architectures, logo assets, and technical documentation are proprietary to 11 Hopem Software LLC.</p>
+          <p><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Document in New Page →</a></p>
+        `
+      },
+      kunye: {
+        title: 'Corporate Imprint & Legal Information',
+        content: `
+          <h4>11 Hopem Software Limited Şirketi</h4>
+          <p><strong>Founder &amp; CEO:</strong> Umut Öçgüder</p>
+          <p><strong>Activity (NACE 62.01):</strong> Computer Programming, Mobile &amp; Web Platforms, FinTech, IoT Systems</p>
+          <p><strong>Headquarters:</strong> Ankara, Turkey</p>
+          <p><strong>Official Website:</strong> https://11hopem.com</p>
+          <p><strong>Email:</strong> info@11hopem.com | contact@11hopem.com</p>
+          <p><strong>Phone:</strong> +90 (507) 490 26 05</p>
+          <p><a href="/legal/sirket-kunyesi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Imprint Page →</a></p>
+        `
+      }
     }
   };
 
   function openLegalModal(type) {
-    if (legalContents[type] && modalOverlay) {
-      modalTitle.textContent = legalContents[type].title;
-      modalBody.innerHTML = legalContents[type].content;
+    const langDict = legalContents[currentLang] || legalContents.tr;
+    if (langDict[type] && modalOverlay) {
+      modalTitle.textContent = langDict[type].title;
+      modalBody.innerHTML = langDict[type].content;
       modalOverlay.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
@@ -128,30 +308,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Cookie banner handling
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('active')) {
+      closeLegalModal();
+    }
+  });
+
+  // ========================================================================
+  // 5. Cookie Consent Banner
+  // ========================================================================
   const cookieBanner = document.getElementById('cookieBanner');
-  const cookieAcceptBtn = document.getElementById('cookieAcceptBtn');
-  const cookieDeclineBtn = document.getElementById('cookieDeclineBtn');
+  const cookieAccept = document.getElementById('cookieAccept');
+  const cookieDecline = document.getElementById('cookieDecline');
 
   if (cookieBanner) {
-    const consent = localStorage.getItem('11hopem_cookie_consent');
-    if (!consent) {
+    const cookieConsent = localStorage.getItem('11hopem_cookie_consent');
+    if (!cookieConsent) {
       setTimeout(() => {
-        cookieBanner.style.display = 'block';
+        cookieBanner.classList.add('active');
       }, 1200);
     }
 
-    if (cookieAcceptBtn) {
-      cookieAcceptBtn.addEventListener('click', () => {
+    if (cookieAccept) {
+      cookieAccept.addEventListener('click', () => {
         localStorage.setItem('11hopem_cookie_consent', 'accepted');
-        cookieBanner.style.display = 'none';
+        cookieBanner.classList.remove('active');
       });
     }
 
-    if (cookieDeclineBtn) {
-      cookieDeclineBtn.addEventListener('click', () => {
+    if (cookieDecline) {
+      cookieDecline.addEventListener('click', () => {
         localStorage.setItem('11hopem_cookie_consent', 'declined');
-        cookieBanner.style.display = 'none';
+        cookieBanner.classList.remove('active');
       });
     }
   }
@@ -164,7 +352,9 @@ document.addEventListener('DOMContentLoaded', () => {
     return div.innerHTML;
   }
 
-  // 5. Contact & Quote form handling
+  // ========================================================================
+  // 6. Contact & Quote Form Handling
+  // ========================================================================
   const contactForm = document.getElementById('projectQuoteForm');
   const formFeedback = document.getElementById('formFeedback');
   const sendWhatsAppBtn = document.getElementById('sendWhatsAppBtn');
@@ -191,20 +381,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Basic field checks
       if (!name || !email || !message) {
-        alert('Lütfen zorunlu alanları (Ad Soyad, E-posta, Proje Özeti) eksiksiz doldurunuz.');
+        alert(currentLang === 'tr' 
+          ? 'Lütfen zorunlu alanları (Ad Soyad, E-posta, Proje Özeti) eksiksiz doldurunuz.' 
+          : 'Please complete the required fields (Full Name, Email, Project Details).');
         return;
       }
 
-      // Legal Check: Active KVKK Consent
+      // Legal Check: Active Consent
       if (kvkkConsent && !kvkkConsent.checked) {
-        alert('Lütfen devam etmeden önce KVKK Aydınlatma Metni ve Gizlilik Politikasını onaylayınız.');
+        alert(currentLang === 'tr'
+          ? 'Lütfen devam etmeden önce KVKK Aydınlatma Metni ve Gizlilik Politikasını onaylayınız.'
+          : 'Please accept the KVKK / Privacy Policy consent before proceeding.');
         return;
       }
 
       // Security Check: Email Format Validation (RFC 5322 regex)
       const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
       if (!emailRegex.test(email)) {
-        alert('Lütfen geçerli bir kurumsal e-posta adresi giriniz.');
+        alert(currentLang === 'tr'
+          ? 'Lütfen geçerli bir kurumsal e-posta adresi giriniz.'
+          : 'Please enter a valid corporate email address.');
         return;
       }
 
@@ -212,10 +408,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const safeName = escapeHTML(name);
       const safeEmail = escapeHTML(email);
 
-      formFeedback.innerHTML = `
-        <strong>✓ Talebiniz Başarıyla Alındı!</strong><br>
-        Sayın ${safeName}, 11 Hopem Software mühendislik ekibimiz talebinizi inceleyip <strong>${safeEmail}</strong> adresiniz üzerinden en geç 24 saat içerisinde sizinle irtibata geçecektir.
-      `;
+      if (currentLang === 'tr') {
+        formFeedback.innerHTML = `
+          <strong>✓ Talebiniz Başarıyla Alındı!</strong><br>
+          Sayın ${safeName}, 11 Hopem Software mühendislik ekibimiz talebinizi inceleyip <strong>${safeEmail}</strong> adresiniz üzerinden en geç 24 saat içerisinde sizinle irtibata geçecektir.
+        `;
+      } else {
+        formFeedback.innerHTML = `
+          <strong>✓ Request Successfully Received!</strong><br>
+          Dear ${safeName}, our engineering team at 11 Hopem Software will review your requirements and get back to you at <strong>${safeEmail}</strong> within 24 hours.
+        `;
+      }
       formFeedback.className = 'form-feedback success';
       contactForm.reset();
 
@@ -228,13 +431,23 @@ document.addEventListener('DOMContentLoaded', () => {
     sendWhatsAppBtn.addEventListener('click', () => {
       const name = document.getElementById('formName') ? document.getElementById('formName').value.trim() : '';
       const service = document.getElementById('formService') ? document.getElementById('formService').value : '';
-      const text = encodeURIComponent(
-        `Merhaba Umut Bey / 11 Hopem Software, ${name ? `Ben ${name}. ` : ''}11hopem.com üzerinden yazılım hizmeti ${service ? `(${service}) ` : ''}için iletişime geçmek istiyorum.`
-      );
+      let text = '';
+      if (currentLang === 'tr') {
+        text = encodeURIComponent(
+          `Merhaba Umut Bey / 11 Hopem Software, ${name ? `Ben ${name}. ` : ''}11hopem.com üzerinden yazılım hizmeti ${service ? `(${service}) ` : ''}için iletişime geçmek istiyorum.`
+        );
+      } else {
+        text = encodeURIComponent(
+          `Hello Mr. Umut / 11 Hopem Software, ${name ? `I am ${name}. ` : ''}I would like to get in touch regarding software services ${service ? `(${service}) ` : ''}via 11hopem.com.`
+        );
+      }
       window.open(`https://wa.me/905074902605?text=${text}`, '_blank', 'noopener,noreferrer');
     });
   }
-  // 8. FAQ Accordion handling
+
+  // ========================================================================
+  // 7. FAQ Accordion Handling
+  // ========================================================================
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach(item => {
     const question = item.querySelector('.faq-question');
@@ -249,7 +462,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 9. Scoped Tab Filtering for Portfolio & References
+  // ========================================================================
+  // 8. Scoped Tab Filtering for Portfolio & References
+  // ========================================================================
   document.querySelectorAll('.portfolio-tabs').forEach(tabContainer => {
     const parentSection = tabContainer.closest('section');
     if (!parentSection) return;
@@ -273,7 +488,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 10. Smooth scroll for anchor tags
+  // ========================================================================
+  // 9. Smooth Scroll for Anchor Tags
+  // ========================================================================
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const targetId = this.getAttribute('href');
@@ -292,4 +509,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
-
