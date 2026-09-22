@@ -102,6 +102,9 @@ const I18N_TRANSLATIONS = {
     proj_kurs_title: "Kurs & Dershane Yönetim Sistemi",
     proj_kurs_desc: "Özel okullar, dershaneler ve kurs merkezleri için öğrenci kayıt kabul, yoklama & devamsızlık, veli otomatik WhatsApp/SMS bilgilendirme ve taksitli mali muhasebe takip masaüstü yönetim yazılımı.",
 
+    proj_kargokapimda_title: "Kargo Kapımda (Kapında Dene)",
+    proj_kargokapimda_desc: "Trendyol konseptli 'Kapında Dene' e-ticaret platformu; müşteriler almak istedikleri ürünleri kapılarına getirtip kurye beklerken 15 dakika aynada dener, sadece beğendiklerini anında satın alır.",
+
     // Founder Experience Section
     exp_tag: "BİZE GÜVEN VEREN KURUCU TECRÜBESİ",
     exp_title: "Kurucu Ekip Deneyimi & Katkı Sağladığımız Projeler",
@@ -334,6 +337,9 @@ const I18N_TRANSLATIONS = {
 
     proj_kurs_title: "Academy & Tutoring Center Management ERP",
     proj_kurs_desc: "Desktop ERP system for private schools and tutoring centers managing student admissions, biometric attendance, automated parent messaging, and installment accounting.",
+
+    proj_kargokapimda_title: "Kargo Kapimda (Try at Door)",
+    proj_kargokapimda_desc: "Try-before-you-buy fashion e-commerce ecosystem allowing customers to try multiple garment sizes at their doorstep for 15 minutes and pay only for what they keep.",
 
     // Founder Experience Section
     exp_tag: "FOUNDER PROVEN HERITAGE",
