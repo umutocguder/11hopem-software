@@ -7,3 +7,9 @@ build/
 .DS_Store
 *.log
 .vercel
+
+# Autonomous Backups (Rule 17)
+data/backups/11hopem_backup_*.json
+!data/backups/11hopem_latest_backup.json
+!data/backups/11hopem_checksums.json
+

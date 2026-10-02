@@ -1,0 +1,56 @@
+[
+  {
+    "timestamp": "2026-10-02T21:50:43.791Z",
+    "companyName": "11 Hopem Software Limited Şirketi",
+    "servicesCount": 4,
+    "sha256": "7f643507ccf6f0e51f7177621a709f5d93c4047056402eec88761bc9be0d63c3",
+    "fileSize": 3089,
+    "backupFile": "11hopem_backup_2026-10-02T21-50-43-791Z.json",
+    "latestBackupFile": "11hopem_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:50:40.065Z",
+    "companyName": "11 Hopem Software Limited Şirketi",
+    "servicesCount": 4,
+    "sha256": "ab77244a262a4ed2d473b3e05280fbb89ce4e91c2965d2506ae0f334a1f88d82",
+    "fileSize": 3089,
+    "backupFile": "11hopem_backup_2026-10-02T21-50-40-065Z.json",
+    "latestBackupFile": "11hopem_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:50:40.064Z",
+    "companyName": "11 Hopem Software Limited Şirketi",
+    "servicesCount": 4,
+    "sha256": "5f20ce2e110c4e55b56ace20866e1c50c89d827585604a9b2946ace6609e351a",
+    "fileSize": 3089,
+    "backupFile": "11hopem_backup_2026-10-02T21-50-40-063Z.json",
+    "latestBackupFile": "11hopem_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:50:40.063Z",
+    "companyName": "11 Hopem Software Limited Şirketi",
+    "servicesCount": 4,
+    "sha256": "5f20ce2e110c4e55b56ace20866e1c50c89d827585604a9b2946ace6609e351a",
+    "fileSize": 3089,
+    "backupFile": "11hopem_backup_2026-10-02T21-50-40-063Z.json",
+    "latestBackupFile": "11hopem_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:50:40.062Z",
+    "companyName": "11 Hopem Software Limited Şirketi",
+    "servicesCount": 4,
+    "sha256": "6c4564b6922e337e4290858a7011adaf5b0b7895a7a5a67a534cbcd57fc62bb3",
+    "fileSize": 3089,
+    "backupFile": "11hopem_backup_2026-10-02T21-50-40-062Z.json",
+    "latestBackupFile": "11hopem_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:50:39.897Z",
+    "companyName": "11 Hopem Software Limited Şirketi",
+    "servicesCount": 4,
+    "sha256": "248487b0dd297370cbdf60b33b73fd0b52d22ade1dedbd45f88ab3ddb14893a1",
+    "fileSize": 3089,
+    "backupFile": "11hopem_backup_2026-10-02T21-50-39-897Z.json",
+    "latestBackupFile": "11hopem_latest_backup.json"
+  }
+]
