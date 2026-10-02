@@ -362,3 +362,32 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 - **Görev ve Amaç**: Chrome sekmesinde 11hopem kurumsal logosunun doğrudan çıkması için `favicon.ico`, `favicon.svg`, Open Graph ve Twitter Card meta etiketlerinin eksiksiz yapılandırılması.
 - **Doğrulama**: 10 adet test çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: `public/favicon.ico`, `public/og-image.png`, `public/index.html`, `index.html`, `WORKLOG.md`.
+
+---
+
+## 2026-10-03 00:52 - Otonom Kurumsal Şirket ve Ekosistem Yedekleme Sistemi (Madde 17)
+- **Görev ve Amaç**: Canlıya çıkış ve veri güvenliği standardı (Madde 17) uyarınca, 11 Hopem Software kurumsal şirket profili, ana hizmetleri, ekosistem ürünleri ve yasal uyum metaverileri için otonom yedekleme (`createCompanyBackup`), SHA-256 bütünlük denetimi (`verifyCompanyBackupIntegrity`) ve kurtarma mekanizmasının hayata geçirilmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  - `src/companyData.js`: Şirket profili, 4 ana teknoloji hizmeti ve 6 ekosistem ürününü içeren merkezi veri deposu oluşturuldu.
+  - `src/backupService.js`:
+    - `createCompanyBackup()`: Zaman damgalı anlık kopya (`11hopem_backup_*.json`) ve `11hopem_latest_backup.json` oluşturur.
+    - `crypto.createHash('sha256')` ile SHA-256 hesaplar ve `11hopem_checksums.json` dosyasında son 30 yedeklik denetim günlüğü tutar.
+    - `verifyCompanyBackupIntegrity()` ve `restoreCompanyFromBackup()` ile disk bütünlüğü doğrulanır ve veri kurtarılabilir hale getirilir.
+  - `scripts/backupCompanyData.js`: CLI yedekleme betiği oluşturuldu.
+  - `package.json`: `backup`, `pretest` ve `prebuild` hook'ları entegre edildi.
+  - `tests/backup.test.js`: Yedekleme oluşturma, SHA-256 doğrulaması, hizmetler/ürünler restorasyonu ve checksum günlüğü testleri yazıldı.
+  - `.gitignore`: Zaman damgalı anlık kopyalar yoksayılırken, son geçerli kopya ve sağlama logu korundu.
+- **Etkilenen Dosyalar ve Bileşenler**:
+  - [companyData.js](file:///Users/umut/mycodespaces/11hopem-software/src/companyData.js)
+  - [backupService.js](file:///Users/umut/mycodespaces/11hopem-software/src/backupService.js)
+  - [backupCompanyData.js](file:///Users/umut/mycodespaces/11hopem-software/scripts/backupCompanyData.js)
+  - [backup.test.js](file:///Users/umut/mycodespaces/11hopem-software/tests/backup.test.js)
+  - [package.json](file:///Users/umut/mycodespaces/11hopem-software/package.json)
+  - [.gitignore](file:///Users/umut/mycodespaces/11hopem-software/.gitignore)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum ve Doğrulama**:
+  - `npm test`: **14 Test çalıştırıldı — %100 Başarı (0 Hata).**
+  - Prebuild ve Pretest tetikleyicileri otonom yedeklemeyi başarıyla doğruladı.
+- **Sıradaki Adımlar**:
+  - Değişikliklerin GitHub'a commit ve pushlanması.
+
