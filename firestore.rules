@@ -1,0 +1,145 @@
+// Created by 11hopem (11 Hopem Software Ltd. Şti.)
+// Copyright (c) 2026 11hopem. All rights reserved.
+// Licensed under 11 Hopem Software Proprietary License.
+
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Project: hopem-software-cloud (691994382715)
+//
+// Collections Covered:
+// 1. /telemetry_logs/{logId}
+//    - Real-time client telemetry, performance metrics, web vitals.
+// 2. /security_audit_logs/{logId}
+//    - Authentication events, security incidents, access attempts.
+// 3. /app_logs/{logId}
+//    - Application errors, diagnostic traces, unhandled exceptions.
+// 4. /visitor_logs/{logId}
+//    - Page navigation, visitor interactions, conversion tracking.
+//
+// Document Schema for Log Entries:
+//   - event: string (required, 1-100 characters) - Name or category of the log event.
+//   - timestamp: string (required, 1-100 characters) - Event timestamp (ISO 8601 string or numeric string).
+//   - appId: string (required if projectId omitted, 1-100 characters) - Client application identifier.
+//   - projectId: string (required if appId omitted, 1-100 characters) - Google Cloud / Firebase project identifier.
+//   - appName: string (optional, 1-100 characters) - Human-readable application name.
+//   - appVersion: string (optional, 1-50 characters) - Version of the client application.
+//   - level: string (optional, 1-30 characters) - Severity level (e.g., INFO, WARN, ERROR, CRASH).
+//   - message: string (optional, 0-5000 characters) - Log message or error detail.
+//   - url: string (optional, 0-2000 characters) - Web URL where the event occurred.
+//   - userAgent: string (optional, 0-1000 characters) - Browser or client device user agent.
+//   - platform: string (optional, 1-50 characters) - Client platform (e.g., web, ios, android).
+//   - tag: string (optional, 1-100 characters) - Functional module or subsystem tag.
+//   - metadata: map (optional, max 30 keys) - Custom telemetry parameters.
+//   - context: map (optional, max 30 keys) - Diagnostic context object.
+//
+// Security Constraints:
+//   - Rate & size protection: document key count must not exceed 30.
+//   - String length bounds enforced on all strings to prevent resource exhaustion / DoS attacks.
+//   - Immutable logs: updates and deletes are strictly prohibited (allow update: if false; allow delete: if false;).
+//   - Read access: strictly restricted to authenticated administrators and service accounts.
+//   - Default deny: all other database collections and root paths are denied.
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if requester has administrator privileges
+    // Authority is derived ONLY from verified auth token claims or bootstrapped admin email
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        request.auth.token.role == 'admin' ||
+        (request.auth.token.email == 'umutocgdr@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    // Validate that required fields exist: event, timestamp, and either appId or projectId
+    function hasRequiredLogFields(data) {
+      return ('event' in data) &&
+             ('timestamp' in data) &&
+             (('appId' in data) || ('projectId' in data));
+    }
+
+    // Domain Validator: strictly validates log entry schema, types, and resource bounds
+    function isValidLogEntry(data) {
+      return data.keys().size() >= 3 &&
+             data.keys().size() <= 30 &&
+             hasRequiredLogFields(data) &&
+             data.event is string &&
+             data.event.size() > 0 &&
+             data.event.size() <= 100 &&
+             data.timestamp is string &&
+             data.timestamp.size() > 0 &&
+             data.timestamp.size() <= 100 &&
+             (!('appId' in data) || (data.appId is string && data.appId.size() > 0 && data.appId.size() <= 100)) &&
+             (!('projectId' in data) || (data.projectId is string && data.projectId.size() > 0 && data.projectId.size() <= 100)) &&
+             (!('appName' in data) || (data.appName is string && data.appName.size() <= 100)) &&
+             (!('appVersion' in data) || (data.appVersion is string && data.appVersion.size() <= 50)) &&
+             (!('level' in data) || (data.level is string && data.level.size() <= 30)) &&
+             (!('message' in data) || (data.message is string && data.message.size() <= 5000)) &&
+             (!('url' in data) || (data.url is string && data.url.size() <= 2000)) &&
+             (!('userAgent' in data) || (data.userAgent is string && data.userAgent.size() <= 1000)) &&
+             (!('platform' in data) || (data.platform is string && data.platform.size() <= 50)) &&
+             (!('tag' in data) || (data.tag is string && data.tag.size() <= 100)) &&
+             (!('metadata' in data) || (data.metadata is map && data.metadata.keys().size() <= 30)) &&
+             (!('context' in data) || (data.context is map && data.context.keys().size() <= 30));
+    }
+
+    // ===============================================================
+    // Collection Match Rules
+    // ===============================================================
+
+    // 1. Telemetry Logs: Client performance and analytics
+    match /telemetry_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isValidLogEntry(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 2. Security Audit Logs: Authentication, access, and security events
+    match /security_audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isValidLogEntry(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 3. Application Logs: Errors, crashes, and runtime diagnostics
+    match /app_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isValidLogEntry(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 4. Visitor Logs: Page impressions, navigation, and engagement metrics
+    match /visitor_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isValidLogEntry(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+    // Explicitly deny read and write access to all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
