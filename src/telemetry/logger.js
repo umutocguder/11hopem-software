@@ -69,9 +69,8 @@ export class TelemetryLogger {
         } catch (_) {}
       }
 
-      if (entry.level === 'ERROR' || entry.level === 'CRASH') {
-        this.dispatchToCloud(entry);
-      }
+      // Stream to Cloud Firestore asynchronously
+      this.dispatchToCloud(entry);
 
       return entry;
     } catch (_) {
@@ -85,17 +84,26 @@ export class TelemetryLogger {
   crash(msg, ctx) { return this.log('CRASH', msg, ctx); }
 
   dispatchToCloud(entry) {
-    if (this.cloudEndpoint && typeof fetch !== 'undefined') {
+    if (typeof fetch !== 'undefined' && FIREBASE_ECOSYSTEM_CONFIG.apiKey) {
       try {
-        fetch(this.cloudEndpoint, {
+        const firestoreUrl = `${FIREBASE_ECOSYSTEM_CONFIG.firestoreBaseUrl}/app_logs?key=${FIREBASE_ECOSYSTEM_CONFIG.apiKey}`;
+        const payload = {
+          fields: {
+            event: { stringValue: `APP_${entry.level}` },
+            timestamp: { stringValue: entry.timestamp },
+            projectId: { stringValue: entry.projectId },
+            appId: { stringValue: FIREBASE_ECOSYSTEM_CONFIG.appId },
+            logLevel: { stringValue: entry.level },
+            appName: { stringValue: entry.appName },
+            message: { stringValue: String(entry.message).substring(0, 500) }
+          }
+        };
+
+        fetch(firestoreUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            eventTime: entry.timestamp,
-            serviceContext: { service: entry.appName, version: entry.appVersion },
-            message: `[${entry.level}] ${entry.message}\nContext: ${JSON.stringify(entry.context)}`
-          }),
-          mode: 'no-cors'
+          body: JSON.stringify(payload),
+          keepalive: true
         }).catch(() => {});
       } catch (_) {}
     }
@@ -132,4 +140,4 @@ export class TelemetryLogger {
   }
 }
 
-export const logger = new TelemetryLogger({ appName: '11hopem-software' });
+export const logger = new TelemetryLogger();
