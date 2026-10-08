@@ -4,6 +4,26 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 
 ---
 
+### [2026-10-08 10:40] Production-Grade Cloud Firestore Security Rules (hopem-software-cloud)
+- **Görev ve Amaç**: `hopem-software-cloud` merkezi bulut projesi için tüm 11hopem ekosistemindeki (dijital-taki-davetiye, umutelificokseviyor, elif-arisahin-hukuk vb.) web ve mobil uygulamaların telemetri, güvenlik denetimi, erişim ve uygulama loglarını güvenle Firestore'a aktarabilmesini sağlayan, sıkı şema/DoS korumalı ve kurcalanamaz (tamper-proof) güvenlik kurallarının (`firestore.rules`) geliştirilmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  - **Koleksiyonlar**: `/telemetry_logs/{logId}`, `/security_audit_logs/{logId}`, `/app_logs/{logId}`, `/visitor_logs/{logId}` için `create` izni tanımlandı.
+  - **Zorunlu Alan Doğrulaması**: `event` (string, 1-100 karakter), `timestamp` (string, 1-100 karakter), ve `appId` veya `projectId` (string, 1-100 karakter).
+  - **Rate & DoS Koruması**: Doküman anahtar sayısı maksimum 30 (`data.keys().size() <= 30`), opsiyonel metin alanlarına (message, url, userAgent) ve haritalara (metadata, context) sıkı boyut sınırları getirilerek 1MB DoS saldırıları engellendi.
+  - **Değiştirilemez Log Güvenliği (Immutability)**: `allow update: if false;` ve `allow delete: if false;` ile geçmiş logların değiştirilmesi ve silinmesi kesin olarak engellendi.
+  - **Yönetici Okuma Yetkilendirmesi (RBAC)**: Sadece doğrulanmış özel haklara (`admin: true`, `role: 'admin'`) veya onaylı yönetici e-postasına (`umutocgdr@gmail.com`) sahip yöneticiler ve servis hesapları için okuma (`allow read: if isAdmin();`) izni verildi.
+  - **Varsayılan Engelleme (Default Deny)**: Eşleşmeyen tüm yollar için `match /{document=**} { allow read, write: if false; }` kuralı uygulandı.
+  - **Otomatik Testler**: `tests/firestore_rules.test.js` altında 11 adet simülasyon ve şema testi yazılarak %100 başarı teyit edildi.
+- **Etkilenen Dosyalar**:
+  - [firestore.rules](file:///Users/umut/mycodespaces/11hopem-software/firestore.rules)
+  - [firebase.json](file:///Users/umut/mycodespaces/11hopem-software/firebase.json)
+  - [tests/firestore_rules.test.js](file:///Users/umut/mycodespaces/11hopem-software/tests/firestore_rules.test.js)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum ve Doğrulama**: 25 birim testi tamamı başarılı (All Passed).
+- **Sıradaki Adımlar**: `firebase deploy --only firestore:rules` ile projeye dağıtımın yapılması.
+
+---
+
 ### [2026-09-03 17:05] Şahsi Şirket Proje Alanının Başlatılması ve GitHub Entegrasyonu
 - **Görev ve Amaç**: Kullanıcının şahsi şirketi olan **11 Hopem Software** için Antigravity üzerinde bağımsız proje alanı açılması, evrensel kural dosyalarının (`AGENTS.md`, `CLAUDE.md`) tanımlanması ve GitHub'a Private (Gizli) olarak bağlanması.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
