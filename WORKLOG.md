@@ -4,6 +4,19 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 
 ---
 
+### [2026-10-09 11:15] Autonomous CI/CD Pipeline & Automated Release Packaging (v1.0.1)
+- **Görev ve Amaç**: Kural 23 modern DevOps ve CI/CD standartları uyarınca GitHub Actions test/lint/backup ve otomatik semantik versiyonlama pipeline'ı devreye alındı.
+- **Teknik Kararlar**:
+  - `.github/workflows/ci-cd.yml` eklendi.
+  - `package.json` test çalıştırma glob deseni (`tests/*.test.js`) Linux/macOS çapraz platform uyumlu hale getirildi.
+  - GitHub Actions run `#37903265465` %100 başarıyla sonuçlandı ve `v1.0.1` GitHub Release paketi oluşturuldu.
+- **Doğrulama**:
+  - Testler: 25/25 passed (%100).
+  - GitHub Actions: All jobs passed.
+  - Canlı Ortam: `https://11hopem.com` / `https://11hopem-software.vercel.app`
+
+---
+
 ### [2026-10-08 10:40] Production-Grade Cloud Firestore Security Rules (hopem-software-cloud)
 - **Görev ve Amaç**: `hopem-software-cloud` merkezi bulut projesi için tüm 11hopem ekosistemindeki (dijital-taki-davetiye, umutelificokseviyor, elif-arisahin-hukuk vb.) web ve mobil uygulamaların telemetri, güvenlik denetimi, erişim ve uygulama loglarını güvenle Firestore'a aktarabilmesini sağlayan, sıkı şema/DoS korumalı ve kurcalanamaz (tamper-proof) güvenlik kurallarının (`firestore.rules`) geliştirilmesi.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
