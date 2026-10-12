@@ -19,6 +19,7 @@ const I18N_TRANSLATIONS = {
     nav_ceo: "Kurucu & CEO",
     nav_faq: "SSS",
     nav_contact: "İletişim",
+    nav_ops: "⚡ Stabilite Konsolu",
     nav_cta: "✉️ Proje Başlat",
 
     // Hero Section
@@ -255,6 +256,7 @@ const I18N_TRANSLATIONS = {
     nav_ceo: "Founder & CEO",
     nav_faq: "FAQ",
     nav_contact: "Contact",
+    nav_ops: "⚡ Stability Console",
     nav_cta: "✉️ Start Project",
 
     // Hero Section
