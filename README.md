@@ -1,11 +1,11 @@
-# 11 Hopem Software Limited Şirketi
+# 11Hopem
 
-**11 Hopem Software Limited Şirketi**, Umut Öçgüder'in kurucusu ve CEO'su olduğu teknoloji ve kurumsal yazılım mühendisliği şirketidir. Şirketin resmi web sitesi ve dijital vitrini [11hopem.com](https://11hopem.com) alan adıdır.
+**11Hopem**, Umut Öçgüder'in kurucusu ve CEO'su olduğu teknoloji ve kurumsal yazılım mühendisliği şirketidir. Şirketin resmi web sitesi ve dijital vitrini [11hopem.com](https://11hopem.com) alan adıdır.
 
 ---
 
 ## 🏢 Şirket ve Künye Bilgileri
-- **Ticaret Unvanı:** 11 Hopem Software Limited Şirketi (11 Hopem Software Ltd. Şti.)
+- **Ticaret Unvanı:** 11Hopem (11Hopem)
 - **Kurucu & CEO:** Umut Öçgüder (`umutocgdr@gmail.com`)
 - **Resmi Web Sitesi:** [https://11hopem.com](https://11hopem.com)
 - **Kurumsal İletişim:** `info@11hopem.com` | `contact@11hopem.com`
@@ -58,4 +58,4 @@ Tarayıcınızda `http://localhost:3000` adresini açarak siteyi görüntüleyeb
 ---
 
 ## 🔒 Gizlilik ve Dağıtım
-Bu depo tamamen **Private (Gizli)** olarak tutulmakta olup tüm fikri mülkiyet ve telif hakları **11 Hopem Software Limited Şirketi**'ne aittir.
+Bu depo tamamen **Private (Gizli)** olarak tutulmakta olup tüm fikri mülkiyet ve telif hakları **11Hopem**'ne aittir.

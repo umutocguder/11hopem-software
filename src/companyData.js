@@ -1,13 +1,13 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
- * Licensed under 11 Hopem Software Proprietary License.
+ * Licensed under 11Hopem Proprietary License.
  */
 
 export const COMPANY_PROFILE = {
-  companyName: "11 Hopem Software Limited Şirketi",
+  companyName: "11Hopem",
   brandName: "11hopem",
   founder: "Umut Öçgüder",
   jobTitle: "Kurucu & CEO",
@@ -16,7 +16,7 @@ export const COMPANY_PROFILE = {
   contactPhone: "+90-507-490-2605",
   website: "https://11hopem.com",
   canonicalDomain: "11hopem-software.vercel.app",
-  author: "11hopem Software Ltd. Şti.",
+  author: "11Hopem",
   license: "Proprietary",
   foundedYear: 2026,
   compliance: {

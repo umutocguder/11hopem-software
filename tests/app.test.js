@@ -1,7 +1,7 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Copyright (c) 2026 11hopem. All rights reserved.
- * Licensed under 11 Hopem Software Proprietary License.
+ * Licensed under 11Hopem Proprietary License.
  */
 
 import test from 'node:test';
@@ -22,7 +22,7 @@ test('Verify legal documents presence', () => {
     const docPath = path.join(legalDir, doc);
     assert.ok(fs.existsSync(docPath), `Document ${doc} must exist`);
     const content = fs.readFileSync(docPath, 'utf-8');
-    assert.ok(content.includes('11 Hopem Software'), `${doc} must mention company name`);
+    assert.ok(content.includes('11Hopem'), `${doc} must mention company name`);
   }
 });
 

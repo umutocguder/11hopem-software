@@ -1,7 +1,7 @@
 {
   "name": "11hopem-software",
   "version": "1.0.2",
-  "description": "11 Hopem Software Limited Şirketi Resmi Web Sitesi ve Teknoloji Ekosistemi (11hopem.com)",
+  "description": "11Hopem Resmi Web Sitesi ve Teknoloji Ekosistemi (11hopem.com)",
   "main": "index.html",
   "type": "module",
   "scripts": {
@@ -25,7 +25,7 @@
     "ios",
     "swift"
   ],
-  "author": "11hopem (11 Hopem Software Ltd. Şti.) <umutocgdr@gmail.com>",
+  "author": "11Hopem <umutocgdr@gmail.com>",
   "license": "UNLICENSED",
   "private": true
 }
