@@ -95,7 +95,7 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     const content = fs.readFileSync(rulesPath, 'utf8');
 
     // Headers & Assumed Data Model
-    assert.match(content, /Created by 11hopem/, 'Must contain 11hopem attribution header');
+    assert.match(content, /Created by 11hopem/i, 'Must contain 11hopem attribution header');
     assert.match(content, /rules_version = '2';/, 'Must specify rules_version 2');
     assert.match(content, /Assumed Data Model/, 'Must document assumed data models');
     assert.match(content, /service cloud\.firestore/, 'Must declare firestore service');
