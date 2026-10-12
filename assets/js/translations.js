@@ -1,13 +1,13 @@
 /**
- * 11 Hopem Software Limited Şirketi (11hopem.com)
+ * 11Hopem (11hopem.com)
  * Multi-Language Translations (TR / EN)
  * Complete Localization Dictionary
  */
 
 const I18N_TRANSLATIONS = {
   tr: {
-    meta_title: "11 Hopem Software Limited Şirketi | Kurumsal Yazılım, Mobil & Dijital Çözümler",
-    meta_desc: "11 Hopem Software Limited Şirketi (11hopem.com) - Milyonlarca kullanıcıya ulaşan yüksek mühendislik mimarileri: iOS, Android, FinTech, IoT, Web ve Bulut Sistemleri. Kurucu & CEO: Umut Öçgüder.",
+    meta_title: "11Hopem | Kurumsal Yazılım, Mobil & Dijital Çözümler",
+    meta_desc: "11Hopem (11hopem.com) - Milyonlarca kullanıcıya ulaşan yüksek mühendislik mimarileri: iOS, Android, FinTech, IoT, Web ve Bulut Sistemleri. Kurucu & CEO: Umut Öçgüder.",
     
     // Header & Navigation
     nav_services: "Hizmetlerimiz",
@@ -115,7 +115,7 @@ const I18N_TRANSLATIONS = {
     exp_filter_gov: "Kamu & Kurumsal",
     exp_filter_audit: "Kod Denetimleri",
     exp_role_label: "Kurucu Katkısı:",
-    exp_disclaimer: "<strong>Hukuki Bilgilendirme ve Şeffaflık Beyanı:</strong> Bu sayfada yer verilen Türkiye İş Bankası / İşCep, Softtech, Arçelik, DIAS, Intetra, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı gibi marka, unvan ve proje isimleri; <strong>11 Hopem Software Limited Şirketi</strong> kurucusu <strong>Umut Öçgüder</strong>'in geçmiş profesyonel kariyeri boyunca bordrolu kıdemli mühendis veya proje yüklenicisi olarak bizzat mimarisinde, geliştirilmesinde veya kod denetiminde görev aldığı deneyimleri ve katkıları ifade eder. İlgili markaların, tescilli logoların ve ticari unvanların mülkiyeti kendi hak sahiplerine aittir.",
+    exp_disclaimer: "<strong>Hukuki Bilgilendirme ve Şeffaflık Beyanı:</strong> Bu sayfada yer verilen Türkiye İş Bankası / İşCep, Softtech, Arçelik, DIAS, Intetra, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı gibi marka, unvan ve proje isimleri; <strong>11Hopem</strong> kurucusu <strong>Umut Öçgüder</strong>'in geçmiş profesyonel kariyeri boyunca bordrolu kıdemli mühendis veya proje yüklenicisi olarak bizzat mimarisinde, geliştirilmesinde veya kod denetiminde görev aldığı deneyimleri ve katkıları ifade eder. İlgili markaların, tescilli logoların ve ticari unvanların mülkiyeti kendi hak sahiplerine aittir.",
 
     // Case Studies Section
     case_tag: "KURUCU SAHA DENEYİMİ",
@@ -147,7 +147,7 @@ const I18N_TRANSLATIONS = {
     comp_title: "Geleneksel Ajanslar vs. 11 Hopem Software",
     comp_subtitle: "Yazılımınızı junior geliştiricilere taşere eden ajans kalıplarını kırıyoruz. Doğrudan mimar seviyesinde mühendislikle çalışın.",
     comp_col_agency: "Geleneksel Yazılım Ajansları",
-    comp_col_hopem: "11 Hopem Software Ltd. Şti.",
+    comp_col_hopem: "11Hopem",
 
     // Engineering Principles
     eng_tag: "MÜHENDİSLİK MANİFESTOMUZ",
@@ -166,7 +166,7 @@ const I18N_TRANSLATIONS = {
     ceo_tag: "KURUCU & LİDERLİK",
     ceo_title: "Yazılımınızı Mimarı İle Birlikte İnşa Edin",
     ceo_quote: "“Yazılımda en pahalı maliyet; yanlış kurgulanmış bir mimarinin birkaç ay sonra baştan yazılmak zorunda kalmasıdır. 11 Hopem Software'i, müşterilerimize ilk günden itibaren bankacılık disiplininde, sıfır hata toleranslı ve yıllarca yaşayan mimariler sunmak için kurdum.”",
-    ceo_bio: "Umut Öçgüder; İş Bankası (İşCep), Softtech, Arçelik (HomeWhiz) ve T.C. Çevre Bakanlığı (DOA) gibi Türkiye'nin en yüksek hacimli kurumsal projelerinde kıdemli mobil mimar ve yazılım mühendisi olarak milyonlarca aktif kullanıcının güvenliğini ve deneyimini yönetmiştir. Bugün 11 Hopem Software Limited Şirketi çatısı altında bu üst düzey mühendislik vizyonunu seçkin markaların ve yenilikçi girişimlerin hizmetine sunmaktadır.",
+    ceo_bio: "Umut Öçgüder; İş Bankası (İşCep), Softtech, Arçelik (HomeWhiz) ve T.C. Çevre Bakanlığı (DOA) gibi Türkiye'nin en yüksek hacimli kurumsal projelerinde kıdemli mobil mimar ve yazılım mühendisi olarak milyonlarca aktif kullanıcının güvenliğini ve deneyimini yönetmiştir. Bugün 11Hopem çatısı altında bu üst düzey mühendislik vizyonunu seçkin markaların ve yenilikçi girişimlerin hizmetine sunmaktadır.",
     ceo_btn_cv: "📄 Özgeçmişi İncele (PDF)",
 
     // Technologies
@@ -238,7 +238,7 @@ const I18N_TRANSLATIONS = {
     footer_quick_links: "Hızlı Bağlantılar",
     footer_legal: "Yasal Bilgiler",
     footer_contact_title: "İletişim & Merkez",
-    footer_copyright: "© 2026 11 Hopem Software Limited Şirketi. Tüm hakları saklıdır."
+    footer_copyright: "© 2026 11Hopem. Tüm hakları saklıdır."
   },
 
   en: {

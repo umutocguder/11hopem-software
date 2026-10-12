@@ -75,8 +75,8 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
   - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
 - **Mevcut Durum**: Tüm kaynak kodlar modüler hale getirildi, GitHub Private reposuna (`origin main`) pushlanmaya hazır.
 
-### [2026-09-03 17:15] 11 Hopem Software Limited Şirketi Web Sitesi (11hopem.com) ve Marka Mimarisi
-- **Görev ve Amaç**: 11 Hopem Software Limited Şirketi için sıfırdan fütüristik kurumsal web sitesinin (`11hopem.com`) kodlanması, logo ve marka amblemlerinin üretilmesi, CEO Umut Öçgüder portfolyo vitrininin entegrasyonu, tam kapsamlı hukuki altyapının (KVKK, Gizlilik, Çerez, Kullanım Şartları, Künye) hazırlanması ve yayına hazır hale getirilmesi.
+### [2026-09-03 17:15] 11Hopem Web Sitesi (11hopem.com) ve Marka Mimarisi
+- **Görev ve Amaç**: 11Hopem için sıfırdan fütüristik kurumsal web sitesinin (`11hopem.com`) kodlanması, logo ve marka amblemlerinin üretilmesi, CEO Umut Öçgüder portfolyo vitrininin entegrasyonu, tam kapsamlı hukuki altyapının (KVKK, Gizlilik, Çerez, Kullanım Şartları, Künye) hazırlanması ve yayına hazır hale getirilmesi.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   1. **Marka Kimliği ve Logo**:
      - Fütüristik "11" ve "H" kuantum kuadranları amblemi yapay zeka ile üretildi (`assets/images/logo.jpg`).
@@ -103,7 +103,7 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
        - Kullanıcıların sayfadan ayrılmadan tüm yasal belgeleri okuyabileceği modal pencereler.
        - KVKK ve GDPR uyumlu, tercihleri `localStorage`'da saklayan çerez onay çubuğu.
   3. **Hukuki Dokümanlar ve Yasal Altyapı (`legal/`)**:
-     - `legal/kvkk.html`: 6698 sayılı KVKK Genel Aydınlatma Metni (Veri Sorumlusu: 11 Hopem Software Limited Şirketi).
+     - `legal/kvkk.html`: 6698 sayılı KVKK Genel Aydınlatma Metni (Veri Sorumlusu: 11Hopem).
      - `legal/gizlilik-politikasi.html`: Gizlilik ve Güvenlik Politikası (NDA, SSL/TLS, fikri mülkiyet koruması).
      - `legal/cerez-politikasi.html`: Çerez Politikası ve Yönetim Rehberi.
      - `legal/kullanim-kosullari.html`: Hizmet ve Site Kullanım Koşulları (Ankara Mahkemeleri yetkisi).
@@ -131,7 +131,7 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 - **Mevcut Durum**: 11hopem.com kurumsal web sitesi, görsel varlıklar, logo, hukuki altyapı ve CEO profili eksiksiz hazırlandı. GitHub Private reposuna pushlanmaya hazır.
 
 ### [2026-09-04 08:52] Müşteri Kazandıran (Conversion-First) Ajans Web Sitesi Geliştirmesi
-- **Görev ve Amaç**: 11 Hopem Software Limited Şirketi web sitesini MetaLab, STRV ve Thoughtbot gibi dünya devi yazılım ajanslarının dönüşüm modelleriyle yeniden donatmak; kurucuları, CTO'ları ve kurumsal karar vericileri anında ikna edip doğrudan anlaşma kapatacak (high-converting) satış ve mühendislik vitrinine dönüştürmek.
+- **Görev ve Amaç**: 11Hopem web sitesini MetaLab, STRV ve Thoughtbot gibi dünya devi yazılım ajanslarının dönüşüm modelleriyle yeniden donatmak; kurucuları, CTO'ları ve kurumsal karar vericileri anında ikna edip doğrudan anlaşma kapatacak (high-converting) satış ve mühendislik vitrinine dönüştürmek.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   1. **Sosyal Kanıt Bandı (Trust Bar - Above the Fold)**:
      - İlk ekranda İş Bankası / İşCep, Arçelik HomeWhiz, T.C. Çevre Bakanlığı DOA ve FinTech rozetleri yerleştirildi.
@@ -213,7 +213,7 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
      - Metinler *"Kurucumuz Umut Öçgüder, Softtech bünyesinde İşCep projesinde yerel Swift mimarisi ve finansal akış geliştirmelerinde kıdemli yazılım geliştirici olarak görev almıştır"* standardına getirildi.
      - Arçelik HomeWhiz, T.C. Çevre Bakanlığı DOA, İş Faktoring, İş Yatırım, Triwi, Softtech Kod Denetimleri ve UTTS/Rotta için kurum ve şahsi rol ayrımı kristal netlikte yapıldı.
   3. **Hukuki Bilgilendirme ve Şeffaflık Beyanı (`.legal-disclaimer-box`)**:
-     - Projeler alanının altına kurumsal bir feragatname eklendi: İş Bankası / İşCep, Arçelik, Softtech, DIAS vb. markaların tescilli haklarının ilgili kurumlara ait olduğu; bu projelerin kurucunun istihdam ve danışmanlık kapsamındaki geçmiş mühendislik deneyimleri olduğu ve 11 Hopem Software Ltd. Şti.'nin bu birikimi bağımsız olarak sunduğu hukuki güvence altına alındı.
+     - Projeler alanının altına kurumsal bir feragatname eklendi: İş Bankası / İşCep, Arçelik, Softtech, DIAS vb. markaların tescilli haklarının ilgili kurumlara ait olduğu; bu projelerin kurucunun istihdam ve danışmanlık kapsamındaki geçmiş mühendislik deneyimleri olduğu ve 11Hopem'in bu birikimi bağımsız olarak sunduğu hukuki güvence altına alındı.
   4. **Vaka Analizleri ve SSS Düzeltmeleri**:
      - `#vakalar` bölümünde "Mühendislik Çözümümüz" etiketleri *"Kurucumuzun Sağladığı Mühendislik Katkısı"* olarak güncellendi.
      - SSS mağaza onay sorusundaki "geliştirdiğimiz tüm uygulamalar" ifadesi *"kurucumuzun mimarisinde veya geliştirmesinde yer aldığı uygulamalar"* olarak düzeltildi.

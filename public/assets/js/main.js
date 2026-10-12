@@ -1,5 +1,5 @@
 /**
- * 11 Hopem Software Limited Şirketi (11hopem.com)
+ * 11Hopem (11hopem.com)
  * Core Interactive Scripts & Multi-Language (TR / EN) Engine
  */
 
@@ -163,8 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
       kvkk: {
         title: '6698 Sayılı KVKK Aydınlatma Metni',
         content: `
-          <h4>Veri Sorumlusu: 11 Hopem Software Limited Şirketi</h4>
-          <p>11 Hopem Software Limited Şirketi (“11 Hopem”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu sıfatıyla; kişisel verilerinizi hukuka ve dürüstlük kurallarına uygun olarak işlemekteyiz.</p>
+          <h4>Veri Sorumlusu: 11Hopem</h4>
+          <p>11Hopem (“11 Hopem”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu sıfatıyla; kişisel verilerinizi hukuka ve dürüstlük kurallarına uygun olarak işlemekteyiz.</p>
           <h4>İşlenen Veriler</h4>
           <p>İletişim ve teklif formları vasıtasıyla paylaştığınız Ad, Soyad, E-posta, Telefon, Şirket adı ve proje açıklaması bilgileri, tarafınıza yazılım hizmeti ve teklif sunulması amacıyla işlenir.</p>
           <h4>Haklarınız</h4>
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         title: 'Gizlilik ve Güvenlik Politikası',
         content: `
           <h4>Veri Gizliliği Taahhüdümüz</h4>
-          <p>11 Hopem Software Limited Şirketi, 11hopem.com kullanıcılarının ve iş ortaklarının gizliliğine mutlak saygı duyar. Verileriniz endüstri standardı 256-bit SSL/TLS şifreleme ile güvence altına alınır.</p>
+          <p>11Hopem, 11hopem.com kullanıcılarının ve iş ortaklarının gizliliğine mutlak saygı duyar. Verileriniz endüstri standardı 256-bit SSL/TLS şifreleme ile güvence altına alınır.</p>
           <h4>Proje ve Fikri Mülkiyet Gizliliği</h4>
           <p>Müşterilerimizle imzaladığımız Gizlilik Sözleşmesi (NDA) çerçevesinde; kaynak kodlar, iş mantığı, API anahtarları ve stratejik veriler %100 gizlilik prensibiyle izole sunucularda saklanır.</p>
           <p><a href="/legal/gizlilik-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
@@ -198,14 +198,14 @@ document.addEventListener('DOMContentLoaded', () => {
           <h4>11 Hopem Software Kullanım Şartları</h4>
           <p>11hopem.com web sitesini ziyaret eden tüm kullanıcılar sitenin telif hakları, kullanım kuralları ve güvenlik standartlarına uymayı kabul eder.</p>
           <h4>Fikri Mülkiyet</h4>
-          <p>Sitede yer alan tüm tasarımlar, logo, marka ismi ve teknik içerikler 11 Hopem Software Limited Şirketi'ne aittir.</p>
+          <p>Sitede yer alan tüm tasarımlar, logo, marka ismi ve teknik içerikler 11Hopem'e aittir.</p>
           <p><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
         `
       },
       kunye: {
         title: 'Şirket Künyesi ve Yasal Bilgiler',
         content: `
-          <h4>11 Hopem Software Limited Şirketi</h4>
+          <h4>11Hopem</h4>
           <p><strong>Kurucu &amp; CEO:</strong> Umut Öçgüder</p>
           <p><strong>Faaliyet (NACE 62.01):</strong> Bilgisayar Programlama, Mobil &amp; Web Platformları, FinTech, IoT Sistemleri</p>
           <p><strong>Merkez:</strong> Ankara, Türkiye</p>
@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
       kunye: {
         title: 'Corporate Imprint & Legal Information',
         content: `
-          <h4>11 Hopem Software Limited Şirketi</h4>
+          <h4>11Hopem</h4>
           <p><strong>Founder &amp; CEO:</strong> Umut Öçgüder</p>
           <p><strong>Activity (NACE 62.01):</strong> Computer Programming, Mobile &amp; Web Platforms, FinTech, IoT Systems</p>
           <p><strong>Headquarters:</strong> Ankara, Turkey</p>

@@ -1,13 +1,13 @@
 {
   "version": "1.0.0",
-  "company": "11 Hopem Software Limited Şirketi",
-  "timestamp": "2026-10-09T08:06:25.232Z",
+  "company": "11Hopem",
+  "timestamp": "2026-10-12T10:22:14.052Z",
   "counts": {
     "services": 4,
     "ecosystemProducts": 6
   },
   "profile": {
-    "companyName": "11 Hopem Software Limited Şirketi",
+    "companyName": "11Hopem",
     "brandName": "11hopem",
     "founder": "Umut Öçgüder",
     "jobTitle": "Kurucu & CEO",
@@ -16,7 +16,7 @@
     "contactPhone": "+90-507-490-2605",
     "website": "https://11hopem.com",
     "canonicalDomain": "11hopem-software.vercel.app",
-    "author": "11hopem Software Ltd. Şti.",
+    "author": "11Hopem",
     "license": "Proprietary",
     "foundedYear": 2026,
     "compliance": {
