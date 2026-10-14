@@ -134,6 +134,14 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // 5. Crash Logs: Fatal errors, uncaught exceptions, and crash analytics
+    match /crash_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isValidLogEntry(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
     // ===============================================================
     // Default Deny
     // ===============================================================
