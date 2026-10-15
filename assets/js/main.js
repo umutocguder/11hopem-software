@@ -489,7 +489,134 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================================
-  // 9. Smooth Scroll for Anchor Tags
+  // 10. "Sizi Arayalım" Callback Modal Logic
+  // ========================================================================
+  const callbackModal = document.getElementById('callbackModal');
+  const callbackCloseBtn = document.querySelector('.callback-close-btn');
+  const callbackForm = document.getElementById('callbackForm');
+  const callbackPackageSelect = document.getElementById('cbPackage');
+
+  function openCallbackModal(selectedPackage = '') {
+    if (!callbackModal) return;
+    if (selectedPackage && callbackPackageSelect) {
+      callbackPackageSelect.value = selectedPackage;
+    }
+    callbackModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    const firstInput = document.getElementById('cbName');
+    if (firstInput) setTimeout(() => firstInput.focus(), 100);
+  }
+
+  function closeCallbackModal() {
+    if (!callbackModal) return;
+    callbackModal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.callback-trigger').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const pkg = btn.getAttribute('data-package') || '';
+      openCallbackModal(pkg);
+    });
+  });
+
+  if (callbackCloseBtn) {
+    callbackCloseBtn.addEventListener('click', closeCallbackModal);
+  }
+
+  if (callbackModal) {
+    callbackModal.addEventListener('click', (e) => {
+      if (e.target === callbackModal) closeCallbackModal();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && callbackModal && callbackModal.classList.contains('active')) {
+      closeCallbackModal();
+    }
+  });
+
+  if (callbackForm) {
+    callbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cbName') ? document.getElementById('cbName').value.trim() : '';
+      const phone = document.getElementById('cbPhone') ? document.getElementById('cbPhone').value.trim() : '';
+      const pkg = callbackPackageSelect ? callbackPackageSelect.value : '';
+      const note = document.getElementById('cbNote') ? document.getElementById('cbNote').value.trim() : '';
+
+      const safeName = escapeHTML(name);
+      const safePhone = escapeHTML(phone);
+
+      const packageNames = {
+        'ecom': 'Butik E-Ticaret & Dinamik Vitrin',
+        'b2b': 'Kurumsal Saha Satış & B2B Sipariş',
+        'crm': 'WhatsApp CRM & Müşteri Takip',
+        'mvp': 'Özel SaaS & Yapay Zekâ MVP',
+        'mobile': 'Mobil Uygulama (iOS & Android)',
+        'other': 'Diğer / Danışmanlık'
+      };
+      const pkgName = packageNames[pkg] || pkg || 'Genel Yazılım Hizmeti';
+
+      let waText = '';
+      if (currentLang === 'tr') {
+        waText = encodeURIComponent(
+          `Merhaba Umut Bey / 11 Hopem Software,\nBen ${name} (${phone}).\n11hopem.com üzerinden "Sizi Arayalım" talebi bıraktım.\nİlgilendiğim Çözüm: ${pkgName}.${note ? `\nNot: ${note}` : ''}`
+        );
+      } else {
+        waText = encodeURIComponent(
+          `Hello Mr. Umut / 11 Hopem Software,\nI am ${name} (${phone}).\nI requested a callback via 11hopem.com.\nSelected Solution: ${pkgName}.${note ? `\nNote: ${note}` : ''}`
+        );
+      }
+
+      const modalBody = callbackModal.querySelector('.modal-body');
+      if (modalBody) {
+        modalBody.innerHTML = `
+          <div style="text-align: center; padding: 24px 0;">
+            <div style="font-size: 3rem; margin-bottom: 12px;">✅</div>
+            <h3 style="color: #ffffff; margin-bottom: 8px;">${currentLang === 'tr' ? 'Talebiniz Alındı!' : 'Request Received!'}</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
+              ${currentLang === 'tr'
+                ? `Sayın <strong>${safeName}</strong>, numaranız (<strong>${safePhone}</strong>) kurucumuz Umut Öçgüder'e iletildi. 15 dakika içinde aranacaksınız.`
+                : `Dear <strong>${safeName}</strong>, your callback request (<strong>${safePhone}</strong>) has been routed to our founder Umut Öçgüder. We will call you shortly.`}
+            </p>
+            <a href="https://wa.me/905074902605?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
+              💬 ${currentLang === 'tr' ? 'WhatsApp ile Hemen Konuş' : 'Continue on WhatsApp'}
+            </a>
+            <div style="margin-top: 14px;">
+              <button type="button" class="btn btn-secondary" id="cbDoneBtn" style="padding: 8px 20px; font-size: 0.85rem;">
+                ${currentLang === 'tr' ? 'Kapat' : 'Close'}
+              </button>
+            </div>
+          </div>
+        `;
+        const doneBtn = document.getElementById('cbDoneBtn');
+        if (doneBtn) doneBtn.addEventListener('click', closeCallbackModal);
+      }
+
+      setTimeout(() => {
+        window.open(`https://wa.me/905074902605?text=${waText}`, '_blank', 'noopener,noreferrer');
+      }, 400);
+    });
+  }
+
+  // ========================================================================
+  // 11. Mobile Navigation Dropdown Toggle
+  // ========================================================================
+  document.querySelectorAll('.nav-item.has-dropdown > .dropdown-toggle').forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+      if (window.innerWidth <= 1024) {
+        e.preventDefault();
+        const parent = toggle.closest('.nav-item.has-dropdown');
+        if (parent) {
+          parent.classList.toggle('active');
+        }
+      }
+    });
+  });
+
+  // ========================================================================
+  // 12. Smooth Scroll for Anchor Tags
   // ========================================================================
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
@@ -509,3 +636,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+

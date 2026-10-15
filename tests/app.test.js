@@ -149,4 +149,49 @@ test('Verify Multi-Language HTML markup, language switchers, and script executio
   }
 });
 
+test('Verify benchmark features: Announcement bar, Dropdown submenus, and Callback modal', () => {
+  const indexPath = path.join(__dirname, '..', 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+
+  // 1. Top Announcement Bar
+  assert.ok(html.includes('top-announcement-bar'), 'Top announcement bar must exist');
+  assert.ok(html.includes('announcement-btn'), 'Announcement call-back button must exist');
+
+  // 2. Dropdown Submenus
+  assert.ok(html.includes('has-dropdown'), 'Navigation must include dropdown submenus');
+  assert.ok(html.includes('dropdown-menu'), 'Dropdown menu container must exist');
+  assert.ok(html.includes('nav_solutions'), 'Solution packages nav dropdown must exist');
+  assert.ok(html.includes('nav_portfolio_menu'), 'Portfolio/showcase nav dropdown must exist');
+
+  // 3. Callback Request Modal
+  assert.ok(html.includes('id="callbackModal"'), 'Callback modal must exist');
+  assert.ok(html.includes('id="callbackForm"'), 'Callback form must exist');
+  assert.ok(html.includes('callback-trigger'), 'Callback triggers must exist across page');
+});
+
+test('Verify infinite scrolling marquee with Zootech & Misbetyy Butik, and Solution Packages', () => {
+  const indexPath = path.join(__dirname, '..', 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+
+  // 1. Marquee Section
+  assert.ok(html.includes('id="kayan-referanslar"'), 'Kayan referanslar marquee section must exist');
+  assert.ok(html.includes('marquee-track'), 'Marquee track must exist for continuous CSS scroll');
+  assert.ok(html.includes('pause-on-hover'), 'Marquee must support pause on hover');
+
+  // 2. Prominent inclusion of Zootech and Misbetyy Butik
+  assert.ok(html.includes('Zootech Veteriner'), 'Zootech must be featured in sliding marquee');
+  assert.ok(html.includes('marquee_zootech_tag'), 'Zootech tag must exist in marquee');
+  assert.ok(html.includes('Misbetyy Butik'), 'Misbetyy Butik must be featured in sliding marquee');
+  assert.ok(html.includes('marquee_misbetyy_tag'), 'Misbetyy Butik tag must exist in marquee');
+  assert.ok(html.includes('marquee-highlight'), 'Zootech & Misbetyy must have highlighted marquee styling');
+
+  // 3. Turnkey Solution Packages
+  assert.ok(html.includes('id="paketler"'), 'Turnkey packages section must exist');
+  assert.ok(html.includes('id="paket-ecom"'), 'Boutique E-commerce package must exist');
+  assert.ok(html.includes('id="paket-saha"'), 'Field sales B2B package must exist');
+  assert.ok(html.includes('id="paket-crm"'), 'WhatsApp CRM package must exist');
+  assert.ok(html.includes('id="paket-mvp"'), 'Custom SaaS/MVP package must exist');
+});
+
+
 
