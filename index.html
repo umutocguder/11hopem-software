@@ -66,6 +66,24 @@
        Header & Navigation Bar
        ======================================================================== -->
   <header class="header">
+    <!-- Top Announcement Bar (Callback Bar) -->
+    <div class="top-announcement-bar">
+      <div class="announcement-container">
+        <div class="announcement-left">
+          <span class="announcement-pulse"></span>
+          <span data-i18n="announcement_text">🚀 Yeni Nesil E-Ticaret, SaaS ve Mobil Projeleriniz İçin Doğrudan Mimar Seviyesinde Destek Alın</span>
+        </div>
+        <div class="announcement-right">
+          <a href="https://wa.me/905074902605?text=Merhaba,%2011Hopem'den%20hızlı%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="announcement-wa-link">
+            <span>💬</span> +90 (507) 490 26 05
+          </a>
+          <button type="button" class="announcement-btn callback-trigger" data-i18n="announcement_btn">
+            📞 SİZİ ARAYALIM
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div class="container header-container">
       <a href="/" class="logo-wrapper" title="11Hopem">
         <img src="/assets/images/logo.svg" alt="11 Hopem Software Logo" class="logo-img">
@@ -73,10 +91,127 @@
 
       <nav>
         <ul class="nav-menu">
-          <li><a href="#hizmetler" class="nav-link" data-i18n="nav_services">Hizmetlerimiz</a></li>
-          <li><a href="#canli-projeler" class="nav-link" data-i18n="nav_live_projects">Canlı Projeler</a></li>
-          <li><a href="#kurucu-deneyimi" class="nav-link" data-i18n="nav_experience">Kurumsal Deneyim</a></li>
-          <li><a href="#vakalar" class="nav-link" data-i18n="nav_cases">Vaka Analizleri</a></li>
+          <!-- Dropdown 1: Hizmetlerimiz -->
+          <li class="nav-item has-dropdown">
+            <a href="#hizmetler" class="nav-link dropdown-toggle">
+              <span data-i18n="nav_services">Hizmetlerimiz</span>
+              <span class="dropdown-chevron">▼</span>
+            </a>
+            <div class="dropdown-menu">
+              <a href="#hizmetler" class="dropdown-item">
+                <span class="dropdown-icon">📱</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_mobile_title">Mobil Uygulama Geliştirme</strong>
+                  <span data-i18n="nav_sub_mobile_desc">iOS (Swift) ve Android (Kotlin) yerel mimariler</span>
+                </div>
+              </a>
+              <a href="#hizmetler" class="dropdown-item">
+                <span class="dropdown-icon">💳</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_fintech_title">FinTech &amp; Güvenli Ödeme</strong>
+                  <span data-i18n="nav_sub_fintech_desc">Banka seviyesi KYC, NFC ve PCI-DSS altyapısı</span>
+                </div>
+              </a>
+              <a href="#hizmetler" class="dropdown-item">
+                <span class="dropdown-icon">🌐</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_ecom_title">E-Ticaret &amp; Web Platformları</strong>
+                  <span data-i18n="nav_sub_ecom_desc">Next.js, modern vitrin ve yüksek hızlı checkout</span>
+                </div>
+              </a>
+              <a href="#hizmetler" class="dropdown-item">
+                <span class="dropdown-icon">📡</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_iot_title">IoT &amp; Donanım Haberleşme</strong>
+                  <span data-i18n="nav_sub_iot_desc">MQTT, BLE ve gerçek zamanlı sensör telemetrisi</span>
+                </div>
+              </a>
+              <a href="#hizmetler" class="dropdown-item">
+                <span class="dropdown-icon">🛡️</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_audit_title">Kod Denetimi &amp; Danışmanlık</strong>
+                  <span data-i18n="nav_sub_audit_desc">Güvenlik açığı taraması ve tip güvenliği analizi</span>
+                </div>
+              </a>
+            </div>
+          </li>
+
+          <!-- Dropdown 2: Çözüm Paketleri -->
+          <li class="nav-item has-dropdown">
+            <a href="#paketler" class="nav-link dropdown-toggle">
+              <span data-i18n="nav_solutions">Çözüm Paketleri</span>
+              <span class="dropdown-chevron">▼</span>
+            </a>
+            <div class="dropdown-menu">
+              <a href="#paket-ecom" class="dropdown-item">
+                <span class="dropdown-icon">🛍️</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_pkg_ecom_title">Butik E-Ticaret Paketi</strong>
+                  <span data-i18n="nav_sub_pkg_ecom_desc">Dinamik vitrin, Instagram sipariş &amp; sepet akışı</span>
+                </div>
+              </a>
+              <a href="#paket-saha" class="dropdown-item">
+                <span class="dropdown-icon">💼</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_pkg_b2b_title">Saha Satış &amp; B2B Sipariş</strong>
+                  <span data-i18n="nav_sub_pkg_b2b_desc">Tablet saha yönetimi, GPS ve GM taban fiyatlama</span>
+                </div>
+              </a>
+              <a href="#paket-crm" class="dropdown-item">
+                <span class="dropdown-icon">💬</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_pkg_crm_title">WhatsApp CRM &amp; Takip</strong>
+                  <span data-i18n="nav_sub_pkg_crm_desc">Tek tıkla hatırlatma, poliçe ve müşteri otomasyonu</span>
+                </div>
+              </a>
+              <a href="#paket-mvp" class="dropdown-item">
+                <span class="dropdown-icon">🚀</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_pkg_mvp_title">Özel MVP &amp; Yapay Zekâ</strong>
+                  <span data-i18n="nav_sub_pkg_mvp_desc">4-6 haftada sıfırdan canlıya özel dijital ürün</span>
+                </div>
+              </a>
+            </div>
+          </li>
+
+          <!-- Dropdown 3: Referanslar & Vitrin -->
+          <li class="nav-item has-dropdown">
+            <a href="#canli-projeler" class="nav-link dropdown-toggle">
+              <span data-i18n="nav_portfolio_menu">Referanslar &amp; Vitrin</span>
+              <span class="dropdown-chevron">▼</span>
+            </a>
+            <div class="dropdown-menu">
+              <a href="#kayan-referanslar" class="dropdown-item">
+                <span class="dropdown-icon">✨</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</strong>
+                  <span data-i18n="nav_sub_ref_marquee_desc">Zootech, Misbetyy ve kurumsal marka akışı</span>
+                </div>
+              </a>
+              <a href="#canli-projeler" class="dropdown-item">
+                <span class="dropdown-icon">🌐</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_ref_live_title">Canlı Web &amp; SaaS Projeleri</strong>
+                  <span data-i18n="nav_sub_ref_live_desc">Aktif çalışan gerçek platformlar ve demolar</span>
+                </div>
+              </a>
+              <a href="#kurucu-deneyimi" class="dropdown-item">
+                <span class="dropdown-icon">🏛️</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_ref_exp_title">Kurumsal Deneyim &amp; Geçmiş</strong>
+                  <span data-i18n="nav_sub_ref_exp_desc">İş Bankası, Softtech, Arçelik, ÇŞİB projeleri</span>
+                </div>
+              </a>
+              <a href="#vakalar" class="dropdown-item">
+                <span class="dropdown-icon">📊</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_ref_cases_title">Saha Vaka Analizleri</strong>
+                  <span data-i18n="nav_sub_ref_cases_desc">Milyonlara ulaşan mühendislik çözümleri</span>
+                </div>
+              </a>
+            </div>
+          </li>
+
           <li><a href="#surec" class="nav-link" data-i18n="nav_process">Nasıl Çalışıyoruz?</a></li>
           <li><a href="#karsilastirma" class="nav-link" data-i18n="nav_why_us">Neden Biz?</a></li>
           <li><a href="#ceo" class="nav-link" data-i18n="nav_ceo">Kurucu &amp; CEO</a></li>
@@ -93,6 +228,9 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="btn btn-secondary callback-trigger" style="padding: 10px 14px; font-size: 0.85rem;" data-i18n="announcement_btn">
+          📞 SİZİ ARAYALIM
+        </button>
         <div class="lang-switcher" role="group" aria-label="Language selection">
           <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">🇹🇷 TR</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
@@ -175,6 +313,253 @@
             <div class="trust-badge-item"><span class="icon">📱</span> App Store &amp; Play Store Onay Güvencesi</div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Kayan Referanslar (Infinite Scrolling Logo & Brand Marquee)
+       ======================================================================== -->
+  <section id="kayan-referanslar" class="marquee-section pause-on-hover">
+    <div class="container marquee-header">
+      <span class="badge-tag" data-i18n="marquee_tag">GÜVEN VEREN CANLI PROJELER &amp; REFERANSLAR</span>
+      <h2 data-i18n="marquee_title">Milyonlara Ulaşan Banka Sistemlerinden Butik Markalara</h2>
+      <p data-i18n="marquee_subtitle">Türkiye'nin öncü kurumları, dinamik butik e-ticaret markaları ve B2B saha satış devleri için geliştirdiğimiz projeler aralıksız canlıda.</p>
+    </div>
+
+    <div class="marquee-container">
+      <div class="marquee-track">
+        <!-- Set 1 -->
+        <!-- 1. Zootech (Featured) -->
+        <a href="#canli-projeler" class="marquee-card marquee-highlight" title="Zootech Veteriner Sağlık - Saha Satış">
+          <div class="marquee-card-icon">🐾</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Zootech Veteriner</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_featured">ÖNE ÇIKAN</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_zootech_tag">B2B Saha Satış &amp; GPS Takip</span>
+          </div>
+        </a>
+
+        <!-- 2. Misbetyy Butik (Featured) -->
+        <a href="https://misbetyy-butik.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card marquee-highlight" title="Misbetyy Butik &amp; Marka Stüdyosu">
+          <div class="marquee-card-icon">👗</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Misbetyy Butik</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_featured">ÖNE ÇIKAN</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_misbetyy_tag">E-Ticaret &amp; Butik Vitrin</span>
+          </div>
+        </a>
+
+        <!-- 3. Softtech / İşCep -->
+        <a href="#kurucu-deneyimi" class="marquee-card" title="Softtech / İş Bankası İşCep">
+          <div class="marquee-card-icon">🏦</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Softtech / İşCep</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_iscep_tag">2M+ Kullanıcı Bankacılık</span>
+          </div>
+        </a>
+
+        <!-- 4. Osman Savaş Akademi -->
+        <a href="https://osman-savas-akademi.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Osman Savaş Akademi">
+          <div class="marquee-card-icon">🎓</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Osman Savaş Akademi</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_osman_tag">EdTech &amp; Online Deneme</span>
+          </div>
+        </a>
+
+        <!-- 5. HomeWhiz IoT -->
+        <a href="#kurucu-deneyimi" class="marquee-card" title="Arçelik HomeWhiz IoT">
+          <div class="marquee-card-icon">🏠</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>HomeWhiz IoT</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_homewhiz_tag">IoT &amp; Akıllı Ev Telemetrisi</span>
+          </div>
+        </a>
+
+        <!-- 6. Sigorta Takip CRM -->
+        <a href="https://sigorta-takip-app.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Sigorta Takip CRM">
+          <div class="marquee-card-icon">🛡️</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Sigorta Takip CRM</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_sigorta_tag">WhatsApp CRM &amp; Hatırlatma</span>
+          </div>
+        </a>
+
+        <!-- 7. Interview Master AI -->
+        <a href="#canli-projeler" class="marquee-card" title="Interview Master AI">
+          <div class="marquee-card-icon">🤖</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Interview Master AI</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_interview_tag">Yapay Zekâ Mülakat Koçu</span>
+          </div>
+        </a>
+
+        <!-- 8. T.C. ÇŞİB (DOA) -->
+        <a href="#kurucu-deneyimi" class="marquee-card" title="T.C. ÇŞİB Ulusal Portalı">
+          <div class="marquee-card-icon">♻️</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>T.C. ÇŞİB (DOA)</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_doa_tag">T.C. ÇŞİB Ulusal Portalı</span>
+          </div>
+        </a>
+
+        <!-- 9. Muselum AI -->
+        <a href="https://muselum.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Muselum AI">
+          <div class="marquee-card-icon">🧠</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Muselum AI</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_muselum_tag">Yapay Zekâ Zihin Haritası</span>
+          </div>
+        </a>
+
+        <!-- 10. Custom Rugs Merch -->
+        <a href="https://custom-rugs.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Custom Rugs Merch">
+          <div class="marquee-card-icon">🎨</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Custom Rugs Merch</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_rugs_tag">Özel Tasarım E-Ticaret</span>
+          </div>
+        </a>
+
+        <!-- Set 2 (Identical duplicate for seamless infinite loop) -->
+        <a href="#canli-projeler" class="marquee-card marquee-highlight" title="Zootech Veteriner Sağlık - Saha Satış">
+          <div class="marquee-card-icon">🐾</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Zootech Veteriner</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_featured">ÖNE ÇIKAN</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_zootech_tag">B2B Saha Satış &amp; GPS Takip</span>
+          </div>
+        </a>
+
+        <a href="https://misbetyy-butik.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card marquee-highlight" title="Misbetyy Butik &amp; Marka Stüdyosu">
+          <div class="marquee-card-icon">👗</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Misbetyy Butik</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_featured">ÖNE ÇIKAN</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_misbetyy_tag">E-Ticaret &amp; Butik Vitrin</span>
+          </div>
+        </a>
+
+        <a href="#kurucu-deneyimi" class="marquee-card" title="Softtech / İş Bankası İşCep">
+          <div class="marquee-card-icon">🏦</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Softtech / İşCep</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_iscep_tag">2M+ Kullanıcı Bankacılık</span>
+          </div>
+        </a>
+
+        <a href="https://osman-savas-akademi.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Osman Savaş Akademi">
+          <div class="marquee-card-icon">🎓</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Osman Savaş Akademi</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_osman_tag">EdTech &amp; Online Deneme</span>
+          </div>
+        </a>
+
+        <a href="#kurucu-deneyimi" class="marquee-card" title="Arçelik HomeWhiz IoT">
+          <div class="marquee-card-icon">🏠</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>HomeWhiz IoT</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_homewhiz_tag">IoT &amp; Akıllı Ev Telemetrisi</span>
+          </div>
+        </a>
+
+        <a href="https://sigorta-takip-app.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Sigorta Takip CRM">
+          <div class="marquee-card-icon">🛡️</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Sigorta Takip CRM</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_sigorta_tag">WhatsApp CRM &amp; Hatırlatma</span>
+          </div>
+        </a>
+
+        <a href="#canli-projeler" class="marquee-card" title="Interview Master AI">
+          <div class="marquee-card-icon">🤖</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Interview Master AI</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_interview_tag">Yapay Zekâ Mülakat Koçu</span>
+          </div>
+        </a>
+
+        <a href="#kurucu-deneyimi" class="marquee-card" title="T.C. ÇŞİB Ulusal Portalı">
+          <div class="marquee-card-icon">♻️</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>T.C. ÇŞİB (DOA)</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_doa_tag">T.C. ÇŞİB Ulusal Portalı</span>
+          </div>
+        </a>
+
+        <a href="https://muselum.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Muselum AI">
+          <div class="marquee-card-icon">🧠</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Muselum AI</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_muselum_tag">Yapay Zekâ Zihin Haritası</span>
+          </div>
+        </a>
+
+        <a href="https://custom-rugs.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Custom Rugs Merch">
+          <div class="marquee-card-icon">🎨</div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Custom Rugs Merch</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_rugs_tag">Özel Tasarım E-Ticaret</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -278,6 +663,118 @@
             <span class="service-tag">API Gateway</span>
             <span class="service-tag">Otomasyon</span>
             <span class="service-tag">AI Destekli</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Turnkey Solution Packages (Anahtar Teslim Çözüm Paketleri)
+       ======================================================================== -->
+  <section id="paketler" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-tag" data-i18n="pkg_tag">ANAHTAR TESLİM ÇÖZÜM PAKETLERİ</span>
+        <h2 data-i18n="pkg_title">İşinizi Büyütecek Yüksek Performanslı Paketler</h2>
+        <p data-i18n="pkg_subtitle">Geleneksel ajansların belirsiz teklifleri yerine; şeffaf kapsam, sabit teslim süresi ve banka seviyesinde kod kalitesi sunuyoruz.</p>
+      </div>
+
+      <div class="packages-grid">
+        <!-- Paket 1: Butik E-Ticaret (Featured / Popüler) -->
+        <div id="paket-ecom" class="package-card featured">
+          <span class="package-badge-popular" data-i18n="pkg_popular_badge">EN ÇOK TERCİH EDİLEN</span>
+          <div>
+            <div class="package-icon">🛍️</div>
+            <h3 class="package-title" data-i18n="pkg1_title">Butik E-Ticaret &amp; Dinamik Vitrin</h3>
+            <p class="package-desc" data-i18n="pkg1_desc">
+              Moda, tasarım ve butik perakendeciler için sıfırdan yüksek hızlı Next.js vitrin, Instagram sipariş akışı ve mobil sepet entegrasyonu.
+            </p>
+            <ul class="package-features">
+              <li><span class="check">✓</span> <span data-i18n="pkg1_f1">Next.js 15 &amp; React 19 ile anında açılan vitrin</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg1_f2">Dinamik ürün kataloğu, renk/beden varyantları</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg1_f3">WhatsApp &amp; Instagram DM sipariş yönlendirmesi</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg1_f4">Kredi kartı (İyzico / PayTR / Stripe) entegrasyonu</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg1_f5">SEO optimizasyonu ve mobil hız skoru (95+)</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg1_f6">30 gün ücretsiz teknik garanti ve destek</span></li>
+            </ul>
+          </div>
+          <div class="package-footer">
+            <button type="button" class="btn btn-primary package-btn callback-trigger" data-package="ecom">
+              <span data-i18n="pkg1_btn">Bu Paketi Seç &amp; Demo İste</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paket 2: Saha Satış & B2B Sipariş (Zootech Modeli) -->
+        <div id="paket-saha" class="package-card">
+          <div>
+            <div class="package-icon">💼</div>
+            <h3 class="package-title" data-i18n="pkg2_title">Saha Satış &amp; B2B Sipariş Ekosistemi</h3>
+            <p class="package-desc" data-i18n="pkg2_desc">
+              Zootech modelinde olduğu gibi; sahada çalışan satış temsilcileri, ecza/toptan depoları ve merkez yönetim için tam senkronize iPad/Web çözümü.
+            </p>
+            <ul class="package-features">
+              <li><span class="check">✓</span> <span data-i18n="pkg2_f1">iPad &amp; Tablet saha satış ve sipariş arayüzü</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg2_f2">Canlı GPS personel takibi ve müşteri ziyaret rotası</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg2_f3">Genel Müdürlük taban maliyeti &amp; hediye (MF) hesabı</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg2_f4">Depo &amp; klinik mutabakatı, PDF irsaliye çıktısı</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg2_f5">Çevrimdışı (offline) çalışma ve otomatik senkronizasyon</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg2_f6">Çoklu rol yetkilendirme (GM / Plasiyer / Depo)</span></li>
+            </ul>
+          </div>
+          <div class="package-footer">
+            <button type="button" class="btn btn-secondary package-btn callback-trigger" data-package="b2b">
+              <span data-i18n="pkg2_btn">B2B Çözüm Teklifi Al</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paket 3: WhatsApp CRM & Hatırlatma (Sigorta Takip Modeli) -->
+        <div id="paket-crm" class="package-card">
+          <div>
+            <div class="package-icon">💬</div>
+            <h3 class="package-title" data-i18n="pkg3_title">WhatsApp CRM &amp; Hatırlatma Platformu</h3>
+            <p class="package-desc" data-i18n="pkg3_desc">
+              Sigorta acenteleri, klinikler ve hizmet işletmeleri için otomatik bildirim, vadeli poliçe takibi ve anlık teklif oluşturucu PWA.
+            </p>
+            <ul class="package-features">
+              <li><span class="check">✓</span> <span data-i18n="pkg3_f1">Müşteri ve poliçe/randevu veritabanı paneli</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg3_f2">Vadesi yaklaşan kayıtlara tek tıkla WhatsApp mesajı</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg3_f3">Mobil uygulama gibi telefona yüklenebilen PWA</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg3_f4">Otomatik istatistik, aylık ciro ve yenileme oranları</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg3_f5">Toplu veri içe/dışa aktarımı (Excel &amp; CSV)</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg3_f6">KVKK uyumlu güvenli veri şifreleme</span></li>
+            </ul>
+          </div>
+          <div class="package-footer">
+            <button type="button" class="btn btn-secondary package-btn callback-trigger" data-package="crm">
+              <span data-i18n="pkg3_btn">WhatsApp CRM Başlat</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paket 4: Özel SaaS & Yapay Zekâ MVP -->
+        <div id="paket-mvp" class="package-card">
+          <div>
+            <div class="package-icon">🚀</div>
+            <h3 class="package-title" data-i18n="pkg4_title">Özel SaaS &amp; Yapay Zekâ MVP</h3>
+            <p class="package-desc" data-i18n="pkg4_desc">
+              Yeni bir dijital girişim veya kurum içi özel yazılım fikrinizi 4-6 hafta içinde banka seviyesinde mimariyle canlıya alma programı.
+            </p>
+            <ul class="package-features">
+              <li><span class="check">✓</span> <span data-i18n="pkg4_f1">Uçtan uca sistem mimarisi ve veritabanı tasarımı</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg4_f2">Yapay zekâ (OpenAI / Claude / Gemini) entegrasyonu</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg4_f3">Kimlik doğrulama, üyelik ve abonelik (SaaS) altyapısı</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg4_f4">Haftalık çalışan sürümler ve interaktif demolar</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg4_f5">Vercel, AWS veya GCP bulut sunucu kurulumu</span></li>
+              <li><span class="check">✓</span> <span data-i18n="pkg4_f6">Kaynak kodlarının %100 fikri mülkiyet devri</span></li>
+            </ul>
+          </div>
+          <div class="package-footer">
+            <button type="button" class="btn btn-secondary package-btn callback-trigger" data-package="mvp">
+              <span data-i18n="pkg4_btn">MVP Projesi Başlat</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1505,6 +2002,8 @@
         <div class="footer-col">
           <h4 data-i18n="nav_services">Hizmetler</h4>
           <ul class="footer-links">
+            <li><a href="#paketler" data-i18n="nav_solutions">Çözüm Paketleri</a></li>
+            <li><a href="#kayan-referanslar" data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</a></li>
             <li><a href="#hizmetler">Mobil Yazılım (iOS/Android)</a></li>
             <li><a href="#hizmetler">FinTech &amp; Ödeme Sistemleri</a></li>
             <li><a href="#hizmetler">IoT &amp; MQTT Telemetri</a></li>
@@ -1577,6 +2076,60 @@
     <div class="cookie-actions">
       <button id="cookieDeclineBtn" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="cookie_decline">Yalnızca Zorunlu</button>
       <button id="cookieAcceptBtn" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="cookie_accept">Tümünü Kabul Et</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Callback Request Modal (Sizi Arayalım)
+       ======================================================================== -->
+  <div id="callbackModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="callbackTitle">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <span class="callback-badge" data-i18n="cb_badge">⚡ 15 Dakika İçinde Doğrudan Kurucu Mühendis Araması</span>
+          <h3 id="callbackTitle" data-i18n="cb_title">Sizi Arayalım — Hızlı Teknik Görüşme</h3>
+        </div>
+        <button class="modal-close-btn callback-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;" data-i18n="cb_subtitle">
+          Numaranızı bırakın; kurucumuz Umut Öçgüder 15 dakika içinde projenizin teknik fizibilitesi ve bütçesi için sizi doğrudan arasın.
+        </p>
+        <form id="callbackForm" style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <input type="text" id="cbName" required class="form-input" data-i18n-placeholder="cb_name_placeholder" placeholder="Adınız ve Soyadınız">
+          </div>
+          <div>
+            <input type="tel" id="cbPhone" required class="form-input" data-i18n-placeholder="cb_phone_placeholder" placeholder="Telefon Numaranız (05XX XXX XX XX)">
+          </div>
+          <div>
+            <select id="cbPackage" class="form-input">
+              <option value="" disabled selected data-i18n="cb_interest_placeholder">İlgilendiğiniz Çözüm veya Paket...</option>
+              <option value="ecom" data-i18n="cb_opt_ecom">Butik E-Ticaret &amp; Dinamik Vitrin</option>
+              <option value="b2b" data-i18n="cb_opt_b2b">Kurumsal Saha Satış &amp; B2B Sipariş</option>
+              <option value="crm" data-i18n="cb_opt_crm">WhatsApp CRM &amp; Müşteri Takip</option>
+              <option value="mvp" data-i18n="cb_opt_mvp">Özel SaaS &amp; Yapay Zekâ MVP</option>
+              <option value="mobile" data-i18n="cb_opt_mobile">Mobil Uygulama (iOS &amp; Android)</option>
+              <option value="other" data-i18n="cb_opt_other">Diğer / Danışmanlık</option>
+            </select>
+          </div>
+          <div>
+            <textarea id="cbNote" rows="2" class="form-input" data-i18n-placeholder="cb_note_placeholder" placeholder="Projeniz hakkında kısa not (isteğe bağlı)..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;" data-i18n="cb_submit_btn">
+            📞 Hemen Aranma Talebi Gönder
+          </button>
+        </form>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center;">
+          <span style="font-size: 0.8rem; color: var(--text-dim);" data-i18n="cb_whatsapp_alt">Veya beklemeden WhatsApp ile hemen yazın:</span>
+          <div style="margin-top: 8px;">
+            <a href="https://wa.me/905074902605?text=Merhaba%20Umut%20Bey,%2011hopem.com%20üzerinden%20projem%20için%20hızlı%20teknik%20görüşme%20yapmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding: 8px 16px; font-size: 0.85rem; width: 100%; justify-content: center;">
+              💬 WhatsApp: +90 (507) 490 26 05
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 

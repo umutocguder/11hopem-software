@@ -2,6 +2,32 @@
 
 Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-15 16:15] Benchmark Ajans Dönüşümü: Kayan Referanslar (Zootech & Misbetyy), Çözüm Paketleri, Alt Menüler ve "Sizi Arayalım" Funnel'ı
+- **Görev ve Amaç**: `https://www.rgzdijital.com.tr` ve `https://dijitaldesin.com` sitelerinin müşteri kazanım modelleri, alt menü yapıları ve referans vitrinleri referans alınarak 11hopem.com web sitesi güçlendirildi. Kayan referanslar bandı oluşturularak **Zootech** ve **Misbetyy Butik** öne çıkarıldı; anahtar teslim çözüm paketleri eklendi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  - **Rakip & Model Analizi**: `/Users/umut/ai-context/bilgi-bankasi/rakip-analizi-rgz-dijitaldesin.md` ve `/Users/umut/ai-context/projeler/11hopem-software.md` dosyalarına iş modeli ve stratejisi işlendi.
+  - **Tepe Çağrı Bandı (Top Announcement Bar)**: Canlı yanıp sönen durum göstergesi, doğrudan WhatsApp bağlantısı ve hızlı lead toplama sağlayan `📞 SİZİ ARAYALIM` butonu sabit başlığa entegre edildi.
+  - **Alt Menüler (Dropdown Submenus)**: Masaüstünde hover/odak ve mobilde dokunmatik accordion destekli `Hizmetlerimiz` (5 alt başlık), `Çözüm Paketleri` (4 alt paket) ve `Referanslar & Vitrin` (4 vitrin başlığı) dropdown menüleri oluşturuldu.
+  - **Kayan Referanslar (Infinite Scrolling Marquee)**: Hero bölümünün hemen altında, 10'arlı iki set halinde kesintisiz kayan, üzerine gelindiğinde duraklayan (pause-on-hover) ve **Zootech** ile **Misbetyy Butik** kartlarını özel vurguyla (`.marquee-highlight`) öne çıkaran vitrin bandı geliştirildi.
+  - **Anahtar Teslim Çözüm Paketleri (`#paketler`)**:
+    1. *Butik E-Ticaret & Dinamik Vitrin* (Misbetyy modeli, en çok tercih edilen)
+    2. *Saha Satış & B2B Sipariş Ekosistemi* (Zootech modeli)
+    3. *WhatsApp CRM & Hatırlatma Platformu* (Sigorta Takip modeli)
+    4. *Özel SaaS & Yapay Zekâ MVP* (4-6 hafta canlı teslim)
+  - **"Sizi Arayalım" Callback Modal (`#callbackModal`)**: Ziyaretçilerin isim, telefon ve paket seçimiyle 15 dakika içinde aranma talebi bıraktığı, doğrudan WhatsApp'a önceden doldurulmuş mesajla yönlendiren hızlı lead modalı eklendi.
+  - **Çoklu Dil (TR/EN) Tam Eşitliği**: Tüm yeni bileşenlerin çeviri anahtarları `assets/js/translations.js` sözlüğüne 100% eşitlikte eklendi.
+  - **Test Kapsamı**: `tests/app.test.js` dosyasına 2 yeni test paketi eklendi. Toplam 30/30 test %100 başarıyla geçti.
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
+  - [assets/js/main.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/main.js)
+  - [assets/js/translations.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/translations.js)
+  - [tests/app.test.js](file:///Users/umut/mycodespaces/11hopem-software/tests/app.test.js)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+  - `/Users/umut/ai-context/bilgi-bankasi/rakip-analizi-rgz-dijitaldesin.md`
+  - `/Users/umut/ai-context/projeler/11hopem-software.md`
+- **Mevcut Durum**: 30/30 test passed, public/ build güncellendi, Vercel prod yayınına ve git push'a hazır.
+
 ---
 
 ### [2026-10-09 11:15] Autonomous CI/CD Pipeline & Automated Release Packaging (v1.0.1)
