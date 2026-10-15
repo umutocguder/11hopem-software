@@ -90,6 +90,16 @@ test('Verify live SaaS & web projects showcase', () => {
   assert.ok(html.includes('muselum.vercel.app'), 'Muselum AI reference must exist');
   assert.ok(html.includes('custom-rugs.vercel.app'), 'Custom Rugs reference must exist');
   assert.ok(html.includes('umutocguder.vercel.app'), 'Portfolio reference must exist');
+  assert.ok(html.includes('yuzdeyuz-spor-merkezi.vercel.app'), 'Yüzdeyüz Spor reference must exist');
+  assert.ok(html.includes('fitqueen-club.vercel.app'), 'FitQueen reference must exist');
+  assert.ok(html.includes('elif-arisahin-hukuk.vercel.app'), 'Elif Arışahin reference must exist');
+  assert.ok(html.includes('dijital-taki-davetiye.vercel.app'), 'Dijital Takı reference must exist');
+  assert.ok(html.includes('ocguderler-sigorta.vercel.app'), 'Öçgüderler Sigorta reference must exist');
+  assert.ok(html.includes('/assets/images/logos/misbetyy.svg'), 'Misbetyy logo must be referenced');
+  assert.ok(html.includes('/assets/images/logos/yuzdeyuz.svg'), 'Yüzdeyüz logo must be referenced');
+  assert.ok(html.includes('/assets/images/logos/fitqueen.svg'), 'FitQueen logo must be referenced');
+  assert.ok(html.includes('/assets/images/logos/elif-arisahin.svg'), 'Elif Arışahin logo must be referenced');
+  assert.ok(html.includes('/assets/images/logos/zootech.svg'), 'Zootech logo must be referenced');
 });
 
 test('Verify Multi-Language (TR/EN) dictionary parity and structure', async () => {

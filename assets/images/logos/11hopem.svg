@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hopemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <filter id="hopemGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#06B6D4" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Dark Obsidian Container -->
+  <rect width="512" height="512" rx="128" fill="#0B0F19" />
+
+  <!-- Outer Ring Orbit -->
+  <circle cx="256" cy="256" r="215" fill="none" stroke="url(#hopemGrad)" stroke-width="2.5" stroke-dasharray="14 18" opacity="0.4" />
+
+  <!-- Stylized 11 & H Monogram Structure -->
+  <g transform="translate(256, 215)" filter="url(#hopemGlow)">
+    <!-- 11 Columns -->
+    <path d="M -85 -60 L -60 -80 L -60 70" stroke="#06B6D4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M -30 -60 L -5 -80 L -5 70" stroke="#38BDF8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- H Column & Crossbar -->
+    <path d="M 65 -80 L 65 70" stroke="#818CF8" stroke-width="18" stroke-linecap="round" />
+    <path d="M -5 0 L 65 0" stroke="url(#hopemGrad)" stroke-width="16" stroke-linecap="round" />
+
+    <!-- Quantum Orbitals -->
+    <ellipse cx="0" cy="0" rx="130" ry="50" stroke="#06B6D4" stroke-width="3" stroke-dasharray="16 8" transform="rotate(-30 0 0)" opacity="0.6" />
+    <ellipse cx="0" cy="0" rx="130" ry="50" stroke="#6366F1" stroke-width="3" stroke-dasharray="16 8" transform="rotate(45 0 0)" opacity="0.5" />
+
+    <!-- Quantum Nodes -->
+    <circle cx="-110" cy="-60" r="7" fill="#06B6D4" />
+    <circle cx="110" cy="60" r="7" fill="#8B5CF6" />
+  </g>
+
+  <!-- Typography -->
+  <text x="256" y="380" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, sans-serif" font-size="34" font-weight="900" letter-spacing="4" fill="#FFFFFF">11HOPEM</text>
+  <text x="256" y="412" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600" letter-spacing="8" fill="#38BDF8">11Hopem</text>
+</svg>

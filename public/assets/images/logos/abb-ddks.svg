@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="abbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#abbGrad)"/>
+  <!-- Traffic Signal & Smart Grid -->
+  <rect x="196" y="130" width="120" height="250" rx="30" fill="#020617" stroke="#60a5fa" stroke-width="10"/>
+  <circle cx="256" cy="180" r="26" fill="#ef4444"/>
+  <circle cx="256" cy="255" r="26" fill="#eab308"/>
+  <circle cx="256" cy="330" r="26" fill="#22c55e"/>
+</svg>

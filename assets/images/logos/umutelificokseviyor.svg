@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Created by 11Hopem -->
+  <!-- Copyright (c) 2026 11hopem. All rights reserved. -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140810"/>
+      <stop offset="50%" stop-color="#2a0d1b"/>
+      <stop offset="100%" stop-color="#0b0307"/>
+    </linearGradient>
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff758c"/>
+      <stop offset="50%" stop-color="#ff7eb3"/>
+      <stop offset="100%" stop-color="#ffd1dc"/>
+    </linearGradient>
+    <linearGradient id="goldShine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6D365"/>
+      <stop offset="100%" stop-color="#FDA085"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Circular Base with Romantic Glow -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGrad)" stroke="url(#goldShine)" stroke-width="4" />
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#ff758c" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"/>
+
+  <!-- Left Heart (Umut) -->
+  <path d="M190 150 C140 100, 70 140, 70 210 C70 280, 150 330, 256 400 C220 350, 160 300, 150 250 C140 200, 170 170, 190 150 Z" 
+        fill="url(#roseGold)" opacity="0.85" filter="url(#glow)"/>
+
+  <!-- Right Heart (Elif) -->
+  <path d="M322 150 C372 100, 442 140, 442 210 C442 280, 362 330, 256 400 C292 350, 352 300, 362 250 C372 200, 342 170, 322 150 Z" 
+        fill="url(#roseGold)" opacity="0.85" filter="url(#glow)"/>
+
+  <!-- Central Intertwined Heart Core -->
+  <path d="M256 180 C230 130, 180 130, 160 170 C130 230, 200 300, 256 350 C312 300, 382 230, 352 170 C332 130, 282 130, 256 180 Z" 
+        fill="url(#roseGold)" filter="url(#glow)" />
+
+  <!-- Monogram: U & E -->
+  <text x="256" y="270" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="4" filter="url(#glow)">U &amp; E</text>
+  <text x="256" y="306" font-family="'Inter', -apple-system, sans-serif" font-size="16" font-weight="600" fill="url(#goldShine)" text-anchor="middle" letter-spacing="3">SONSUZ AŞK</text>
+
+  <!-- Sparkles -->
+  <circle cx="140" cy="130" r="4" fill="#ffd1dc" />
+  <circle cx="370" cy="130" r="4" fill="#ffd1dc" />
+  <circle cx="256" cy="100" r="5" fill="#f6d365" filter="url(#glow)"/>
+</svg>

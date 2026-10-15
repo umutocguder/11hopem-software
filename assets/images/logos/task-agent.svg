@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="taskAgentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="checkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <filter id="taskGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Dark Shield Badge -->
+  <rect width="512" height="512" rx="128" fill="#0B0F19" />
+
+  <!-- Orbital Rings -->
+  <circle cx="256" cy="256" r="190" fill="none" stroke="url(#taskAgentGrad)" stroke-width="3" stroke-dasharray="14 18" opacity="0.4" />
+  <circle cx="256" cy="256" r="140" fill="none" stroke="#334155" stroke-width="4" />
+
+  <!-- Agent Central Octagon / Hex Core -->
+  <polygon points="256,150 330,192 330,278 256,320 182,278 182,192" fill="#1E1B4B" stroke="url(#taskAgentGrad)" stroke-width="6" filter="url(#taskGlow)" />
+
+  <!-- Autonomous Lightning / Spark Inside Core -->
+  <circle cx="256" cy="235" r="32" fill="#4F46E5" opacity="0.5" />
+  <path d="M 256 210 L 246 235 L 260 235 L 250 260" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Orbital Task Satellite Nodes -->
+  <!-- Top Node -->
+  <circle cx="256" cy="110" r="18" fill="#0B0F19" stroke="#6366F1" stroke-width="5" />
+  <polyline points="250,110 254,114 263,105" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Bottom Left Node -->
+  <circle cx="140" cy="310" r="18" fill="#0B0F19" stroke="#8B5CF6" stroke-width="5" />
+  <polyline points="134,310 138,314 147,305" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Bottom Right Node -->
+  <circle cx="372" cy="310" r="18" fill="#0B0F19" stroke="#06B6D4" stroke-width="5" />
+  <polyline points="366,310 370,314 379,305" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Connection Beams to Satellites -->
+  <line x1="256" y1="150" x2="256" y2="128" stroke="url(#taskAgentGrad)" stroke-width="3" stroke-dasharray="4 4" />
+  <line x1="182" y1="278" x2="154" y2="298" stroke="url(#taskAgentGrad)" stroke-width="3" stroke-dasharray="4 4" />
+  <line x1="330" y1="278" x2="358" y2="298" stroke="url(#taskAgentGrad)" stroke-width="3" stroke-dasharray="4 4" />
+
+  <!-- Bottom Platform / Task Card Deck -->
+  <rect x="186" y="375" width="140" height="24" rx="8" fill="#1E293B" stroke="url(#taskAgentGrad)" stroke-width="3" />
+  <rect x="206" y="407" width="100" height="14" rx="6" fill="#334155" opacity="0.6" />
+</svg>
