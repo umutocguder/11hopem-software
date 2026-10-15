@@ -10,6 +10,7 @@ const I18N_TRANSLATIONS = {
     meta_desc: "11Hopem (11hopem.com) - Milyonlarca kullanıcıya ulaşan yüksek mühendislik mimarileri: iOS, Android, FinTech, IoT, Web ve Bulut Sistemleri. Kurucu & CEO: Umut Öçgüder.",
     
     // Header & Navigation
+    nav_home: "Anasayfa",
     nav_services: "Hizmetlerimiz",
     nav_live_projects: "Canlı Projeler",
     nav_experience: "Kurumsal Deneyim",
@@ -20,15 +21,17 @@ const I18N_TRANSLATIONS = {
     nav_faq: "SSS",
     nav_contact: "İletişim",
     nav_ops: "⚡ Stabilite Konsolu",
-    nav_cta: "✉️ Proje Başlat",
+    nav_cta: "✉️ İletişime Geç",
 
-    // Hero Section
+    // Hero Section (RGZ & Dijitaldesin Benchmark)
     hero_badge: "11HOPEM.COM · YÜKSEK MÜHENDİSLİK DANIŞMANLIĞI",
-    hero_title: "Fikrinizi Milyonların Kullandığı<br><span class=\"gradient-text\">Banka Seviyesi Mühendislik</span> ile İnşa Edin",
-    hero_subtitle: "Türkiye'nin dev bankacılık ve IoT ekosistemlerinde (İşCep, HomeWhiz, DOA) milyonlarca kullanıcının işlem yaptığı sıfır hata toleranslı mühendislik disiplini; kurucumuz Umut Öçgüder'in doğrudan teknik liderliğinde, şirketinizin mobil uygulaması, bulut mimarisi ve dijital ürünleri için hizmetinizde.",
+    hero_badge_text: "Dijitalleşmenin En Kısa Yolu · 11Hopem",
+    hero_title: "Dijital Çözümler &amp; Yazılım ile<br><span class=\"gradient-text\">İşinizi &amp; Satışlarınızı</span> Büyütün!",
+    hero_subtitle: "Modern tasarım anlayışı ve banka seviyesinde sıfır hata toleranslı yazılım altyapımızla markanızı dijital dünyada büyütüyoruz. Kurucumuz Umut Öçgüder'in doğrudan teknik liderliğinde, e-ticaret, mobil uygulama ve bulut sistemlerinde yanınızdayız.",
     hero_btn_consultation: "📅 30 Dk Ücretsiz Danışmanlık",
-    hero_btn_quote: "✉️ Proje Teklifi İsteyin",
-    hero_btn_whatsapp: "💬 WhatsApp ile Anında Konuş",
+    hero_btn_quote: "✉️ İletişime Geç",
+    hero_btn_whatsapp: "💬 WhatsApp İletişim",
+    hero_social_proof: "<span>55+ Başarılı Marka</span> &amp; 2M+ Aktif Kullanıcı",
     stat_users: "2M+",
     stat_users_label: "Ulaşılan Aktif Kullanıcı",
     stat_sla: "%99.99",
@@ -38,10 +41,10 @@ const I18N_TRANSLATIONS = {
     stat_ip: "%100",
     stat_ip_label: "Fikri Mülkiyet (IP) Sizde",
 
-    // Services Section
-    services_tag: "UZMANLIK ALANLARIMIZ",
-    services_title: "Ölçeklenebilir, Güvenli ve Uçtan Uca Yazılım Çözümleri",
-    services_subtitle: "Modern dijital dönüşümün gerektirdiği yüksek performanslı mobil uygulamalar, güvenli fintek altyapıları ve bulut sistemleri geliştiriyoruz.",
+    // Services Section (RGZ & Dijitaldesin)
+    services_tag: "HİZMETLERİMİZ",
+    services_title: "Markanızı Büyüten Dijital Çözümler",
+    services_subtitle: "Modern yazılım ve dijital dönüşümün gerektirdiği yüksek performanslı çözümler geliştiriyoruz.",
     
     service_mobile_title: "Mobil Uygulama Geliştirme",
     service_mobile_desc: "iOS (Swift, SwiftUI) ve Android (Kotlin) yerel (native) mimarileri ve React Native ile yüksek performanslı, akıcı, App Store ve Google Play yönergelerine tam uyumlu mobil çözümler.",
@@ -106,6 +109,48 @@ const I18N_TRANSLATIONS = {
     proj_kargokapimda_title: "Kargo Kapımda (Kapında Dene)",
     proj_kargokapimda_desc: "Trendyol konseptli 'Kapında Dene' e-ticaret platformu; müşteriler almak istedikleri ürünleri kapılarına getirtip kurye beklerken 15 dakika aynada dener, sadece beğendiklerini anında satın alır.",
 
+    proj_yuzdeyuz_title: "Yüzdeyüz Spor Merkezi",
+    proj_yuzdeyuz_desc: "Ankara'nın öncü spor ve sağlıklı yaşam kulübü için tasarlanan; üyelik planları, PT antrenör rezervasyonu, grup ders takvimi ve interaktif beden kitle endeksi (BMI) hesaplama platformu.",
+
+    proj_fitqueen_title: "FitQueen Club & FitPass Turnike",
+    proj_fitqueen_desc: "Kadın spor ve wellness kulüpleri için geliştirilen; QR kodlu temassız turnike geçiş sistemi, üyelik süresi takibi, antrenman seansları ve anlık doluluk telemetrisi sunan entegre IoT ekosistemi.",
+
+    proj_elif_title: "Elif Arışahin Hukuk Bürosu",
+    proj_elif_desc: "Ağır ceza, aile hukuku, bilişim ve gayrimenkul davalarında uzmanlaşmış hukuk bürosu için geliştirilen; online müvekkil danışma, randevu planlama, hukuki makaleler ve KVKK uyumlu dijital portal.",
+
+    proj_dijital_taki_title: "Dijital Takı & Düğün Davetiyesi",
+    proj_dijital_taki_desc: "Yeni nesil dijital düğün, nişan ve kına organizasyonları için temassız IBAN ve gram altın takı gönderme, anlık LCV katılım bildirimi ve güvenli tebrik mesajı platformu.",
+
+    proj_ocguderler_title: "Öçgüderler Sigorta Aracılık Hizmetleri",
+    proj_ocguderler_desc: "Kasko, trafik, sağlık, konut ve DASK poliçelerinde 30'u aşkın acentelikten anında karşılaştırmalı teklif sunan ve poliçe yenileme takibi yapan dijital sigortacılık vitrini.",
+
+    proj_perihan_title: "Perihan Öçgüder Gayrimenkul & Mimarlık",
+    proj_perihan_desc: "Lüks konut, villa, ticari gayrimenkul ve arsa portföyleri için filtreli mülk arama, sanal tur deneyimi, eksper değerleme talebi ve mimari danışmanlık platformu.",
+
+    proj_dorya_title: "Dorya Dizayn & Özel Mobilya",
+    proj_dorya_desc: "Özel imalat mobilya, iç mimari projelendirme ve kişiselleştirilmiş mekan tasarımları için 3D görselleştirme, katalog inceleme ve mimari keşif randevusu platformu.",
+
+    proj_nolte_title: "Nolte Mimarlık & Tasarım",
+    proj_nolte_desc: "Lüks mutfak, banyo, modüler giyinme odaları ve anahtar teslim iç mekan mimarisi için proje portföyü, malzeme seçim katalogları ve online tasarım randevu sistemi.",
+
+    proj_vetmarket_title: "VetMarket Veteriner Medikal Pazaryeri",
+    proj_vetmarket_desc: "Veteriner klinikleri, hekimler ve hayvan sağlığı uzmanları için tıbbi cihazlar, aşılar, sarf malzemeleri ve klinik ekipmanlarını tedarik eden B2B/B2C veteriner e-ticaret pazaryeri.",
+
+    proj_social_title: "Social Studio AI",
+    proj_social_desc: "Sosyal medya yöneticileri ve markalar için yapay zekâ tabanlı görsel, video prompt ve metin üretimi, çok kanallı otomatik paylaşım ve etkileşim analiz motoru.",
+
+    proj_avukat_title: "Avukat Ajandası & Dava Takip CRM",
+    proj_avukat_desc: "Hukuk büroları ve serbest avukatlar için dava dosyaları, duruşma tarihleri, icra takipleri, müvekkil hesapları ve otomatik SMS/WhatsApp duruşma uyarıları sunan LegalTech CRM platformu.",
+
+    proj_task_agent_title: "Task Agent Otonom AI Görev Yöneticisi",
+    proj_task_agent_desc: "Çoklu yapay zekâ ajanlarını iş akışlarına bağlayan, arka planda otonom görev dağıtan, kod ve veri analizi yapıp sonuçları raporlayan yeni nesil AI Agent Dashboard'u.",
+
+    proj_hama_title: "Hama Mobilya & Ahşap Sanatı",
+    proj_hama_desc: "Doğal masif ahşap masalar, özel el yapımı mobilyalar ve dekoratif ahşap ürünlerin sergilendiği, özel sipariş ve ölçü taleplerinin alındığı butik tasarım atölyesi vitrini.",
+
+    proj_umutelif_title: "Umut & Elif Özel İnteraktif Deneyimi",
+    proj_umutelif_desc: "Umut & Elif için özel olarak kodlanan; interaktif zaman tüneli, anı albümü, müzik çalar, özel animasyonlar ve şifreli hatıra kasası barındıran duygusal ve teknik açıdan zengin web platformu.",
+
     // Founder Experience Section
     exp_tag: "BİZE GÜVEN VEREN KURUCU TECRÜBESİ",
     exp_title: "Kurucu Ekip Deneyimi & Katkı Sağladığımız Projeler",
@@ -126,21 +171,21 @@ const I18N_TRANSLATIONS = {
     case_solution_label: "Kurucumuzun Sağladığı Mühendislik Katkısı:",
     case_agency_approach: "11 Hopem Mühendislik Yaklaşımımız:",
 
-    // Process Section
-    process_tag: "ŞEFFAF İŞ MODELİ",
-    process_title: "Sürpriz Yok: 4 Adımda Fikirden Canlı Yayına",
-    process_subtitle: "Gereksiz toplantılar ve aylarca süren bürokrasi yerine; haftalık demolar, şeffaf kod depoları ve net teslim tarihleriyle çalışıyoruz.",
+    // Process Section (RGZ & Dijitaldesin 3-Step Journey)
+    process_tag: "NASIL ÇALIŞIYORUZ?",
+    process_title: "Başarıya Giden 3 Adımlı Yolculuk",
+    process_subtitle: "İşinizi büyütmek için karmaşık süreçlere ve aylarca süren belirsizliklere son. Şeffaf ve sonuç odaklı 3 adımda projenizi hayata geçiriyoruz:",
     step1_num: "01",
-    step1_title: "Keşif & Mimari Tasarım",
-    step1_desc: "Hedeflerinizi dinler, teknik gereksinimleri çıkarır ve projenizin veritabanı, API ile ekran mimarisini planlarız. 48 saat içinde sabit fiyatlı ve net kapsamlı teklif sunarız.",
+    step1_title: "Sizi Arayalım &amp; Keşif ✅",
+    step1_desc: "Numaranızı bırakın, kurucumuz Umut Öçgüder 15 dakika içinde sizi doğrudan arasın. İhtiyaçlarınızı dinler, 48 saat içinde sabit fiyatlı ve net yol haritası sunarız.",
     step2_num: "02",
-    step2_title: "Çevik Geliştirme & Haftalık Demo",
-    step2_desc: "Projeyi 1-2 haftalık sprintlere böleriz. Her sprint sonunda çalışan bir versiyonu test etmeniz için size sunar; ilerlemeyi canlı olarak şeffafça görmenizi sağlarız.",
+    step2_title: "Toplantı, Strateji &amp; Çevik Sprintler 📆",
+    step2_desc: "Mimarimizi ve ekran tasarımlarını onayladıktan sonra projeyi 1-2 haftalık sprintlere böleriz. Her sprint sonunda çalışan canlı demolarla ilerlemeyi şeffafça görürsünüz.",
     step3_num: "03",
-    step3_title: "Güvenlik, Test & Optimizasyon",
-    step3_desc: "Banka seviyesi penetrasyon mantığıyla kod denetimi yaparız. Yük testleri, bellek sızıntısı taramaları ve tip güvenliği testleri ile sıfır hatalı teslimi güvenceye alırız.",
+    step3_title: "Canlıya Geçiş &amp; Büyümeye Başla 🚀",
+    step3_desc: "Banka seviyesinde sıfır hata toleransıyla test edilen sisteminizi canlıya alır, 30 gün ücretsiz teknik garanti ve sürekli destekle satışlarınızı büyütürüz.",
     step4_num: "04",
-    step4_title: "Canlıya Geçiş & 30 Gün Garanti",
+    step4_title: "Canlıya Geçiş &amp; 30 Gün Garanti",
     step4_desc: "App Store, Google Play veya Bulut sunucularına canlı dağıtımı eksiksiz tamamlarız. Teslimden sonra 30 gün boyunca ücretsiz hata giderme ve teknik destek sağlarız.",
 
     // Comparison Section
@@ -154,17 +199,17 @@ const I18N_TRANSLATIONS = {
     eng_tag: "MÜHENDİSLİK MANİFESTOMUZ",
     eng_title: "Taviz Vermediğimiz Mühendislik İlkeleri",
     eng_subtitle: "Hızlı üretmek ile kaliteli üretmek arasında seçim yapmıyoruz. Her iki standardı aynı anda sağlayan mühendislik disiplinimiz:",
-    eng1_title: "Tip Güvenliği & Modüler Mimari",
+    eng1_title: "Tip Güvenliği &amp; Modüler Mimari",
     eng1_desc: "TypeScript, Swift ve Kotlin'in en katı tip güvenliği kurallarını uygularız. Kod tabanınız spagettiye dönüşmez; yıllar sonra bile kolayca ölçeklenebilir ve genişletilebilir kalır.",
     eng2_title: "Bankacılık Seviyesi Güvenlik",
     eng2_desc: "OWASP Top 10 güvenlik standartları, 256-bit TLS şifreleme, güvenli kimlik doğrulama ve API yetkilendirme katmanları ile sisteminizi veri sızıntılarına karşı zırhlandırırız.",
-    eng3_title: "Otomatize CI/CD & Test Kültürü",
+    eng3_title: "Otomatize CI/CD &amp; Test Kültürü",
     eng3_desc: "Her kod değişikliği otomatik birim ve entegrasyon testlerinden geçer. Manuel dağıtım hatalarını sıfırlayan otomatik GitHub Actions ve Vercel/Cloudflare boru hatları kurarız.",
     eng4_title: "Doğrudan Kurucu Mühendisliği",
     eng4_desc: "Projeniz aracı hesap yöneticileri veya stajyerlere değil; İş Bankası ve Arçelik gibi devlerde kıdemli mühendislik yapmış doğrudan kurucumuz Umut Öçgüder'e emanettir.",
 
     // CEO Section
-    ceo_tag: "KURUCU & LİDERLİK",
+    ceo_tag: "KURUCU &amp; LİDERLİK",
     ceo_title: "Yazılımınızı Mimarı İle Birlikte İnşa Edin",
     ceo_quote: "“Yazılımda en pahalı maliyet; yanlış kurgulanmış bir mimarinin birkaç ay sonra baştan yazılmak zorunda kalmasıdır. 11 Hopem Software'i, müşterilerimize ilk günden itibaren bankacılık disiplininde, sıfır hata toleranslı ve yıllarca yaşayan mimariler sunmak için kurdum.”",
     ceo_bio: "Umut Öçgüder; İş Bankası (İşCep), Softtech, Arçelik (HomeWhiz) ve T.C. Çevre Bakanlığı (DOA) gibi Türkiye'nin en yüksek hacimli kurumsal projelerinde kıdemli mobil mimar ve yazılım mühendisi olarak milyonlarca aktif kullanıcının güvenliğini ve deneyimini yönetmiştir. Bugün 11Hopem çatısı altında bu üst düzey mühendislik vizyonunu seçkin markaların ve yenilikçi girişimlerin hizmetine sunmaktadır.",
@@ -181,10 +226,10 @@ const I18N_TRANSLATIONS = {
     consult_btn: "📅 Görüşme Saati Belirleyin (WhatsApp)",
     consult_btn_form: "✉️ Teklif Formunu Doldurun",
 
-    // FAQ Section
-    faq_tag: "AKLINIZA TAKILANLAR",
-    faq_title: "Sıkça Sorulan Sorular",
-    faq_subtitle: "Süreçlerimiz, maliyetler, fikri mülkiyet ve çalışma şeklimiz hakkında en çok merak edilen soruların yanıtları.",
+    // FAQ Section (RGZ & Dijitaldesin)
+    faq_tag: "SIKÇA SORULAN SORULAR",
+    faq_title: "Aklınızdaki Soruları Cevapladık",
+    faq_subtitle: "Proje süreçleri, maliyetler, fikri mülkiyet ve çalışma şeklimiz hakkında en çok merak edilen soruların yanıtları.",
     faq1_q: "Geliştirilen yazılımın telif ve mülkiyet hakları kime ait olur?",
     faq1_a: "Yazılımın tüm kaynak kodları, fikri mülkiyet hakları, veri tabanı ve tasarım varlıkları <strong>%100 oranında sizin şirketinize ait olur</strong>. Müşterilerimize hiçbir zaman 'vendor lock-in' (bize bağımlı kalma) yaşatmayız.",
     faq2_q: "Projeye başlamadan önce Gizlilik Sözleşmesi (NDA) imzalıyor muyuz?",
@@ -268,9 +313,9 @@ const I18N_TRANSLATIONS = {
     nav_sub_ref_cases_title: "Saha Vaka Analizleri",
     nav_sub_ref_cases_desc: "Milyonlara ulaşan mühendislik çözümleri",
 
-    // Marquee Section (Kayan Referanslar)
-    marquee_tag: "GÜVEN VEREN CANLI PROJELER & REFERANSLAR",
-    marquee_title: "Milyonlara Ulaşan Banka Sistemlerinden Butik Markalara",
+    // Marquee Section (Kayan Referanslar - RGZ & Dijitaldesin)
+    marquee_tag: "GÜÇLÜ İŞ ORTAKLARIMIZ",
+    marquee_title: "Birlikte Başarıya Ulaştığımız Markalar",
     marquee_subtitle: "Türkiye'nin öncü kurumları, dinamik butik e-ticaret markaları ve B2B saha satış devleri için geliştirdiğimiz projeler aralıksız canlıda.",
     marquee_zootech_tag: "B2B Saha Satış & GPS Takip",
     marquee_misbetyy_tag: "E-Ticaret & Butik Vitrin",
@@ -282,14 +327,30 @@ const I18N_TRANSLATIONS = {
     marquee_doa_tag: "T.C. ÇŞİB Ulusal Portalı",
     marquee_muselum_tag: "Yapay Zekâ Zihin Haritası",
     marquee_rugs_tag: "Özel Tasarım E-Ticaret",
+    marquee_yuzdeyuz_tag: "Spor & Fitness Platformu",
+    marquee_fitqueen_tag: "Akıllı Turnike & IoT Üyelik",
+    marquee_elif_tag: "Hukuk & Danışmanlık Portalı",
+    marquee_dijital_taki_tag: "Fintek & Davetiye Platformu",
+    marquee_ocguderler_tag: "Kurumsal Sigorta Aracılık",
+    marquee_perihan_tag: "Lüks Gayrimenkul & Mimarlık",
+    marquee_dorya_tag: "Lüks İç Mimarlık & Mobilya",
+    marquee_nolte_tag: "Modern Mimari Çözümler",
+    marquee_vetmarket_tag: "Veteriner Medikal Pazaryeri",
+    marquee_social_tag: "Yapay Zekâ İçerik Stüdyosu",
+    marquee_avukat_tag: "LegalTech Dava Takip",
+    marquee_kargokapimda_tag: "Kapında Dene E-Ticaret",
+    marquee_hama_tag: "El İşçiliği Ahşap Tasarım",
+    marquee_temavip_tag: "Kurs & Dershane ERP",
+    marquee_kgm_tag: "Akıllı Ulaşım Sistemleri",
+    marquee_abb_tag: "Trafik & Sinyalizasyon",
     marquee_pill_live: "CANLI",
     marquee_pill_enterprise: "KURUMSAL",
     marquee_pill_featured: "ÖNE ÇIKAN",
 
     // Turnkey Solution Packages (#paketler)
-    pkg_tag: "ANAHTAR TESLİM ÇÖZÜM PAKETLERİ",
-    pkg_title: "İşinizi Büyütecek Yüksek Performanslı Paketler",
-    pkg_subtitle: "Geleneksel ajansların belirsiz teklifleri yerine; şeffaf kapsam, sabit teslim süresi ve banka seviyesinde kod kalitesi sunuyoruz.",
+    pkg_tag: "ÇÖZÜM PAKETLERİ",
+    pkg_title: "E-Ticaret &amp; Çözüm Paketlerimiz",
+    pkg_subtitle: "Sürpriz maliyetler olmadan; şeffaf kapsam, sabit teslim süresi ve banka seviyesinde kod kalitesi sunuyoruz.",
     pkg_popular_badge: "EN ÇOK TERCİH EDİLEN",
     pkg1_title: "Butik E-Ticaret & Dinamik Vitrin",
     pkg1_desc: "Moda, tasarım ve butik perakendeciler için sıfırdan yüksek hızlı Next.js vitrin, Instagram sipariş akışı ve mobil sepet entegrasyonu.",
@@ -358,25 +419,28 @@ const I18N_TRANSLATIONS = {
     meta_desc: "11 Hopem Software LLC (11hopem.com) - Engineering architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systems. Founder & CEO: Umut Öçgüder.",
 
     // Header & Navigation
+    nav_home: "Home",
     nav_services: "Services",
     nav_live_projects: "Live Projects",
     nav_experience: "Enterprise Experience",
     nav_cases: "Case Studies",
     nav_process: "How We Work",
     nav_why_us: "Why Us",
-    nav_ceo: "Founder & CEO",
+    nav_ceo: "Founder &amp; CEO",
     nav_faq: "FAQ",
     nav_contact: "Contact",
     nav_ops: "⚡ Stability Console",
-    nav_cta: "✉️ Start Project",
+    nav_cta: "✉️ Contact Us",
 
-    // Hero Section
+    // Hero Section (RGZ & Dijitaldesin Benchmark)
     hero_badge: "11HOPEM.COM · HIGH-ENGINEERING CONSULTANCY",
-    hero_title: "Build Your Vision With<br><span class=\"gradient-text\">Banking-Grade Engineering</span> Used by Millions",
-    hero_subtitle: "The zero-defect engineering discipline tested by millions of users across Turkey's largest banking and IoT ecosystems (İşCep, HomeWhiz, DOA); under the direct technical leadership of our founder Umut Öçgüder, ready for your mobile app, cloud architecture, and digital products.",
+    hero_badge_text: "The Shortest Path to Digitalization · 11Hopem",
+    hero_title: "Scale Your <span class=\"gradient-text\">Business &amp; Sales</span><br>with Digital Solutions &amp; Software!",
+    hero_subtitle: "We grow your brand in the digital world with modern design aesthetics and zero-defect banking-grade software infrastructure. Under the direct technical leadership of founder Umut Öçgüder, we stand by you in e-commerce, mobile applications, and cloud systems.",
     hero_btn_consultation: "📅 Free 30-Min Consultation",
-    hero_btn_quote: "✉️ Request a Project Quote",
-    hero_btn_whatsapp: "💬 Chat Instantly on WhatsApp",
+    hero_btn_quote: "✉️ Contact Us",
+    hero_btn_whatsapp: "💬 WhatsApp Chat",
+    hero_social_proof: "<span>55+ Thriving Brands</span> &amp; 2M+ Active Users",
     stat_users: "2M+",
     stat_users_label: "Active Users Reached",
     stat_sla: "99.99%",
@@ -386,10 +450,10 @@ const I18N_TRANSLATIONS = {
     stat_ip: "100%",
     stat_ip_label: "Intellectual Property Yours",
 
-    // Services Section
-    services_tag: "OUR EXPERTISE",
-    services_title: "Scalable, Secure & End-to-End Software Solutions",
-    services_subtitle: "We engineer high-performance mobile apps, enterprise fintech backends, and cloud infrastructures required for modern digital transformation.",
+    // Services Section (RGZ & Dijitaldesin)
+    services_tag: "OUR SERVICES",
+    services_title: "Digital Solutions That Scale Your Brand",
+    services_subtitle: "We engineer high-performance solutions required for modern software and digital transformation.",
 
     service_mobile_title: "Mobile App Development",
     service_mobile_desc: "High-performance, fluid mobile solutions fully compliant with App Store & Google Play guidelines using native iOS (Swift, SwiftUI), Android (Kotlin), and React Native architectures.",
@@ -454,6 +518,48 @@ const I18N_TRANSLATIONS = {
     proj_kargokapimda_title: "Kargo Kapimda (Try at Door)",
     proj_kargokapimda_desc: "Try-before-you-buy fashion e-commerce ecosystem allowing customers to try multiple garment sizes at their doorstep for 15 minutes and pay only for what they keep.",
 
+    proj_yuzdeyuz_title: "Yüzdeyüz Sports & Fitness Center",
+    proj_yuzdeyuz_desc: "Web and member management platform for premier fitness club featuring PT trainer booking, class schedules, and interactive BMI metrics.",
+
+    proj_fitqueen_title: "FitQueen Club & FitPass Turnstile",
+    proj_fitqueen_desc: "Integrated IoT ecosystem for women's fitness clubs featuring contactless QR turnstile access, membership tracking, and live occupancy telemetry.",
+
+    proj_elif_title: "Elif Arışahin Law Firm",
+    proj_elif_desc: "Digital legal portal for specialized law firm featuring online client consultations, calendar scheduling, legal publications, and KVKK compliance.",
+
+    proj_dijital_taki_title: "Digital Wedding Gift & RSVP Portal",
+    proj_dijital_taki_desc: "Next-generation digital wedding platform with contactless IBAN/gold gifting, instant RSVP attendance telemetry, and guest messaging.",
+
+    proj_ocguderler_title: "Öçgüderler Insurance Brokerage",
+    proj_ocguderler_desc: "Digital insurance portal comparing live quotes across 30+ providers with automated policy renewals and claims support.",
+
+    proj_perihan_title: "Perihan Öçgüder Real Estate & Architecture",
+    proj_perihan_desc: "Luxury residential and commercial property showcase with interactive filters, virtual tours, property appraisals, and architectural advisory.",
+
+    proj_dorya_title: "Dorya Design & Bespoke Furniture",
+    proj_dorya_desc: "Interior architecture and custom furniture showcase featuring 3D rendering galleries, product catalogs, and design consultations.",
+
+    proj_nolte_title: "Nolte Architecture & Living Design",
+    proj_nolte_desc: "Bespoke kitchen, bath, and interior design portal showcasing architectural portfolio, finishes catalog, and design booking.",
+
+    proj_vetmarket_title: "VetMarket Medical Marketplace",
+    proj_vetmarket_desc: "B2B/B2C veterinary marketplace providing medical devices, pharmaceuticals, clinic supplies, and pet health products.",
+
+    proj_social_title: "Social Studio AI",
+    proj_social_desc: "AI-powered content studio generating copy, visual prompts, and multi-channel posting automation with analytics.",
+
+    proj_avukat_title: "Legal Agenda & Case CRM",
+    proj_avukat_desc: "Comprehensive LegalTech CRM for attorneys managing litigation files, hearing calendars, enforcement tracking, and automated client alerts.",
+
+    proj_task_agent_title: "Task Agent Autonomous AI Runner",
+    proj_task_agent_desc: "Autonomous AI multi-agent orchestration dashboard managing background tasks, code verification, and data pipelines.",
+
+    proj_hama_title: "Hama Handcrafted Woodcraft",
+    proj_hama_desc: "Handcrafted solid wood furniture and artisanal home decor catalog with custom order dimension configurator.",
+
+    proj_umutelif_title: "Umut & Elif Wedding Experience",
+    proj_umutelif_desc: "Custom wedding interactive web platform featuring timeline chronicles, digital photo vault, ambient audio player, and custom animations.",
+
     // Founder Experience Section
     exp_tag: "FOUNDER PROVEN HERITAGE",
     exp_title: "Founder Team Experience & Contributed Projects",
@@ -474,21 +580,21 @@ const I18N_TRANSLATIONS = {
     case_solution_label: "Engineering Contribution Provided:",
     case_agency_approach: "11 Hopem Engineering Approach:",
 
-    // Process Section
-    process_tag: "TRANSPARENT PROCESS",
-    process_title: "Zero Surprises: From Idea to Production in 4 Steps",
-    process_subtitle: "No endless meetings or bureaucracy. We deliver with weekly demos, transparent git repositories, and guaranteed launch milestones.",
+    // Process Section (RGZ & Dijitaldesin 3-Step Journey)
+    process_tag: "HOW WE WORK",
+    process_title: "The 3-Step Journey to Success",
+    process_subtitle: "No complicated processes or months of uncertainty. We bring your vision to life in 3 transparent, result-oriented steps:",
     step1_num: "01",
-    step1_title: "Discovery & Architectural Design",
-    step1_desc: "We analyze your business goals, technical requirements, database models, and API blueprints. We provide a fixed-price, clearly scoped proposal within 48 hours.",
+    step1_title: "Request Callback &amp; Discovery ✅",
+    step1_desc: "Leave your number, and founder Umut Öçgüder calls you directly within 15 minutes. We review requirements and provide a fixed-price roadmap within 48 hours.",
     step2_num: "02",
-    step2_title: "Agile Development & Weekly Demos",
-    step2_desc: "We split the roadmap into 1-2 week sprints. At the end of each sprint, you test an actual working build, keeping full transparency on your project's progress.",
+    step2_title: "Strategy, Meeting &amp; Agile Sprints 📆",
+    step2_desc: "Following architectural approval, we execute in 1-2 week sprints with working interactive demos at every milestone so you observe continuous progress.",
     step3_num: "03",
-    step3_title: "Security, Testing & Hardening",
-    step3_desc: "We conduct banking-grade penetration and vulnerability reviews, load testing, memory leak diagnostics, and automated type-safety test suites.",
+    step3_title: "Go Live &amp; Start Scaling 🚀",
+    step3_desc: "We launch your banking-grade, zero-defect system with 30 days of free warranty and dedicated technical support to scale your sales.",
     step4_num: "04",
-    step4_title: "Production Launch & 30-Day Warranty",
+    step4_title: "Production Launch &amp; 30-Day Warranty",
     step4_desc: "We deploy flawlessly to the App Store, Google Play, or your cloud provider. We provide 30 days of comprehensive post-launch bug-fixing and engineering support for free.",
 
     // Comparison Section
@@ -502,17 +608,17 @@ const I18N_TRANSLATIONS = {
     eng_tag: "OUR ENGINEERING MANIFESTO",
     eng_title: "Engineering Principles We Never Compromise On",
     eng_subtitle: "We do not compromise between speed and quality. Our engineering discipline consistently delivers both:",
-    eng1_title: "Type Safety & Modular Architecture",
+    eng1_title: "Type Safety &amp; Modular Architecture",
     eng1_desc: "We enforce strict type-safety standards across TypeScript, Swift, and Kotlin. Your codebase remains maintainable, modular, and effortless to scale over the years.",
     eng2_title: "Banking-Grade Security",
     eng2_desc: "OWASP Top 10 mitigation, 256-bit TLS encryption, biometric authentication, and hardened API authorization layers shielding your systems against data leaks.",
-    eng3_title: "Automated CI/CD & Testing Culture",
+    eng3_title: "Automated CI/CD &amp; Testing Culture",
     eng3_desc: "Every commit undergoes automated unit and integration tests. Automated GitHub Actions and Vercel/Cloudflare pipelines eliminating human deployment errors.",
     eng4_title: "Direct Founder Engineering",
     eng4_desc: "Your project is never handed off to junior interns. It is directly architected by our founder Umut Öçgüder, who has engineered platforms for banking leaders.",
 
     // CEO Section
-    ceo_tag: "FOUNDER & LEADERSHIP",
+    ceo_tag: "FOUNDER &amp; LEADERSHIP",
     ceo_title: "Engineer Your Vision Directly With Its Architect",
     ceo_quote: "“The highest cost in software is rebuilding a poorly architected system a few months down the road. I founded 11 Hopem Software to deliver banking-grade, zero-defect architectures designed to scale effortlessly for years.”",
     ceo_bio: "Umut Öçgüder has managed the security, scalability, and performance of applications serving millions of active users across major enterprises including İş Bankası (İşCep), Softtech, Arçelik (HomeWhiz), and the Ministry of Environment (DOA). Today, at 11 Hopem Software LLC, he brings this high-caliber engineering excellence to forward-thinking brands and innovative ventures worldwide.",
@@ -529,10 +635,10 @@ const I18N_TRANSLATIONS = {
     consult_btn: "📅 Schedule Consultation (WhatsApp)",
     consult_btn_form: "✉️ Fill Out Quote Form",
 
-    // FAQ Section
+    // FAQ Section (RGZ & Dijitaldesin)
     faq_tag: "FREQUENTLY ASKED QUESTIONS",
-    faq_title: "Got Questions? We Have Answers",
-    faq_subtitle: "Everything you need to know about our engineering methodology, intellectual property, timelines, and guarantees.",
+    faq_title: "Answers to Your Questions",
+    faq_subtitle: "All the details about our engineering process, intellectual property, confidentiality, and post-launch guarantee.",
     faq1_q: "Who owns the intellectual property and source code of the project?",
     faq1_a: "All source code, database architectures, designs, and intellectual property <strong>belong 100% to your company</strong> upon delivery. We never create vendor lock-in.",
     faq2_q: "Do we sign a Non-Disclosure Agreement (NDA) before sharing details?",
@@ -616,9 +722,9 @@ const I18N_TRANSLATIONS = {
     nav_sub_ref_cases_title: "Field Case Studies",
     nav_sub_ref_cases_desc: "Engineering solutions reaching millions of users",
 
-    // Marquee Section (Sliding References)
-    marquee_tag: "TRUSTED LIVE PROJECTS & CLIENTS",
-    marquee_title: "From Banking Architectures Serving Millions to Boutique Brands",
+    // Marquee Section (Sliding References - RGZ & Dijitaldesin)
+    marquee_tag: "GÜÇLÜ İŞ ORTAKLARIMIZ",
+    marquee_title: "Brands We Have Scaled to Success",
     marquee_subtitle: "Continuous production reliability for Turkey's enterprise giants, dynamic boutique e-commerce brands, and B2B field sales leaders.",
     marquee_zootech_tag: "B2B Field Sales & GPS Fleet",
     marquee_misbetyy_tag: "E-Commerce & Boutique Store",
@@ -630,14 +736,30 @@ const I18N_TRANSLATIONS = {
     marquee_doa_tag: "National Environmental Portal",
     marquee_muselum_tag: "AI Mindmap & Document Analysis",
     marquee_rugs_tag: "Print-on-Demand E-Commerce",
+    marquee_yuzdeyuz_tag: "Sports & Fitness Platform",
+    marquee_fitqueen_tag: "Smart Turnstile & IoT Access",
+    marquee_elif_tag: "Legal & Advisory Portal",
+    marquee_dijital_taki_tag: "Fintech & Wedding Gifting",
+    marquee_ocguderler_tag: "Enterprise Insurance Brokerage",
+    marquee_perihan_tag: "Luxury Real Estate & Design",
+    marquee_dorya_tag: "Luxury Interiors & Furniture",
+    marquee_nolte_tag: "Modern Architectural Design",
+    marquee_vetmarket_tag: "Veterinary Medical Supplies",
+    marquee_social_tag: "AI Content Automation",
+    marquee_avukat_tag: "LegalTech Litigation CRM",
+    marquee_kargokapimda_tag: "Try-At-Door Fashion E-Com",
+    marquee_hama_tag: "Handcrafted Woodcraft Studio",
+    marquee_temavip_tag: "Academy Management ERP",
+    marquee_kgm_tag: "Intelligent Transportation Systems",
+    marquee_abb_tag: "Smart Traffic Systems",
     marquee_pill_live: "LIVE",
     marquee_pill_enterprise: "ENTERPRISE",
     marquee_pill_featured: "FEATURED",
 
     // Turnkey Solution Packages (#paketler)
-    pkg_tag: "TURNKEY SOLUTION PACKAGES",
-    pkg_title: "High-Performance Packages Engineered to Scale Your Business",
-    pkg_subtitle: "Instead of ambiguous agency quotes; transparent scope, fixed delivery schedules, and banking-grade code quality.",
+    pkg_tag: "ÇÖZÜM PAKETLERİ",
+    pkg_title: "E-Commerce &amp; Turnkey Solution Packages",
+    pkg_subtitle: "No surprise costs; transparent scope, fixed delivery schedules, and banking-grade code quality.",
     pkg_popular_badge: "MOST POPULAR",
     pkg1_title: "Boutique E-Commerce & Dynamic Storefront",
     pkg1_desc: "Ultra-fast Next.js storefront, Instagram checkout flows, and mobile cart integration tailored for fashion and boutique brands.",

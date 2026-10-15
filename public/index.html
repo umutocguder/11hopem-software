@@ -91,6 +91,8 @@
 
       <nav>
         <ul class="nav-menu">
+          <li class="nav-item"><a href="#hero" class="nav-link" data-i18n="nav_home">Anasayfa</a></li>
+
           <!-- Dropdown 1: Hizmetlerimiz -->
           <li class="nav-item has-dropdown">
             <a href="#hizmetler" class="nav-link dropdown-toggle">
@@ -209,34 +211,49 @@
                   <span data-i18n="nav_sub_ref_cases_desc">Milyonlara ulaşan mühendislik çözümleri</span>
                 </div>
               </a>
+              <a href="#karsilastirma" class="dropdown-item">
+                <span class="dropdown-icon">⚖️</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_why_us">Neden Biz?</strong>
+                  <span>Geleneksel ajanslar vs. 11Hopem mimarisi</span>
+                </div>
+              </a>
+              <a href="#ceo" class="dropdown-item">
+                <span class="dropdown-icon">👤</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_ceo">Kurucu &amp; CEO</strong>
+                  <span>Umut Öçgüder teknik liderliği ve vizyonu</span>
+                </div>
+              </a>
+              <a href="#sss" class="dropdown-item">
+                <span class="dropdown-icon">❓</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_faq">SSS</strong>
+                  <span>Sıkça sorulan sorular ve şeffaf yanıtlar</span>
+                </div>
+              </a>
+              <a href="/ops-console.html" class="dropdown-item">
+                <span class="dropdown-icon">⚡</span>
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_ops" style="color: #10b981;">⚡ Stabilite Konsolu</strong>
+                  <span>Canlı DevOps, uptime ve servis sağlığı</span>
+                </div>
+              </a>
             </div>
           </li>
 
-          <li><a href="#surec" class="nav-link" data-i18n="nav_process">Nasıl Çalışıyoruz?</a></li>
-          <li><a href="#karsilastirma" class="nav-link" data-i18n="nav_why_us">Neden Biz?</a></li>
-          <li><a href="#ceo" class="nav-link" data-i18n="nav_ceo">Kurucu &amp; CEO</a></li>
-          <li><a href="#sss" class="nav-link" data-i18n="nav_faq">SSS</a></li>
-          <li><a href="#iletisim" class="nav-link" data-i18n="nav_contact">İletişim</a></li>
-          <li><a href="/ops-console.html" class="nav-link" data-i18n="nav_ops" style="color: #10b981; font-weight: 700;">⚡ Stabilite Konsolu</a></li>
-          <li class="lang-switcher-mobile-wrapper">
-            <div class="lang-switcher lang-switcher-mobile" role="group" aria-label="Language selection">
-              <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">🇹🇷 TR</button>
-              <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
-            </div>
-          </li>
+          <li class="nav-item"><a href="#surec" class="nav-link" data-i18n="nav_process">Nasıl Çalışıyoruz?</a></li>
+          <li class="nav-item"><a href="#iletisim" class="nav-link" data-i18n="nav_contact">İletişim</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-secondary callback-trigger" style="padding: 10px 14px; font-size: 0.85rem;" data-i18n="announcement_btn">
-          📞 SİZİ ARAYALIM
-        </button>
         <div class="lang-switcher" role="group" aria-label="Language selection">
           <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">🇹🇷 TR</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
         </div>
-        <a href="#iletisim" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.875rem;" data-i18n="nav_cta">
-          ✉️ Proje Başlat
+        <a href="#iletisim" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">
+          ✉️ İletişime Geç
         </a>
         <button class="mobile-toggle" aria-label="Menüyü Aç">☰</button>
       </div>
@@ -244,16 +261,14 @@
   </header>
 
   <!-- ========================================================================
-       Hero Section (Conversion-First)
+       Hero Section (Conversion-First · RGZ & Dijitaldesin Benchmark)
        ======================================================================== -->
-  <section class="hero-section">
+  <section id="hero" class="hero-section">
     <div class="container hero-content">
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 22px;">
         <div class="hero-domain-badge" style="margin-bottom: 0;">
           <span class="status-dot"></span>
-          <span style="font-weight: 600; font-size: 0.9rem; color: #f1f5f9;">11hopem.com</span>
-          <span style="color: var(--text-dim);">|</span>
-          <span style="font-size: 0.85rem; color: #38bdf8;">11Hopem</span>
+          <span data-i18n="hero_badge_text" style="font-weight: 600; font-size: 0.88rem; color: #f1f5f9;">Dijitalleşmenin En Kısa Yolu · 11Hopem</span>
         </div>
         <div class="banking-badge-strip">
           🏛️ Kurucu Ortak: Eski Kıdemli Banka &amp; FinTek Yazılım Mühendisi
@@ -261,24 +276,43 @@
       </div>
 
       <h1 class="hero-title" data-i18n="hero_title">
-        Fikrinizi Milyonların Kullandığı<br>
-        <span class="gradient-text">Banka Seviyesi Mühendislik</span> ile İnşa Edin
+        Dijital Çözümler &amp; Yazılım ile<br>
+        <span class="gradient-text">İşinizi &amp; Satışlarınızı</span> Büyütün!
       </h1>
 
       <p class="hero-subtitle" data-i18n="hero_subtitle">
-        Türkiye'nin dev bankacılık ve IoT ekosistemlerinde (İşCep, HomeWhiz, DOA) milyonlarca kullanıcının işlem yaptığı sıfır hata toleranslı mühendislik disiplini; kurucumuz Umut Öçgüder'in doğrudan teknik liderliğinde, şirketinizin mobil uygulaması, bulut mimarisi ve dijital ürünleri için hizmetinizde.
+        Modern tasarım anlayışı ve banka seviyesinde sıfır hata toleranslı yazılım altyapımızla markanızı dijital dünyada büyütüyoruz. Kurucumuz Umut Öçgüder'in doğrudan teknik liderliğinde, e-ticaret, mobil uygulama ve bulut sistemlerinde yanınızdayız.
       </p>
 
       <div class="hero-cta-group">
-        <a href="#danismanlik" class="btn btn-primary">
+        <a href="#iletisim" class="btn btn-primary">
+          <span data-i18n="hero_btn_quote">✉️ İletişime Geç</span>
+        </a>
+        <a href="https://wa.me/905074902605?text=Merhaba%2011Hopem,%20projem%20için%20hızlı%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <span data-i18n="hero_btn_whatsapp">💬 WhatsApp İletişim</span>
+        </a>
+        <a href="#danismanlik" class="btn btn-secondary">
           <span data-i18n="hero_btn_consultation">📅 30 Dk Ücretsiz Danışmanlık</span>
         </a>
-        <a href="#iletisim" class="btn btn-secondary">
-          <span data-i18n="hero_btn_quote">✉️ Proje Teklifi İsteyin</span>
-        </a>
-        <a href="https://wa.me/905074902605?text=Merhaba%20Umut%20Bey,%2011hopem.com%20üzerinden%20projem%20için%20hızlı%20teknik%20görüşme%20yapmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          <span data-i18n="hero_btn_whatsapp">💬 WhatsApp ile Anında Konuş</span>
-        </a>
+      </div>
+
+      <!-- Social Proof Avatar Stack (Dijitaldesin Benchmark) -->
+      <div>
+        <div class="hero-social-proof">
+          <div class="avatar-group">
+            <span class="avatar-item" style="background: #3b82f6;">UO</span>
+            <span class="avatar-item" style="background: #ec4899;">MB</span>
+            <span class="avatar-item" style="background: #10b981;">ZT</span>
+            <span class="avatar-item" style="background: #f59e0b;">OS</span>
+            <span class="avatar-item avatar-count">+55</span>
+          </div>
+          <div class="social-proof-meta">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="social-proof-text" data-i18n="hero_social_proof">
+              <span>55+ Başarılı Marka</span> &amp; 2M+ Aktif Kullanıcı
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Key Metrics Row -->
@@ -322,17 +356,18 @@
        ======================================================================== -->
   <section id="kayan-referanslar" class="marquee-section pause-on-hover">
     <div class="container marquee-header">
-      <span class="badge-tag" data-i18n="marquee_tag">GÜVEN VEREN CANLI PROJELER &amp; REFERANSLAR</span>
-      <h2 data-i18n="marquee_title">Milyonlara Ulaşan Banka Sistemlerinden Butik Markalara</h2>
+      <span class="badge-tag" data-i18n="marquee_tag">GÜÇLÜ İŞ ORTAKLARIMIZ</span>
+      <h2 data-i18n="marquee_title">Birlikte Başarıya Ulaştığımız Markalar</h2>
       <p data-i18n="marquee_subtitle">Türkiye'nin öncü kurumları, dinamik butik e-ticaret markaları ve B2B saha satış devleri için geliştirdiğimiz projeler aralıksız canlıda.</p>
     </div>
 
     <div class="marquee-container">
       <div class="marquee-track">
         <!-- Set 1 -->
-        <!-- 1. Zootech (Featured) -->
         <a href="#canli-projeler" class="marquee-card marquee-highlight" title="Zootech Veteriner Sağlık - Saha Satış">
-          <div class="marquee-card-icon">🐾</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/zootech.svg" alt="Zootech Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Zootech Veteriner</span>
@@ -341,10 +376,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_zootech_tag">B2B Saha Satış &amp; GPS Takip</span>
           </div>
         </a>
-
-        <!-- 2. Misbetyy Butik (Featured) -->
         <a href="https://misbetyy-butik.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card marquee-highlight" title="Misbetyy Butik &amp; Marka Stüdyosu">
-          <div class="marquee-card-icon">👗</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/misbetyy.svg" alt="Misbetyy Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Misbetyy Butik</span>
@@ -353,10 +388,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_misbetyy_tag">E-Ticaret &amp; Butik Vitrin</span>
           </div>
         </a>
-
-        <!-- 3. Softtech / İşCep -->
         <a href="#kurucu-deneyimi" class="marquee-card" title="Softtech / İş Bankası İşCep">
-          <div class="marquee-card-icon">🏦</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/iscep.svg" alt="Softtech / İş Bankası Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Softtech / İşCep</span>
@@ -365,10 +400,34 @@
             <span class="marquee-card-tag" data-i18n="marquee_iscep_tag">2M+ Kullanıcı Bankacılık</span>
           </div>
         </a>
-
-        <!-- 4. Osman Savaş Akademi -->
+        <a href="https://yuzdeyuz-spor-merkezi.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Yüzdeyüz Spor Merkezi">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/yuzdeyuz.svg" alt="Yüzdeyüz Spor Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Yüzdeyüz Spor</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_yuzdeyuz_tag">Spor &amp; Fitness Platformu</span>
+          </div>
+        </a>
+        <a href="https://fitqueen-club.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="FitQueen Club Turnike &amp; FitPass">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/fitqueen.svg" alt="FitQueen Turnike Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>FitQueen Turnike</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_fitqueen_tag">Akıllı Turnike &amp; IoT Üyelik</span>
+          </div>
+        </a>
         <a href="https://osman-savas-akademi.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Osman Savaş Akademi">
-          <div class="marquee-card-icon">🎓</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/osman-savas.svg" alt="Osman Savaş Akademi Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Osman Savaş Akademi</span>
@@ -377,10 +436,34 @@
             <span class="marquee-card-tag" data-i18n="marquee_osman_tag">EdTech &amp; Online Deneme</span>
           </div>
         </a>
-
-        <!-- 5. HomeWhiz IoT -->
+        <a href="https://elif-arisahin-hukuk.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Elif Arışahin Hukuk Bürosu">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/elif-arisahin.svg" alt="Elif Arışahin Hukuk Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Elif Arışahin Hukuk</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_elif_tag">Hukuk &amp; Danışmanlık Portalı</span>
+          </div>
+        </a>
+        <a href="https://dijital-taki-davetiye.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Dijital Takı &amp; Düğün Davetiyesi">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/dijital-taki.svg" alt="Dijital Takı Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Dijital Takı &amp; LCV</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_dijital_taki_tag">Fintek &amp; Davetiye Platformu</span>
+          </div>
+        </a>
         <a href="#kurucu-deneyimi" class="marquee-card" title="Arçelik HomeWhiz IoT">
-          <div class="marquee-card-icon">🏠</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/homewhiz.svg" alt="Arçelik HomeWhiz Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>HomeWhiz IoT</span>
@@ -389,10 +472,34 @@
             <span class="marquee-card-tag" data-i18n="marquee_homewhiz_tag">IoT &amp; Akıllı Ev Telemetrisi</span>
           </div>
         </a>
-
-        <!-- 6. Sigorta Takip CRM -->
+        <a href="https://ocguderler-sigorta.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Öçgüderler Sigorta">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/ocguderler.svg" alt="Öçgüderler Sigorta Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Öçgüderler Sigorta</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_ocguderler_tag">Kurumsal Sigorta Aracılık</span>
+          </div>
+        </a>
+        <a href="https://perihan-ocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Perihan Öçgüder Gayrimenkul &amp; Mimarlık">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/perihan-ocguder.svg" alt="Perihan Öçgüder Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Perihan Öçgüder</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_perihan_tag">Lüks Gayrimenkul &amp; Mimarlık</span>
+          </div>
+        </a>
         <a href="https://sigorta-takip-app.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Sigorta Takip CRM">
-          <div class="marquee-card-icon">🛡️</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/sigorta-takip.svg" alt="Sigorta Takip CRM Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Sigorta Takip CRM</span>
@@ -401,10 +508,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_sigorta_tag">WhatsApp CRM &amp; Hatırlatma</span>
           </div>
         </a>
-
-        <!-- 7. Interview Master AI -->
-        <a href="#canli-projeler" class="marquee-card" title="Interview Master AI">
-          <div class="marquee-card-icon">🤖</div>
+        <a href="https://interview-master-ai-umutocgdrs-projects.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Interview Master AI">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/interview-master.svg" alt="Interview Master AI Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Interview Master AI</span>
@@ -413,10 +520,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_interview_tag">Yapay Zekâ Mülakat Koçu</span>
           </div>
         </a>
-
-        <!-- 8. T.C. ÇŞİB (DOA) -->
         <a href="#kurucu-deneyimi" class="marquee-card" title="T.C. ÇŞİB Ulusal Portalı">
-          <div class="marquee-card-icon">♻️</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/csib-doa.svg" alt="T.C. ÇŞİB Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>T.C. ÇŞİB (DOA)</span>
@@ -425,10 +532,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_doa_tag">T.C. ÇŞİB Ulusal Portalı</span>
           </div>
         </a>
-
-        <!-- 9. Muselum AI -->
         <a href="https://muselum.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Muselum AI">
-          <div class="marquee-card-icon">🧠</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/muselum.svg" alt="Muselum AI Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Muselum AI</span>
@@ -437,22 +544,132 @@
             <span class="marquee-card-tag" data-i18n="marquee_muselum_tag">Yapay Zekâ Zihin Haritası</span>
           </div>
         </a>
-
-        <!-- 10. Custom Rugs Merch -->
         <a href="https://custom-rugs.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Custom Rugs Merch">
-          <div class="marquee-card-icon">🎨</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/custom-rugs.svg" alt="Custom Rugs Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Custom Rugs Merch</span>
               <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
             </div>
             <span class="marquee-card-tag" data-i18n="marquee_rugs_tag">Özel Tasarım E-Ticaret</span>
+          </div>
+        </a>
+        <a href="https://kargokapimda.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Kargo Kapımda (Kapında Dene)">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/kargokapimda.svg" alt="Kargo Kapımda Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Kargo Kapımda</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_kargokapimda_tag">Kapında Dene E-Ticaret</span>
+          </div>
+        </a>
+        <a href="https://dorya-dizayn.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Dorya Dizayn &amp; Mobilya">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/dorya-dizayn.svg" alt="Dorya Dizayn Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Dorya Dizayn</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_dorya_tag">Lüks İç Mimarlık &amp; Mobilya</span>
+          </div>
+        </a>
+        <a href="https://nolte-mimarlik.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Nolte Mimarlık &amp; Tasarım">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/nolte-mimarlik.svg" alt="Nolte Mimarlık Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Nolte Mimarlık</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_nolte_tag">Modern Mimari Çözümler</span>
+          </div>
+        </a>
+        <a href="https://vet-market.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="VetMarket Veteriner Medikal">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/vet-market.svg" alt="VetMarket Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>VetMarket Medikal</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_vetmarket_tag">Veteriner Medikal Pazaryeri</span>
+          </div>
+        </a>
+        <a href="https://social-studio.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Social Studio AI">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/social-studio.svg" alt="Social Studio Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Social Studio AI</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_social_tag">Yapay Zekâ İçerik Stüdyosu</span>
+          </div>
+        </a>
+        <a href="https://avukat-ajandasi.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Avukat Ajandası &amp; Dava Takip">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/avukat-ajandasi.svg" alt="Avukat Ajandası Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Avukat Ajandası</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_avukat_tag">LegalTech Dava Takip</span>
+          </div>
+        </a>
+        <a href="#canli-projeler" class="marquee-card" title="TemaVIP Kurs &amp; Dershane Yönetim Sistemi">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/temavip.svg" alt="TemaVIP Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>TemaVIP ERP</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_temavip_tag">Kurs &amp; Dershane ERP</span>
+          </div>
+        </a>
+        <a href="#kurucu-deneyimi" class="marquee-card" title="Karayolları Genel Müdürlüğü AUS">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/kgm-aus.svg" alt="KGM AUS Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>KGM AUS (Karayolları)</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_kgm_tag">Akıllı Ulaşım Sistemleri</span>
+          </div>
+        </a>
+        <a href="#kurucu-deneyimi" class="marquee-card" title="Ankara Büyükşehir Belediyesi Akıllı Kavşak">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/abb-ddks.svg" alt="ABB DDKS Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>ABB Akıllı Kavşak</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_abb_tag">Trafik &amp; Sinyalizasyon</span>
           </div>
         </a>
 
         <!-- Set 2 (Identical duplicate for seamless infinite loop) -->
         <a href="#canli-projeler" class="marquee-card marquee-highlight" title="Zootech Veteriner Sağlık - Saha Satış">
-          <div class="marquee-card-icon">🐾</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/zootech.svg" alt="Zootech Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Zootech Veteriner</span>
@@ -461,9 +678,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_zootech_tag">B2B Saha Satış &amp; GPS Takip</span>
           </div>
         </a>
-
         <a href="https://misbetyy-butik.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card marquee-highlight" title="Misbetyy Butik &amp; Marka Stüdyosu">
-          <div class="marquee-card-icon">👗</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/misbetyy.svg" alt="Misbetyy Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Misbetyy Butik</span>
@@ -472,9 +690,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_misbetyy_tag">E-Ticaret &amp; Butik Vitrin</span>
           </div>
         </a>
-
         <a href="#kurucu-deneyimi" class="marquee-card" title="Softtech / İş Bankası İşCep">
-          <div class="marquee-card-icon">🏦</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/iscep.svg" alt="Softtech / İş Bankası Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Softtech / İşCep</span>
@@ -483,9 +702,34 @@
             <span class="marquee-card-tag" data-i18n="marquee_iscep_tag">2M+ Kullanıcı Bankacılık</span>
           </div>
         </a>
-
+        <a href="https://yuzdeyuz-spor-merkezi.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Yüzdeyüz Spor Merkezi">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/yuzdeyuz.svg" alt="Yüzdeyüz Spor Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Yüzdeyüz Spor</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_yuzdeyuz_tag">Spor &amp; Fitness Platformu</span>
+          </div>
+        </a>
+        <a href="https://fitqueen-club.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="FitQueen Club Turnike &amp; FitPass">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/fitqueen.svg" alt="FitQueen Turnike Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>FitQueen Turnike</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_fitqueen_tag">Akıllı Turnike &amp; IoT Üyelik</span>
+          </div>
+        </a>
         <a href="https://osman-savas-akademi.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Osman Savaş Akademi">
-          <div class="marquee-card-icon">🎓</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/osman-savas.svg" alt="Osman Savaş Akademi Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Osman Savaş Akademi</span>
@@ -494,9 +738,34 @@
             <span class="marquee-card-tag" data-i18n="marquee_osman_tag">EdTech &amp; Online Deneme</span>
           </div>
         </a>
-
+        <a href="https://elif-arisahin-hukuk.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Elif Arışahin Hukuk Bürosu">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/elif-arisahin.svg" alt="Elif Arışahin Hukuk Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Elif Arışahin Hukuk</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_elif_tag">Hukuk &amp; Danışmanlık Portalı</span>
+          </div>
+        </a>
+        <a href="https://dijital-taki-davetiye.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Dijital Takı &amp; Düğün Davetiyesi">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/dijital-taki.svg" alt="Dijital Takı Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Dijital Takı &amp; LCV</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_dijital_taki_tag">Fintek &amp; Davetiye Platformu</span>
+          </div>
+        </a>
         <a href="#kurucu-deneyimi" class="marquee-card" title="Arçelik HomeWhiz IoT">
-          <div class="marquee-card-icon">🏠</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/homewhiz.svg" alt="Arçelik HomeWhiz Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>HomeWhiz IoT</span>
@@ -505,9 +774,34 @@
             <span class="marquee-card-tag" data-i18n="marquee_homewhiz_tag">IoT &amp; Akıllı Ev Telemetrisi</span>
           </div>
         </a>
-
+        <a href="https://ocguderler-sigorta.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Öçgüderler Sigorta">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/ocguderler.svg" alt="Öçgüderler Sigorta Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Öçgüderler Sigorta</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_ocguderler_tag">Kurumsal Sigorta Aracılık</span>
+          </div>
+        </a>
+        <a href="https://perihan-ocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Perihan Öçgüder Gayrimenkul &amp; Mimarlık">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/perihan-ocguder.svg" alt="Perihan Öçgüder Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Perihan Öçgüder</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_perihan_tag">Lüks Gayrimenkul &amp; Mimarlık</span>
+          </div>
+        </a>
         <a href="https://sigorta-takip-app.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Sigorta Takip CRM">
-          <div class="marquee-card-icon">🛡️</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/sigorta-takip.svg" alt="Sigorta Takip CRM Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Sigorta Takip CRM</span>
@@ -516,9 +810,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_sigorta_tag">WhatsApp CRM &amp; Hatırlatma</span>
           </div>
         </a>
-
-        <a href="#canli-projeler" class="marquee-card" title="Interview Master AI">
-          <div class="marquee-card-icon">🤖</div>
+        <a href="https://interview-master-ai-umutocgdrs-projects.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Interview Master AI">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/interview-master.svg" alt="Interview Master AI Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Interview Master AI</span>
@@ -527,9 +822,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_interview_tag">Yapay Zekâ Mülakat Koçu</span>
           </div>
         </a>
-
         <a href="#kurucu-deneyimi" class="marquee-card" title="T.C. ÇŞİB Ulusal Portalı">
-          <div class="marquee-card-icon">♻️</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/csib-doa.svg" alt="T.C. ÇŞİB Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>T.C. ÇŞİB (DOA)</span>
@@ -538,9 +834,10 @@
             <span class="marquee-card-tag" data-i18n="marquee_doa_tag">T.C. ÇŞİB Ulusal Portalı</span>
           </div>
         </a>
-
         <a href="https://muselum.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Muselum AI">
-          <div class="marquee-card-icon">🧠</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/muselum.svg" alt="Muselum AI Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Muselum AI</span>
@@ -549,15 +846,124 @@
             <span class="marquee-card-tag" data-i18n="marquee_muselum_tag">Yapay Zekâ Zihin Haritası</span>
           </div>
         </a>
-
         <a href="https://custom-rugs.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Custom Rugs Merch">
-          <div class="marquee-card-icon">🎨</div>
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/custom-rugs.svg" alt="Custom Rugs Logo" class="marquee-logo-img" />
+          </div>
           <div class="marquee-card-info">
             <div class="marquee-card-name">
               <span>Custom Rugs Merch</span>
               <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
             </div>
             <span class="marquee-card-tag" data-i18n="marquee_rugs_tag">Özel Tasarım E-Ticaret</span>
+          </div>
+        </a>
+        <a href="https://kargokapimda.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Kargo Kapımda (Kapında Dene)">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/kargokapimda.svg" alt="Kargo Kapımda Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Kargo Kapımda</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_kargokapimda_tag">Kapında Dene E-Ticaret</span>
+          </div>
+        </a>
+        <a href="https://dorya-dizayn.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Dorya Dizayn &amp; Mobilya">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/dorya-dizayn.svg" alt="Dorya Dizayn Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Dorya Dizayn</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_dorya_tag">Lüks İç Mimarlık &amp; Mobilya</span>
+          </div>
+        </a>
+        <a href="https://nolte-mimarlik.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Nolte Mimarlık &amp; Tasarım">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/nolte-mimarlik.svg" alt="Nolte Mimarlık Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Nolte Mimarlık</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_nolte_tag">Modern Mimari Çözümler</span>
+          </div>
+        </a>
+        <a href="https://vet-market.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="VetMarket Veteriner Medikal">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/vet-market.svg" alt="VetMarket Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>VetMarket Medikal</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_vetmarket_tag">Veteriner Medikal Pazaryeri</span>
+          </div>
+        </a>
+        <a href="https://social-studio.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Social Studio AI">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/social-studio.svg" alt="Social Studio Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Social Studio AI</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_social_tag">Yapay Zekâ İçerik Stüdyosu</span>
+          </div>
+        </a>
+        <a href="https://avukat-ajandasi.vercel.app" target="_blank" rel="noopener noreferrer" class="marquee-card" title="Avukat Ajandası &amp; Dava Takip">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/avukat-ajandasi.svg" alt="Avukat Ajandası Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>Avukat Ajandası</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_avukat_tag">LegalTech Dava Takip</span>
+          </div>
+        </a>
+        <a href="#canli-projeler" class="marquee-card" title="TemaVIP Kurs &amp; Dershane Yönetim Sistemi">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/temavip.svg" alt="TemaVIP Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>TemaVIP ERP</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_live">CANLI</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_temavip_tag">Kurs &amp; Dershane ERP</span>
+          </div>
+        </a>
+        <a href="#kurucu-deneyimi" class="marquee-card" title="Karayolları Genel Müdürlüğü AUS">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/kgm-aus.svg" alt="KGM AUS Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>KGM AUS (Karayolları)</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_kgm_tag">Akıllı Ulaşım Sistemleri</span>
+          </div>
+        </a>
+        <a href="#kurucu-deneyimi" class="marquee-card" title="Ankara Büyükşehir Belediyesi Akıllı Kavşak">
+          <div class="marquee-card-icon">
+            <img src="/assets/images/logos/abb-ddks.svg" alt="ABB DDKS Logo" class="marquee-logo-img" />
+          </div>
+          <div class="marquee-card-info">
+            <div class="marquee-card-name">
+              <span>ABB Akıllı Kavşak</span>
+              <span class="marquee-pill" data-i18n="marquee_pill_enterprise">KURUMSAL</span>
+            </div>
+            <span class="marquee-card-tag" data-i18n="marquee_abb_tag">Trafik &amp; Sinyalizasyon</span>
           </div>
         </a>
       </div>
@@ -674,9 +1080,9 @@
   <section id="paketler" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="badge-tag" data-i18n="pkg_tag">ANAHTAR TESLİM ÇÖZÜM PAKETLERİ</span>
-        <h2 data-i18n="pkg_title">İşinizi Büyütecek Yüksek Performanslı Paketler</h2>
-        <p data-i18n="pkg_subtitle">Geleneksel ajansların belirsiz teklifleri yerine; şeffaf kapsam, sabit teslim süresi ve banka seviyesinde kod kalitesi sunuyoruz.</p>
+        <span class="badge-tag" data-i18n="pkg_tag">ÇÖZÜM PAKETLERİ</span>
+        <h2 data-i18n="pkg_title">E-Ticaret &amp; Çözüm Paketlerimiz</h2>
+        <p data-i18n="pkg_subtitle">Sürpriz maliyetler olmadan; şeffaf kapsam, sabit teslim süresi ve banka seviyesinde kod kalitesi sunuyoruz.</p>
       </div>
 
       <div class="packages-grid">
@@ -793,7 +1199,7 @@
 
       <!-- Category Filter Tabs -->
       <div class="portfolio-tabs">
-        <button type="button" class="portfolio-tab-btn active" data-filter="all" data-i18n="filter_all">Tüm Projeler (9)</button>
+        <button type="button" class="portfolio-tab-btn active" data-filter="all" data-i18n="filter_all">Tüm Projeler (24)</button>
         <button type="button" class="portfolio-tab-btn" data-filter="ecommerce" data-i18n="filter_ecom">E-Ticaret &amp; Perakende</button>
         <button type="button" class="portfolio-tab-btn" data-filter="ai" data-i18n="filter_ai">Yapay Zekâ (AI)</button>
         <button type="button" class="portfolio-tab-btn" data-filter="edtech" data-i18n="filter_edtech">EdTech &amp; Eğitim</button>
@@ -807,7 +1213,10 @@
         <div class="live-project-card" data-category="ecommerce">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-ecom">E-Ticaret Platformu</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/misbetyy.svg" alt="Misbetyy Butik Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ecom">E-Ticaret Platformu</span>
+              </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_misbetyy_title">Misbetyy Butik &amp; Marka Stüdyosu</h3>
@@ -832,11 +1241,78 @@
           </div>
         </div>
 
-        <!-- 2: Osman Savaş Akademi -->
+        <!-- 2: Yüzdeyüz Spor Merkezi -->
+        <div class="live-project-card" data-category="mobile">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/yuzdeyuz.svg" alt="Yüzdeyüz Spor Merkezi Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-mobile">Spor &amp; Fitness</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_yuzdeyuz_title">Yüzdeyüz Spor Merkezi</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> yuzdeyuz-spor-merkezi.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_yuzdeyuz_desc">
+              Ankara'nın öncü spor ve sağlıklı yaşam kulübü için tasarlanan; üyelik planları, PT antrenör rezervasyonu, grup ders takvimi ve interaktif beden kitle endeksi (BMI) hesaplama platformu.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">Tailwind CSS</span>
+              <span class="ref-tech-tag">Firebase</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://yuzdeyuz-spor-merkezi.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3: FitQueen Club / FitPass Turnike -->
+        <div class="live-project-card" data-category="mobile">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/fitqueen.svg" alt="FitQueen Turnike Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-mobile">IoT &amp; Akıllı Turnike</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_fitqueen_title">FitQueen Club &amp; FitPass Turnike</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> fitqueen-club.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_fitqueen_desc">
+              Kadın spor ve wellness kulüpleri için geliştirilen; QR kodlu temassız turnike geçiş sistemi, üyelik süresi takibi, antrenman seansları ve anlık doluluk telemetrisi sunan entegre IoT ekosistemi.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">IoT / MQTT</span>
+              <span class="ref-tech-tag">QR Engine</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://fitqueen-club.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4: Osman Savaş Akademi -->
         <div class="live-project-card" data-category="edtech">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-edtech">EdTech Platformu</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/osman-savas.svg" alt="Osman Savaş Akademi Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-edtech">EdTech Platformu</span>
+              </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_osman_title">Osman Savaş Akademi</h3>
@@ -861,11 +1337,78 @@
           </div>
         </div>
 
-        <!-- 3: Sigorta Takip CRM -->
+        <!-- 5: Elif Arışahin Hukuk Bürosu -->
         <div class="live-project-card" data-category="crm">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-crm">FinTek &amp; Sigorta CRM</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/elif-arisahin.svg" alt="Elif Arışahin Hukuk Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-crm">Hukuk &amp; Danışmanlık</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_elif_title">Elif Arışahin Hukuk Bürosu</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> elif-arisahin-hukuk.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_elif_desc">
+              Ağır ceza, aile hukuku, bilişim ve gayrimenkul davalarında uzmanlaşmış hukuk bürosu için geliştirilen; online müvekkil danışma, randevu planlama, hukuki makaleler ve KVKK uyumlu dijital portal.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">LegalTech CRM</span>
+              <span class="ref-tech-tag">Tailwind CSS</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://elif-arisahin-hukuk.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6: Dijital Takı & Düğün Davetiyesi -->
+        <div class="live-project-card" data-category="ecommerce">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/dijital-taki.svg" alt="Dijital Takı Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ecom">FinTek &amp; Davetiye</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_dijital_taki_title">Dijital Takı &amp; Düğün Davetiyesi</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> dijital-taki-davetiye.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_dijital_taki_desc">
+              Yeni nesil dijital düğün, nişan ve kına organizasyonları için temassız IBAN ve gram altın takı gönderme, anlık LCV katılım bildirimi ve güvenli tebrik mesajı platformu.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">Fintek Entegrasyonu</span>
+              <span class="ref-tech-tag">LCV Motoru</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://dijital-taki-davetiye.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 7: Sigorta Takip CRM -->
+        <div class="live-project-card" data-category="crm">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/sigorta-takip.svg" alt="Sigorta Takip CRM Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-crm">FinTek &amp; Sigorta CRM</span>
+              </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_sigorta_title">Sigorta Takip &amp; WhatsApp CRM</h3>
@@ -890,11 +1433,14 @@
           </div>
         </div>
 
-        <!-- 4: Interview Master AI -->
+        <!-- 8: Interview Master AI -->
         <div class="live-project-card" data-category="ai">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-ai">Yapay Zekâ (AI)</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/interview-master.svg" alt="Interview Master AI Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ai">Yapay Zekâ (AI)</span>
+              </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_interview_title">Interview Master AI</h3>
@@ -919,11 +1465,14 @@
           </div>
         </div>
 
-        <!-- 5: Muselum AI -->
+        <!-- 9: Muselum AI -->
         <div class="live-project-card" data-category="ai">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-ai">Yapay Zekâ (AI)</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/muselum.svg" alt="Muselum AI Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ai">Yapay Zekâ (AI)</span>
+              </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_muselum_title">Muselum AI Doküman &amp; Zihin Haritası</h3>
@@ -948,11 +1497,14 @@
           </div>
         </div>
 
-        <!-- 6: Custom Rugs Studio -->
+        <!-- 10: Custom Rugs Studio -->
         <div class="live-project-card" data-category="ecommerce">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-ecom">Print-on-Demand E-Ticaret</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/custom-rugs.svg" alt="Custom Rugs Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ecom">Print-on-Demand E-Ticaret</span>
+              </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_rugs_title">Custom Rugs &amp; Merch Studio</h3>
@@ -977,40 +1529,334 @@
           </div>
         </div>
 
-        <!-- 7: Umut Öçgüder Portfolyo -->
-        <div class="live-project-card" data-category="portfolio">
+        <!-- 11: Öçgüderler Sigorta -->
+        <div class="live-project-card" data-category="crm">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-portfolio">Mühendislik Portfolyosu</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/ocguderler.svg" alt="Öçgüderler Sigorta Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-crm">Kurumsal Sigorta</span>
+              </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
-            <h3 class="ref-title" data-i18n="proj_portfolio_title">Umut Öçgüder Kişisel Vitrin</h3>
+            <h3 class="ref-title" data-i18n="proj_ocguderler_title">Öçgüderler Sigorta Aracılık Hizmetleri</h3>
             <div class="ref-role-box">
-              <span>🌐</span> <strong>Canlı Adres:</strong> umutocguder.vercel.app
+              <span>🌐</span> <strong>Canlı Adres:</strong> ocguderler-sigorta.vercel.app
             </div>
-            <p class="ref-desc" data-i18n="proj_portfolio_desc">
-              11 Hopem Software kurucusu Umut Öçgüder'in iOS, Android, Web ve Bulut alanındaki mühendislik birikimini, teknik mimari makalelerini ve açık kaynak projelerini sergileyen interaktif mühendislik portfolyosu.
+            <p class="ref-desc" data-i18n="proj_ocguderler_desc">
+              Kasko, trafik, sağlık, konut ve DASK poliçelerinde 30'u aşkın acentelikten anında karşılaştırmalı teklif sunan ve poliçe yenileme takibi yapan dijital sigortacılık vitrini.
             </p>
           </div>
           <div>
             <div class="ref-tech-list">
               <span class="ref-tech-tag">Next.js</span>
               <span class="ref-tech-tag">React</span>
-              <span class="ref-tech-tag">TypeScript</span>
-              <span class="ref-tech-tag">Cloud Architecture</span>
+              <span class="ref-tech-tag">Sigorta Teklif API</span>
+              <span class="ref-tech-tag">PWA</span>
               <span class="ref-tech-tag">Vercel</span>
             </div>
-            <a href="https://umutocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+            <a href="https://ocguderler-sigorta.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
               <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
             </a>
           </div>
         </div>
 
-        <!-- 8: Zootech Eleman Takip -->
+        <!-- 12: Perihan Öçgüder Gayrimenkul -->
+        <div class="live-project-card" data-category="ecommerce">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/perihan-ocguder.svg" alt="Perihan Öçgüder Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-portfolio">Gayrimenkul &amp; Mimarlık</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_perihan_title">Perihan Öçgüder Gayrimenkul &amp; Mimarlık</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> perihan-ocguder.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_perihan_desc">
+              Lüks konut, villa, ticari gayrimenkul ve arsa portföyleri için filtreli mülk arama, sanal tur deneyimi, eksper değerleme talebi ve mimari danışmanlık platformu.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">Mapbox API</span>
+              <span class="ref-tech-tag">Responsive UI</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://perihan-ocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 13: Kargo Kapımda -->
+        <div class="live-project-card" data-category="ecommerce">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/kargokapimda.svg" alt="Kargo Kapımda Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ecom">E-Ticaret &amp; Moda</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_kargokapimda_title">Kargo Kapımda (Kapında Dene)</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> kargokapimda.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_kargokapimda_desc">
+              Trendyol konseptli 'Kapında Dene' e-ticaret platformu; müşteriler almak istedikleri ürünleri kapılarına getirtip kurye beklerken 15 dakika aynada dener, sadece beğendiklerini anında satın alır.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Node.js 26</span>
+              <span class="ref-tech-tag">Swift 6 (iOS)</span>
+              <span class="ref-tech-tag">SwiftUI</span>
+              <span class="ref-tech-tag">Tailwind CSS</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://kargokapimda.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 14: Dorya Dizayn & Mobilya -->
+        <div class="live-project-card" data-category="ecommerce">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/dorya-dizayn.svg" alt="Dorya Dizayn Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ecom">Lüks Mobilya &amp; Tasarım</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_dorya_title">Dorya Dizayn &amp; Özel Mobilya</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> dorya-dizayn.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_dorya_desc">
+              Özel imalat mobilya, iç mimari projelendirme ve kişiselleştirilmiş mekan tasarımları için 3D görselleştirme, katalog inceleme ve mimari keşif randevusu platformu.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">3D Render</span>
+              <span class="ref-tech-tag">Tailwind CSS</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://dorya-dizayn.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 15: Nolte Mimarlık & Tasarım -->
+        <div class="live-project-card" data-category="ecommerce">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/nolte-mimarlik.svg" alt="Nolte Mimarlık Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-portfolio">Mimarlık &amp; İç Mekan</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_nolte_title">Nolte Mimarlık &amp; Tasarım</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> nolte-mimarlik.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_nolte_desc">
+              Lüks mutfak, banyo, modüler giyinme odaları ve anahtar teslim iç mekan mimarisi için proje portföyü, malzeme seçim katalogları ve online tasarım randevu sistemi.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">Mimari Portföy UI</span>
+              <span class="ref-tech-tag">Tailwind CSS</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://nolte-mimarlik.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 16: VetMarket Veteriner Medikal -->
+        <div class="live-project-card" data-category="ecommerce">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/vet-market.svg" alt="VetMarket Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ecom">Veteriner B2B Pazaryeri</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_vetmarket_title">VetMarket Veteriner Medikal Pazaryeri</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> vet-market.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_vetmarket_desc">
+              Veteriner klinikleri, hekimler ve hayvan sağlığı uzmanları için tıbbi cihazlar, aşılar, sarf malzemeleri ve klinik ekipmanlarını tedarik eden B2B/B2C veteriner e-ticaret pazaryeri.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">B2B E-Ticaret</span>
+              <span class="ref-tech-tag">Ödeme Gateway</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://vet-market.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 17: Social Studio AI -->
+        <div class="live-project-card" data-category="ai">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/social-studio.svg" alt="Social Studio Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ai">Yapay Zekâ (AI)</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_social_title">Social Studio AI</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> social-studio.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_social_desc">
+              Sosyal medya yöneticileri ve markalar için yapay zekâ tabanlı görsel, video prompt ve metin üretimi, çok kanallı otomatik paylaşım ve etkileşim analiz motoru.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">AI Content Gen</span>
+              <span class="ref-tech-tag">Social API</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://social-studio.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 18: Avukat Ajandası & Dava Takip CRM -->
+        <div class="live-project-card" data-category="crm">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/avukat-ajandasi.svg" alt="Avukat Ajandası Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-crm">LegalTech CRM</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_avukat_title">Avukat Ajandası &amp; Dava Takip CRM</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> avukat-ajandasi.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_avukat_desc">
+              Hukuk büroları ve serbest avukatlar için dava dosyaları, duruşma tarihleri, icra takipleri, müvekkil hesapları ve otomatik SMS/WhatsApp duruşma uyarıları sunan LegalTech CRM platformu.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">LegalTech CRM</span>
+              <span class="ref-tech-tag">SQLite / PG</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://avukat-ajandasi.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 19: Task Agent Otonom Görev Yöneticisi -->
+        <div class="live-project-card" data-category="ai">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/task-agent.svg" alt="Task Agent Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ai">Otonom AI Agent</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_task_agent_title">Task Agent Otonom AI Görev Yöneticisi</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> task-agent.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_task_agent_desc">
+              Çoklu yapay zekâ ajanlarını iş akışlarına bağlayan, arka planda otonom görev dağıtan, kod ve veri analizi yapıp sonuçları raporlayan yeni nesil AI Agent Dashboard'u.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">LLM Orchestrator</span>
+              <span class="ref-tech-tag">WebSockets</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://task-agent.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 20: Hama Mobilya & Ahşap Sanatı -->
+        <div class="live-project-card" data-category="ecommerce">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/hama.svg" alt="Hama Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ecom">Ahşap Sanatı &amp; E-Ticaret</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_hama_title">Hama Mobilya &amp; Ahşap Sanatı</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> hama.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_hama_desc">
+              Doğal masif ahşap masalar, özel el yapımı mobilyalar ve dekoratif ahşap ürünlerin sergilendiği, özel sipariş ve ölçü taleplerinin alındığı butik tasarım atölyesi vitrini.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">E-Ticaret Kataloğu</span>
+              <span class="ref-tech-tag">Tailwind CSS</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://hama.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 21: Zootech Saha Satış -->
         <div class="live-project-card" data-category="mobile">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-mobile">B2B Kurumsal Mobil</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/zootech.svg" alt="Zootech Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-mobile">B2B Kurumsal Mobil</span>
+              </div>
               <span class="live-badge live-badge-tech">📱 iPadOS Native</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_zootech_title">Zootech Saha Satış &amp; GPS Takip</h3>
@@ -1035,11 +1881,14 @@
           </div>
         </div>
 
-        <!-- 9: Kurs Yönetim Sistemi (TemaVIP) -->
+        <!-- 22: Kurs & Dershane Yönetim Sistemi (TemaVIP) -->
         <div class="live-project-card" data-category="crm">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-crm">Masaüstü ERP</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/temavip.svg" alt="TemaVIP Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-crm">Masaüstü ERP</span>
+              </div>
               <span class="live-badge live-badge-tech">💻 macOS &amp; Windows</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_kurs_title">Kurs &amp; Dershane Yönetim Sistemi</h3>
@@ -1063,31 +1912,65 @@
           </div>
         </div>
 
-        <!-- 10: Kargo Kapımda -->
+        <!-- 23: Umut & Elif Özel İnteraktif Deneyimi -->
         <div class="live-project-card" data-category="ecommerce">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-live-ecom">E-Ticaret &amp; Moda</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/umutelificokseviyor.svg" alt="Umut &amp; Elif Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-ecom">İnteraktif Web Deneyimi</span>
+              </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
-            <h3 class="ref-title" data-i18n="proj_kargokapimda_title">Kargo Kapımda (Kapında Dene)</h3>
+            <h3 class="ref-title" data-i18n="proj_umutelif_title">Umut &amp; Elif Özel İnteraktif Deneyimi</h3>
             <div class="ref-role-box">
-              <span>🌐</span> <strong>Canlı Adres:</strong> kargokapimda.vercel.app
+              <span>🌐</span> <strong>Canlı Adres:</strong> umutelificokseviyor.vercel.app
             </div>
-            <p class="ref-desc" data-i18n="proj_kargokapimda_desc">
-              Trendyol konseptli 'Kapında Dene' e-ticaret platformu; müşteriler almak istedikleri ürünleri kapılarına getirtip kurye beklerken 15 dakika aynada dener, sadece beğendiklerini anında satın alır.
+            <p class="ref-desc" data-i18n="proj_umutelif_desc">
+              Umut &amp; Elif için özel olarak kodlanan; interaktif zaman tüneli, anı albümü, müzik çalar, özel animasyonlar ve şifreli hatıra kasası barındıran duygusal ve teknik açıdan zengin web platformu.
             </p>
           </div>
           <div>
             <div class="ref-tech-list">
-              <span class="ref-tech-tag">Node.js 26</span>
-              <span class="ref-tech-tag">Swift 6 (iOS)</span>
-              <span class="ref-tech-tag">SwiftUI</span>
-              <span class="ref-tech-tag">Tailwind CSS</span>
-              <span class="ref-tech-tag">i18n TR/EN</span>
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">Audio Engine</span>
+              <span class="ref-tech-tag">Framer Motion</span>
               <span class="ref-tech-tag">Vercel</span>
             </div>
-            <a href="https://kargokapimda.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+            <a href="https://umutelificokseviyor.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
+              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 24: Umut Öçgüder Portfolyo -->
+        <div class="live-project-card" data-category="mobile">
+          <div>
+            <div class="ref-project-top">
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/portfolio-umut.svg" alt="Umut Öçgüder Portfolyo Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-live-portfolio">Mühendislik Portfolyosu</span>
+              </div>
+              <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
+            </div>
+            <h3 class="ref-title" data-i18n="proj_portfolio_title">Umut Öçgüder Kişisel Vitrin</h3>
+            <div class="ref-role-box">
+              <span>🌐</span> <strong>Canlı Adres:</strong> umutocguder.vercel.app
+            </div>
+            <p class="ref-desc" data-i18n="proj_portfolio_desc">
+              11 Hopem Software kurucusu Umut Öçgüder'in iOS, Android, Web ve Bulut alanındaki mühendislik birikimini, teknik mimari makalelerini ve açık kaynak projelerini sergileyen interaktif mühendislik portfolyosu.
+            </p>
+          </div>
+          <div>
+            <div class="ref-tech-list">
+              <span class="ref-tech-tag">Next.js</span>
+              <span class="ref-tech-tag">React</span>
+              <span class="ref-tech-tag">TypeScript</span>
+              <span class="ref-tech-tag">Cloud Architecture</span>
+              <span class="ref-tech-tag">Vercel</span>
+            </div>
+            <a href="https://umutocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
               <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
             </a>
           </div>
@@ -1122,7 +2005,10 @@
         <div class="ref-project-card" data-category="fintech">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-fintech">Bankacılık</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/iscep.svg" alt="Softtech / İş Bankası Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-fintech">Bankacılık</span>
+              </div>
               <span class="ref-company">Softtech / İş Bankası Bünyesinde</span>
             </div>
             <h3 class="ref-title">İşCep Mobil Bankacılık</h3>
@@ -1145,7 +2031,10 @@
         <div class="ref-project-card" data-category="fintech">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-fintech">Uluslararası Bankacılık</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/iscep.svg" alt="İşbank International Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-fintech">Uluslararası Bankacılık</span>
+              </div>
               <span class="ref-company">Softtech Global Bünyesinde</span>
             </div>
             <h3 class="ref-title">İşbank International (Global)</h3>
@@ -1167,7 +2056,10 @@
         <div class="ref-project-card" data-category="iot">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-iot">IoT &amp; Telemetri</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/homewhiz.svg" alt="Arçelik HomeWhiz Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-iot">IoT &amp; Telemetri</span>
+              </div>
               <span class="ref-company">Arçelik (OBSS Bünyesinde)</span>
             </div>
             <h3 class="ref-title">HomeWhiz IoT Ekosistemi</h3>
@@ -1190,7 +2082,10 @@
         <div class="ref-project-card" data-category="enterprise">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-gov">Ulusal FinTek &amp; Kamu</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/csib-doa.svg" alt="T.C. ÇŞİB DOA Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-gov">Ulusal FinTek &amp; Kamu</span>
+              </div>
               <span class="ref-company">T.C. Çevre Bakanlığı (DIAS)</span>
             </div>
             <h3 class="ref-title">DOA Ulusal Platformu</h3>
@@ -1213,7 +2108,10 @@
         <div class="ref-project-card" data-category="fintech">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-fintech">Kurumsal Finans</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/iscep.svg" alt="İş Faktoring Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-fintech">Kurumsal Finans</span>
+              </div>
               <span class="ref-company">İş Faktoring · Fiba Faktoring</span>
             </div>
             <h3 class="ref-title">QR Çek &amp; Finansal Teklif Motoru</h3>
@@ -1235,7 +2133,10 @@
         <div class="ref-project-card" data-category="fintech">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-fintech">Yatırım &amp; Borsa</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/iscep.svg" alt="İş Yatırım Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-fintech">Yatırım &amp; Borsa</span>
+              </div>
               <span class="ref-company">İş Yatırım · Ünlü &amp; Co</span>
             </div>
             <h3 class="ref-title">NFC &amp; Uzaktan Müşteri Edinimi</h3>
@@ -1257,7 +2158,10 @@
         <div class="ref-project-card" data-category="enterprise">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-gov">Sağlık &amp; Giyilebilir</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/homewhiz.svg" alt="Triwi Health Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-gov">Sağlık &amp; Giyilebilir</span>
+              </div>
               <span class="ref-company">Triwi Health Tech Bünyesinde</span>
             </div>
             <h3 class="ref-title">Triwi Sağlık &amp; Wellness</h3>
@@ -1279,7 +2183,10 @@
         <div class="ref-project-card" data-category="audit">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-audit">Kurumsal Denetim</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/iscep.svg" alt="Softtech Denetim Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-audit">Kurumsal Denetim</span>
+              </div>
               <span class="ref-company">Softtech Ekosistemi Bünyesinde</span>
             </div>
             <h3 class="ref-title">Büyük Ölçekli Kod Denetimleri</h3>
@@ -1301,7 +2208,10 @@
         <div class="ref-project-card" data-category="iot">
           <div>
             <div class="ref-project-top">
-              <span class="ref-badge badge-iot">Otomotiv &amp; Donanım</span>
+              <div class="ref-project-header-left">
+                <img src="/assets/images/logos/kgm-aus.svg" alt="UTTS &amp; Intetra Logo" class="ref-project-logo" />
+                <span class="ref-badge badge-iot">Otomotiv &amp; Donanım</span>
+              </div>
               <span class="ref-company">Intetra &amp; DIAS Bünyesinde</span>
             </div>
             <h3 class="ref-title">UTTS, Fuel and Win &amp; Rotta</h3>
@@ -1496,41 +2406,41 @@
   <section id="surec" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="badge-tag" data-i18n="process_tag">ŞEFFAF ÇALIŞMA MODELİ</span>
-        <h2 data-i18n="process_title">Nasıl Çalışıyoruz?</h2>
-        <p data-i18n="process_subtitle">Sürprizler, belirsizlikler ve aylarca beklenen sonuçsuz süreçler yok. Haftalık çalışan demolarla tam şeffaf çevik teslimat.</p>
+        <span class="badge-tag" data-i18n="process_tag">NASIL ÇALIŞIYORUZ?</span>
+        <h2 data-i18n="process_title">Başarıya Giden 3 Adımlı Yolculuk</h2>
+        <p data-i18n="process_subtitle">İşinizi büyütmek için karmaşık süreçlere ve aylarca süren belirsizliklere son. Şeffaf ve sonuç odaklı 3 adımda projenizi hayata geçiriyoruz:</p>
       </div>
 
       <div class="process-grid">
         <div class="process-card">
           <div class="process-number" data-i18n="step1_num">01</div>
-          <h3 class="process-title" data-i18n="step1_title">Keşif &amp; Sprint 0</h3>
+          <h3 class="process-title" data-i18n="step1_title">Sizi Arayalım &amp; Keşif ✅</h3>
           <p class="process-desc" data-i18n="step1_desc">
-            30 dakikalık ücretsiz teknik seans ile hedefleriniz, mimari gereksinimler ve teknik riskler netleştirilir; 48 saat içinde sabit fiyat teklifi sunulur.
+            Numaranızı bırakın, kurucumuz Umut Öçgüder 15 dakika içinde sizi doğrudan arasın. İhtiyaçlarınızı dinler, 48 saat içinde sabit fiyatlı ve net yol haritası sunarız.
           </p>
         </div>
 
         <div class="process-card">
           <div class="process-number" data-i18n="step2_num">02</div>
-          <h3 class="process-title" data-i18n="step2_title">Mimari &amp; Prototip</h3>
+          <h3 class="process-title" data-i18n="step2_title">Toplantı, Strateji &amp; Çevik Sprintler 📆</h3>
           <p class="process-desc" data-i18n="step2_desc">
-            Veritabanı şeması, API uçları ve tıklanabilir UI/UX ekranları ilk hafta içinde hazırlanır. Kod yazımına geçilmeden ürün görselleştirilir.
+            Mimarimizi ve ekran tasarımlarını onayladıktan sonra projeyi 1-2 haftalık sprintlere böleriz. Her sprint sonunda çalışan canlı demolarla ilerlemeyi şeffafça görürsünüz.
           </p>
         </div>
 
         <div class="process-card">
           <div class="process-number" data-i18n="step3_num">03</div>
-          <h3 class="process-title" data-i18n="step3_title">Haftalık Demo (Agile)</h3>
+          <h3 class="process-title" data-i18n="step3_title">Canlıya Geçiş &amp; Büyümeye Başla 🚀</h3>
           <p class="process-desc" data-i18n="step3_desc">
-            Her cuma telefonunuza yükleyebileceğiniz çalışan bir TestFlight / APK sürümü teslim edilir. İlerlemeyi bizzat elinizde test edersiniz.
+            Banka seviyesinde sıfır hata toleransıyla test edilen sisteminizi canlıya alır, 30 gün ücretsiz teknik garanti ve sürekli destekle satışlarınızı büyütürüz.
           </p>
         </div>
 
         <div class="process-card">
           <div class="process-number" data-i18n="step4_num">04</div>
-          <h3 class="process-title" data-i18n="step4_title">Lansman &amp; Garanti</h3>
+          <h3 class="process-title" data-i18n="step4_title">Canlıya Geçiş &amp; 30 Gün Garanti</h3>
           <p class="process-desc" data-i18n="step4_desc">
-            App Store ve Google Play yayın onay süreçleri yönetilir. Teslimat sonrası 30 gün boyunca sıfır ek maliyetle hata düzeltme garantisi verilir.
+            App Store, Google Play veya Bulut sunucularına canlı dağıtımı eksiksiz tamamlarız. Teslimden sonra 30 gün boyunca ücretsiz hata giderme ve teknik destek sağlarız.
           </p>
         </div>
       </div>
@@ -1774,9 +2684,9 @@
   <section id="sss" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="badge-tag" data-i18n="faq_tag">AKLINIZDAKİ SORULAR</span>
-        <h2 data-i18n="faq_title">Sıkça Sorulan Sorular</h2>
-        <p data-i18n="faq_subtitle">Müşterilerimizin projeye başlamadan önce en çok merak ettiği konular ve şeffaf yanıtlarımız.</p>
+        <span class="badge-tag" data-i18n="faq_tag">SIKÇA SORULAN SORULAR</span>
+        <h2 data-i18n="faq_title">Aklınızdaki Soruları Cevapladık</h2>
+        <p data-i18n="faq_subtitle">Proje süreçleri, maliyetler, fikri mülkiyet ve çalışma şeklimiz hakkında en çok merak edilen soruların yanıtları.</p>
       </div>
 
       <div class="faq-list">

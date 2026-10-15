@@ -450,3 +450,37 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 - **Sıradaki Adımlar**:
   - Değişikliklerin GitHub'a commit ve pushlanması.
 
+---
+
+## 2026-10-15 17:35 - Canlı Referanslar Vitrini, Kayan Marka Bandı ve 24+ Proje Logosu Entegrasyonu
+- **Görev ve Amaç**: 11hopem.com web sitesinde yer alan referanslar vitrinine (`#canli-projeler`), kayan referans bandına (`#kayan-referanslar`) ve kurucu deneyimi bölümüne (`#kurucu-deneyimi`) geliştirilen tüm projelerin (24+ canlı ürün) ve tescilli kurumsal markaların özgün vektörel SVG logolarıyla birlikte eksiksiz eklenmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Vektörel Logo Deposu (`assets/images/logos/`)**:
+     - Ekosistemdeki tüm projelerden (Misbetyy, Zootech, Yüzdeyüz Spor, FitQueen Turnike, Osman Savaş Akademi, Elif Arışahin Hukuk, Dijital Takı, Öçgüderler Sigorta, Perihan Öçgüder Gayrimenkul, Sigorta Takip, Interview Master AI, Muselum AI, Custom Rugs, Kargo Kapımda, Dorya Dizayn, Nolte Mimarlık, VetMarket, Social Studio, Avukat Ajandası, Task Agent, Hama, TemaVIP, Umut & Elif, Portfolyo vb.) 29 adet özgün SVG logo kopyalandı.
+     - Kurumsal ortaklar için (İş Bankası/İşCep/Softtech, Arçelik HomeWhiz, T.C. ÇŞİB DOA, KGM AUS, ABB DDKS) 5 adet yüksek çözünürlüklü vektör amblem SVG üretildi (toplam 35 logo).
+  2. **Kayan Referanslar Bandı (`#kayan-referanslar`)**:
+     - Emoji ikonları (`🐾`, `👗`, `🏦`) yerine gerçek vektörel marka logoları (`.marquee-logo-img`) entegre edildi.
+     - Set 1 ve Set 2 (sonsuz döngü) içerisine 25 aktif marka ve proje kartı yerleştirildi.
+  3. **Canlı Projeler Vitrini (`#canli-projeler`)**:
+     - Proje sayısı 10'dan 24'e çıkarıldı.
+     - Her kartın başlığına `.ref-project-header-left` ve `.ref-project-logo` ile parlayan özel amblem kutusu eklendi.
+     - Kart filtreleri (`ecommerce`, `ai`, `edtech`, `crm`, `mobile`) 24 projenin tamamını kategorilerine göre anlık filtreleyecek şekilde güncellendi.
+  4. **Kurucu Deneyimi (`#kurucu-deneyimi`)**:
+     - İşCep, HomeWhiz, DOA, UTTS ve denetim kartlarının üst başlıklarına kurumsal logolar yerleştirildi.
+  5. **Çok Dilli Sözlük Paritesi (`assets/js/translations.js`)**:
+     - Türkçe ve İngilizce sözlüklere 14 yeni projenin başlık ve açıklamaları (`proj_*`) ile 16 yeni kayan referans etiketi (`marquee_*`) 1-e-1 eşitlikle tanımlandı.
+  6. **Otomatik Testler & Bütünlük**:
+     - `tests/app.test.js`: Yeni canlı projelerin ve logo yollarının DOM varlığını doğrulayan assertions eklendi.
+     - 30/30 test başarıyla geçti.
+     - `npm run build` ile `public/` dizini güncellendi.
+- **Etkilenen Dosyalar**:
+  - [assets/images/logos/](file:///Users/umut/mycodespaces/11hopem-software/assets/images/logos/)
+  - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
+  - [assets/js/translations.js](file:///Users/umut/mycodespaces/11hopem-software/assets/js/translations.js)
+  - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
+  - [tests/app.test.js](file:///Users/umut/mycodespaces/11hopem-software/tests/app.test.js)
+  - [public/](file:///Users/umut/mycodespaces/11hopem-software/public/)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/11hopem-software/WORKLOG.md)
+- **Mevcut Durum**: Testler %100 Passed. Vercel prod dağıtımına ve git commit/push aşamasına hazır.
+
+
