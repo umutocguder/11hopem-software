@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
       terms: {
         title: 'Hizmet ve Kullanım Koşulları',
         content: `
-          <h4>11 Hopem Software Kullanım Şartları</h4>
+          <h4>11Hopem Kullanım Şartları</h4>
           <p>11hopem.com web sitesini ziyaret eden tüm kullanıcılar sitenin telif hakları, kullanım kuralları ve güvenlik standartlarına uymayı kabul eder.</p>
           <h4>Fikri Mülkiyet</h4>
           <p>Sitede yer alan tüm tasarımlar, logo, marka ismi ve teknik içerikler 11Hopem'e aittir.</p>
@@ -220,8 +220,8 @@ document.addEventListener('DOMContentLoaded', () => {
       kvkk: {
         title: 'KVKK & GDPR Compliance Statement',
         content: `
-          <h4>Data Controller: 11 Hopem Software LLC</h4>
-          <p>11 Hopem Software LLC (“11 Hopem”) acts as Data Controller under Turkish Data Protection Law No. 6698 (KVKK) and the General Data Protection Regulation (GDPR). We process personal data lawfully and transparently.</p>
+          <h4>Data Controller: 11Hopem</h4>
+          <p>11Hopem (“11 Hopem”) acts as Data Controller under Turkish Data Protection Law No. 6698 (KVKK) and the General Data Protection Regulation (GDPR). We process personal data lawfully and transparently.</p>
           <h4>Processed Data</h4>
           <p>Data provided via quotation forms (Name, Email, Phone, Company, Project Details) is processed solely to assess engineering feasibility and deliver software development proposals.</p>
           <h4>Your Rights</h4>
@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
         title: 'Privacy & Security Policy',
         content: `
           <h4>Our Privacy Commitment</h4>
-          <p>11 Hopem Software LLC strictly protects client and partner privacy. All web traffic is encrypted with industry-standard 256-bit SSL/TLS protocols.</p>
+          <p>11Hopem strictly protects client and partner privacy. All web traffic is encrypted with industry-standard 256-bit SSL/TLS protocols.</p>
           <h4>Source Code & Intellectual Property Confidentiality</h4>
           <p>Under our Non-Disclosure Agreement (NDA), client source code, business architectures, and API secrets are stored with 100% confidentiality on isolated environments.</p>
           <p><a href="/legal/gizlilik-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Document in New Page →</a></p>
@@ -252,10 +252,10 @@ document.addEventListener('DOMContentLoaded', () => {
       terms: {
         title: 'Terms of Service & Usage',
         content: `
-          <h4>11 Hopem Software Terms of Use</h4>
+          <h4>11Hopem Terms of Use</h4>
           <p>All visitors to 11hopem.com agree to comply with our copyright terms, ethical guidelines, and system security standards.</p>
           <h4>Intellectual Property</h4>
-          <p>All designs, code architectures, logo assets, and technical documentation are proprietary to 11 Hopem Software LLC.</p>
+          <p>All designs, code architectures, logo assets, and technical documentation are proprietary to 11Hopem.</p>
           <p><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Document in New Page →</a></p>
         `
       },
@@ -411,12 +411,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentLang === 'tr') {
         formFeedback.innerHTML = `
           <strong>✓ Talebiniz Başarıyla Alındı!</strong><br>
-          Sayın ${safeName}, 11 Hopem Software mühendislik ekibimiz talebinizi inceleyip <strong>${safeEmail}</strong> adresiniz üzerinden en geç 24 saat içerisinde sizinle irtibata geçecektir.
+          Sayın ${safeName}, 11Hopem mühendislik ekibimiz talebinizi inceleyip <strong>${safeEmail}</strong> adresiniz üzerinden en geç 24 saat içerisinde sizinle irtibata geçecektir.
         `;
       } else {
         formFeedback.innerHTML = `
           <strong>✓ Request Successfully Received!</strong><br>
-          Dear ${safeName}, our engineering team at 11 Hopem Software will review your requirements and get back to you at <strong>${safeEmail}</strong> within 24 hours.
+          Dear ${safeName}, our engineering team at 11Hopem will review your requirements and get back to you at <strong>${safeEmail}</strong> within 24 hours.
         `;
       }
       formFeedback.className = 'form-feedback success';
@@ -434,11 +434,11 @@ document.addEventListener('DOMContentLoaded', () => {
       let text = '';
       if (currentLang === 'tr') {
         text = encodeURIComponent(
-          `Merhaba Umut Bey / 11 Hopem Software, ${name ? `Ben ${name}. ` : ''}11hopem.com üzerinden yazılım hizmeti ${service ? `(${service}) ` : ''}için iletişime geçmek istiyorum.`
+          `Merhaba Umut Bey / 11Hopem, ${name ? `Ben ${name}. ` : ''}11hopem.com üzerinden yazılım hizmeti ${service ? `(${service}) ` : ''}için iletişime geçmek istiyorum.`
         );
       } else {
         text = encodeURIComponent(
-          `Hello Mr. Umut / 11 Hopem Software, ${name ? `I am ${name}. ` : ''}I would like to get in touch regarding software services ${service ? `(${service}) ` : ''}via 11hopem.com.`
+          `Hello Mr. Umut / 11Hopem, ${name ? `I am ${name}. ` : ''}I would like to get in touch regarding software services ${service ? `(${service}) ` : ''}via 11hopem.com.`
         );
       }
       window.open(`https://wa.me/905074902605?text=${text}`, '_blank', 'noopener,noreferrer');
@@ -561,11 +561,11 @@ document.addEventListener('DOMContentLoaded', () => {
       let waText = '';
       if (currentLang === 'tr') {
         waText = encodeURIComponent(
-          `Merhaba Umut Bey / 11 Hopem Software,\nBen ${name} (${phone}).\n11hopem.com üzerinden "Sizi Arayalım" talebi bıraktım.\nİlgilendiğim Çözüm: ${pkgName}.${note ? `\nNot: ${note}` : ''}`
+          `Merhaba Umut Bey / 11Hopem,\nBen ${name} (${phone}).\n11hopem.com üzerinden "Sizi Arayalım" talebi bıraktım.\nİlgilendiğim Çözüm: ${pkgName}.${note ? `\nNot: ${note}` : ''}`
         );
       } else {
         waText = encodeURIComponent(
-          `Hello Mr. Umut / 11 Hopem Software,\nI am ${name} (${phone}).\nI requested a callback via 11hopem.com.\nSelected Solution: ${pkgName}.${note ? `\nNote: ${note}` : ''}`
+          `Hello Mr. Umut / 11Hopem,\nI am ${name} (${phone}).\nI requested a callback via 11hopem.com.\nSelected Solution: ${pkgName}.${note ? `\nNote: ${note}` : ''}`
         );
       }
 
