@@ -4,7 +4,7 @@ import styles from '../styles';
 
 const LoginGiris = ({ navigation }) => (
   <View style={styles.LoginAnaZemin}>
-    <Text style={{ fontSize: 26, fontWeight: 'bold', marginBottom: 30 }}>11 HOPEM SOFTWARE</Text>
+    <Text style={{ fontSize: 26, fontWeight: 'bold', marginBottom: 30 }}>11HOPEM</Text>
     
     <TouchableOpacity style={styles.AnaGirisHucre1} onPress={() => navigation.navigate('Urunler')}>
       <Text style={styles.HucreText}>ÜRÜNLER</Text>

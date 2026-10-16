@@ -17,7 +17,7 @@ import {
   CHECKSUM_LOG_PATH
 } from '../src/backupService.js';
 
-describe('11 Hopem Software - Autonomous Backup & Integrity System (Rule 17)', () => {
+describe('11Hopem - Autonomous Backup & Integrity System (Rule 17)', () => {
   test('should generate autonomous backup with valid payload and SHA-256', () => {
     const metadata = createCompanyBackup();
 

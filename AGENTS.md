@@ -1,6 +1,6 @@
-# 11 Hopem Software Geliştirme Kuralları
+# 11Hopem Geliştirme Kuralları
 
-Bu depo, Umut Öçgüder'in şahsi şirketi olan **11 Hopem Software**'e ait tescilli projeleri, servisleri ve altyapı kodlarını barındırır.
+Bu depo, Umut Öçgüder'in şahsi şirketi olan **11Hopem**'e ait tescilli projeleri, servisleri ve altyapı kodlarını barındırır.
 
 ## 1. Geliştirme ve Otomasyon Prensipleri
 - Tüm geliştirmeler yüksek kalite standartlarında, tip güvenli ve modüler mimaride inşa edilmelidir.

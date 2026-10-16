@@ -67,7 +67,7 @@ const I18N_TRANSLATIONS = {
     // Live Projects Section
     live_tag: "CANLI DİJİTAL ÜRÜNLERİMİZ & SAAS PLATFORMLARIMIZ",
     live_title: "Geliştirip Canlıya Aldığımız Gerçek Web & SaaS Projeleri",
-    live_subtitle: "11 Hopem Software kurucusu Umut Öçgüder tarafından sıfırdan mimarisi kurulan, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı dijital platformlar ve referanslarımız.",
+    live_subtitle: "11Hopem kurucusu Umut Öçgüder tarafından sıfırdan mimarisi kurulan, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı dijital platformlar ve referanslarımız.",
     filter_all: "Tüm Projeler",
     filter_ecom: "E-Ticaret & Perakende",
     filter_ai: "Yapay Zekâ (AI)",
@@ -98,7 +98,7 @@ const I18N_TRANSLATIONS = {
     proj_rugs_desc: "Bireysel kullanıcılar ve şirketler için özel tasarımlı baskılı halı, kilim, kupa ve kurumsal promosyon ürünlerinin interaktif özelleştirilip sipariş edildiği print-on-demand e-ticaret platformu.",
 
     proj_portfolio_title: "Umut Öçgüder Kişisel Vitrin",
-    proj_portfolio_desc: "11 Hopem Software kurucusu Umut Öçgüder'in iOS, Android, Web ve Bulut alanındaki mühendislik birikimini, teknik mimari makalelerini ve açık kaynak projelerini sergileyen interaktif mühendislik portfolyosu.",
+    proj_portfolio_desc: "11Hopem kurucusu Umut Öçgüder'in iOS, Android, Web ve Bulut alanındaki mühendislik birikimini, teknik mimari makalelerini ve açık kaynak projelerini sergileyen interaktif mühendislik portfolyosu.",
 
     proj_zootech_title: "Zootech Saha Satış & GPS Takip",
     proj_zootech_desc: "Veteriner ilaç üreticisi için geliştirilen; saha satış, hediye MF hesabı, çift fiyatlama (GM taban maliyeti), ecza deposu mutabakatı ve harita üzeri canlı GPS personel takip iPad ekosistemi.",
@@ -154,7 +154,7 @@ const I18N_TRANSLATIONS = {
     // Founder Experience Section
     exp_tag: "BİZE GÜVEN VEREN KURUCU TECRÜBESİ",
     exp_title: "Kurucu Ekip Deneyimi & Katkı Sağladığımız Projeler",
-    exp_subtitle: "11 Hopem Software kurucusu Umut Öçgüder'in, kurumsal kariyeri boyunca Softtech (İş Bankası), Arçelik, DIAS gibi teknoloji devlerinde kıdemli yazılım mühendisi olarak bizzat mimarisinde, geliştirme süreçlerinde ve kod tabanında yer aldığı seçkin projeler.",
+    exp_subtitle: "11Hopem kurucusu Umut Öçgüder'in, kurumsal kariyeri boyunca Softtech (İş Bankası), Arçelik, DIAS gibi teknoloji devlerinde kıdemli yazılım mühendisi olarak bizzat mimarisinde, geliştirme süreçlerinde ve kod tabanında yer aldığı seçkin projeler.",
     exp_filter_all: "Tüm Projeler (9)",
     exp_filter_fintech: "Bankacılık & FinTek",
     exp_filter_iot: "IoT & Donanım",
@@ -189,8 +189,8 @@ const I18N_TRANSLATIONS = {
     step4_desc: "App Store, Google Play veya Bulut sunucularına canlı dağıtımı eksiksiz tamamlarız. Teslimden sonra 30 gün boyunca ücretsiz hata giderme ve teknik destek sağlarız.",
 
     // Comparison Section
-    comp_tag: "NEDEN 11 HOPEM SOFTWARE?",
-    comp_title: "Geleneksel Ajanslar vs. 11 Hopem Software",
+    comp_tag: "NEDEN 11HOPEM?",
+    comp_title: "Geleneksel Ajanslar vs. 11Hopem",
     comp_subtitle: "Yazılımınızı junior geliştiricilere taşere eden ajans kalıplarını kırıyoruz. Doğrudan mimar seviyesinde mühendislikle çalışın.",
     comp_col_agency: "Geleneksel Yazılım Ajansları",
     comp_col_hopem: "11Hopem",
@@ -211,7 +211,7 @@ const I18N_TRANSLATIONS = {
     // CEO Section
     ceo_tag: "KURUCU &amp; LİDERLİK",
     ceo_title: "Yazılımınızı Mimarı İle Birlikte İnşa Edin",
-    ceo_quote: "“Yazılımda en pahalı maliyet; yanlış kurgulanmış bir mimarinin birkaç ay sonra baştan yazılmak zorunda kalmasıdır. 11 Hopem Software'i, müşterilerimize ilk günden itibaren bankacılık disiplininde, sıfır hata toleranslı ve yıllarca yaşayan mimariler sunmak için kurdum.”",
+    ceo_quote: "“Yazılımda en pahalı maliyet; yanlış kurgulanmış bir mimarinin birkaç ay sonra baştan yazılmak zorunda kalmasıdır. 11Hopem'i, müşterilerimize ilk günden itibaren bankacılık disiplininde, sıfır hata toleranslı ve yıllarca yaşayan mimariler sunmak için kurdum.”",
     ceo_bio: "Umut Öçgüder; İş Bankası (İşCep), Softtech, Arçelik (HomeWhiz) ve T.C. Çevre Bakanlığı (DOA) gibi Türkiye'nin en yüksek hacimli kurumsal projelerinde kıdemli mobil mimar ve yazılım mühendisi olarak milyonlarca aktif kullanıcının güvenliğini ve deneyimini yönetmiştir. Bugün 11Hopem çatısı altında bu üst düzey mühendislik vizyonunu seçkin markaların ve yenilikçi girişimlerin hizmetine sunmaktadır.",
     ceo_btn_cv: "📄 Özgeçmişi İncele (PDF)",
 
@@ -415,8 +415,8 @@ const I18N_TRANSLATIONS = {
   },
 
   en: {
-    meta_title: "11 Hopem Software LLC | Enterprise Software, Mobile & Cloud Solutions",
-    meta_desc: "11 Hopem Software LLC (11hopem.com) - Engineering architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systems. Founder & CEO: Umut Öçgüder.",
+    meta_title: "11Hopem | Enterprise Software, Mobile & Cloud Solutions",
+    meta_desc: "11Hopem (11hopem.com) - Engineering architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systems. Founder & CEO: Umut Öçgüder.",
 
     // Header & Navigation
     nav_home: "Home",
@@ -476,7 +476,7 @@ const I18N_TRANSLATIONS = {
     // Live Projects Section
     live_tag: "OUR LIVE DIGITAL PRODUCTS & SAAS PLATFORMS",
     live_title: "Real Web & SaaS Products Engineered and Running in Production",
-    live_subtitle: "Live digital platforms architected from scratch by 11 Hopem Software founder Umut Öçgüder, serving users 24/7 with modern cloud and AI technologies.",
+    live_subtitle: "Live digital platforms architected from scratch by 11Hopem founder Umut Öçgüder, serving users 24/7 with modern cloud and AI technologies.",
     filter_all: "All Projects",
     filter_ecom: "E-Commerce & Retail",
     filter_ai: "Artificial Intelligence (AI)",
@@ -563,7 +563,7 @@ const I18N_TRANSLATIONS = {
     // Founder Experience Section
     exp_tag: "FOUNDER PROVEN HERITAGE",
     exp_title: "Founder Team Experience & Contributed Projects",
-    exp_subtitle: "Selected enterprise projects where 11 Hopem Software founder Umut Öçgüder served as Senior Software Engineer and Architect across tech giants such as Softtech (İş Bankası), Arçelik, and DIAS.",
+    exp_subtitle: "Selected enterprise projects where 11Hopem founder Umut Öçgüder served as Senior Software Engineer and Architect across tech giants such as Softtech (İş Bankası), Arçelik, and DIAS.",
     exp_filter_all: "All Projects (9)",
     exp_filter_fintech: "Banking & FinTech",
     exp_filter_iot: "IoT & Hardware",
@@ -598,11 +598,11 @@ const I18N_TRANSLATIONS = {
     step4_desc: "We deploy flawlessly to the App Store, Google Play, or your cloud provider. We provide 30 days of comprehensive post-launch bug-fixing and engineering support for free.",
 
     // Comparison Section
-    comp_tag: "WHY 11 HOPEM SOFTWARE?",
-    comp_title: "Traditional Agencies vs. 11 Hopem Software",
+    comp_tag: "WHY 11HOPEM?",
+    comp_title: "Traditional Agencies vs. 11Hopem",
     comp_subtitle: "We eliminate agency bloat and junior outsourcing. Work directly with principal-level software architects who have delivered systems for millions.",
     comp_col_agency: "Traditional Software Agencies",
-    comp_col_hopem: "11 Hopem Software LLC",
+    comp_col_hopem: "11Hopem",
 
     // Engineering Principles
     eng_tag: "OUR ENGINEERING MANIFESTO",
@@ -620,8 +620,8 @@ const I18N_TRANSLATIONS = {
     // CEO Section
     ceo_tag: "FOUNDER &amp; LEADERSHIP",
     ceo_title: "Engineer Your Vision Directly With Its Architect",
-    ceo_quote: "“The highest cost in software is rebuilding a poorly architected system a few months down the road. I founded 11 Hopem Software to deliver banking-grade, zero-defect architectures designed to scale effortlessly for years.”",
-    ceo_bio: "Umut Öçgüder has managed the security, scalability, and performance of applications serving millions of active users across major enterprises including İş Bankası (İşCep), Softtech, Arçelik (HomeWhiz), and the Ministry of Environment (DOA). Today, at 11 Hopem Software LLC, he brings this high-caliber engineering excellence to forward-thinking brands and innovative ventures worldwide.",
+    ceo_quote: "“The highest cost in software is rebuilding a poorly architected system a few months down the road. I founded 11Hopem to deliver banking-grade, zero-defect architectures designed to scale effortlessly for years.”",
+    ceo_bio: "Umut Öçgüder has managed the security, scalability, and performance of applications serving millions of active users across major enterprises including İş Bankası (İşCep), Softtech, Arçelik (HomeWhiz), and the Ministry of Environment (DOA). Today, at 11Hopem, he brings this high-caliber engineering excellence to forward-thinking brands and innovative ventures worldwide.",
     ceo_btn_cv: "📄 View Resume / CV (PDF)",
 
     // Technologies
@@ -820,7 +820,7 @@ const I18N_TRANSLATIONS = {
     footer_quick_links: "Quick Links",
     footer_legal: "Legal Notices",
     footer_contact_title: "Contact & Headquarters",
-    footer_copyright: "© 2026 11 Hopem Software LLC. All rights reserved."
+    footer_copyright: "© 2026 11Hopem. All rights reserved."
   }
 };
 

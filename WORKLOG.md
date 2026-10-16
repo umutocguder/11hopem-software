@@ -1,6 +1,6 @@
-# 11 Hopem Software Proje Günlüğü (Worklog & AI Context Handoff)
+# 11Hopem Proje Günlüğü (Worklog & AI Context Handoff)
 
-Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
+Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
 ### [2026-10-16 09:50] Kurumsal Marka Kimliği & Logo Yenilemesi: Fütüristik "11H Monolith" Tasarımı
 - **Görev ve Amaç**: Kullanıcının talebi ("11hopem logosu çok çirkin tamamen değiştir") doğrultusunda eski dağınık yörünge/atom ve karmaşık tipografiye sahip logo tamamen kaldırıldı. 2026 dünya standartlarında, fütüristik, aerodinamik hız açısına (9° velocity skew) ve kusursuz matematiksel oranlara sahip yeni **11H Monolith** amblemi ve **11Hopem** kelime markası (wordmark) tasarlandı ve sisteme entegre edildi.
@@ -66,7 +66,7 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 - **Doğrulama**:
   - Testler: 25/25 passed (%100).
   - GitHub Actions: All jobs passed.
-  - Canlı Ortam: `https://11hopem.com` / `https://11hopem-software.vercel.app`
+  - Canlı Ortam: `https://11hopem.com` / `https://11hopem.com`
 
 ---
 
@@ -91,7 +91,7 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 ---
 
 ### [2026-09-03 17:05] Şahsi Şirket Proje Alanının Başlatılması ve GitHub Entegrasyonu
-- **Görev ve Amaç**: Kullanıcının şahsi şirketi olan **11 Hopem Software** için Antigravity üzerinde bağımsız proje alanı açılması, evrensel kural dosyalarının (`AGENTS.md`, `CLAUDE.md`) tanımlanması ve GitHub'a Private (Gizli) olarak bağlanması.
+- **Görev ve Amaç**: Kullanıcının şahsi şirketi olan **11Hopem** için Antigravity üzerinde bağımsız proje alanı açılması, evrensel kural dosyalarının (`AGENTS.md`, `CLAUDE.md`) tanımlanması ve GitHub'a Private (Gizli) olarak bağlanması.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   - Konum: `/Users/umut/mycodespaces/11hopem-software`
   - Git reposu `main` dalı ve `Umut Öçgüder <umutocgdr@gmail.com>` kimliği ile başlatıldı.
@@ -104,8 +104,8 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 - **Mevcut Durum**: Proje iskeleti hazırlandı, GitHub Private repo oluşturulup pushlanmaya hazır.
 - **Sıradaki Adımlar**: Kullanıcının ekleyeceği veya geliştireceğimiz ilk modüllerin/kodların yazılması.
 
-### [2026-09-03 17:05] Orijinal 11 Hopem Software Kodlarının Entegrasyonu
-- **Görev ve Amaç**: Google Drive arşivinde bulunan orijinal **11 Hopem Software** kaynak kodlarının bulunması, projeye aktarılması, modüler bileşenlere (`src/screens`, `src/navigation`, `src/styles.js`) ayrıştırılması.
+### [2026-09-03 17:05] Orijinal 11Hopem Kodlarının Entegrasyonu
+- **Görev ve Amaç**: Google Drive arşivinde bulunan orijinal **11Hopem** kaynak kodlarının bulunması, projeye aktarılması, modüler bileşenlere (`src/screens`, `src/navigation`, `src/styles.js`) ayrıştırılması.
 - **Teknik Detaylar**:
   - Kaynak: `11Hopesoftwarecodes.txt` (React Native tabanlı kurumsal uygulama).
   - Modüller:
@@ -356,7 +356,7 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 - **Mevcut Durum**: Tüm hukuki ve güvenlik açıkları kapatıldı, testler ve build doğrulandı, GitHub'a pushlanmaya hazır.
 
 ### [2026-09-09 11:00] Canlı Dijital Ürünler & SaaS Referans Vitrini Entegrasyonu ve Sürekli Güncelleme Kuralı
-- **Görev ve Amaç**: Umut Öçgüder'in geliştirdiği tüm canlı web siteleri, SaaS platformları ve dijital ürünlerin referanslarının (`misbetyy-butik`, `osman-savas-akademi`, `sigorta-takip-app`, `interview-master-ai`, `muselum`, `custom-rugs`, `umutocguder`, `zootech`, `kurs-yonetim-sistemi`) 11 Hopem Software ana sayfasına eklenmesi; kategori filtreleme altyapısının kurulması; yeni proje eklendikçe sitenin otomatik güncellenmesini garanti eden kuralın sisteme işlenmesi.
+- **Görev ve Amaç**: Umut Öçgüder'in geliştirdiği tüm canlı web siteleri, SaaS platformları ve dijital ürünlerin referanslarının (`misbetyy-butik`, `osman-savas-akademi`, `sigorta-takip-app`, `interview-master-ai`, `muselum`, `custom-rugs`, `umutocguder`, `zootech`, `kurs-yonetim-sistemi`) 11Hopem ana sayfasına eklenmesi; kategori filtreleme altyapısının kurulması; yeni proje eklendikçe sitenin otomatik güncellenmesini garanti eden kuralın sisteme işlenmesi.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   1. **Canlı Projeler Bölümü (`#canli-projeler`)**:
      - `index.html` içine `#hizmetler` sonrasına bağımsız, filtreli ve animasyonlu canlı ürün vitrini eklendi.
@@ -437,7 +437,7 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 ---
 
 ## 2026-09-28 08:37 - Zorunlu Marka Kimliği ve Logo Standardı
-- **Görev ve Amaç**: 11hopem Software ana portalına master vektör logo (`public/logo.svg` ve `assets/logo.svg`) eklenmesi ve marka standardının pekiştirilmesi.
+- **Görev ve Amaç**: 11Hopem ana portalına master vektör logo (`public/logo.svg` ve `assets/logo.svg`) eklenmesi ve marka standardının pekiştirilmesi.
 - **Doğrulama**: 10 adet otomatik test çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: `public/logo.svg`, `assets/logo.svg`, `WORKLOG.md`.
 
@@ -452,7 +452,7 @@ Bu dosya, 11 Hopem Software kapsamında geliştirilen tüm ürün, mimari ve sis
 ---
 
 ## 2026-10-03 00:52 - Otonom Kurumsal Şirket ve Ekosistem Yedekleme Sistemi (Madde 17)
-- **Görev ve Amaç**: Canlıya çıkış ve veri güvenliği standardı (Madde 17) uyarınca, 11 Hopem Software kurumsal şirket profili, ana hizmetleri, ekosistem ürünleri ve yasal uyum metaverileri için otonom yedekleme (`createCompanyBackup`), SHA-256 bütünlük denetimi (`verifyCompanyBackupIntegrity`) ve kurtarma mekanizmasının hayata geçirilmesi.
+- **Görev ve Amaç**: Canlıya çıkış ve veri güvenliği standardı (Madde 17) uyarınca, 11Hopem kurumsal şirket profili, ana hizmetleri, ekosistem ürünleri ve yasal uyum metaverileri için otonom yedekleme (`createCompanyBackup`), SHA-256 bütünlük denetimi (`verifyCompanyBackupIntegrity`) ve kurtarma mekanizmasının hayata geçirilmesi.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   - `src/companyData.js`: Şirket profili, 4 ana teknoloji hizmeti ve 6 ekosistem ürününü içeren merkezi veri deposu oluşturuldu.
   - `src/backupService.js`:
