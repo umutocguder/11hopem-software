@@ -553,6 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'b2b': 'Kurumsal Saha Satış & B2B Sipariş',
         'crm': 'WhatsApp CRM & Müşteri Takip',
         'mvp': 'Özel SaaS & Yapay Zekâ MVP',
+        'ai': 'Yapay Zekâ (AI) & LLM Entegrasyonu',
         'mobile': 'Mobil Uygulama (iOS & Android)',
         'other': 'Diğer / Danışmanlık'
       };
