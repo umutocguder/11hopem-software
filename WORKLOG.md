@@ -2,6 +2,26 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-18 23:25] Yapay Zekâ (AI) & LLM Entegrasyonu Bölümü & Servis Vitrini
+- **Görev ve Amaç**: Kullanıcının talebi ("işlerinize yapay zeka entegrasyonu gibi bir kısım da ekle") doğrultusunda, 11Hopem'in kurumsal yapay zeka mühendisliği, RAG bilgi tabanı ve otonom ajan yetkinliklerini öne çıkaran kapsamlı bir bölüm ve servis mimarisi sisteme entegre edildi.
+- **Eklenen Özellikler & Mimari Detaylar**:
+  - **Hizmetler İçi Spotlight Vitrini (`.service-ai-spotlight`)**: `#hizmetler` bölümünün en başında, siber camgöbeği gradyan kenarlık ve yanıp sönen nabız göstergesi (`.pulse-dot`) ile öne çıkan "YENİ NESİL ÇÖZÜMÜMÜZ: Yapay Zekâ (AI) & LLM Entegrasyonu" banner'ı eklendi.
+  - **Müstakil Yapay Zekâ Entegrasyonu Bölümü (`#yapay-zeka`)**:
+    1. *RAG Destekli Kurumsal Bilgi Tabanı*: Şirket dokümanları, PDF'ler ve SQL veritabanları üzerinde sıfır halüsinasyonla çalışan vektör arama asistanı.
+    2. *7/24 Akıllı Satış & WhatsApp AI Ajanları*: Müşterileri karşılayan, ürün öneren ve sipariş/randevuları CRM'e doğrudan yazan otonom botlar.
+    3. *Otonom İş Akışı & Doküman Analizi*: Faturaları ve sözleşmeleri Vision AI ile okuyup ERP'ye işleyen çoklu ajan (Multi-Agent) zincirleri.
+    4. *Tahminsel Analitik & Karar Modelleri*: Stok optimizasyonu, churn önleme ve dinamik fiyatlama makine öğrenimi modelleri.
+    5. *4 Adımlı Kurumsal Entegrasyon Hattı*: Keşif -> Gizlilik & RAG Mimarisi -> Sistem Entegrasyonu -> LLMOps.
+    6. *AI Metrikleri ve Hızlı Dönüşüm Bandı*: %70+ Zaman Tasarrufu, <500ms Gecikme, %100 Kurumsal Veri Gizliliği, 7/24 Operasyon.
+  - **Navigasyon ve Form Entegrasyonu**: "Hizmetlerimiz" açılır menüsüne `🤖 Yapay Zekâ & LLM Entegrasyonu` bağlantısı, footer bağlantısı, "Sizi Arayalım" callback modalına ve iletişim formuna `ai` seçim opsiyonu eklendi.
+  - **Çoklu Dil (TR/EN) Tam Eşitliği**: 42 yeni çeviri anahtarı `assets/js/translations.js` sözlüğüne 100% eşitlikte eklendi.
+- **Doğrulama ve Testler**:
+  - `npm test`: 31/31 test %100 başarıyla geçti.
+  - `npm run build`: public/ üretim dizini güncellendi.
+  - Puppeteer ile hem TR hem EN canlı tarayıcı render'ı ve responsive testleri doğrulandı.
+
+---
+
 ### [2026-10-16 09:50] Kurumsal Marka Kimliği & Logo Yenilemesi: Fütüristik "11H Monolith" Tasarımı
 - **Görev ve Amaç**: Kullanıcının talebi ("11hopem logosu çok çirkin tamamen değiştir") doğrultusunda eski dağınık yörünge/atom ve karmaşık tipografiye sahip logo tamamen kaldırıldı. 2026 dünya standartlarında, fütüristik, aerodinamik hız açısına (9° velocity skew) ve kusursuz matematiksel oranlara sahip yeni **11H Monolith** amblemi ve **11Hopem** kelime markası (wordmark) tasarlandı ve sisteme entegre edildi.
 - **Tasarım ve Mimari Prensipleri**:

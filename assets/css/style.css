@@ -491,6 +491,350 @@ a {
 }
 
 /* ==========================================================================
+   Service AI Spotlight Banner
+   ========================================================================== */
+.service-ai-spotlight {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(99, 102, 241, 0.12) 50%, rgba(15, 23, 42, 0.85) 100%);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  border-radius: 20px;
+  padding: 32px 36px;
+  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.08);
+  transition: var(--transition-smooth);
+}
+
+.service-ai-spotlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+
+.service-ai-spotlight:hover {
+  border-color: rgba(6, 182, 212, 0.6);
+  box-shadow: 0 15px 40px rgba(6, 182, 212, 0.15);
+  transform: translateY(-2px);
+}
+
+.service-ai-content {
+  flex: 1;
+}
+
+.service-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.service-ai-badge .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  animation: pulse 2s infinite;
+}
+
+.service-ai-content h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.service-ai-content p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  max-width: 780px;
+}
+
+.service-ai-action {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Dedicated AI Integration Section (Yapay Zekâ Entegrasyonu)
+   ========================================================================== */
+.ai-integration-section {
+  background: linear-gradient(180deg, rgba(7, 9, 14, 0.9) 0%, rgba(13, 20, 38, 0.7) 50%, rgba(7, 9, 14, 0.9) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.ai-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 36px 32px;
+  position: relative;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.45);
+  background: var(--bg-card-hover);
+  box-shadow: 0 16px 40px rgba(6, 182, 212, 0.1);
+}
+
+.ai-card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+}
+
+.ai-card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+}
+
+.ai-card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.ai-card-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 22px;
+  flex-grow: 1;
+}
+
+.ai-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #93c5fd;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ai-pipeline-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.8) 0%, rgba(10, 15, 29, 0.9) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 20px;
+  padding: 36px;
+  margin-bottom: 40px;
+}
+
+.ai-pipeline-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.ai-pipeline-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
+.ai-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.ai-step {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 24px 20px;
+  transition: var(--transition-smooth);
+}
+
+.ai-step:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(6, 182, 212, 0.3);
+  transform: translateY(-2px);
+}
+
+.ai-step-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-family: monospace;
+  margin-bottom: 12px;
+}
+
+.ai-step h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.ai-step p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.ai-metrics-banner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.ai-metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-metric-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-family: monospace;
+  letter-spacing: -0.02em;
+}
+
+.ai-metric-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ai-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(99, 102, 241, 0.15) 100%);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  border-radius: 20px;
+  padding: 32px 36px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.ai-cta-text h4 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.ai-cta-text p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+.ai-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .ai-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ai-metrics-banner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .service-ai-spotlight {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+  .service-ai-action {
+    width: 100%;
+  }
+  .service-ai-action .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .ai-grid {
+    grid-template-columns: 1fr;
+  }
+  .ai-steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .ai-metrics-banner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .ai-cta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+  .ai-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .ai-cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
    Leadership & CEO Section
    ========================================================================== */
 .ceo-card {

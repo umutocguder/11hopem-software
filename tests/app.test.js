@@ -203,5 +203,30 @@ test('Verify infinite scrolling marquee with Zootech & Misbetyy Butik, and Solut
   assert.ok(html.includes('id="paket-mvp"'), 'Custom SaaS/MVP package must exist');
 });
 
+test('Verify AI & LLM integration section, spotlight banner, and navigation', () => {
+  const indexPath = path.join(__dirname, '..', 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+
+  // 1. Dedicated AI Section
+  assert.ok(html.includes('id="yapay-zeka"'), 'yapay-zeka section must exist');
+  assert.ok(html.includes('ai-grid'), 'AI grid must exist');
+  assert.ok(html.includes('ai_tag'), 'AI tag must exist');
+  assert.ok(html.includes('ai_title'), 'AI title must exist');
+  assert.ok(html.includes('ai-pipeline-card'), 'AI pipeline card must exist');
+  assert.ok(html.includes('ai-metrics-banner'), 'AI metrics banner must exist');
+
+  // 2. Services Spotlight
+  assert.ok(html.includes('service-ai-spotlight'), 'service-ai-spotlight must exist in services');
+
+  // 3. Navigation Dropdown & Footer
+  assert.ok(html.includes('href="#yapay-zeka"'), 'Navigation must link to #yapay-zeka');
+  assert.ok(html.includes('nav_sub_ai_title'), 'nav_sub_ai_title translation key must exist');
+  assert.ok(html.includes('footer_link_ai'), 'footer_link_ai translation key must exist');
+
+  // 4. Callback & Contact Option
+  assert.ok(html.includes('value="ai"'), 'Callback modal must include AI package option');
+  assert.ok(html.includes('form_opt_service_ai'), 'Contact form must include AI service option');
+});
+
 
 
