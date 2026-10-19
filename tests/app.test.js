@@ -102,7 +102,7 @@ test('Verify live SaaS & web projects showcase', () => {
   assert.ok(html.includes('/assets/images/logos/zootech.svg'), 'Zootech logo must be referenced');
 });
 
-test('Verify Multi-Language (TR/EN) dictionary parity and structure', async () => {
+test('Verify Multi-Language (TR/EN/DE/ES/FR/AR) dictionary parity and structure', async () => {
   const { default: vm } = await import('node:vm');
   const translationsPath = path.join(__dirname, '..', 'assets', 'js', 'translations.js');
   assert.ok(fs.existsSync(translationsPath), 'translations.js must exist');
@@ -112,21 +112,20 @@ test('Verify Multi-Language (TR/EN) dictionary parity and structure', async () =
 
   const dict = globalThis.I18N_TRANSLATIONS;
   assert.ok(dict, 'I18N_TRANSLATIONS must be defined');
-  assert.ok(dict.tr, 'Turkish translations dictionary must exist');
-  assert.ok(dict.en, 'English translations dictionary must exist');
+  const languages = ['tr', 'en', 'de', 'es', 'fr', 'ar'];
+  for (const lang of languages) {
+    assert.ok(dict[lang], `${lang.toUpperCase()} translations dictionary must exist`);
+    const keys = Object.keys(dict[lang]);
+    assert.ok(keys.length >= 250, `${lang.toUpperCase()} dictionary must have at least 250 keys (found ${keys.length})`);
+  }
 
   const trKeys = Object.keys(dict.tr);
-  const enKeys = Object.keys(dict.en);
 
-  assert.ok(trKeys.length >= 150, `TR dictionary must have at least 150 keys (found ${trKeys.length})`);
-  assert.ok(enKeys.length >= 150, `EN dictionary must have at least 150 keys (found ${enKeys.length})`);
-
-  // Assert complete parity: every key in tr exists in en and vice versa
-  for (const key of trKeys) {
-    assert.ok(dict.en[key] !== undefined, `Key '${key}' exists in TR but missing in EN dictionary`);
-  }
-  for (const key of enKeys) {
-    assert.ok(dict.tr[key] !== undefined, `Key '${key}' exists in EN but missing in TR dictionary`);
+  // Assert complete parity: every key in tr exists across all supported languages
+  for (const lang of languages) {
+    for (const key of trKeys) {
+      assert.ok(dict[lang][key] !== undefined, `Key '${key}' exists in TR but missing in ${lang.toUpperCase()} dictionary`);
+    }
   }
 });
 
@@ -226,6 +225,49 @@ test('Verify AI & LLM integration section, spotlight banner, and navigation', ()
   // 4. Callback & Contact Option
   assert.ok(html.includes('value="ai"'), 'Callback modal must include AI package option');
   assert.ok(html.includes('form_opt_service_ai'), 'Contact form must include AI service option');
+});
+
+test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded References UI', () => {
+  const indexPath = path.join(__dirname, '..', 'index.html');
+  const cssPath = path.join(__dirname, '..', 'assets', 'css', 'style.css');
+  const jsPath = path.join(__dirname, '..', 'assets', 'js', 'main.js');
+
+  const html = fs.readFileSync(indexPath, 'utf-8');
+  const css = fs.readFileSync(cssPath, 'utf-8');
+  const js = fs.readFileSync(jsPath, 'utf-8');
+
+  // 1. Theme Toggle System
+  assert.ok(html.includes('id="themeToggleBtn"'), 'Theme toggle button must exist in HTML');
+  assert.ok(css.includes('[data-theme="light"]'), 'CSS must declare [data-theme="light"] variables');
+  assert.ok(js.includes('THEME_STORAGE_KEY'), 'main.js must persist theme state to localStorage');
+  assert.ok(js.includes('toggleTheme'), 'main.js must define toggleTheme function');
+
+  // 2. Off-Canvas Hamburger Navigation Drawer
+  assert.ok(html.includes('id="navDrawer"'), 'navDrawer aside element must exist');
+  assert.ok(html.includes('id="drawerBackdrop"'), 'drawerBackdrop overlay must exist');
+  assert.ok(html.includes('id="drawerToggleBtn"'), 'drawerToggleBtn button must exist');
+  assert.ok(html.includes('id="drawerCloseBtn"'), 'drawerCloseBtn button must exist');
+  assert.ok(css.includes('.nav-drawer'), 'CSS must style .nav-drawer');
+  assert.ok(css.includes('.drawer-backdrop'), 'CSS must style .drawer-backdrop');
+  assert.ok(js.includes('openDrawer'), 'main.js must define openDrawer function');
+  assert.ok(js.includes('closeDrawer'), 'main.js must define closeDrawer function');
+
+  // 3. Multi-Language (6 Languages) Buttons
+  const requiredLangs = ['tr', 'en', 'de', 'es', 'fr', 'ar'];
+  for (const lang of requiredLangs) {
+    assert.ok(html.includes(`data-lang="${lang}"`), `Language button for ${lang} must exist in HTML`);
+  }
+
+  // 4. Upgraded Reference Cards & Clickable Domain Pills
+  assert.ok(html.includes('ref-domain-pill'), 'Reference cards must contain ref-domain-pill');
+  assert.ok(html.includes('https://ydyspor.com') && html.includes('ydyspor.com'), 'Yüzdeyüz Spor live domain pill must exist');
+  assert.ok(html.includes('https://missbetyy.com') && html.includes('missbetyy.com'), 'Misbetyy live domain pill must exist');
+  assert.ok(html.includes('badge_b2b_solution'), 'Zootech custom B2B pill must exist');
+
+  // 5. Corporate Projects Separation & Disclaimer
+  assert.ok(html.includes('corporate-disclaimer-box'), 'Corporate engineering disclaimer box must exist');
+  assert.ok(html.includes('data-i18n="exp_disclaimer"'), 'exp_disclaimer translation must be attached');
+  assert.ok(html.includes('Umut Öçgüder — Katkıda Bulunulan Kurumsal Sistemler'), 'Section title must frame corporate projects under Umut Öçgüder');
 });
 
 
