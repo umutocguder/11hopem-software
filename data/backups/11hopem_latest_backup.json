@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "company": "11Hopem",
-  "timestamp": "2026-10-19T18:20:54.585Z",
+  "timestamp": "2026-10-19T18:25:40.823Z",
   "counts": {
     "services": 4,
     "ecosystemProducts": 6
@@ -15,7 +15,7 @@
     "contactEmail": "info@11hopem.com",
     "contactPhone": "+90-507-490-2605",
     "website": "https://11hopem.com",
-    "canonicalDomain": "11hopem-software.vercel.app",
+    "canonicalDomain": "11hopem.com",
     "author": "11Hopem",
     "license": "Proprietary",
     "foundedYear": 2026,
