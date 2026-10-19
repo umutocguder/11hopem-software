@@ -15,7 +15,7 @@ export const COMPANY_PROFILE = {
   contactEmail: "info@11hopem.com",
   contactPhone: "+90-507-490-2605",
   website: "https://11hopem.com",
-  canonicalDomain: "11hopem-software.vercel.app",
+  canonicalDomain: "11hopem.com",
   author: "11Hopem",
   license: "Proprietary",
   foundedYear: 2026,
