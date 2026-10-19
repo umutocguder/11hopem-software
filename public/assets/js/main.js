@@ -1,35 +1,84 @@
 /**
  * 11Hopem (11hopem.com)
- * Core Interactive Scripts & Multi-Language (TR / EN) Engine
+ * Core Interactive Scripts & Multi-Language (TR / EN / DE / ES / FR / AR) Engine
+ * Dark / Light Mode System & Solution Drawer Navigation
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   // ========================================================================
-  // 1. Language State & Detection Engine
+  // 1. Theme Management (Dark / Light Mode)
   // ========================================================================
+  const THEME_STORAGE_KEY = '11hopem_theme';
+
+  function initTheme() {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      applyTheme(savedTheme, false);
+    } else {
+      // Default: dark theme
+      applyTheme('dark', false);
+    }
+  }
+
+  function applyTheme(theme, save = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (save) {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
+    // Update theme toggle buttons (Sun for dark mode, Moon for light mode)
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+      btn.innerHTML = theme === 'light' ? '🌙' : '☀️';
+      const label = theme === 'light' ? 'Koyu Moda Geç (Dark Mode)' : 'Açık Moda Geç (Light Mode)';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next, true);
+  }
+
+  initTheme();
+
+  document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleTheme();
+    });
+  });
+
+  // ========================================================================
+  // 2. Language State & Detection Engine (TR / EN / DE / ES / FR / AR)
+  // ========================================================================
+  const SUPPORTED_LANGS = ['tr', 'en', 'de', 'es', 'fr', 'ar'];
   let currentLang = 'tr';
 
   function detectPreferredLanguage() {
     // Priority 1: User's saved preference
     const saved = localStorage.getItem('11hopem_lang');
-    if (saved === 'tr' || saved === 'en') return saved;
+    if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
 
-    // Priority 2: URL parameter e.g. ?lang=en or ?lang=tr
+    // Priority 2: URL parameter e.g. ?lang=de or ?lang=tr
     const urlParams = new URLSearchParams(window.location.search);
     const urlLang = urlParams.get('lang');
-    if (urlLang === 'tr' || urlLang === 'en') return urlLang;
+    if (urlLang && SUPPORTED_LANGS.includes(urlLang)) return urlLang;
 
     // Priority 3: Browser language & Timezone heuristic
     const navLangs = navigator.languages || [navigator.language || navigator.userLanguage || ''];
-    const hasTurkish = navLangs.some(l => (l || '').toLowerCase().startsWith('tr'));
-    const timeZone = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+    for (const nl of navLangs) {
+      const code = (nl || '').toLowerCase().slice(0, 2);
+      if (SUPPORTED_LANGS.includes(code)) return code;
+    }
 
-    if (hasTurkish || timeZone.includes('istanbul')) {
+    const timeZone = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+    if (timeZone.includes('istanbul')) {
       return 'tr';
     }
 
-    // Default to English for international visitors
-    return 'en';
+    // Default to Turkish for national or English for global
+    return 'tr';
   }
 
   function detectGeoLocationAsync() {
@@ -49,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       })
       .catch(() => {
-        // Fallback silently to browser/timezone heuristics
+        // Fallback silently
       });
   }
 
@@ -61,8 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('11hopem_lang', lang);
     }
 
-    // 1. Update HTML tag
+    // 1. Update HTML tag and RTL direction
     document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
 
     // 2. Update Page Title and Meta Description
     const dict = window.I18N_TRANSLATIONS[lang];
@@ -91,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 5. Update Switcher Buttons active state
-    document.querySelectorAll('.lang-btn').forEach(btn => {
+    document.querySelectorAll('.lang-btn, .lang-pill-btn').forEach(btn => {
       if (btn.getAttribute('data-lang') === lang) {
         btn.classList.add('active');
         btn.setAttribute('aria-pressed', 'true');
@@ -108,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
   detectGeoLocationAsync();
 
   // Attach language switcher listeners
-  document.querySelectorAll('.lang-btn').forEach(btn => {
+  document.querySelectorAll('.lang-btn, .lang-pill-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const targetLang = btn.getAttribute('data-lang');
@@ -119,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================================
-  // 2. Header Scroll State
+  // 3. Header Scroll State
   // ========================================================================
   const header = document.querySelector('.header');
   window.addEventListener('scroll', () => {
@@ -131,20 +181,59 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================================
-  // 3. Mobile Menu Toggle
+  // 4. Hamburger Navigation Drawer & Mobile Menu
   // ========================================================================
-  const mobileToggle = document.querySelector('.mobile-toggle');
-  const navMenu = document.querySelector('.nav-menu');
-  if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      mobileToggle.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
-    });
+  const navDrawer = document.getElementById('navDrawer');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const drawerToggleBtns = document.querySelectorAll('.drawer-toggle-btn, #drawerToggleBtn, .mobile-toggle');
+  const drawerCloseBtns = document.querySelectorAll('.drawer-close-btn, #drawerCloseBtn');
 
-    document.querySelectorAll('.nav-link').forEach(link => {
+  function openDrawer() {
+    if (navDrawer && drawerBackdrop) {
+      navDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeDrawer() {
+    if (navDrawer && drawerBackdrop) {
+      navDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  drawerToggleBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openDrawer();
+    });
+  });
+
+  drawerCloseBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeDrawer();
+    });
+  });
+
+  if (drawerBackdrop) {
+    drawerBackdrop.addEventListener('click', closeDrawer);
+  }
+
+  // Close drawer on ESC key
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navDrawer && navDrawer.classList.contains('open')) {
+      closeDrawer();
+    }
+  });
+
+  // Close drawer when any internal navigation link is clicked
+  if (navDrawer) {
+    navDrawer.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        if (mobileToggle) mobileToggle.textContent = '☰';
+        closeDrawer();
       });
     });
   }

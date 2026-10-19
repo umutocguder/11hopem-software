@@ -100,14 +100,16 @@ class FirestoreRulesSimulator {
   static isValidPolicy(data) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
     const keys = Object.keys(data);
-    if (keys.length === 0 || keys.length > 35) return false;
+    if (keys.length === 0 || keys.length > 45) return false;
 
     const allowedFields = new Set([
       'id', 'fullName', 'customerName', 'tcNo', 'plate', 'plateNumber',
       'licenseSerial', 'phone', 'policyDate', 'expiryDate', 'policyNo',
       'policyNumber', 'birthDate', 'cardNo', 'kaskoDate', 'type',
       'policyType', 'premium', 'status', 'notes', 'isUserCreated',
-      'createdAt', 'updatedAt', 'daysRemaining', 'urgencyTier'
+      'createdAt', 'updatedAt', 'daysRemaining', 'urgencyTier',
+      'hasInstallment', 'installmentCount', 'paymentDay', 'monthlyAmount',
+      'totalInstallmentAmount', 'remainingInstallmentAmount', 'installments'
     ]);
 
     for (const key of keys) {
@@ -143,6 +145,28 @@ class FirestoreRulesSimulator {
       if (typeof data.daysRemaining !== 'number' || isNaN(data.daysRemaining) || data.daysRemaining < -36500 || data.daysRemaining > 36500) return false;
     }
     if ('urgencyTier' in data && (typeof data.urgencyTier !== 'string' || data.urgencyTier.length > 50)) return false;
+    if ('hasInstallment' in data && typeof data.hasInstallment !== 'boolean') return false;
+    if ('installmentCount' in data) {
+      if (typeof data.installmentCount !== 'number' || isNaN(data.installmentCount) || data.installmentCount < 1 || data.installmentCount > 36) return false;
+    }
+    if ('paymentDay' in data) {
+      if (typeof data.paymentDay !== 'number' || isNaN(data.paymentDay) || data.paymentDay < 1 || data.paymentDay > 31) return false;
+    }
+    if ('monthlyAmount' in data) {
+      if (typeof data.monthlyAmount !== 'number' || isNaN(data.monthlyAmount) || data.monthlyAmount < 0 || data.monthlyAmount > 1000000000) return false;
+    }
+    if ('totalInstallmentAmount' in data) {
+      if (typeof data.totalInstallmentAmount !== 'number' || isNaN(data.totalInstallmentAmount) || data.totalInstallmentAmount < 0 || data.totalInstallmentAmount > 1000000000) return false;
+    }
+    if ('remainingInstallmentAmount' in data) {
+      if (typeof data.remainingInstallmentAmount !== 'number' || isNaN(data.remainingInstallmentAmount) || data.remainingInstallmentAmount < 0 || data.remainingInstallmentAmount > 1000000000) return false;
+    }
+    if ('installments' in data) {
+      if (!Array.isArray(data.installments) || data.installments.length > 36) return false;
+      for (const item of data.installments) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+      }
+    }
 
     return true;
   }
@@ -150,14 +174,17 @@ class FirestoreRulesSimulator {
   static isValidTrashPolicy(data) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
     const keys = Object.keys(data);
-    if (keys.length === 0 || keys.length > 36) return false;
+    if (keys.length === 0 || keys.length > 46) return false;
 
     const allowedFields = new Set([
       'id', 'fullName', 'customerName', 'tcNo', 'plate', 'plateNumber',
       'licenseSerial', 'phone', 'policyDate', 'expiryDate', 'policyNo',
       'policyNumber', 'birthDate', 'cardNo', 'kaskoDate', 'type',
       'policyType', 'premium', 'status', 'notes', 'isUserCreated',
-      'createdAt', 'updatedAt', 'daysRemaining', 'urgencyTier', 'deletedAt'
+      'createdAt', 'updatedAt', 'daysRemaining', 'urgencyTier',
+      'hasInstallment', 'installmentCount', 'paymentDay', 'monthlyAmount',
+      'totalInstallmentAmount', 'remainingInstallmentAmount', 'installments',
+      'deletedAt'
     ]);
 
     for (const key of keys) {
@@ -173,12 +200,12 @@ class FirestoreRulesSimulator {
   static isValidAgencyDoc(data) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
     const keys = Object.keys(data);
-    if (keys.length === 0 || keys.length > 30) return false;
+    if (keys.length === 0 || keys.length > 35) return false;
 
     const allowedFields = new Set([
       'id', 'agencyName', 'agencyPhone', 'authorizedPerson', 'address',
-      'city', 'email', 'taxNo', 'taxOffice', 'notes', 'templates',
-      'TRAFIK', 'KASKO', 'DASK', 'GENEL', 'createdAt', 'updatedAt'
+      'city', 'email', 'taxNo', 'taxOffice', 'notes', 'partnerAgencyPhone',
+      'templates', 'TRAFIK', 'KASKO', 'DASK', 'GENEL', 'createdAt', 'updatedAt'
     ]);
 
     for (const key of keys) {
@@ -195,6 +222,7 @@ class FirestoreRulesSimulator {
     if ('taxNo' in data && (typeof data.taxNo !== 'string' || data.taxNo.length > 50)) return false;
     if ('taxOffice' in data && (typeof data.taxOffice !== 'string' || data.taxOffice.length > 100)) return false;
     if ('notes' in data && (typeof data.notes !== 'string' || data.notes.length > 2000)) return false;
+    if ('partnerAgencyPhone' in data && (typeof data.partnerAgencyPhone !== 'string' || data.partnerAgencyPhone.length > 50)) return false;
     if ('templates' in data) {
       if (typeof data.templates !== 'object' || data.templates === null || Array.isArray(data.templates)) return false;
       if (Object.keys(data.templates).length > 25) return false;
@@ -245,6 +273,16 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     // Immutability
     assert.match(content, /allow update: if false;/, 'Must enforce immutable updates');
     assert.match(content, /allow delete: if false;/, 'Must enforce immutable deletes');
+
+    // Installment Tracking & Partner Agency Fields
+    assert.match(content, /hasInstallment/, 'Must validate hasInstallment');
+    assert.match(content, /installmentCount/, 'Must validate installmentCount');
+    assert.match(content, /paymentDay/, 'Must validate paymentDay');
+    assert.match(content, /monthlyAmount/, 'Must validate monthlyAmount');
+    assert.match(content, /totalInstallmentAmount/, 'Must validate totalInstallmentAmount');
+    assert.match(content, /remainingInstallmentAmount/, 'Must validate remainingInstallmentAmount');
+    assert.match(content, /installments/, 'Must validate installments');
+    assert.match(content, /partnerAgencyPhone/, 'Must validate partnerAgencyPhone');
   });
 
   test('Valid log entry creation succeeds with appId and projectId', () => {
@@ -559,5 +597,189 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     // Tampered createdAt
     const tamperedCreatedAt = { id: 'pol_123', createdAt: '2020-01-01T00:00:00.000Z', fullName: 'Ali Veli' };
     assert.strictEqual(FirestoreRulesSimulator.isPolicyImmutableUnchanged(original, tamperedCreatedAt), false);
+  });
+
+  test('isValidPolicy accepts policy with full installment tracking fields', () => {
+    const policyWithInstallments = {
+      id: 'pol_inst_1',
+      fullName: 'Mehmet Demir',
+      tcNo: '98765432109',
+      plate: '42 XYZ 99',
+      premium: 12000,
+      hasInstallment: true,
+      installmentCount: 12,
+      paymentDay: 15,
+      monthlyAmount: 1000,
+      totalInstallmentAmount: 12000,
+      remainingInstallmentAmount: 11000,
+      installments: [
+        { installmentNo: 1, amount: 1000, dueDate: '2026-11-15', status: 'PAID' },
+        { installmentNo: 2, amount: 1000, dueDate: '2026-12-15', status: 'PENDING' }
+      ]
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy(policyWithInstallments), true);
+  });
+
+  test('isValidPolicy validates hasInstallment boolean type', () => {
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', hasInstallment: false }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', hasInstallment: true }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', hasInstallment: 'true' }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', hasInstallment: 1 }), false);
+  });
+
+  test('isValidPolicy validates installmentCount bounds (1 to 36)', () => {
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installmentCount: 1 }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installmentCount: 36 }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installmentCount: 0 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installmentCount: 37 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installmentCount: -5 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installmentCount: '12' }), false);
+  });
+
+  test('isValidPolicy validates paymentDay bounds (1 to 31)', () => {
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', paymentDay: 1 }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', paymentDay: 31 }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', paymentDay: 0 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', paymentDay: 32 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', paymentDay: -1 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', paymentDay: '15' }), false);
+  });
+
+  test('isValidPolicy validates monthlyAmount, totalInstallmentAmount, remainingInstallmentAmount limits (0 to 1B)', () => {
+    const validAmounts = {
+      id: 'p1',
+      monthlyAmount: 0,
+      totalInstallmentAmount: 1000000000,
+      remainingInstallmentAmount: 500.50
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy(validAmounts), true);
+
+    // Negative amounts
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', monthlyAmount: -1 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', totalInstallmentAmount: -0.01 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', remainingInstallmentAmount: -100 }), false);
+
+    // Exceeding 1B
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', monthlyAmount: 1000000001 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', totalInstallmentAmount: 1000000001 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', remainingInstallmentAmount: 1000000001 }), false);
+
+    // Non-numeric strings
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', monthlyAmount: '500' }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', totalInstallmentAmount: '10000' }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', remainingInstallmentAmount: '5000' }), false);
+  });
+
+  test('isValidPolicy validates installments list size (<= 36) and map element items', () => {
+    const list36 = Array.from({ length: 36 }, (_, i) => ({ no: i + 1, amount: 100 }));
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installments: list36 }), true);
+
+    // Exceeding 36 entries
+    const list37 = Array.from({ length: 37 }, (_, i) => ({ no: i + 1, amount: 100 }));
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installments: list37 }), false);
+
+    // Non-list type
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installments: 'not_a_list' }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installments: { key: 'val' } }), false);
+
+    // List containing non-map items
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installments: ['string_item'] }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({ id: 'p1', installments: [123] }), false);
+  });
+
+  test('isValidTrashPolicy validates installment tracking fields in Recycle Bin', () => {
+    const trashWithInstallments = {
+      id: 'pol_trash_inst',
+      fullName: 'Ahmet Arşiv',
+      deletedAt: '2026-10-19T09:30:00.000Z',
+      hasInstallment: true,
+      installmentCount: 6,
+      paymentDay: 20,
+      monthlyAmount: 1500,
+      totalInstallmentAmount: 9000,
+      remainingInstallmentAmount: 4500,
+      installments: [{ no: 1, amount: 1500 }]
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidTrashPolicy(trashWithInstallments), true);
+
+    // Invalid installment in trash
+    assert.strictEqual(FirestoreRulesSimulator.isValidTrashPolicy({
+      ...trashWithInstallments,
+      installmentCount: 40 // > 36
+    }), false);
+  });
+
+  test('isValidAgencyDoc validates partnerAgencyPhone format and character limits', () => {
+    const agencyWithPartner = {
+      id: 'profile',
+      agencyName: 'Öçgüder Sigorta',
+      agencyPhone: '0535 403 13 63',
+      partnerAgencyPhone: '+90 532 999 88 77'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidAgencyDoc(agencyWithPartner), true);
+
+    // Bounded max length: 50 chars
+    assert.strictEqual(FirestoreRulesSimulator.isValidAgencyDoc({
+      id: 'profile',
+      partnerAgencyPhone: '0'.repeat(50)
+    }), true);
+
+    // Oversized partner phone: 51 chars
+    assert.strictEqual(FirestoreRulesSimulator.isValidAgencyDoc({
+      id: 'profile',
+      partnerAgencyPhone: '0'.repeat(51)
+    }), false);
+
+    // Non-string partner phone
+    assert.strictEqual(FirestoreRulesSimulator.isValidAgencyDoc({
+      id: 'profile',
+      partnerAgencyPhone: 905329998877
+    }), false);
+  });
+
+  test('Rejects schema pollution with unexpected installment and agency fields', () => {
+    // Policy schema pollution
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy({
+      id: 'p1',
+      hasInstallment: true,
+      illegalInstallmentBackdoor: 'secret'
+    }), false);
+
+    // Trash schema pollution
+    assert.strictEqual(FirestoreRulesSimulator.isValidTrashPolicy({
+      id: 'p1',
+      deletedAt: '2026-10-19T09:30:00.000Z',
+      rogueField: 'malicious'
+    }), false);
+
+    // Agency schema pollution
+    assert.strictEqual(FirestoreRulesSimulator.isValidAgencyDoc({
+      id: 'profile',
+      partnerAgencyPhone: '0532 123 45 67',
+      unauthorizedField: 'breach'
+    }), false);
+  });
+
+  test('Enforces document maximum key counts (Policy <= 45, Trash <= 46, Agency <= 35)', () => {
+    // Policy bloated beyond 45 keys
+    const bloatedPolicy = { id: 'p1' };
+    for (let i = 0; i < 46; i++) {
+      bloatedPolicy[`extra_${i}`] = 'val';
+    }
+    assert.strictEqual(FirestoreRulesSimulator.isValidPolicy(bloatedPolicy), false);
+
+    // Trash bloated beyond 46 keys
+    const bloatedTrash = { id: 'p1', deletedAt: '2026-10-19T09:30:00.000Z' };
+    for (let i = 0; i < 47; i++) {
+      bloatedTrash[`extra_${i}`] = 'val';
+    }
+    assert.strictEqual(FirestoreRulesSimulator.isValidTrashPolicy(bloatedTrash), false);
+
+    // Agency bloated beyond 35 keys
+    const bloatedAgency = { id: 'profile' };
+    for (let i = 0; i < 36; i++) {
+      bloatedAgency[`extra_${i}`] = 'val';
+    }
+    assert.strictEqual(FirestoreRulesSimulator.isValidAgencyDoc(bloatedAgency), false);
   });
 });

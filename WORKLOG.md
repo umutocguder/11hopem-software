@@ -2,6 +2,41 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-19 21:20] Kapsamlı UI & Deneyim Devrimi: Kompakt Ana Ekran, Hamburger Çözüm Gezgini, Dark/Light Mod, 6 Dil Desteği ve Referans/Kurumsal Ayrımı
+- **Kullanıcı Talebi**: "Bu site çok büyüdü ana ekran küçük kalsın diğerleri hamburger menüden açılıp tıklanınca gerekli yerlere gitsin istiyorum. Referansların ui filan çok kötü. Onları güncelle tüm referans projeleri güncelle şirketlerde yaptığım projeleri benim ismimin altında listele onlar referans değil benim katkıda bulunduğum projelşler onlar. Kendimizin mycodespacede yaptığı projeleri referanslara koy. Ve canlı linki olanların cnaklı linklerini bas mesela ydyspor.com gibi. Dark light mode koy siteme. Tüm projenin rengi değişsin onunla istiyorum. TR en zaten var. burdaki dilleri çok arttırabilirsin."
+- **Yapılan Mimari & Tasarım İyileştirmeleri**:
+  1. **Kompakt & Odaklı Ana Ekran (Hero Fold)**:
+     - Hero alanının aşırı dikey yüksekliği ve boşlukları dengelenerek tek ekranda yüksek dönüşüm odaklı, ferah ve modern bir görünüm sağlandı (`padding-top: 130px; padding-bottom: 50px;`).
+     - Karmaşık ve ekranı boğan bloklar temizlenerek doğrudan değer önerisine, sosyal kanıta ve aksiyon butonlarına odaklanıldı.
+  2. **Hamburger Çözüm Gezgini (Off-Canvas Navigation Drawer - `#navDrawer`)**:
+     - Navbar'a hem masaüstünde hem mobilde erişilebilir, şık `☰ Menü` butonu (`#drawerToggleBtn`) entegre edildi.
+     - Tıklandığında sağdan pürüzsüz açılan cam efektli (backdrop blur) çekmece menü geliştirildi.
+     - Çekmece içinde 5 ana kategori:
+       - 🌐 *Referanslar & Canlı Ürünler* (`#canli-projeler`, `#kayan-referanslar`, `#vakalar`)
+       - 🤖 *Yapay Zekâ & Paketler* (`#yapay-zeka`, `#paket-ecom`, `#paket-saha`, `#paket-crm`, `#paket-mvp`)
+       - 💻 *Hizmetlerimiz & Mühendislik* (`#hizmetler`, `#surec`)
+       - 🏛️ *Umut Öçgüder & Şirket Geçmişi* (`#kurucu-deneyimi`, `#ceo`, `#karsilastirma`, `#sss`)
+       - ⚡ *Canlı Sistem & İletişim* (`/ops-console.html`, `#iletisim`, WhatsApp, Hızlı Arama)
+     - Çekmece içi bağlantılara tıklandığında çekmece yumuşakça kapanır ve ilgili bölüme smooth-scroll ile kayar; ESC tuşu veya karartma katmanına (`#drawerBackdrop`) tıklanınca anında kapanır.
+  3. **Tüm Projeyi Kapsayan Koyu / Açık Tema Sistemi (Dark / Light Mode)**:
+     - Navbar ve çekmece içine zarif, animasyonlu tema değiştirici butonları (`.theme-toggle-btn`: 🌙 / ☀️) yerleştirildi.
+     - CSS `:root` ve `[data-theme="light"]` değişkenleri ile tüm arka planlar, kartlar, metinler, formlar, menüler ve tablolar kusursuz bir şekilde açık moda uyumlu hale getirildi.
+     - Kullanıcı tercihi `localStorage.getItem('11hopem_theme')` üzerinde kalıcı hale getirildi.
+  4. **6 Dilli Global Genişleme (TR / EN / DE / ES / FR / AR)**:
+     - Türkçe ve İngilizce'ye ek olarak Almanca (DE), İspanyolca (ES), Fransızca (FR) ve Arapça (AR) eklendi.
+     - `assets/js/translations.js` sözlüğünde tüm 6 dil için 388'er anahtarlık %100 birebir anahtar eşitliği sağlandı.
+     - Arapça seçildiğinde sayfa yönü otomatik olarak `dir="rtl"` olarak ayarlanır.
+  5. **Referans Kartları UI Devrimi & Canlı Tıklanabilir Domain Rozetleri**:
+     - `#canli-projeler` vitrinindeki 24 projenin tamamı elden geçirildi; eski düz kutular yerine modern camgöbeği/neon gradyanlı, hover'da yükselen, tıklanabilir canlı domain rozetleri (`.ref-domain-pill`: `ydyspor.com ↗`, `missbetyy.com ↗`, `nilgun-arpaci.vercel.app ↗`, `fitqueen-club.vercel.app ↗` vb.) yerleştirildi.
+     - Zootech ve TemaVIP gibi özel kurumsal yazılımlara B2B / ERP rozetleri eklendi.
+  6. **Şirket Referansları ile Kurumsal Katkıların Ayrımı**:
+     - Kurucumuz Umut Öçgüder'in geçmiş işverenlerinde (Softtech / İş Bankası, Arçelik, ÇŞİB, İntetra) bizzat geliştirdiği sistemler, 11Hopem ajans referanslarından kesin olarak ayrıldı ve `#kurucu-deneyimi` altında **"Umut Öçgüder — Katkıda Bulunulan Kurumsal Sistemler"** başlığı ve açık bildirim kutusu (`.corporate-disclaimer-box`) ile listelendi.
+- **Doğrulama ve Testler**:
+  - `npm test`: 53/53 test %100 başarıyla geçti.
+  - `npm run build`: `public/` klasörü tam olarak derlendi.
+
+---
+
 ### [2026-10-18 23:25] Yapay Zekâ (AI) & LLM Entegrasyonu Bölümü & Servis Vitrini
 - **Görev ve Amaç**: Kullanıcının talebi ("işlerinize yapay zeka entegrasyonu gibi bir kısım da ekle") doğrultusunda, 11Hopem'in kurumsal yapay zeka mühendisliği, RAG bilgi tabanı ve otonom ajan yetkinliklerini öne çıkaran kapsamlı bir bölüm ve servis mimarisi sisteme entegre edildi.
 - **Eklenen Özellikler & Mimari Detaylar**:
