@@ -83,14 +83,14 @@ test('Verify live SaaS & web projects showcase', () => {
   const html = fs.readFileSync(indexPath, 'utf-8');
 
   assert.ok(html.includes('id="canli-projeler"'), 'canli-projeler section must exist');
-  assert.ok(html.includes('misbetyy-butik.vercel.app'), 'Misbetyy Butik reference must exist');
+  assert.ok(html.includes('missbetyy.com') || html.includes('misbetyy-butik'), 'Misbetyy Butik reference must exist');
   assert.ok(html.includes('osman-savas-akademi.vercel.app'), 'Osman Savas reference must exist');
   assert.ok(html.includes('sigorta-takip-app.vercel.app'), 'Sigorta Takip reference must exist');
   assert.ok(html.includes('interview-master-ai'), 'Interview Master AI reference must exist');
   assert.ok(html.includes('muselum.vercel.app'), 'Muselum AI reference must exist');
   assert.ok(html.includes('custom-rugs.vercel.app'), 'Custom Rugs reference must exist');
   assert.ok(html.includes('umutocguder.vercel.app'), 'Portfolio reference must exist');
-  assert.ok(html.includes('yuzdeyuz-spor-merkezi.vercel.app'), 'Yüzdeyüz Spor reference must exist');
+  assert.ok(html.includes('ydyspor.com') || html.includes('yuzdeyuz-spor-merkezi'), 'Yüzdeyüz Spor reference must exist');
   assert.ok(html.includes('fitqueen-club.vercel.app'), 'FitQueen reference must exist');
   assert.ok(html.includes('elif-arisahin-hukuk.vercel.app'), 'Elif Arışahin reference must exist');
   assert.ok(html.includes('dijital-taki-davetiye.vercel.app'), 'Dijital Takı reference must exist');
