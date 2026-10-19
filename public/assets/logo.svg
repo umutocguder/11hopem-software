@@ -27,13 +27,6 @@
       <stop offset="100%" stop-color="#7C3AED" />
     </linearGradient>
 
-    <!-- Central Bridge (Unifying 11 into H) -->
-    <linearGradient id="hopem-bridge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00F0FF" />
-      <stop offset="50%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#6366F1" />
-    </linearGradient>
-
     <!-- Subtle Ambient Core Glow Filter -->
     <filter id="hopem-glow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="8" stdDeviation="18" flood-color="#00F0FF" flood-opacity="0.32" />
@@ -45,23 +38,19 @@
   <rect x="2" y="2" width="508" height="508" rx="122" fill="none" stroke="url(#hopem-border)" stroke-width="3" />
 
   <!-- Radial Core Energy Aura -->
-  <circle cx="256" cy="256" r="140" fill="#00F0FF" opacity="0.08" filter="blur(36px)" />
-  <circle cx="320" cy="280" r="120" fill="#6366F1" opacity="0.09" filter="blur(36px)" />
+  <circle cx="210" cy="256" r="130" fill="#00F0FF" opacity="0.08" filter="blur(36px)" />
+  <circle cx="330" cy="260" r="130" fill="#6366F1" opacity="0.09" filter="blur(36px)" />
 
-  <!-- 11H Monogram Glyph (Aerodynamic 9-deg Velocity Skew) -->
-  <g transform="translate(256, 256) skewX(-9) translate(-256, -256)" filter="url(#hopem-glow)">
+  <!-- 11 Pure Parallel Numbers (Aerodynamic 9-deg Velocity Skew, No Connecting '-' Bridge) -->
+  <g transform="translate(256, 256) skewX(-9) translate(-256, -261)" filter="url(#hopem-glow)">
     <!-- Left Pillar (First '1') -->
     <path d="M 144 196 L 194 146 L 234 146 L 234 376 L 180 376 L 180 206 L 144 242 Z" fill="url(#hopem-p1)" />
-
-    <!-- Central Bridge (Transforms 11 into H) -->
-    <path d="M 234 242 L 314 242 L 314 288 L 234 288 Z" fill="url(#hopem-bridge)" />
 
     <!-- Right Pillar (Second '1') -->
     <path d="M 278 196 L 328 146 L 368 146 L 368 376 L 314 376 L 314 206 L 278 242 Z" fill="url(#hopem-p2)" />
 
     <!-- Precision Chamfer Top Glints -->
-    <polygon points="194,146 234,146 234,154 194,154" fill="#FFFFFF" opacity="0.45" />
-    <polygon points="328,146 368,146 368,154 328,154" fill="#FFFFFF" opacity="0.45" />
-    <line x1="234" y1="242" x2="314" y2="242" stroke="#FFFFFF" stroke-width="2" opacity="0.35" />
+    <polygon points="194,146 234,146 234,158 194,158" fill="#FFFFFF" opacity="0.5" />
+    <polygon points="328,146 368,146 368,158 328,158" fill="#FFFFFF" opacity="0.5" />
   </g>
 </svg>

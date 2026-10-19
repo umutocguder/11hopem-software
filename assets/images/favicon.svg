@@ -1,25 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="none">
   <defs>
-    <linearGradient id="fav-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06b6d4" />
-      <stop offset="100%" stop-color="#6366f1" />
+    <!-- Background Gradient -->
+    <linearGradient id="fav80-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1626" />
+      <stop offset="100%" stop-color="#04060A" />
     </linearGradient>
-    <radialGradient id="fav-bg" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#1e293b" />
-      <stop offset="100%" stop-color="#0b0f19" />
-    </radialGradient>
+
+    <!-- Border Gradient -->
+    <linearGradient id="fav80-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- Left 1 Gradient -->
+    <linearGradient id="fav80-p1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Right 1 Gradient -->
+    <linearGradient id="fav80-p2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
   </defs>
-  <rect width="80" height="80" rx="18" fill="url(#fav-bg)" />
-  <rect width="78" height="78" x="1" y="1" rx="17" stroke="url(#fav-grad)" stroke-width="1.5" opacity="0.6" />
 
-  <ellipse cx="40" cy="40" rx="30" ry="14" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="10 3" transform="rotate(-30 40 40)" opacity="0.75" />
-  <ellipse cx="40" cy="40" rx="30" ry="14" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="10 3" transform="rotate(45 40 40)" opacity="0.6" />
+  <rect width="80" height="80" rx="20" fill="url(#fav80-bg)" />
+  <rect x="1" y="1" width="78" height="78" rx="19" fill="none" stroke="url(#fav80-border)" stroke-width="1.5" />
 
-  <!-- Stylized 11 & H -->
-  <path d="M 24 28 L 30 23 L 30 57" stroke="#06b6d4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 37 28 L 43 23 L 43 57" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 43 40 C 48 40, 52 32, 56 24 L 56 56 M 43 40 L 56 40" stroke="#818cf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- 11 Pure Parallel Digits (No '-' Between Them) -->
+  <g transform="translate(40, 40) scale(0.25) translate(-256, -261) skewX(-9)">
+    <!-- Left 1 -->
+    <path d="M 144 196 L 194 146 L 234 146 L 234 376 L 180 376 L 180 206 L 144 242 Z" fill="url(#fav80-p1)" />
 
-  <circle cx="16" cy="26" r="2.5" fill="#06b6d4" />
-  <circle cx="64" cy="54" r="2.5" fill="#a855f7" />
+    <!-- Right 1 -->
+    <path d="M 278 196 L 328 146 L 368 146 L 368 376 L 314 376 L 314 206 L 278 242 Z" fill="url(#fav80-p2)" />
+
+    <!-- Bevel Glints -->
+    <polygon points="194,146 234,146 234,158 194,158" fill="#FFFFFF" opacity="0.5" />
+    <polygon points="328,146 368,146 368,158 328,158" fill="#FFFFFF" opacity="0.5" />
+  </g>
 </svg>

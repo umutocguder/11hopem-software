@@ -2,6 +2,16 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-19 22:00] Logo & Amblem Revizyonu: Kesintisiz & Yalın "11" Monogramı (Köprü / Tire Kaldırıldı)
+- **Kullanıcı Talebi**: "logomu sevmedim 11 olsun arasında - olmasın istiyourum"
+- **Yapılan İyileştirmeler**:
+  - `assets/images/logo.svg`, `favicon.svg`, `assets/logo.svg`, `assets/images/logos/11hopem.svg` ve `assets/images/favicon.svg` dosyalarında iki "1" sütununu birbirine bağlayan ve "H" ya da tire ("-") izlenimi veren yatay merkezi köprü (`<path d="M 234 242 L 314 242 ..."/>`) tamamen kaldırıldı.
+  - Amblem geometrisi; birbirine paralel, dinamik 9 derece hız eğimli (aerodynamic skew), üst pah parıltılarına (glints) ve siber camgöbeği/viyole-indigo gradyanlarına sahip saf ve kristal netlikte **"11"** rakamlarına dönüştürüldü.
+  - İki "1" arasındaki boşluk nefes alan, kesintisiz ve belirgin bir açıklığa kavuşturuldu.
+  - `npm test` ile tüm testler doğrulandı (54/54), `npm run build` ile `public/` varlıkları senkronize edildi.
+
+---
+
 ### [2026-10-19 21:55] Çok Sayfalı Mimariye Geçiş (Multipage Architecture) & Yalın Yönetici Ana Sayfası
 - **Kullanıcı Talebi**: "hala çok kalabalık anasayfam bunların hepsini ayrı sayfalara ayırdın mı"
 - **Yapılan Mimari Kararlar & Geliştirmeler**:

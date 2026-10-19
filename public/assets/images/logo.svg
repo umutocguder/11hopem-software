@@ -26,28 +26,19 @@
       <stop offset="50%" stop-color="#4F46E5" />
       <stop offset="100%" stop-color="#7C3AED" />
     </linearGradient>
-
-    <!-- Central Bridge (Unifying 11 into H) -->
-    <linearGradient id="nb-bridge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00F0FF" />
-      <stop offset="50%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#6366F1" />
-    </linearGradient>
   </defs>
 
   <!-- 1:1 Badge Container -->
   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nb-bg)" stroke="url(#nb-border)" stroke-width="1.5" />
 
-  <!-- Monogram Glyph (exact 1:1 with master mark) -->
-  <g transform="translate(32, 32) scale(0.18) translate(-256, -256) skewX(-9) translate(30, 0)">
+  <!-- Monogram Glyph (Pure 11 - Two Distinct Parallel Numbers, No Connecting '-' Bridge) -->
+  <g transform="translate(32, 32) scale(0.18) translate(-256, -261) skewX(-9)">
     <!-- Left 1 -->
     <path d="M 144 196 L 194 146 L 234 146 L 234 376 L 180 376 L 180 206 L 144 242 Z" fill="url(#nb-p1)" />
-    <!-- Bridge -->
-    <path d="M 234 242 L 314 242 L 314 288 L 234 288 Z" fill="url(#nb-bridge)" />
     <!-- Right 1 -->
     <path d="M 278 196 L 328 146 L 368 146 L 368 376 L 314 376 L 314 206 L 278 242 Z" fill="url(#nb-p2)" />
 
-    <!-- Glints -->
+    <!-- Top Bevel Glints -->
     <polygon points="194,146 234,146 234,154 194,154" fill="#FFFFFF" opacity="0.45" />
     <polygon points="328,146 368,146 368,154 328,154" fill="#FFFFFF" opacity="0.45" />
   </g>
