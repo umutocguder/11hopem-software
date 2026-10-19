@@ -1,0 +1,197 @@
+import os
+import re
+
+with open('index.html', 'r', encoding='utf-8') as f:
+    index_html = f.read()
+
+# Helper to extract a section by id
+def extract_section(section_id, html):
+    pattern = rf'(<section id="{section_id}"[\s\S]*?</section>)'
+    match = re.search(pattern, html)
+    return match.group(1) if match else ""
+
+sec_hizmetler = extract_section('hizmetler', index_html)
+sec_yapay_zeka = extract_section('yapay-zeka', index_html)
+sec_paketler = extract_section('paketler', index_html)
+sec_canli_projeler = extract_section('canli-projeler', index_html)
+sec_kurucu_deneyimi = extract_section('kurucu-deneyimi', index_html)
+sec_vakalar = extract_section('vakalar', index_html)
+sec_surec = extract_section('surec', index_html)
+sec_karsilastirma = extract_section('karsilastirma', index_html)
+sec_ceo = extract_section('ceo', index_html)
+sec_sss = extract_section('sss', index_html)
+sec_iletisim = extract_section('iletisim', index_html)
+sec_danismanlik = extract_section('danismanlik', index_html)
+sec_marquee = extract_section('kayan-referanslar', index_html)
+
+# Extract Shared Header, Announcement Bar, Drawer, Modal, and Footer
+header_match = re.search(r'(<!-- =*[\s\n]*Header & Navigation Bar[\s\S]*?</header>)', index_html)
+shared_header = header_match.group(1) if header_match else ""
+
+drawer_match = re.search(r'(<!-- =*[\s\n]*Off-Canvas Hamburger Navigation Drawer[\s\S]*?</aside>)', index_html)
+shared_drawer = drawer_match.group(1) if drawer_match else ""
+
+footer_match = re.search(r'(<!-- =*[\s\n]*Footer[\s\S]*?</footer>)', index_html)
+shared_footer = footer_match.group(1) if footer_match else ""
+
+# Extract Callback Modal and Legal Modal
+modal_match = re.search(r'(<!-- =*[\s\n]*Callback Request Modal[\s\S]*?<!-- =*[\s\n]*Core JavaScript Files)', index_html)
+shared_modals = modal_match.group(1) if modal_match else ""
+
+# Update navigation links in shared header and drawer to point to individual pages
+def update_nav_links(html):
+    replacements = [
+        ('href="#hizmetler"', 'href="/hizmetler.html"'),
+        ('href="#yapay-zeka"', 'href="/yapay-zeka.html"'),
+        ('href="#paketler"', 'href="/paketler.html"'),
+        ('href="#paket-ecom"', 'href="/paketler.html#paket-ecom"'),
+        ('href="#paket-saha"', 'href="/paketler.html#paket-saha"'),
+        ('href="#paket-crm"', 'href="/paketler.html#paket-crm"'),
+        ('href="#paket-mvp"', 'href="/paketler.html#paket-mvp"'),
+        ('href="#canli-projeler"', 'href="/referanslar.html"'),
+        ('href="#kurucu-deneyimi"', 'href="/kurumsal-deneyim.html"'),
+        ('href="#vakalar"', 'href="/hakkimizda.html#vakalar"'),
+        ('href="#surec"', 'href="/hizmetler.html#surec"'),
+        ('href="#karsilastirma"', 'href="/hakkimizda.html#karsilastirma"'),
+        ('href="#ceo"', 'href="/hakkimizda.html"'),
+        ('href="#sss"', 'href="/iletisim.html#sss"'),
+        ('href="#iletisim"', 'href="/iletisim.html"'),
+    ]
+    for old, new in replacements:
+        html = html.replace(old, new)
+    return html
+
+nav_header = update_nav_links(shared_header)
+nav_drawer = update_nav_links(shared_drawer)
+nav_footer = update_nav_links(shared_footer)
+
+def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, page_sub, body_html):
+    page_hero = f'''  <!-- Page Header Hero Fold -->
+  <section class="hero-section" style="padding-top: 130px; padding-bottom: 45px; background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 70%);">
+    <div class="container hero-content">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 16px;">
+        <span class="badge-tag">{page_badge}</span>
+      </div>
+      <h1 class="hero-title" style="font-size: 2.75rem; margin-bottom: 16px;">{page_h1}</h1>
+      <p class="hero-subtitle" style="font-size: 1.05rem; max-width: 820px; margin: 0 auto 20px;">{page_sub}</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="/" class="btn btn-secondary">← Anasayfaya Dön</a>
+        <a href="/iletisim.html" class="btn btn-primary">✉️ Proje Başlat &amp; Teklif Al</a>
+      </div>
+    </div>
+  </section>'''
+
+    doc = f'''<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content="{meta_desc}">
+  <link rel="canonical" href="https://11hopem.com/{page_filename}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <meta name="theme-color" content="#07090e">
+</head>
+<body>
+
+{nav_header}
+
+{nav_drawer}
+
+{page_hero}
+
+{body_html}
+
+{shared_modals}
+
+{nav_footer}
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/translations.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
+'''
+    with open(page_filename, 'w', encoding='utf-8') as pf:
+        pf.write(doc)
+    print(f"Generated {page_filename} ({len(doc)} bytes)")
+
+# 1. referanslar.html
+build_standalone_page(
+    'referanslar.html',
+    'Canlı Referanslar & Dijital Ürünlerimiz | 11Hopem',
+    '11Hopem kurucusu Umut Öçgüder tarafından geliştirilen, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı web ve SaaS projeleri.',
+    '🌐 PORTFOLYO & CANLI VİTRİN',
+    'Canlı Web &amp; SaaS <span class="gradient-text">Projelerimiz</span>',
+    '11Hopem kurucusu Umut Öçgüder tarafından sıfırdan mimarisi kurulan, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı dijital platformlar ve referanslarımız.',
+    f"{sec_marquee}\n{sec_canli_projeler}"
+)
+
+# 2. kurumsal-deneyim.html
+build_standalone_page(
+    'kurumsal-deneyim.html',
+    'Umut Öçgüder — Katkıda Bulunulan Kurumsal Sistemler | 11Hopem',
+    'Umut Öçgüder\'in kurumsal kariyerinde Softtech (İş Bankası), Arçelik, ÇŞİB ve İntetra bünyesinde bizzat mimarisinde ve kod tabanında yer aldığı seçkin kurumsal sistemler.',
+    '🏛️ KURUCU MÜHENDİSLİK GEÇMİŞİ',
+    'Umut Öçgüder — <span class="gradient-text">Kurumsal Sistem Katkıları</span>',
+    'Softtech (İş Bankası), Arçelik, ÇŞİB (DOA) ve İntetra teknoloji devlerinde kıdemli yazılım mühendisi ve mimar olarak bizzat mimarisinde, geliştirme süreçlerinde ve kod tabanında yer alınan seçkin projeler.',
+    f"{sec_kurucu_deneyimi}"
+)
+
+# 3. yapay-zeka.html
+build_standalone_page(
+    'yapay-zeka.html',
+    'Yapay Zekâ (AI) & LLM Entegrasyonu | 11Hopem',
+    'RAG tabanlı kurumsal bilgi sistemleri, 7/24 satış ve WhatsApp AI ajanları, otonom iş akışı otomasyonu ve yapay zekâ entegrasyonu.',
+    '🤖 YAPAY ZEKÂ & LLM ENTEGRASYONU',
+    'İşletmenizi <span class="gradient-text">Otonom Yapay Zekâ</span> ile Büyütün',
+    'Şirket verilerinizle sıfır halüsinasyonla çalışan RAG bilgi tabanları, akıllı WhatsApp satış ajanları ve otonom iş akışı mimarileri.',
+    f"{sec_yapay_zeka}\n{sec_danismanlik}"
+)
+
+# 4. paketler.html
+build_standalone_page(
+    'paketler.html',
+    'Anahtar Teslim Çözüm Paketleri | 11Hopem',
+    'E-Ticaret, Saha Satış B2B, WhatsApp CRM ve Özel MVP için anahtar teslim, sabit fiyatlı ve şeffaf çözüm paketleri.',
+    '📦 ANAHTAR TESLİM DİJİTAL PAKETLER',
+    'Hızlı Canlıya Alma &amp; <span class="gradient-text">Çözüm Paketleri</span>',
+    'Gereksiz toplantı ve sürpriz maliyetler olmadan; butik e-ticaretten B2B saha satışına, WhatsApp CRM\'den özel MVP\'lere sabit kapsamlı çözümler.',
+    f"{sec_paketler}\n{sec_danismanlik}"
+)
+
+# 5. hizmetler.html
+build_standalone_page(
+    'hizmetler.html',
+    'Hizmetlerimiz & Kurumsal Mühendislik | 11Hopem',
+    'Mobil iOS/Android geliştirme, FinTech güvenli ödeme, E-Ticaret web platformları, IoT donanım telemetrisi ve mimari danışmanlık.',
+    '💻 MÜHENDİSLİK UZMANLIKLARI',
+    'Uçtan Uca <span class="gradient-text">Yazılım &amp; Sistem Çözümleri</span>',
+    'Banka seviyesi sıfır hata toleransı, modüler Swift/Kotlin mimarileri, yüksek hızlı Next.js web platformları ve IoT telemetrisi.',
+    f"{sec_hizmetler}\n{sec_surec}\n{sec_danismanlik}"
+)
+
+# 6. hakkimizda.html
+build_standalone_page(
+    'hakkimizda.html',
+    'Hakkımızda & Kurucu Liderlik | 11Hopem',
+    '11Hopem kurucusu Umut Öçgüder teknik liderliği, geleneksel ajanslar vs. 11Hopem mimarisi ve saha vaka analizleri.',
+    '👤 KURUCU VİZYONU & ŞİRKET KÜLTÜRÜ',
+    'Geleneksel Ajans Değil, <span class="gradient-text">Yazılım Mimarları</span>',
+    'Milyonlarca kullanıcıya hizmet veren bankacılık ve IoT sistemlerinin tecrübesiyle kurulan 11Hopem; taşeron kullanmaz, doğrudan mimar seviyesinde kod yazar.',
+    f"{sec_ceo}\n{sec_karsilastirma}\n{sec_vakalar}\n{sec_danismanlik}"
+)
+
+# 7. iletisim.html
+build_standalone_page(
+    'iletisim.html',
+    'İletişim & Proje Teklifi Al | 11Hopem',
+    'Projeniz için 11Hopem ile doğrudan iletişime geçin. 24 saat içinde mimari değerlendirme ve sabit kapsamlı teklif alın.',
+    '✉️ PROJE DEĞERLENDİRME & İLETİŞİM',
+    'Fikrinizi <span class="gradient-text">Gerçeğe Dönüştürelim</span>',
+    'Projenizi doğrudan mimar seviyesinde değerlendirelim, 24 saat içinde teknik analiz ve şeffaf yol haritanızı oluşturalım.',
+    f"{sec_iletisim}\n{sec_sss}"
+)
+
+print("All 7 standalone pages built successfully!")

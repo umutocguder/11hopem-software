@@ -270,5 +270,28 @@ test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded 
   assert.ok(html.includes('Umut Öçgüder — Katkıda Bulunulan Kurumsal Sistemler'), 'Section title must frame corporate projects under Umut Öçgüder');
 });
 
+test('Verify 7 dedicated standalone pages exist and have valid structure', () => {
+  const pages = [
+    'referanslar.html',
+    'kurumsal-deneyim.html',
+    'yapay-zeka.html',
+    'paketler.html',
+    'hizmetler.html',
+    'hakkimizda.html',
+    'iletisim.html'
+  ];
+  for (const page of pages) {
+    const pagePath = path.join(__dirname, '..', page);
+    assert.ok(fs.existsSync(pagePath), `Page ${page} must exist in root`);
+    const content = fs.readFileSync(pagePath, 'utf-8');
+    assert.ok(content.includes('<!DOCTYPE html>'), `${page} must be valid HTML5`);
+    assert.ok(content.includes('/assets/css/style.css'), `${page} must link to style.css`);
+    assert.ok(content.includes('/assets/js/translations.js'), `${page} must include translations.js`);
+    assert.ok(content.includes('/assets/js/main.js'), `${page} must include main.js`);
+    assert.ok(content.includes('id="navDrawer"'), `${page} must include hamburger drawer`);
+    assert.ok(content.includes('id="themeToggleBtn"'), `${page} must include theme switcher`);
+  }
+});
+
 
 

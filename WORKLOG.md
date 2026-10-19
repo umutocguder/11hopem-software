@@ -2,6 +2,29 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-19 21:55] Çok Sayfalı Mimariye Geçiş (Multipage Architecture) & Yalın Yönetici Ana Sayfası
+- **Kullanıcı Talebi**: "hala çok kalabalık anasayfam bunların hepsini ayrı sayfalara ayırdın mı"
+- **Yapılan Mimari Kararlar & Geliştirmeler**:
+  1. **7 Müstakil Standalone HTML Sayfasının Oluşturulması**:
+     - `referanslar.html` (113 KB): 24 canlı mycodespaces müşteri projesi, kategori filtreleme sekmeleri, `.ref-domain-pill` bağlantıları ve sonsuz kayan referans vitrini.
+     - `kurumsal-deneyim.html` (44 KB): Umut Öçgüder'in kurumsal kariyerinde bizzat mimar/kıdemli mühendis olarak katkıda bulunduğu 9 dev sistem (Softtech / İş Bankası İşCep, Arçelik Akıllı Ev IoT, ÇŞİB DOA vb.) ve `.corporate-disclaimer-box` yasal bildirimi.
+     - `yapay-zeka.html` (38 KB): RAG bilgi tabanı, 7/24 WhatsApp AI satış ajanları, Vision doküman analizi ve LLMOps süreçleri.
+     - `paketler.html` (37 KB): Butik E-Ticaret, Saha B2B, WhatsApp CRM ve Özel MVP paketleri ve kapsamları.
+     - `hizmetler.html` (40 KB): Mobil (iOS/Android), FinTech, E-Ticaret, IoT telemetrisi, kod denetimleri ve 4 aşamalı mimari çalışma süreci (`#surec`).
+     - `hakkimizda.html` (45 KB): Kurucu & CEO (Umut Öçgüder), Geleneksel Ajanslar vs. 11Hopem karşılaştırma matrisi ve saha vaka analizleri (`#vakalar`).
+     - `iletisim.html` (41 KB): Hızlı teklif ve mimari danışmanlık formu, KVKK onayı, anti-spam honeypot, doğrudan telefon & WhatsApp hatları ve Sıkça Sorulan Sorular (`#sss`).
+  2. **Yalınlaştırılmış & Odaklı Ana Sayfa (`index.html`)**:
+     - Ana sayfa, aşırı kalabalık ve bitmek bilmeyen uzun dikey bloklardan kurtarılarak; hızlı, ferah ve yüksek dönüşüm odaklı bir "Yönetici Portalı"na dönüştürüldü.
+     - Masaüstü gezinti menüsü (Dropdown'lar) ve Hamburger Çözüm Gezgini (`#navDrawer`), doğrudan bu 7 bağımsız sayfaya (`/referanslar.html`, `/kurumsal-deneyim.html`, `/yapay-zeka.html`, `/paketler.html`, `/hizmetler.html`, `/hakkimizda.html`, `/iletisim.html`) yönlendirecek şekilde güncellendi.
+     - Ana sayfadaki her bir ön izleme bölümünün altına göze çarpan modern yönlendirme butonları (CTA) yerleştirildi (Örn: "Tüm 24+ Canlı Referansı Ayrı Sayfada Filtrele ve İncele →", "Umut Öçgüder'in Katkıda Bulunduğu Tüm 9 Kurumsal Sistemi İncele →" vb.).
+  3. **Derleme, SEO ve Test Altyapısı**:
+     - `package.json` içerisindeki derleme komutu güncellendi: `"build": "mkdir -p public && cp -r *.html assets legal favicon.svg robots.txt sitemap.xml public/"`.
+     - `sitemap.xml` dosyasına 7 yeni sayfanın tamamı canonical URL'leriyle eklendi.
+     - `tests/app.test.js` test süitine 7 sayfanın varlığını, HTML5 yapısını, CSS/JS bağlantılarını ve çekmece/tema uyumluluğunu denetleyen otomatik test eklendi.
+     - Tüm otomatik testler (`npm test`) 54/54 başarıyla geçti.
+
+---
+
 ### [2026-10-19 21:20] Kapsamlı UI & Deneyim Devrimi: Kompakt Ana Ekran, Hamburger Çözüm Gezgini, Dark/Light Mod, 6 Dil Desteği ve Referans/Kurumsal Ayrımı
 - **Kullanıcı Talebi**: "Bu site çok büyüdü ana ekran küçük kalsın diğerleri hamburger menüden açılıp tıklanınca gerekli yerlere gitsin istiyorum. Referansların ui filan çok kötü. Onları güncelle tüm referans projeleri güncelle şirketlerde yaptığım projeleri benim ismimin altında listele onlar referans değil benim katkıda bulunduğum projelşler onlar. Kendimizin mycodespacede yaptığı projeleri referanslara koy. Ve canlı linki olanların cnaklı linklerini bas mesela ydyspor.com gibi. Dark light mode koy siteme. Tüm projenin rengi değişsin onunla istiyorum. TR en zaten var. burdaki dilleri çok arttırabilirsin."
 - **Yapılan Mimari & Tasarım İyileştirmeleri**:
