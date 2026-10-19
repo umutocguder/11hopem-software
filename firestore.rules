@@ -19,8 +19,16 @@ rules_version = '2';
 //    - Application errors, diagnostic traces, unhandled exceptions.
 // 4. /visitor_logs/{logId}
 //    - Page navigation, visitor interactions, conversion tracking.
+// 5. /crash_logs/{logId}
+//    - Fatal errors, uncaught exceptions, and crash analytics.
+// 6. /ocguder_policies/{policyId}
+//    - Active customer policies for Öçgüder Sigorta insurance tracking platform.
+// 7. /ocguder_trash/{policyId}
+//    - Soft-deleted policies in Recycle Bin with recovery metadata.
+// 8. /ocguder_agency/{docId}
+//    - Agency profile, contact coordinates, and WhatsApp message templates.
 //
-// Document Schema for Log Entries:
+// Document Schema for Log Entries (Collections 1-5):
 //   - event: string (required, 1-100 characters) - Name or category of the log event.
 //   - timestamp: string (required, 1-100 characters) - Event timestamp (ISO 8601 string or numeric string).
 //   - appId: string (required if projectId omitted, 1-100 characters) - Client application identifier.
@@ -36,12 +44,63 @@ rules_version = '2';
 //   - metadata: map (optional, max 30 keys) - Custom telemetry parameters.
 //   - context: map (optional, max 30 keys) - Diagnostic context object.
 //
+// Document Schema for Öçgüder Sigorta Policies (/ocguder_policies/{policyId}):
+//   - id: string (optional, 1-100 characters, immutable) - Unique policy identifier.
+//   - fullName: string (optional, 0-200 characters) - Customer full name.
+//   - customerName: string (optional, 0-200 characters) - Backward-compatibility customer name.
+//   - tcNo: string (optional, 0-30 characters) - Turkish Republic Identification Number (TCKN) / Tax ID.
+//   - plate: string (optional, 0-30 characters) - Vehicle license plate number.
+//   - plateNumber: string (optional, 0-30 characters) - Backward-compatibility plate number.
+//   - licenseSerial: string (optional, 0-30 characters) - Vehicle registration serial number (Ruhsat Seri No).
+//   - phone: string (optional, 0-30 characters) - Contact telephone number.
+//   - policyDate: string (optional, 0-50 characters) - Policy start / active date string.
+//   - expiryDate: string (optional, 0-50 characters) - Policy expiration / renewal date string.
+//   - policyNo: string (optional, 0-100 characters) - Insurance policy certificate number.
+//   - policyNumber: string (optional, 0-100 characters) - Backward-compatibility policy number.
+//   - birthDate: string (optional, 0-50 characters) - Customer date of birth.
+//   - cardNo: string (optional, 0-50 characters) - Masked credit card or payment transaction number.
+//   - kaskoDate: string (optional, 0-50 characters) - Comprehensive car insurance (Kasko) date.
+//   - type: string (optional, 0-100 characters) - Policy type (e.g. Trafik, Kasko, DASK, Konut).
+//   - policyType: string (optional, 0-100 characters) - Backward-compatibility policy type.
+//   - premium: number (optional, int or float >= 0, <= 1000000000) - Policy price / premium in TRY.
+//   - status: string (optional, 0-50 characters) - Workflow status (BEKLIYOR, TEKLIF_VERILDI, etc.).
+//   - notes: string (optional, 0-5000 characters) - Agency internal notes and follow-up history.
+//   - isUserCreated: bool (optional) - Flag indicating manual customer entry vs imported record.
+//   - createdAt: string or timestamp (optional, 0-50 characters, immutable) - Record creation timestamp.
+//   - updatedAt: string or timestamp (optional, 0-50 characters) - Last update timestamp.
+//   - daysRemaining: number (optional, int or float between -36500 and 36500) - Calculated remaining days.
+//   - urgencyTier: string (optional, 0-50 characters) - Urgency tier category (EXPIRED, TODAY, etc.).
+//
+// Document Schema for Öçgüder Sigorta Trash (/ocguder_trash/{policyId}):
+//   - All fields from /ocguder_policies plus:
+//   - deletedAt: string or timestamp (optional, 0-50 characters) - Soft-deletion timestamp.
+//
+// Document Schema for Öçgüder Sigorta Agency Settings (/ocguder_agency/{docId}):
+//   - id: string (optional, 0-100 characters) - Document identifier (e.g., 'profile', 'templates').
+//   - agencyName: string (optional, 0-200 characters) - Agency business name.
+//   - agencyPhone: string (optional, 0-50 characters) - Agency contact telephone number.
+//   - authorizedPerson: string (optional, 0-100 characters) - Designated agency manager / representative.
+//   - address: string (optional, 0-500 characters) - Physical agency address.
+//   - city: string (optional, 0-100 characters) - City / province.
+//   - email: string (optional, 0-100 characters) - Official contact email.
+//   - taxNo: string (optional, 0-50 characters) - Tax identification number.
+//   - taxOffice: string (optional, 0-100 characters) - Tax office name.
+//   - notes: string (optional, 0-2000 characters) - Agency notes.
+//   - templates: map (optional, max 25 keys) - Custom WhatsApp notification templates.
+//   - TRAFIK: string (optional, 0-5000 characters) - Traffic insurance message template.
+//   - KASKO: string (optional, 0-5000 characters) - Kasko insurance message template.
+//   - DASK: string (optional, 0-5000 characters) - DASK earthquake insurance message template.
+//   - GENEL: string (optional, 0-5000 characters) - General notification message template.
+//   - createdAt: string or timestamp (optional, 0-50 characters) - Creation timestamp.
+//   - updatedAt: string or timestamp (optional, 0-50 characters) - Last update timestamp.
+//
 // Security Constraints:
-//   - Rate & size protection: document key count must not exceed 30.
+//   - Rate & size protection: document key counts strictly bounded.
 //   - String length bounds enforced on all strings to prevent resource exhaustion / DoS attacks.
-//   - Immutable logs: updates and deletes are strictly prohibited (allow update: if false; allow delete: if false;).
-//   - Read access: strictly restricted to authenticated administrators and service accounts.
-//   - Default deny: all other database collections and root paths are denied.
+//   - Strict type safety on all fields (string, int/float, bool, map, timestamp).
+//   - Immutable fields: policy IDs and creation timestamps protected on update.
+//   - Access control: telemetry reads restricted to admins; agency collections open to Web REST API with strict schema validation.
+//   - Default deny: all other database collections and root paths are explicitly denied.
 // ===============================================================
 
 service cloud.firestore {
@@ -98,6 +157,122 @@ service cloud.firestore {
              (!('context' in data) || (data.context is map && data.context.keys().size() <= 30));
     }
 
+    // Domain Validator: strictly validates Öçgüder Sigorta policy records
+    function isValidPolicy(data) {
+      return data.keys().size() > 0 &&
+             data.keys().size() <= 35 &&
+             data.keys().hasOnly([
+               'id', 'fullName', 'customerName', 'tcNo', 'plate', 'plateNumber',
+               'licenseSerial', 'phone', 'policyDate', 'expiryDate', 'policyNo',
+               'policyNumber', 'birthDate', 'cardNo', 'kaskoDate', 'type',
+               'policyType', 'premium', 'status', 'notes', 'isUserCreated',
+               'createdAt', 'updatedAt', 'daysRemaining', 'urgencyTier'
+             ]) &&
+             (!('id' in data) || (data.id is string && data.id.size() > 0 && data.id.size() <= 100)) &&
+             (!('fullName' in data) || (data.fullName is string && data.fullName.size() <= 200)) &&
+             (!('customerName' in data) || (data.customerName is string && data.customerName.size() <= 200)) &&
+             (!('tcNo' in data) || (data.tcNo is string && data.tcNo.size() <= 30)) &&
+             (!('plate' in data) || (data.plate is string && data.plate.size() <= 30)) &&
+             (!('plateNumber' in data) || (data.plateNumber is string && data.plateNumber.size() <= 30)) &&
+             (!('licenseSerial' in data) || (data.licenseSerial is string && data.licenseSerial.size() <= 30)) &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+             (!('policyDate' in data) || (data.policyDate is string && data.policyDate.size() <= 50)) &&
+             (!('expiryDate' in data) || (data.expiryDate is string && data.expiryDate.size() <= 50)) &&
+             (!('policyNo' in data) || (data.policyNo is string && data.policyNo.size() <= 100)) &&
+             (!('policyNumber' in data) || (data.policyNumber is string && data.policyNumber.size() <= 100)) &&
+             (!('birthDate' in data) || (data.birthDate is string && data.birthDate.size() <= 50)) &&
+             (!('cardNo' in data) || (data.cardNo is string && data.cardNo.size() <= 50)) &&
+             (!('kaskoDate' in data) || (data.kaskoDate is string && data.kaskoDate.size() <= 50)) &&
+             (!('type' in data) || (data.type is string && data.type.size() <= 100)) &&
+             (!('policyType' in data) || (data.policyType is string && data.policyType.size() <= 100)) &&
+             (!('premium' in data) || ((data.premium is int || data.premium is float) && data.premium >= 0 && data.premium <= 1000000000)) &&
+             (!('status' in data) || (data.status is string && data.status.size() <= 50)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 5000)) &&
+             (!('isUserCreated' in data) || data.isUserCreated is bool) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
+             (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp) &&
+             (!('daysRemaining' in data) || ((data.daysRemaining is int || data.daysRemaining is float) && data.daysRemaining >= -36500 && data.daysRemaining <= 36500)) &&
+             (!('urgencyTier' in data) || (data.urgencyTier is string && data.urgencyTier.size() <= 50));
+    }
+
+    // Protects immutable policy fields during update
+    function isPolicyImmutableUnchanged() {
+      return (!('id' in request.resource.data) || !('id' in resource.data) || request.resource.data.id == resource.data.id) &&
+             (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    // Domain Validator: strictly validates Öçgüder Sigorta trash records (soft-deleted policies)
+    function isValidTrashPolicy(data) {
+      return data.keys().size() > 0 &&
+             data.keys().size() <= 36 &&
+             data.keys().hasOnly([
+               'id', 'fullName', 'customerName', 'tcNo', 'plate', 'plateNumber',
+               'licenseSerial', 'phone', 'policyDate', 'expiryDate', 'policyNo',
+               'policyNumber', 'birthDate', 'cardNo', 'kaskoDate', 'type',
+               'policyType', 'premium', 'status', 'notes', 'isUserCreated',
+               'createdAt', 'updatedAt', 'daysRemaining', 'urgencyTier', 'deletedAt'
+             ]) &&
+             (!('id' in data) || (data.id is string && data.id.size() > 0 && data.id.size() <= 100)) &&
+             (!('fullName' in data) || (data.fullName is string && data.fullName.size() <= 200)) &&
+             (!('customerName' in data) || (data.customerName is string && data.customerName.size() <= 200)) &&
+             (!('tcNo' in data) || (data.tcNo is string && data.tcNo.size() <= 30)) &&
+             (!('plate' in data) || (data.plate is string && data.plate.size() <= 30)) &&
+             (!('plateNumber' in data) || (data.plateNumber is string && data.plateNumber.size() <= 30)) &&
+             (!('licenseSerial' in data) || (data.licenseSerial is string && data.licenseSerial.size() <= 30)) &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+             (!('policyDate' in data) || (data.policyDate is string && data.policyDate.size() <= 50)) &&
+             (!('expiryDate' in data) || (data.expiryDate is string && data.expiryDate.size() <= 50)) &&
+             (!('policyNo' in data) || (data.policyNo is string && data.policyNo.size() <= 100)) &&
+             (!('policyNumber' in data) || (data.policyNumber is string && data.policyNumber.size() <= 100)) &&
+             (!('birthDate' in data) || (data.birthDate is string && data.birthDate.size() <= 50)) &&
+             (!('cardNo' in data) || (data.cardNo is string && data.cardNo.size() <= 50)) &&
+             (!('kaskoDate' in data) || (data.kaskoDate is string && data.kaskoDate.size() <= 50)) &&
+             (!('type' in data) || (data.type is string && data.type.size() <= 100)) &&
+             (!('policyType' in data) || (data.policyType is string && data.policyType.size() <= 100)) &&
+             (!('premium' in data) || ((data.premium is int || data.premium is float) && data.premium >= 0 && data.premium <= 1000000000)) &&
+             (!('status' in data) || (data.status is string && data.status.size() <= 50)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 5000)) &&
+             (!('isUserCreated' in data) || data.isUserCreated is bool) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
+             (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp) &&
+             (!('daysRemaining' in data) || ((data.daysRemaining is int || data.daysRemaining is float) && data.daysRemaining >= -36500 && data.daysRemaining <= 36500)) &&
+             (!('urgencyTier' in data) || (data.urgencyTier is string && data.urgencyTier.size() <= 50)) &&
+             (!('deletedAt' in data) || (data.deletedAt is string && data.deletedAt.size() <= 50) || data.deletedAt is timestamp);
+    }
+
+    // Protects immutable trash fields during update
+    function isTrashImmutableUnchanged() {
+      return (!('id' in request.resource.data) || !('id' in resource.data) || request.resource.data.id == resource.data.id);
+    }
+
+    // Domain Validator: strictly validates Öçgüder Sigorta agency profile and template records
+    function isValidAgencyDoc(data) {
+      return data.keys().size() > 0 &&
+             data.keys().size() <= 30 &&
+             data.keys().hasOnly([
+               'id', 'agencyName', 'agencyPhone', 'authorizedPerson', 'address',
+               'city', 'email', 'taxNo', 'taxOffice', 'notes', 'templates',
+               'TRAFIK', 'KASKO', 'DASK', 'GENEL', 'createdAt', 'updatedAt'
+             ]) &&
+             (!('id' in data) || (data.id is string && data.id.size() <= 100)) &&
+             (!('agencyName' in data) || (data.agencyName is string && data.agencyName.size() <= 200)) &&
+             (!('agencyPhone' in data) || (data.agencyPhone is string && data.agencyPhone.size() <= 50)) &&
+             (!('authorizedPerson' in data) || (data.authorizedPerson is string && data.authorizedPerson.size() <= 100)) &&
+             (!('address' in data) || (data.address is string && data.address.size() <= 500)) &&
+             (!('city' in data) || (data.city is string && data.city.size() <= 100)) &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 100)) &&
+             (!('taxNo' in data) || (data.taxNo is string && data.taxNo.size() <= 50)) &&
+             (!('taxOffice' in data) || (data.taxOffice is string && data.taxOffice.size() <= 100)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+             (!('templates' in data) || (data.templates is map && data.templates.keys().size() <= 25)) &&
+             (!('TRAFIK' in data) || (data.TRAFIK is string && data.TRAFIK.size() <= 5000)) &&
+             (!('KASKO' in data) || (data.KASKO is string && data.KASKO.size() <= 5000)) &&
+             (!('DASK' in data) || (data.DASK is string && data.DASK.size() <= 5000)) &&
+             (!('GENEL' in data) || (data.GENEL is string && data.GENEL.size() <= 5000)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
+             (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp);
+    }
+
     // ===============================================================
     // Collection Match Rules
     // ===============================================================
@@ -140,6 +315,30 @@ service cloud.firestore {
       allow create: if isValidLogEntry(request.resource.data);
       allow update: if false;
       allow delete: if false;
+    }
+
+    // 6. Öçgüder Sigorta Policies: Active customer policy database
+    match /ocguder_policies/{policyId} {
+      allow read: if true;
+      allow create: if isValidPolicy(request.resource.data);
+      allow update: if isValidPolicy(request.resource.data) && isPolicyImmutableUnchanged();
+      allow delete: if true;
+    }
+
+    // 7. Öçgüder Sigorta Trash: Soft-deleted policy archive (Recycle Bin)
+    match /ocguder_trash/{policyId} {
+      allow read: if true;
+      allow create: if isValidTrashPolicy(request.resource.data);
+      allow update: if isValidTrashPolicy(request.resource.data) && isTrashImmutableUnchanged();
+      allow delete: if true;
+    }
+
+    // 8. Öçgüder Sigorta Agency: Profile metadata and WhatsApp notification templates
+    match /ocguder_agency/{docId} {
+      allow read: if true;
+      allow create: if isValidAgencyDoc(request.resource.data);
+      allow update: if isValidAgencyDoc(request.resource.data);
+      allow delete: if true;
     }
 
     // ===============================================================
