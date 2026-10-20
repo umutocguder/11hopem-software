@@ -1,50 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" width="100%" height="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 64" width="212" height="64" fill="none" role="img" aria-label="11Hopem">
   <defs>
-    <!-- Dark Obsidian Background Gradient -->
-    <linearGradient id="nb-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E1626" />
-      <stop offset="100%" stop-color="#04060A" />
+    <linearGradient id="lk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101A2E" />
+      <stop offset="100%" stop-color="#05080F" />
     </linearGradient>
-
-    <!-- Outer Rim Stroke Gradient -->
-    <linearGradient id="nb-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.6" />
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.4" />
+    <linearGradient id="lk-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.45" />
     </linearGradient>
-
-    <!-- Left Pillar (First 1) Cyber Cyan Gradient -->
-    <linearGradient id="nb-p1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" />
-      <stop offset="60%" stop-color="#0284C7" />
-      <stop offset="100%" stop-color="#0369A1" />
+    <linearGradient id="lk-col-a" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7DE9F7" />
+      <stop offset="100%" stop-color="#22D3EE" />
     </linearGradient>
-
-    <!-- Right Pillar (Second 1) Violet-Indigo Gradient -->
-    <linearGradient id="nb-p2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#4F46E5" />
-      <stop offset="100%" stop-color="#7C3AED" />
+    <linearGradient id="lk-col-b" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9BA6FA" />
+      <stop offset="100%" stop-color="#5B61E8" />
+    </linearGradient>
+    <linearGradient id="lk-bridge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#5B61E8" />
+    </linearGradient>
+    <linearGradient id="lk-word" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#7C8BFB" />
     </linearGradient>
   </defs>
 
-  <!-- 1:1 Badge Container -->
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nb-bg)" stroke="url(#nb-border)" stroke-width="1.5" />
+  <!-- Emblem: identical geometry to favicon.svg, scaled 512 -> 64 -->
+  <g transform="scale(0.125)">
+    <rect width="512" height="512" rx="112" fill="url(#lk-bg)" />
+    <rect x="3" y="3" width="506" height="506" rx="110" fill="none" stroke="url(#lk-rim)" stroke-width="6" />
 
-  <!-- Monogram Glyph (Pure 11 - Two Distinct Parallel Numbers, No Connecting '-' Bridge) -->
-  <g transform="translate(32, 32) scale(0.18) translate(-256, -261) skewX(-9)">
-    <!-- Left 1 -->
-    <path d="M 144 196 L 194 146 L 234 146 L 234 376 L 180 376 L 180 206 L 144 242 Z" fill="url(#nb-p1)" />
-    <!-- Right 1 -->
-    <path d="M 278 196 L 328 146 L 368 146 L 368 376 L 314 376 L 314 206 L 278 242 Z" fill="url(#nb-p2)" />
+    <!-- Bridge first, so its caps tuck under the stems -->
+    <rect x="172" y="230" width="168" height="52" rx="12" fill="url(#lk-bridge)" />
 
-    <!-- Top Bevel Glints -->
-    <polygon points="194,146 234,146 234,154 194,154" fill="#FFFFFF" opacity="0.45" />
-    <polygon points="328,146 368,146 368,154 328,154" fill="#FFFFFF" opacity="0.45" />
+    <!-- "1" one: flag + stem -->
+    <rect x="99" y="152" width="58" height="22" rx="3" transform="rotate(-45 128 163)" fill="url(#lk-col-a)" />
+    <rect x="142" y="128" width="54" height="256" rx="10" fill="url(#lk-col-a)" />
+
+    <!-- "1" two: flag + stem -->
+    <rect x="273" y="152" width="58" height="22" rx="3" transform="rotate(-45 302 163)" fill="url(#lk-col-b)" />
+    <rect x="316" y="128" width="54" height="256" rx="10" fill="url(#lk-col-b)" />
   </g>
 
-  <!-- Wordmark: 11Hopem -->
-  <text x="74" y="43" fill="#FFFFFF" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="900" letter-spacing="-0.5">
-    <tspan fill="#00F0FF">11</tspan><tspan fill="#FFFFFF">Hopem</tspan>
+  <!-- Wordmark -->
+  <text x="78" y="42" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="29" font-weight="700" letter-spacing="-0.6">
+    <tspan fill="url(#lk-word)">11</tspan><tspan fill="#F8FAFC">Hopem</tspan>
   </text>
 </svg>

@@ -1,47 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="11Hopem">
   <defs>
-    <!-- Dark Obsidian Background Gradient -->
-    <linearGradient id="fav-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E1626" />
-      <stop offset="100%" stop-color="#04060A" />
+    <!-- Obsidian carrier -->
+    <linearGradient id="hp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101A2E" />
+      <stop offset="100%" stop-color="#05080F" />
     </linearGradient>
 
-    <!-- Outer Rim Stroke Gradient -->
-    <linearGradient id="fav-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.8" />
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.3" />
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.6" />
+    <!-- Carrier rim -->
+    <linearGradient id="hp-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.45" />
     </linearGradient>
 
-    <!-- Left Pillar (First 1) Cyber Cyan Gradient -->
-    <linearGradient id="fav-p1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" />
-      <stop offset="60%" stop-color="#0284C7" />
-      <stop offset="100%" stop-color="#0369A1" />
+    <!-- First numeral "1" -->
+    <linearGradient id="hp-col-a" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7DE9F7" />
+      <stop offset="100%" stop-color="#22D3EE" />
     </linearGradient>
 
-    <!-- Right Pillar (Second 1) Violet-Indigo Gradient -->
-    <linearGradient id="fav-p2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#4F46E5" />
-      <stop offset="100%" stop-color="#7C3AED" />
+    <!-- Second numeral "1" -->
+    <linearGradient id="hp-col-b" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9BA6FA" />
+      <stop offset="100%" stop-color="#5B61E8" />
     </linearGradient>
+
+    <!-- Bridge: turns the two "1"s into the Hopem "H" -->
+    <linearGradient id="hp-bridge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#5B61E8" />
+    </linearGradient>
+
+    <radialGradient id="hp-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </radialGradient>
   </defs>
 
-  <!-- Dark Obsidian Container -->
-  <rect width="512" height="512" rx="124" fill="url(#fav-bg)" />
-  <rect x="2" y="2" width="508" height="508" rx="122" fill="none" stroke="url(#fav-border)" stroke-width="4" />
+  <!-- Carrier -->
+  <rect width="512" height="512" rx="112" fill="url(#hp-bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#hp-glow)" />
+  <rect x="3" y="3" width="506" height="506" rx="110" fill="none" stroke="url(#hp-rim)" stroke-width="6" />
 
-  <!-- 11 Pure Parallel Numbers (Aerodynamic 9-deg Velocity Skew, No Connecting Bridge) -->
-  <g transform="translate(256, 256) skewX(-9) translate(-256, -261)">
-    <!-- Left Pillar (First '1') -->
-    <path d="M 144 196 L 194 146 L 234 146 L 234 376 L 180 376 L 180 206 L 144 242 Z" fill="url(#fav-p1)" />
+  <!-- Bridge first, so its caps tuck under the stems -->
+  <rect x="172" y="230" width="168" height="52" rx="12" fill="url(#hp-bridge)" />
 
-    <!-- Right Pillar (Second '1') -->
-    <path d="M 278 196 L 328 146 L 368 146 L 368 376 L 314 376 L 314 206 L 278 242 Z" fill="url(#fav-p2)" />
+  <!-- "1" one: flag + stem -->
+  <rect x="99" y="152" width="58" height="22" rx="3" transform="rotate(-45 128 163)" fill="url(#hp-col-a)" />
+  <rect x="142" y="128" width="54" height="256" rx="10" fill="url(#hp-col-a)" />
 
-    <!-- Precision Chamfer Top Glints -->
-    <polygon points="194,146 234,146 234,158 194,158" fill="#FFFFFF" opacity="0.5" />
-    <polygon points="328,146 368,146 368,158 328,158" fill="#FFFFFF" opacity="0.5" />
-  </g>
+  <!-- "1" two: flag + stem -->
+  <rect x="273" y="152" width="58" height="22" rx="3" transform="rotate(-45 302 163)" fill="url(#hp-col-b)" />
+  <rect x="316" y="128" width="54" height="256" rx="10" fill="url(#hp-col-b)" />
 </svg>
