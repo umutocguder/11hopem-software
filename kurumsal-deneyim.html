@@ -7,8 +7,13 @@
   <meta name="description" content="Umut Öçgüder'in kurumsal kariyerinde Softtech (İş Bankası), Arçelik, ÇŞİB ve İntetra bünyesinde bizzat mimarisinde ve kod tabanında yer aldığı seçkin kurumsal sistemler.">
   <link rel="canonical" href="https://11hopem.com/kurumsal-deneyim.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <meta name="theme-color" content="#07090e">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4.3">
+  <meta name="theme-color" content="#08090b">
 </head>
 <body>
 
@@ -16,77 +21,66 @@
        Header & Navigation Bar
        ======================================================================== -->
   <header class="header">
-    <!-- Top Announcement Bar (Callback Bar) -->
+    <!-- Slim utility bar: one line, no decoration -->
     <div class="top-announcement-bar">
-      <div class="announcement-container">
-        <div class="announcement-left">
+      <div class="container announcement-container">
+        <p class="announcement-left">
           <span class="announcement-pulse"></span>
-          <span data-i18n="announcement_text">🚀 Yeni Nesil E-Ticaret, SaaS ve Mobil Projeleriniz İçin Doğrudan Mimar Seviyesinde Destek Alın</span>
-        </div>
+          <span data-i18n="announcement_text">Yeni nesil e-ticaret, SaaS ve mobil projeleriniz için doğrudan mimar seviyesinde destek alın</span>
+        </p>
         <div class="announcement-right">
-          <a href="https://wa.me/905074902605?text=Merhaba,%2011Hopem'den%20hızlı%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="announcement-wa-link">
-            <span>💬</span> +90 (507) 490 26 05
-          </a>
-          <button type="button" class="announcement-btn callback-trigger" data-i18n="announcement_btn">
-            📞 SİZİ ARAYALIM
-          </button>
+          <a href="tel:+905074902605" class="announcement-wa-link">+90 507 490 26 05</a>
+          <button type="button" class="announcement-btn callback-trigger" data-i18n="announcement_btn">Sizi arayalım</button>
         </div>
       </div>
     </div>
 
-    <div class="container header-container">
+    <div class="header-container">
       <a href="/" class="logo-wrapper" title="11Hopem">
-        <img src="/assets/images/logo.svg" alt="11Hopem Logo" class="logo-img">
+        <img src="/favicon.svg" alt="" aria-hidden="true" class="logo-img" width="32" height="32">
+        <span class="logo-word"><b>11</b>Hopem</span>
       </a>
 
-      <nav>
+      <nav aria-label="Ana menü">
         <ul class="nav-menu">
-          <li class="nav-item"><a href="#hero" class="nav-link" data-i18n="nav_home">Anasayfa</a></li>
-
-          <!-- Dropdown 1: Hizmetlerimiz -->
+          <!-- 1 — Services -->
           <li class="nav-item has-dropdown">
             <a href="/hizmetler.html" class="nav-link dropdown-toggle">
-              <span data-i18n="nav_services">Hizmetlerimiz</span>
-              <span class="dropdown-chevron">▼</span>
+              <span data-i18n="nav_services">Hizmetler</span>
+              <span class="dropdown-chevron" aria-hidden="true">▼</span>
             </a>
             <div class="dropdown-menu">
               <a href="/hizmetler.html" class="dropdown-item">
-                <span class="dropdown-icon">📱</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_mobile_title">Mobil Uygulama Geliştirme</strong>
                   <span data-i18n="nav_sub_mobile_desc">iOS (Swift) ve Android (Kotlin) yerel mimariler</span>
                 </div>
               </a>
               <a href="/yapay-zeka.html" class="dropdown-item">
-                <span class="dropdown-icon">🤖</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_ai_title">Yapay Zekâ &amp; LLM Entegrasyonu</strong>
                   <span data-i18n="nav_sub_ai_desc">RAG, otonom ajanlar ve kurumsal AI otomasyonu</span>
                 </div>
               </a>
               <a href="/hizmetler.html" class="dropdown-item">
-                <span class="dropdown-icon">💳</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_fintech_title">FinTech &amp; Güvenli Ödeme</strong>
                   <span data-i18n="nav_sub_fintech_desc">Banka seviyesi KYC, NFC ve PCI-DSS altyapısı</span>
                 </div>
               </a>
               <a href="/hizmetler.html" class="dropdown-item">
-                <span class="dropdown-icon">🌐</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_ecom_title">E-Ticaret &amp; Web Platformları</strong>
                   <span data-i18n="nav_sub_ecom_desc">Next.js, modern vitrin ve yüksek hızlı checkout</span>
                 </div>
               </a>
               <a href="/hizmetler.html" class="dropdown-item">
-                <span class="dropdown-icon">📡</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_iot_title">IoT &amp; Donanım Haberleşme</strong>
                   <span data-i18n="nav_sub_iot_desc">MQTT, BLE ve gerçek zamanlı sensör telemetrisi</span>
                 </div>
               </a>
               <a href="/hizmetler.html" class="dropdown-item">
-                <span class="dropdown-icon">🛡️</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_audit_title">Kod Denetimi &amp; Danışmanlık</strong>
                   <span data-i18n="nav_sub_audit_desc">Güvenlik açığı taraması ve tip güvenliği analizi</span>
@@ -95,36 +89,32 @@
             </div>
           </li>
 
-          <!-- Dropdown 2: Çözüm Paketleri -->
+          <!-- 2 — Turnkey packages -->
           <li class="nav-item has-dropdown">
             <a href="/paketler.html" class="nav-link dropdown-toggle">
-              <span data-i18n="nav_solutions">Çözüm Paketleri</span>
-              <span class="dropdown-chevron">▼</span>
+              <span data-i18n="nav_solutions">Çözümler</span>
+              <span class="dropdown-chevron" aria-hidden="true">▼</span>
             </a>
             <div class="dropdown-menu">
               <a href="/paketler.html#paket-ecom" class="dropdown-item">
-                <span class="dropdown-icon">🛍️</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_pkg_ecom_title">Butik E-Ticaret Paketi</strong>
                   <span data-i18n="nav_sub_pkg_ecom_desc">Dinamik vitrin, Instagram sipariş &amp; sepet akışı</span>
                 </div>
               </a>
               <a href="/paketler.html#paket-saha" class="dropdown-item">
-                <span class="dropdown-icon">💼</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_pkg_b2b_title">Saha Satış &amp; B2B Sipariş</strong>
                   <span data-i18n="nav_sub_pkg_b2b_desc">Tablet saha yönetimi, GPS ve GM taban fiyatlama</span>
                 </div>
               </a>
               <a href="/paketler.html#paket-crm" class="dropdown-item">
-                <span class="dropdown-icon">💬</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_pkg_crm_title">WhatsApp CRM &amp; Takip</strong>
                   <span data-i18n="nav_sub_pkg_crm_desc">Tek tıkla hatırlatma, poliçe ve müşteri otomasyonu</span>
                 </div>
               </a>
               <a href="/paketler.html#paket-mvp" class="dropdown-item">
-                <span class="dropdown-icon">🚀</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_pkg_mvp_title">Özel MVP &amp; Yapay Zekâ</strong>
                   <span data-i18n="nav_sub_pkg_mvp_desc">4-6 haftada sıfırdan canlıya özel dijital ürün</span>
@@ -133,91 +123,90 @@
             </div>
           </li>
 
-          <!-- Dropdown 3: Referanslar & Vitrin -->
+          <!-- 3 — Work -->
           <li class="nav-item has-dropdown">
             <a href="/referanslar.html" class="nav-link dropdown-toggle">
-              <span data-i18n="nav_portfolio_menu">Referanslar &amp; Vitrin</span>
-              <span class="dropdown-chevron">▼</span>
+              <span data-i18n="nav_portfolio_menu">Referanslar</span>
+              <span class="dropdown-chevron" aria-hidden="true">▼</span>
             </a>
             <div class="dropdown-menu">
-              <a href="#kayan-referanslar" class="dropdown-item">
-                <span class="dropdown-icon">✨</span>
-                <div class="dropdown-item-text">
-                  <strong data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</strong>
-                  <span data-i18n="nav_sub_ref_marquee_desc">Zootech, Misbetyy ve kurumsal marka akışı</span>
-                </div>
-              </a>
-              <a href="/referanslar.html" class="dropdown-item">
-                <span class="dropdown-icon">🌐</span>
+              <a href="/referanslar.html#canli-projeler" class="dropdown-item">
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_ref_live_title">Canlı Web &amp; SaaS Projeleri</strong>
                   <span data-i18n="nav_sub_ref_live_desc">Aktif çalışan gerçek platformlar ve demolar</span>
                 </div>
               </a>
+              <a href="/referanslar.html#kayan-referanslar" class="dropdown-item">
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</strong>
+                  <span data-i18n="nav_sub_ref_marquee_desc">Zootech, Misbetyy ve kurumsal marka akışı</span>
+                </div>
+              </a>
               <a href="/kurumsal-deneyim.html" class="dropdown-item">
-                <span class="dropdown-icon">🏛️</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_ref_exp_title">Kurumsal Deneyim &amp; Geçmiş</strong>
                   <span data-i18n="nav_sub_ref_exp_desc">İş Bankası, Softtech, Arçelik, ÇŞİB projeleri</span>
                 </div>
               </a>
-              <a href="/hakkimizda.html#vakalar" class="dropdown-item">
-                <span class="dropdown-icon">📊</span>
+              <a href="/kurumsal-deneyim.html#vakalar" class="dropdown-item">
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_sub_ref_cases_title">Saha Vaka Analizleri</strong>
                   <span data-i18n="nav_sub_ref_cases_desc">Milyonlara ulaşan mühendislik çözümleri</span>
                 </div>
               </a>
-              <a href="/hakkimizda.html#karsilastirma" class="dropdown-item">
-                <span class="dropdown-icon">⚖️</span>
-                <div class="dropdown-item-text">
-                  <strong data-i18n="nav_why_us">Neden Biz?</strong>
-                  <span>Geleneksel ajanslar vs. 11Hopem mimarisi</span>
-                </div>
-              </a>
-              <a href="/hakkimizda.html" class="dropdown-item">
-                <span class="dropdown-icon">👤</span>
+            </div>
+          </li>
+
+          <!-- 4 — Company -->
+          <li class="nav-item has-dropdown">
+            <a href="/hakkimizda.html" class="nav-link dropdown-toggle">
+              <span data-i18n="nav_company">Kurumsal</span>
+              <span class="dropdown-chevron" aria-hidden="true">▼</span>
+            </a>
+            <div class="dropdown-menu">
+              <a href="/hakkimizda.html#ceo" class="dropdown-item">
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_ceo">Kurucu &amp; CEO</strong>
                   <span>Umut Öçgüder teknik liderliği ve vizyonu</span>
                 </div>
               </a>
+              <a href="/hizmetler.html#surec" class="dropdown-item">
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_process">Nasıl Çalışıyoruz?</strong>
+                  <span>4 adımlı çevik teslim süreci ve garantiler</span>
+                </div>
+              </a>
+              <a href="/hakkimizda.html#karsilastirma" class="dropdown-item">
+                <div class="dropdown-item-text">
+                  <strong data-i18n="nav_why_us">Neden Biz?</strong>
+                  <span>Freelancer ve ajans karşılaştırması</span>
+                </div>
+              </a>
               <a href="/iletisim.html#sss" class="dropdown-item">
-                <span class="dropdown-icon">❓</span>
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_faq">SSS</strong>
                   <span>Sıkça sorulan sorular ve şeffaf yanıtlar</span>
                 </div>
               </a>
-              <a href="/ops-console.html" class="dropdown-item">
-                <span class="dropdown-icon">⚡</span>
+              <a href="/ops-console.html" class="dropdown-item dropdown-item-ops">
                 <div class="dropdown-item-text">
-                  <strong data-i18n="nav_ops" style="color: #10b981;">⚡ Stabilite Konsolu</strong>
+                  <strong data-i18n="nav_ops">Stabilite Konsolu</strong>
                   <span>Canlı DevOps, uptime ve servis sağlığı</span>
                 </div>
               </a>
             </div>
           </li>
-
-          <li class="nav-item"><a href="/hizmetler.html#surec" class="nav-link" data-i18n="nav_process">Nasıl Çalışıyoruz?</a></li>
-          <li class="nav-item"><a href="/iletisim.html" class="nav-link" data-i18n="nav_contact">İletişim</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <div class="lang-switcher" role="group" aria-label="Language selection">
-          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">🇹🇷 TR</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
+        <div class="lang-switcher" role="group" aria-label="Dil seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / Açık Tema Değiştir" title="Koyu / Açık Tema Değiştir">☀️</button>
-        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menü">
-          <span style="font-size:1.1rem; line-height:1;">☰</span>
-          <span data-i18n="nav_menu_btn">Menü</span>
-        </button>
-        <a href="/iletisim.html" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">
-          ✉️ İletişime Geç
-        </a>
-        <button class="mobile-toggle" aria-label="Menüyü Aç">☰</button>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">☀</button>
+        <a href="/iletisim.html" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">İletişim</a>
+        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç">☰</button>
       </div>
     </div>
   </header>
@@ -233,9 +222,9 @@
         <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;">11Hopem</span>
       </div>
       <div class="drawer-header-actions">
-        <button type="button" class="theme-toggle-btn" aria-label="Koyu / Açık Tema Değiştir" title="Koyu / Açık Tema Değiştir">☀️</button>
+        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">☀</button>
         <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Kapat">
-          <span>✕</span> <span data-i18n="nav_close_btn">Kapat</span>
+          <span aria-hidden="true">✕</span> <span data-i18n="nav_close_btn">Kapat</span>
         </button>
       </div>
     </div>
@@ -243,20 +232,20 @@
     <div class="drawer-body">
       <!-- Multi-Language Grid (6 Dilde Anında Değişim) -->
       <div class="drawer-section-group">
-        <div class="drawer-group-title">🌍 Dil Seçimi / Language</div>
+        <div class="drawer-group-title">Dil Seçimi / Language</div>
         <div class="lang-switcher-drawer" role="group" aria-label="6 Language Selection">
-          <button type="button" class="lang-pill-btn active" data-lang="tr" aria-pressed="true">🇹🇷 TR</button>
-          <button type="button" class="lang-pill-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
-          <button type="button" class="lang-pill-btn" data-lang="de" aria-pressed="false">🇩🇪 DE</button>
-          <button type="button" class="lang-pill-btn" data-lang="es" aria-pressed="false">🇪🇸 ES</button>
-          <button type="button" class="lang-pill-btn" data-lang="fr" aria-pressed="false">🇫🇷 FR</button>
-          <button type="button" class="lang-pill-btn" data-lang="ar" aria-pressed="false">🇸🇦 AR</button>
+          <button type="button" class="lang-pill-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-pill-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-pill-btn" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-pill-btn" data-lang="es" aria-pressed="false">ES</button>
+          <button type="button" class="lang-pill-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <button type="button" class="lang-pill-btn" data-lang="ar" aria-pressed="false">AR</button>
         </div>
       </div>
 
       <!-- Group 1: Canlı Projeler & Referanslar -->
       <div class="drawer-section-group">
-        <div class="drawer-group-title">🌐 Referanslar &amp; Canlı Ürünler</div>
+        <div class="drawer-group-title">Referanslar &amp; Canlı Ürünler</div>
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/referanslar.html">
@@ -268,7 +257,7 @@
             </a>
           </li>
           <li class="drawer-link-item">
-            <a href="#kayan-referanslar">
+            <a href="/referanslar.html#kayan-referanslar">
               <span class="drawer-icon">✨</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</span>
@@ -290,7 +279,7 @@
 
       <!-- Group 2: Yapay Zekâ & Çözüm Paketleri -->
       <div class="drawer-section-group">
-        <div class="drawer-group-title">🤖 Yapay Zekâ &amp; Paketler</div>
+        <div class="drawer-group-title">Yapay Zekâ &amp; Paketler</div>
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/yapay-zeka.html">
@@ -342,7 +331,7 @@
 
       <!-- Group 3: Hizmetlerimiz & Yetkinlikler -->
       <div class="drawer-section-group">
-        <div class="drawer-group-title">💻 Hizmetlerimiz &amp; Mühendislik</div>
+        <div class="drawer-group-title">Hizmetlerimiz &amp; Mühendislik</div>
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/hizmetler.html">
@@ -354,7 +343,7 @@
             </a>
           </li>
           <li class="drawer-link-item">
-            <a href="/hizmetler.html">
+            <a href="/hizmetler.html#fintech">
               <span class="drawer-icon">💳</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_fintech_title">FinTech &amp; Güvenli Ödeme</span>
@@ -363,7 +352,7 @@
             </a>
           </li>
           <li class="drawer-link-item">
-            <a href="/hizmetler.html">
+            <a href="/hizmetler.html#iot">
               <span class="drawer-icon">📡</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_iot_title">IoT &amp; Donanım Haberleşme</span>
@@ -385,7 +374,7 @@
 
       <!-- Group 4: Umut Öçgüder & Kurumsal Katkılar -->
       <div class="drawer-section-group">
-        <div class="drawer-group-title">🏛️ Umut Öçgüder &amp; Şirket Geçmişi</div>
+        <div class="drawer-group-title">Umut Öçgüder &amp; Şirket Geçmişi</div>
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/kurumsal-deneyim.html">
@@ -428,13 +417,13 @@
 
       <!-- Group 5: Stabilite & İletişim -->
       <div class="drawer-section-group">
-        <div class="drawer-group-title">⚡ Canlı Sistem &amp; İletişim</div>
+        <div class="drawer-group-title">Canlı Sistem &amp; İletişim</div>
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/ops-console.html">
               <span class="drawer-icon">⚡</span>
               <div class="drawer-item-content">
-                <span class="drawer-item-title" data-i18n="nav_ops" style="color: #10b981;">⚡ Stabilite Konsolu</span>
+                <span class="drawer-item-title drawer-item-ops" data-i18n="nav_ops">Stabilite Konsolu</span>
                 <span class="drawer-item-desc">Canlı DevOps, uptime ve servis sağlığı</span>
               </div>
             </a>
@@ -462,17 +451,15 @@
     </div>
   </aside>
 
-  <!-- Page Header Hero Fold -->
-  <section class="hero-section" style="padding-top: 130px; padding-bottom: 45px; background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 70%);">
-    <div class="container hero-content">
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 16px;">
-        <span class="badge-tag">🏛️ KURUCU MÜHENDİSLİK GEÇMİŞİ</span>
-      </div>
-      <h1 class="hero-title" style="font-size: 2.75rem; margin-bottom: 16px;">Umut Öçgüder — <span class="gradient-text">Kurumsal Sistem Katkıları</span></h1>
-      <p class="hero-subtitle" style="font-size: 1.05rem; max-width: 820px; margin: 0 auto 20px;">Softtech (İş Bankası), Arçelik, ÇŞİB (DOA) ve İntetra teknoloji devlerinde kıdemli yazılım mühendisi ve mimar olarak bizzat mimarisinde, geliştirme süreçlerinde ve kod tabanında yer alınan seçkin projeler.</p>
-      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="/" class="btn btn-secondary">← Anasayfaya Dön</a>
-        <a href="/iletisim.html" class="btn btn-primary">✉️ Proje Başlat &amp; Teklif Al</a>
+  <!-- Page header -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <span class="badge-tag">KURUCU MÜHENDİSLİK GEÇMİŞİ</span>
+      <h1 class="page-hero-title">Umut Öçgüder — <span class="gradient-text">Kurumsal Sistem Katkıları</span></h1>
+      <p class="page-hero-sub">Softtech (İş Bankası), Arçelik, ÇŞİB (DOA) ve İntetra teknoloji devlerinde kıdemli yazılım mühendisi ve mimar olarak bizzat mimarisinde, geliştirme süreçlerinde ve kod tabanında yer alınan seçkin projeler.</p>
+      <div class="page-hero-actions">
+        <a href="/iletisim.html" class="btn btn-primary">Proje başlat &amp; teklif al</a>
+        <a href="/" class="btn btn-secondary">← Anasayfa</a>
       </div>
     </div>
   </section>
@@ -773,7 +760,7 @@
             <li><a href="/hizmetler.html">IoT &amp; MQTT Telemetri</a></li>
             <li><a href="/hizmetler.html">Web &amp; Bulut Mimarileri</a></li>
             <li><a href="/hizmetler.html">Kod Denetimi &amp; Danışmanlık</a></li>
-            <li><a href="/ops-console.html" style="color: #10b981; font-weight: 600;">⚡ Sistem Stabilite &amp; DevOps</a></li>
+            <li><a href="/ops-console.html" class="footer-link-ops">Sistem Stabilite &amp; DevOps</a></li>
           </ul>
         </div>
 
@@ -791,7 +778,7 @@
         <div class="footer-col">
           <h4 data-i18n="footer_contact_title">Kurumsal İletişim</h4>
           <ul class="footer-links">
-            <li><span>📍 Ankara, Türkiye</span></li>
+            <li><span>Ankara, Türkiye</span></li>
             <li><a href="mailto:info@11hopem.com">info@11hopem.com</a></li>
             <li><a href="mailto:contact@11hopem.com">contact@11hopem.com</a></li>
             <li><a href="tel:+905074902605">+90 (507) 490 26 05</a></li>
@@ -812,7 +799,7 @@
   </footer>
 
   <!-- Core JavaScript Files -->
-  <script src="/assets/js/translations.js"></script>
-  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/translations.js?v=1.4.3"></script>
+  <script src="/assets/js/main.js?v=1.4.3"></script>
 </body>
 </html>
