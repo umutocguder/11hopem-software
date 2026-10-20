@@ -1,5 +1,9 @@
 import os
 import re
+import json
+
+with open('package.json', 'r', encoding='utf-8') as _pkg:
+    PKG_VERSION = json.load(_pkg)['version']
 
 with open('index.html', 'r', encoding='utf-8') as f:
     index_html = f.read()
@@ -66,17 +70,15 @@ nav_drawer = update_nav_links(shared_drawer)
 nav_footer = update_nav_links(shared_footer)
 
 def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, page_sub, body_html):
-    page_hero = f'''  <!-- Page Header Hero Fold -->
-  <section class="hero-section" style="padding-top: 130px; padding-bottom: 45px; background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 70%);">
-    <div class="container hero-content">
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 16px;">
-        <span class="badge-tag">{page_badge}</span>
-      </div>
-      <h1 class="hero-title" style="font-size: 2.75rem; margin-bottom: 16px;">{page_h1}</h1>
-      <p class="hero-subtitle" style="font-size: 1.05rem; max-width: 820px; margin: 0 auto 20px;">{page_sub}</p>
-      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="/" class="btn btn-secondary">← Anasayfaya Dön</a>
-        <a href="/iletisim.html" class="btn btn-primary">✉️ Proje Başlat &amp; Teklif Al</a>
+    page_hero = f'''  <!-- Page header -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <span class="badge-tag">{page_badge}</span>
+      <h1 class="page-hero-title">{page_h1}</h1>
+      <p class="page-hero-sub">{page_sub}</p>
+      <div class="page-hero-actions">
+        <a href="/iletisim.html" class="btn btn-primary">Proje başlat &amp; teklif al</a>
+        <a href="/" class="btn btn-secondary">← Anasayfa</a>
       </div>
     </div>
   </section>'''
@@ -90,8 +92,13 @@ def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, 
   <meta name="description" content="{meta_desc}">
   <link rel="canonical" href="https://11hopem.com/{page_filename}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <meta name="theme-color" content="#07090e">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v={PKG_VERSION}">
+  <meta name="theme-color" content="#08090b">
 </head>
 <body>
 
@@ -108,8 +115,8 @@ def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, 
 {nav_footer}
 
   <!-- Core JavaScript Files -->
-  <script src="/assets/js/translations.js"></script>
-  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/translations.js?v={PKG_VERSION}"></script>
+  <script src="/assets/js/main.js?v={PKG_VERSION}"></script>
 </body>
 </html>
 '''
@@ -122,7 +129,7 @@ build_standalone_page(
     'referanslar.html',
     'Canlı Referanslar & Dijital Ürünlerimiz | 11Hopem',
     '11Hopem kurucusu Umut Öçgüder tarafından geliştirilen, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı web ve SaaS projeleri.',
-    '🌐 PORTFOLYO & CANLI VİTRİN',
+    'PORTFOLYO & CANLI VİTRİN',
     'Canlı Web &amp; SaaS <span class="gradient-text">Projelerimiz</span>',
     '11Hopem kurucusu Umut Öçgüder tarafından sıfırdan mimarisi kurulan, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı dijital platformlar ve referanslarımız.',
     f"{sec_marquee}\n{sec_canli_projeler}"
@@ -133,7 +140,7 @@ build_standalone_page(
     'kurumsal-deneyim.html',
     'Umut Öçgüder — Katkıda Bulunulan Kurumsal Sistemler | 11Hopem',
     'Umut Öçgüder\'in kurumsal kariyerinde Softtech (İş Bankası), Arçelik, ÇŞİB ve İntetra bünyesinde bizzat mimarisinde ve kod tabanında yer aldığı seçkin kurumsal sistemler.',
-    '🏛️ KURUCU MÜHENDİSLİK GEÇMİŞİ',
+    'KURUCU MÜHENDİSLİK GEÇMİŞİ',
     'Umut Öçgüder — <span class="gradient-text">Kurumsal Sistem Katkıları</span>',
     'Softtech (İş Bankası), Arçelik, ÇŞİB (DOA) ve İntetra teknoloji devlerinde kıdemli yazılım mühendisi ve mimar olarak bizzat mimarisinde, geliştirme süreçlerinde ve kod tabanında yer alınan seçkin projeler.',
     f"{sec_kurucu_deneyimi}"
@@ -144,7 +151,7 @@ build_standalone_page(
     'yapay-zeka.html',
     'Yapay Zekâ (AI) & LLM Entegrasyonu | 11Hopem',
     'RAG tabanlı kurumsal bilgi sistemleri, 7/24 satış ve WhatsApp AI ajanları, otonom iş akışı otomasyonu ve yapay zekâ entegrasyonu.',
-    '🤖 YAPAY ZEKÂ & LLM ENTEGRASYONU',
+    'YAPAY ZEKÂ & LLM ENTEGRASYONU',
     'İşletmenizi <span class="gradient-text">Otonom Yapay Zekâ</span> ile Büyütün',
     'Şirket verilerinizle sıfır halüsinasyonla çalışan RAG bilgi tabanları, akıllı WhatsApp satış ajanları ve otonom iş akışı mimarileri.',
     f"{sec_yapay_zeka}\n{sec_danismanlik}"
@@ -155,7 +162,7 @@ build_standalone_page(
     'paketler.html',
     'Anahtar Teslim Çözüm Paketleri | 11Hopem',
     'E-Ticaret, Saha Satış B2B, WhatsApp CRM ve Özel MVP için anahtar teslim, sabit fiyatlı ve şeffaf çözüm paketleri.',
-    '📦 ANAHTAR TESLİM DİJİTAL PAKETLER',
+    'ANAHTAR TESLİM DİJİTAL PAKETLER',
     'Hızlı Canlıya Alma &amp; <span class="gradient-text">Çözüm Paketleri</span>',
     'Gereksiz toplantı ve sürpriz maliyetler olmadan; butik e-ticaretten B2B saha satışına, WhatsApp CRM\'den özel MVP\'lere sabit kapsamlı çözümler.',
     f"{sec_paketler}\n{sec_danismanlik}"
@@ -166,7 +173,7 @@ build_standalone_page(
     'hizmetler.html',
     'Hizmetlerimiz & Kurumsal Mühendislik | 11Hopem',
     'Mobil iOS/Android geliştirme, FinTech güvenli ödeme, E-Ticaret web platformları, IoT donanım telemetrisi ve mimari danışmanlık.',
-    '💻 MÜHENDİSLİK UZMANLIKLARI',
+    'MÜHENDİSLİK UZMANLIKLARI',
     'Uçtan Uca <span class="gradient-text">Yazılım &amp; Sistem Çözümleri</span>',
     'Banka seviyesi sıfır hata toleransı, modüler Swift/Kotlin mimarileri, yüksek hızlı Next.js web platformları ve IoT telemetrisi.',
     f"{sec_hizmetler}\n{sec_surec}\n{sec_danismanlik}"
@@ -177,7 +184,7 @@ build_standalone_page(
     'hakkimizda.html',
     'Hakkımızda & Kurucu Liderlik | 11Hopem',
     '11Hopem kurucusu Umut Öçgüder teknik liderliği, geleneksel ajanslar vs. 11Hopem mimarisi ve saha vaka analizleri.',
-    '👤 KURUCU VİZYONU & ŞİRKET KÜLTÜRÜ',
+    'KURUCU VİZYONU & ŞİRKET KÜLTÜRÜ',
     'Geleneksel Ajans Değil, <span class="gradient-text">Yazılım Mimarları</span>',
     'Milyonlarca kullanıcıya hizmet veren bankacılık ve IoT sistemlerinin tecrübesiyle kurulan 11Hopem; taşeron kullanmaz, doğrudan mimar seviyesinde kod yazar.',
     f"{sec_ceo}\n{sec_karsilastirma}\n{sec_vakalar}\n{sec_danismanlik}"
@@ -188,7 +195,7 @@ build_standalone_page(
     'iletisim.html',
     'İletişim & Proje Teklifi Al | 11Hopem',
     'Projeniz için 11Hopem ile doğrudan iletişime geçin. 24 saat içinde mimari değerlendirme ve sabit kapsamlı teklif alın.',
-    '✉️ PROJE DEĞERLENDİRME & İLETİŞİM',
+    'PROJE DEĞERLENDİRME & İLETİŞİM',
     'Fikrinizi <span class="gradient-text">Gerçeğe Dönüştürelim</span>',
     'Projenizi doğrudan mimar seviyesinde değerlendirelim, 24 saat içinde teknik analiz ve şeffaf yol haritanızı oluşturalım.',
     f"{sec_iletisim}\n{sec_sss}"
