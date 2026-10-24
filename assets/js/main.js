@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
         title: 'Şirket Künyesi ve Yasal Bilgiler',
         content: `
           <h4>11Hopem</h4>
-          <p><strong>Kurucu &amp; CEO:</strong> Umut Öçgüder</p>
+          <p><strong>Kurucu Mimar:</strong> Umut Öçgüder</p>
           <p><strong>Faaliyet (NACE 62.01):</strong> Bilgisayar Programlama, Mobil &amp; Web Platformları, FinTech, IoT Sistemleri</p>
           <p><strong>Merkez:</strong> Ankara, Türkiye</p>
           <p><strong>Resmi Web Sitesi:</strong> https://11hopem.com</p>
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
         title: 'Corporate Imprint & Legal Information',
         content: `
           <h4>11Hopem</h4>
-          <p><strong>Founder &amp; CEO:</strong> Umut Öçgüder</p>
+          <p><strong>Founder &amp; Principal Architect:</strong> Umut Öçgüder</p>
           <p><strong>Activity (NACE 62.01):</strong> Computer Programming, Mobile &amp; Web Platforms, FinTech, IoT Systems</p>
           <p><strong>Headquarters:</strong> Ankara, Turkey</p>
           <p><strong>Official Website:</strong> https://11hopem.com</p>
