@@ -7,7 +7,7 @@
 const I18N_TRANSLATIONS = {
   tr: {
     meta_title: "11Hopem | Kurumsal Yazılım, Mobil & Dijital Çözümler",
-    meta_desc: "11Hopem (11hopem.com) - Milyonlarca kullanıcıya ulaşan yüksek mühendislik mimarileri: iOS, Android, FinTech, IoT, Web ve Bulut Sistemleri. Kurucu & CEO: Umut Öçgüder.",
+    meta_desc: "11Hopem (11hopem.com) - Milyonlarca kullanıcıya ulaşan yüksek mühendislik mimarileri: iOS, Android, FinTech, IoT, Web ve Bulut Sistemleri. Kurucu Mimar: Umut Öçgüder.",
     nav_home: "Anasayfa",
     nav_services: "Hizmetler",
     nav_company: "Kurumsal",
@@ -425,7 +425,7 @@ const I18N_TRANSLATIONS = {
 
   en: {
     meta_title: "11Hopem | Enterprise Software, Mobile & Cloud Solutions",
-    meta_desc: "11Hopem (11hopem.com) - Engineering architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systems. Founder & CEO: Umut Öçgüder.",
+    meta_desc: "11Hopem (11hopem.com) - Engineering architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systems. Founder & Principal Architect: Umut Öçgüder.",
     nav_home: "Home",
     nav_services: "Services",
     nav_company: "Company",
@@ -843,7 +843,7 @@ const I18N_TRANSLATIONS = {
 
   de: {
     meta_title: "11Hopem | Unternehmen Software, Mobile & Cloud Lösungen",
-    meta_desc: "11Hopem (11hopem.com) - Ingenieurwesen architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systeme. Founder & CEO: Umut Öçgüder.",
+    meta_desc: "11Hopem (11hopem.com) - Ingenieurwesen architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systeme. Gründer & Chefarchitekt: Umut Öçgüder.",
     nav_home: "Startseite",
     nav_services: "Leistungen",
     nav_company: "Unternehmen",
@@ -1261,7 +1261,7 @@ const I18N_TRANSLATIONS = {
 
   es: {
     meta_title: "11Hopem | Empresarial Software, Mobile & Cloud Soluciones",
-    meta_desc: "11Hopem (11hopem.com) - Ingeniería architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Sistemas. Founder & CEO: Umut Öçgüder.",
+    meta_desc: "11Hopem (11hopem.com) - Ingeniería architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Sistemas. Fundador y Arquitecto Principal: Umut Öçgüder.",
     nav_home: "Inicio",
     nav_services: "Servicios",
     nav_company: "Empresa",
@@ -1679,7 +1679,7 @@ const I18N_TRANSLATIONS = {
 
   fr: {
     meta_title: "11Hopem | Entreprise Logiciel, Mobile & Cloud Solutions",
-    meta_desc: "11Hopem (11hopem.com) - Ingénierie architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systèmes. Founder & CEO: Umut Öçgüder.",
+    meta_desc: "11Hopem (11hopem.com) - Ingénierie architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud Systèmes. Fondateur & Architecte Principal: Umut Öçgüder.",
     nav_home: "Accueil",
     nav_services: "Services",
     nav_company: "Entreprise",
@@ -2097,7 +2097,7 @@ const I18N_TRANSLATIONS = {
 
   ar: {
     meta_title: "11Hopem | المؤسسات البرمجيات, Mobile & Cloud الحلول",
-    meta_desc: "11Hopem (11hopem.com) - الهندسة architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud الأنظمة. Founder & CEO: Umut Öçgüder.",
+    meta_desc: "11Hopem (11hopem.com) - الهندسة architectures serving millions: iOS, Android, FinTech, IoT, Web & Cloud الأنظمة. المؤسس وكبير المعماريين: أوموت أوتشغودر.",
     nav_home: "الرئيسية",
     nav_services: "الخدمات",
     nav_company: "الشركة",

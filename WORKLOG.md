@@ -2,6 +2,17 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-24 18:55] Footer ve Kurumsal Metinlerden "CEO: Umut Öçgüder" İfadesinin Kaldırılması
+- **Kullanıcı Talebi**: "CEO: Umut Öçgüder kısmını kaldır"
+- **Yapılan İyileştirmeler**:
+  - Footer telif alt çubuğundaki (`.footer-bottom`) `CEO: Umut Öçgüder | 11hopem.com` ibaresi kaldırılarak doğrudan yalın ve kurumsal `<a href="https://11hopem.com">11hopem.com</a>` bağlantısı bırakıldı.
+  - `meta_desc` etiketindeki "Kurucu & CEO: Umut Öçgüder" ifadesi "Kurucu Mimar: Umut Öçgüder" (ve global dillerde "Founder & Principal Architect") olarak güncellendi.
+  - JSON-LD ve künye alanlarındaki CEO unvanı "Kurucu Mimar / Kıdemli Sistem Mimarı" standardına çekildi.
+  - `scripts/build_multipage_site.py` ile tüm 7 müstakil sayfa (`index.html`, `referanslar.html`, `paketler.html`, `hizmetler.html`, `hakkimizda.html`, `iletisim.html`, `kurumsal-deneyim.html`, `yapay-zeka.html`) senkronize edildi.
+  - `npm test` ile 55/55 test başarıyla doğrulandı.
+
+---
+
 ### [2026-10-24 18:45] Üst Duyuru Çubuğu (Announcement Bar) & Durum Hapı Revizyonu
 - **Kullanıcı Talebi**: "Sistemler Aktif · Q4 2026 Mimar Kabulü Açık bu yazı iki satır ve çirkin duruyor"
 - **Yapılan İyileştirmeler**:
