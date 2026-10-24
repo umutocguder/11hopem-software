@@ -11,7 +11,7 @@
     "backup": "node scripts/backupCompanyData.js",
     "prebuild": "node scripts/backupCompanyData.js",
     "pretest": "node scripts/backupCompanyData.js",
-    "build": "mkdir -p public && cp -r *.html assets legal favicon.svg favicon.ico apple-touch-icon.png robots.txt sitemap.xml public/",
+    "build": "python3 scripts/build_multipage_site.py && mkdir -p public && cp -r *.html assets legal favicon.svg favicon.ico apple-touch-icon.png robots.txt sitemap.xml public/",
     "test": "node --test tests/*.test.js",
     "mobile:start": "react-native start",
     "build:pages": "python3 scripts/build_multipage_site.py"

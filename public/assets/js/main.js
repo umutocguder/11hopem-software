@@ -725,6 +725,207 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // ========================================================================
+  // 13. Interactive Project Scope & Timeline Estimator
+  // ========================================================================
+  function initProjectEstimator() {
+    const estimator = document.getElementById('hesaplayici');
+    if (!estimator) return;
+
+    let selectedType = 'mobile';
+    let selectedModules = new Set(['pos', 'ai']);
+    let selectedMode = 'mvp';
+
+    const typeNames = {
+      mobile: 'Mobil Uygulama (iOS & Android)',
+      ecom: 'E-Ticaret & Satış Vitrini',
+      saas: 'Kurumsal SaaS & Web Portalı',
+      ai: 'Yapay Zekâ (RAG & Ajan)',
+      iot: 'IoT & Donanım Telemetrisi'
+    };
+
+    const moduleNames = {
+      pos: 'Sanal POS & Ödeme',
+      ai: 'AI RAG Asistan',
+      wa: 'WhatsApp/SMS Motoru',
+      i18n: 'Çoklu Dil & Para Birimi',
+      sec: 'Biyometrik / KYC Güvenlik',
+      gps: 'Canlı Telemetri / GPS'
+    };
+
+    const modeNames = {
+      mvp: 'Hızlı MVP (3-4 Hafta)',
+      full: 'Tam Kapsamlı Ürün (6-8 Hafta)',
+      retainer: 'Sürekli Mimar Sprinti'
+    };
+
+    function recalculate() {
+      // Calculate weeks
+      let baseWeeksMin = 3;
+      let baseWeeksMax = 4;
+
+      if (selectedType === 'mobile' || selectedType === 'iot') {
+        baseWeeksMin += 1;
+        baseWeeksMax += 1;
+      } else if (selectedType === 'saas' || selectedType === 'ai') {
+        baseWeeksMin += 1;
+        baseWeeksMax += 2;
+      }
+
+      // Add for modules
+      const modCount = selectedModules.size;
+      if (modCount > 3) {
+        baseWeeksMin += 1;
+        baseWeeksMax += 2;
+      } else if (modCount > 1) {
+        baseWeeksMax += 1;
+      }
+
+      if (selectedMode === 'full') {
+        baseWeeksMin += 2;
+        baseWeeksMax += 3;
+      } else if (selectedMode === 'retainer') {
+        baseWeeksMin = 4;
+        baseWeeksMax = 12;
+      }
+
+      const timelineEl = document.getElementById('estimatorTimelineOutput');
+      if (timelineEl) {
+        if (selectedMode === 'retainer') {
+          timelineEl.textContent = 'Aylık Sprint';
+        } else {
+          timelineEl.textContent = baseWeeksMin + ' - ' + baseWeeksMax + ' Hafta';
+        }
+      }
+
+      // Update deliverables list
+      const specList = document.getElementById('estimatorSpecList');
+      if (specList) {
+        const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        const items = [
+          'Bizzat Kurucu Mimar Umut Öçgüder liderliğinde kodlama',
+          '%100 Kaynak kod ve fikri mülkiyet teslimi (Vendor lock-in yok)',
+          'Seçilen Modüller: ' + (Array.from(selectedModules).map(m => moduleNames[m]).join(', ') || 'Temel Altyapı'),
+          '30 gün kesintisiz canlı sonrası hata garantisi'
+        ];
+        specList.innerHTML = items.map(t => '<li class="estimator-spec-item">' + checkSvg + '<span>' + t + '</span></li>').join('');
+      }
+    }
+
+    // Bind Type Buttons
+    estimator.querySelectorAll('.estimator-type-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        estimator.querySelectorAll('.estimator-type-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedType = btn.dataset.type || 'mobile';
+        recalculate();
+      });
+    });
+
+    // Bind Module Buttons (Multi-select)
+    estimator.querySelectorAll('.estimator-mod-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const mod = btn.dataset.mod;
+        if (selectedModules.has(mod)) {
+          selectedModules.delete(mod);
+          btn.classList.remove('active');
+        } else {
+          selectedModules.add(mod);
+          btn.classList.add('active');
+        }
+        recalculate();
+      });
+    });
+
+    // Bind Mode Buttons
+    estimator.querySelectorAll('.estimator-mode-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        estimator.querySelectorAll('.estimator-mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMode = btn.dataset.mode || 'mvp';
+        recalculate();
+      });
+    });
+
+    // CTA Trigger
+    const ctaBtn = document.getElementById('estimatorCtaBtn');
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const msg = '[Simülatör Teklifi]: ' + typeNames[selectedType] + ' (' + modeNames[selectedMode] + ') talep ediyorum. Seçilen modüller: ' + Array.from(selectedModules).map(m => moduleNames[m]).join(', ') + '.';
+        const formMsg = document.getElementById('formMessage');
+        const formSvc = document.getElementById('formService');
+        if (formMsg) formMsg.value = msg;
+        if (formSvc) {
+          if (selectedType === 'mobile') formSvc.value = 'mobile';
+          else if (selectedType === 'ai') formSvc.value = 'ai';
+          else if (selectedType === 'ecom') formSvc.value = 'web';
+          else if (selectedType === 'iot') formSvc.value = 'iot';
+        }
+        const contactSec = document.getElementById('iletisim');
+        if (contactSec) {
+          contactSec.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    recalculate();
+  }
+
+  // ========================================================================
+  // 14. Interactive FAQ Category Filter & Live Search
+  // ========================================================================
+  function initFaqInteractive() {
+    const faqSection = document.getElementById('sss');
+    if (!faqSection) return;
+
+    const filterBtns = faqSection.querySelectorAll('.faq-pill-btn');
+    const searchInput = faqSection.querySelector('#faqSearchInput');
+    const faqItems = faqSection.querySelectorAll('.faq-item');
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function applyFaqFilter() {
+      faqItems.forEach(item => {
+        const cat = item.dataset.category || 'all';
+        const questionText = (item.querySelector('.faq-question') ? item.querySelector('.faq-question').innerText : '').toLowerCase();
+        const answerText = (item.querySelector('.faq-answer') ? item.querySelector('.faq-answer').innerText : '').toLowerCase();
+
+        const matchesCat = currentFilter === 'all' || cat === currentFilter;
+        const matchesSearch = searchQuery === '' || questionText.includes(searchQuery) || answerText.includes(searchQuery);
+
+        if (matchesCat && matchesSearch) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter || 'all';
+        applyFaqFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = (e.target.value || '').trim().toLowerCase();
+        applyFaqFilter();
+      });
+    }
+  }
+
+  initProjectEstimator();
+  initFaqInteractive();
+
 });
-
-

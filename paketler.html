@@ -26,6 +26,7 @@
       <div class="container announcement-container">
         <p class="announcement-left">
           <span class="announcement-pulse"></span>
+          <span class="ops-live-pill" data-i18n="ops_status_live">🟢 Sistemler Aktif · Q4 2026 Mimar Kabulü Açık</span>
           <span data-i18n="announcement_text">Yeni nesil e-ticaret, SaaS ve mobil projeleriniz için doğrudan mimar seviyesinde destek alın</span>
         </p>
         <div class="announcement-right">
@@ -568,6 +569,201 @@
               <span data-i18n="pkg4_btn">MVP Projesi Başlat</span>
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="hesaplayici" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-tag" data-i18n="estimator_tag">HESAPLAYICI &amp; SÜRE SİMÜLATÖRÜ</span>
+        <h2 data-i18n="estimator_title">Projenizin Kapsamını &amp; Süresini Simüle Edin</h2>
+        <p data-i18n="estimator_subtitle">İhtiyacınız olan modülleri ve teslimat modunu seçin; mimari sprint süresini ve şeffaf teslimat şartnamesini anında görün.</p>
+      </div>
+
+      <div class="estimator-wrapper">
+        <div class="estimator-layout">
+          <div class="estimator-main">
+            <!-- Step 1: Project Type -->
+            <div class="estimator-step">
+              <div class="estimator-step-header">
+                <span class="estimator-step-num">ADIM 01</span>
+                <h3 class="estimator-step-title" data-i18n="estimator_step1_title">1. Proje Türünü Seçin</h3>
+              </div>
+              <div class="estimator-opt-grid">
+                <button type="button" class="estimator-opt-btn estimator-type-btn active" data-type="mobile">
+                  <span class="estimator-opt-icon">📱</span>
+                  <span class="estimator-opt-name">Mobil Uygulama</span>
+                  <span class="estimator-opt-desc">iOS (Swift) &amp; Android (Kotlin) yerel mimari</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-type-btn" data-type="ecom">
+                  <span class="estimator-opt-icon">🛍️</span>
+                  <span class="estimator-opt-name">E-Ticaret Vitrini</span>
+                  <span class="estimator-opt-desc">Next.js 15, Vercel Edge, Sanal POS &amp; Sepet</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-type-btn" data-type="saas">
+                  <span class="estimator-opt-icon">🌐</span>
+                  <span class="estimator-opt-name">Kurumsal SaaS / B2B</span>
+                  <span class="estimator-opt-desc">Yönetim paneli, CRM/ERP &amp; Çoklu kullanıcı</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-type-btn" data-type="ai">
+                  <span class="estimator-opt-icon">🤖</span>
+                  <span class="estimator-opt-name">Yapay Zekâ &amp; RAG</span>
+                  <span class="estimator-opt-desc">7/24 WhatsApp AI ajanı &amp; Vektör bilgi tabanı</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-type-btn" data-type="iot">
+                  <span class="estimator-opt-icon">📡</span>
+                  <span class="estimator-opt-name">IoT &amp; Telemetri</span>
+                  <span class="estimator-opt-desc">MQTT/BLE sensör, akıllı turnike &amp; GPS takip</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Architecture Modules (Multi-select) -->
+            <div class="estimator-step">
+              <div class="estimator-step-header">
+                <span class="estimator-step-num">ADIM 02</span>
+                <h3 class="estimator-step-title" data-i18n="estimator_step2_title">2. Mimari Modüller &amp; Yetkinlikler (Çoklu Seçim)</h3>
+              </div>
+              <div class="estimator-opt-grid">
+                <button type="button" class="estimator-opt-btn estimator-mod-btn active" data-mod="pos">
+                  <span class="estimator-opt-icon">💳</span>
+                  <span class="estimator-opt-name">Sanal POS &amp; Ödeme</span>
+                  <span class="estimator-opt-desc">İyzico, PayTR, Stripe PCI-DSS altyapısı</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mod-btn active" data-mod="ai">
+                  <span class="estimator-opt-icon">🧠</span>
+                  <span class="estimator-opt-name">AI Akıllı Asistan</span>
+                  <span class="estimator-opt-desc">RAG kurumsal bilgi sorgulama &amp; Soru-Cevap</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mod-btn" data-mod="wa">
+                  <span class="estimator-opt-icon">💬</span>
+                  <span class="estimator-opt-name">WhatsApp &amp; SMS Bildirim</span>
+                  <span class="estimator-opt-desc">Otomatik randevu, sipariş ve kargo uyarıları</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mod-btn" data-mod="i18n">
+                  <span class="estimator-opt-icon">🌍</span>
+                  <span class="estimator-opt-name">Çoklu Dil &amp; Para Birimi</span>
+                  <span class="estimator-opt-desc">Global pazar hazır 6+ dilde dinamik arayüz</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mod-btn" data-mod="sec">
+                  <span class="estimator-opt-icon">🛡️</span>
+                  <span class="estimator-opt-name">Biyometri / KYC Doğrulama</span>
+                  <span class="estimator-opt-desc">FaceID, parmak izi &amp; banka seviyesi güvenlik</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mod-btn" data-mod="gps">
+                  <span class="estimator-opt-icon">📍</span>
+                  <span class="estimator-opt-name">Canlı Telemetri / GPS</span>
+                  <span class="estimator-opt-desc">Saha personel ve cihaz harita izleme</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Launch Mode -->
+            <div class="estimator-step">
+              <div class="estimator-step-header">
+                <span class="estimator-step-num">ADIM 03</span>
+                <h3 class="estimator-step-title" data-i18n="estimator_step3_title">3. Hedef Canlıya Alış Modu</h3>
+              </div>
+              <div class="estimator-opt-grid">
+                <button type="button" class="estimator-opt-btn estimator-mode-btn active" data-mode="mvp">
+                  <span class="estimator-opt-icon">⚡</span>
+                  <span class="estimator-opt-name">Hızlı Canlı MVP</span>
+                  <span class="estimator-opt-desc">3-4 haftada en kritik özelliklerle sahaya çıkış</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mode-btn" data-mode="full">
+                  <span class="estimator-opt-icon">🚀</span>
+                  <span class="estimator-opt-name">Tam Ölçekli Ürün</span>
+                  <span class="estimator-opt-desc">6-8 haftada uçtan uca modüler mimari teslimat</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mode-btn" data-mode="retainer">
+                  <span class="estimator-opt-icon">💎</span>
+                  <span class="estimator-opt-name">Sürekli Mimar Sprinti</span>
+                  <span class="estimator-opt-desc">Aylık retainer bazlı sürekli kıdemli mimar desteği</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Output Sidebar -->
+          <div class="estimator-sidebar">
+            <div class="estimator-summary-box">
+              <span class="estimator-summary-badge">MİMARİ TAHMİN KARTI</span>
+              <div>
+                <div class="estimator-output-timeline" id="estimatorTimelineOutput">4 - 6 Hafta</div>
+                <div class="estimator-output-sub">Tahmini teslimat sprint süresi</div>
+              </div>
+
+              <ul class="estimator-spec-list" id="estimatorSpecList">
+                <li class="estimator-spec-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Bizzat Kurucu Mimar Umut Öçgüder liderliğinde kodlama</span>
+                </li>
+                <li class="estimator-spec-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>%100 Kaynak kod ve fikri mülkiyet teslimi (Vendor lock-in yok)</span>
+                </li>
+                <li class="estimator-spec-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Seçilen Modüller: Sanal POS, AI Asistan</span>
+                </li>
+                <li class="estimator-spec-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>30 gün kesintisiz canlı sonrası hata garantisi</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="estimator-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="estimatorCtaBtn" style="width: 100%; justify-content: center;" data-i18n="estimator_cta">
+                Bu Yapılandırma ile Teklif Al →
+              </button>
+              <p style="font-size: var(--fs-xs); color: var(--text-dim); text-align: center; margin: 0;">
+                🔒 Bilgileriniz KVKK ve NDA gizlilik şartları altında korunur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="guvenceler" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-tag" data-i18n="guarantees_tag">MÜHENDİSLİK GÜVENCELERİMİZ</span>
+        <h2 data-i18n="guarantees_title">Sıfır Risk, %100 Kod Mülkiyeti &amp; Mimari Garanti</h2>
+        <p data-i18n="guarantees_subtitle">Geleneksel ajansların yarattığı belirsizlikleri ortadan kaldırıyoruz. Her projede şeffaf kurallar ve doğrudan mimar güvencesi sunuyoruz.</p>
+      </div>
+
+      <div class="guarantees-grid">
+        <div class="guarantee-card">
+          <span class="guarantee-card-index">01 / MÜLKİYET</span>
+          <h3 class="guarantee-card-title">%100 Kod Mülkiyeti (Vendor Lock-in Yok)</h3>
+          <p class="guarantee-card-desc">Tüm kaynak kodlar, GitHub deponuz ve sunucu erişimleriniz doğrudan şirketinize teslim edilir. Bize bağımlı kalmazsınız.</p>
+        </div>
+
+        <div class="guarantee-card">
+          <span class="guarantee-card-index">02 / MİMARİ</span>
+          <h3 class="guarantee-card-title">Doğrudan Baş Mimar Kodlaması</h3>
+          <p class="guarantee-card-desc">Satışçı veya stajyer devri yok; projenizin mimarisini ve kodunu 10+ yıllık kıdemli sistem mimarı Umut Öçgüder bizzat inşa eder.</p>
+        </div>
+
+        <div class="guarantee-card">
+          <span class="guarantee-card-index">03 / ŞEFFAFLIK</span>
+          <h3 class="guarantee-card-title">Sabit Kapsam &amp; Sürprizsiz Fiyat</h3>
+          <p class="guarantee-card-desc">Teknik şartnameye imza atıldıktan sonra sonradan ek maliyet veya sürpriz fatura çıkmaz; anlaşılan bütçeyle teslim edilir.</p>
+        </div>
+
+        <div class="guarantee-card">
+          <span class="guarantee-card-index">04 / SLA</span>
+          <h3 class="guarantee-card-title">30 Gün Ücretsiz Canlı Desteği</h3>
+          <p class="guarantee-card-desc">Projeniz yayına alındıktan sonra 30 gün boyunca sıfır hata ve kesintisiz bakım garantisi fiyata dahildir.</p>
+        </div>
+
+        <div class="guarantee-card">
+          <span class="guarantee-card-index">05 / GÜVENLİK</span>
+          <h3 class="guarantee-card-title">Banka Seviyesi Güvenlik &amp; KVKK</h3>
+          <p class="guarantee-card-desc">PCI-DSS ödeme uyumluluğu, OWASP Top 10 koruması ve KVKK mevzuatına tam uyumlu şifrelenmiş veri tabanı mimarisi.</p>
         </div>
       </div>
     </div>
