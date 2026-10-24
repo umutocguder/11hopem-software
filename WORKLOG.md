@@ -2,6 +2,18 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-24 18:45] Üst Duyuru Çubuğu (Announcement Bar) & Durum Hapı Revizyonu
+- **Kullanıcı Talebi**: "Sistemler Aktif · Q4 2026 Mimar Kabulü Açık bu yazı iki satır ve çirkin duruyor"
+- **Yapılan İyileştirmeler**:
+  - `ops_status_live` ve `announcement_text` rolleri ayrıştırıldı:
+    - Durum hapı (`.ops-live-pill`): Sadece sistem canlılık durumunu (`Sistemler Aktif` / `Systems Active`) içerecek şekilde kompakt, zarif ve tek satır bir mikro-rozet haline getirildi. İki yeşil noktanın çakışmasını engellemek için emoji kaldırıldı ve animasyonlu canlı CSS nabız noktası (`.announcement-pulse`) kullanıldı.
+    - Duyuru metni (`.announcement-text`): `Q4 2026 Mimar Kabulü Açık · Doğrudan mimar seviyesinde proje desteği` metni tek satırda netleştirildi; dar ekranlarda `text-overflow: ellipsis; white-space: nowrap !important;` ile iki satıra taşması tamamen engellendi.
+  - CSS'te `.ops-live-pill`, `.announcement-left` ve `.top-announcement-bar` öğelerine `white-space: nowrap !important; flex-shrink: 0;` kuralları eklenerek hiçbir çözünürlükte iki satıra kırılmayacak şekilde sabit 32px yükseklik garantilendi.
+  - `assets/js/translations.js` sözlüğünde tüm 6 dil (`TR`, `EN`, `DE`, `ES`, `FR`, `AR`) güncellendi.
+  - `npm test` ile 55/55 test doğrulandı, `npm run build` ile 7 müstakil sayfa ve `public/` derlendi.
+
+---
+
 ### [2026-10-24 18:30] Kurumsal & Profesyonel Seviye Yükseltme: Proje Hesaplayıcı, Mühendislik SLA Güvenceleri, Doğrulanmış Müşteri Metrikleri ve 31+ Canlı Proje
 - **Kullanıcı Talebi**: "sitemizi daha da profosyonel yapabilir miyiz nelere ihtiyacımız var bi bakalım mı düşün sitemize bak eklenebilecekleri ekle ve yayınla detaylıca düşün"
 - **Yapılan İyileştirmeler & Eklenen Katma Değerler**:
