@@ -16,8 +16,11 @@ def extract_section(section_id, html):
 
 sec_hizmetler = extract_section('hizmetler', index_html)
 sec_yapay_zeka = extract_section('yapay-zeka', index_html)
+sec_hesaplayici = extract_section('hesaplayici', index_html)
 sec_paketler = extract_section('paketler', index_html)
+sec_guvenceler = extract_section('guvenceler', index_html)
 sec_canli_projeler = extract_section('canli-projeler', index_html)
+sec_musteri_yorumlari = extract_section('musteri-yorumlari', index_html)
 sec_kurucu_deneyimi = extract_section('kurucu-deneyimi', index_html)
 sec_vakalar = extract_section('vakalar', index_html)
 sec_surec = extract_section('surec', index_html)
@@ -52,7 +55,10 @@ def update_nav_links(html):
         ('href="#paket-saha"', 'href="/paketler.html#paket-saha"'),
         ('href="#paket-crm"', 'href="/paketler.html#paket-crm"'),
         ('href="#paket-mvp"', 'href="/paketler.html#paket-mvp"'),
+        ('href="#hesaplayici"', 'href="/paketler.html#hesaplayici"'),
+        ('href="#guvenceler"', 'href="/paketler.html#guvenceler"'),
         ('href="#canli-projeler"', 'href="/referanslar.html"'),
+        ('href="#musteri-yorumlari"', 'href="/hakkimizda.html#musteri-yorumlari"'),
         ('href="#kurucu-deneyimi"', 'href="/kurumsal-deneyim.html"'),
         ('href="#vakalar"', 'href="/hakkimizda.html#vakalar"'),
         ('href="#surec"', 'href="/hizmetler.html#surec"'),
@@ -132,7 +138,7 @@ build_standalone_page(
     'PORTFOLYO & CANLI VİTRİN',
     'Canlı Web &amp; SaaS <span class="gradient-text">Projelerimiz</span>',
     '11Hopem kurucusu Umut Öçgüder tarafından sıfırdan mimarisi kurulan, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı dijital platformlar ve referanslarımız.',
-    f"{sec_marquee}\n{sec_canli_projeler}"
+    f"{sec_marquee}\n{sec_canli_projeler}\n{sec_musteri_yorumlari}\n{sec_danismanlik}"
 )
 
 # 2. kurumsal-deneyim.html
@@ -143,7 +149,7 @@ build_standalone_page(
     'KURUCU MÜHENDİSLİK GEÇMİŞİ',
     'Umut Öçgüder — <span class="gradient-text">Kurumsal Sistem Katkıları</span>',
     'Softtech (İş Bankası), Arçelik, ÇŞİB (DOA) ve İntetra teknoloji devlerinde kıdemli yazılım mühendisi ve mimar olarak bizzat mimarisinde, geliştirme süreçlerinde ve kod tabanında yer alınan seçkin projeler.',
-    f"{sec_kurucu_deneyimi}"
+    f"{sec_kurucu_deneyimi}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
 # 3. yapay-zeka.html
@@ -154,7 +160,7 @@ build_standalone_page(
     'YAPAY ZEKÂ & LLM ENTEGRASYONU',
     'İşletmenizi <span class="gradient-text">Otonom Yapay Zekâ</span> ile Büyütün',
     'Şirket verilerinizle sıfır halüsinasyonla çalışan RAG bilgi tabanları, akıllı WhatsApp satış ajanları ve otonom iş akışı mimarileri.',
-    f"{sec_yapay_zeka}\n{sec_danismanlik}"
+    f"{sec_yapay_zeka}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
 # 4. paketler.html
@@ -165,7 +171,7 @@ build_standalone_page(
     'ANAHTAR TESLİM DİJİTAL PAKETLER',
     'Hızlı Canlıya Alma &amp; <span class="gradient-text">Çözüm Paketleri</span>',
     'Gereksiz toplantı ve sürpriz maliyetler olmadan; butik e-ticaretten B2B saha satışına, WhatsApp CRM\'den özel MVP\'lere sabit kapsamlı çözümler.',
-    f"{sec_paketler}\n{sec_danismanlik}"
+    f"{sec_paketler}\n{sec_hesaplayici}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
 # 5. hizmetler.html
@@ -176,7 +182,7 @@ build_standalone_page(
     'MÜHENDİSLİK UZMANLIKLARI',
     'Uçtan Uca <span class="gradient-text">Yazılım &amp; Sistem Çözümleri</span>',
     'Banka seviyesi sıfır hata toleransı, modüler Swift/Kotlin mimarileri, yüksek hızlı Next.js web platformları ve IoT telemetrisi.',
-    f"{sec_hizmetler}\n{sec_surec}\n{sec_danismanlik}"
+    f"{sec_hizmetler}\n{sec_surec}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
 # 6. hakkimizda.html
@@ -187,7 +193,7 @@ build_standalone_page(
     'KURUCU VİZYONU & ŞİRKET KÜLTÜRÜ',
     'Geleneksel Ajans Değil, <span class="gradient-text">Yazılım Mimarları</span>',
     'Milyonlarca kullanıcıya hizmet veren bankacılık ve IoT sistemlerinin tecrübesiyle kurulan 11Hopem; taşeron kullanmaz, doğrudan mimar seviyesinde kod yazar.',
-    f"{sec_ceo}\n{sec_karsilastirma}\n{sec_vakalar}\n{sec_danismanlik}"
+    f"{sec_ceo}\n{sec_musteri_yorumlari}\n{sec_karsilastirma}\n{sec_vakalar}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
 # 7. iletisim.html
@@ -198,7 +204,7 @@ build_standalone_page(
     'PROJE DEĞERLENDİRME & İLETİŞİM',
     'Fikrinizi <span class="gradient-text">Gerçeğe Dönüştürelim</span>',
     'Projenizi doğrudan mimar seviyesinde değerlendirelim, 24 saat içinde teknik analiz ve şeffaf yol haritanızı oluşturalım.',
-    f"{sec_iletisim}\n{sec_sss}"
+    f"{sec_iletisim}\n{sec_hesaplayici}\n{sec_sss}"
 )
 
 print("All 7 standalone pages built successfully!")

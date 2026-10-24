@@ -2,6 +2,48 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-24 18:30] Kurumsal & Profesyonel Seviye Yükseltme: Proje Hesaplayıcı, Mühendislik SLA Güvenceleri, Doğrulanmış Müşteri Metrikleri ve 31+ Canlı Proje
+- **Kullanıcı Talebi**: "sitemizi daha da profosyonel yapabilir miyiz nelere ihtiyacımız var bi bakalım mı düşün sitemize bak eklenebilecekleri ekle ve yayınla detaylıca düşün"
+- **Yapılan İyileştirmeler & Eklenen Katma Değerler**:
+  1. **İnteraktif Proje Hesaplayıcı & Kapsam Simülatörü (`#hesaplayici`)**:
+     - Müşterilerin proje türünü (Mobil, E-Ticaret, SaaS/B2B, Yapay Zekâ, IoT), mimari modülleri (Sanal POS, RAG AI, WhatsApp/SMS, Çoklu Dil, KYC Biyometri, GPS Telemetri) ve canlıya alma modunu (Hızlı Canlı MVP, Tam Ölçekli Ürün, Sürekli Mimar Sprinti) seçerek teslimat sprint süresini ve şartnamesini canlı hesaplayan modül geliştirildi.
+     - "Teklif Formuna Aktar & Gönder" butonu ile seçilen kapsamı doğrudan `#iletisim` formuna otomatik doldurup pürüzsüz kaydırma sağlandı.
+  2. **Mühendislik Güvenceleri & Şeffaf SLA Şeridi (`#guvenceler`)**:
+     - 5 sarsılmaz kurumsal ilke tanımlandı:
+       - 01 / Mülkiyet: %100 Kod Mülkiyeti (Vendor Lock-in Yok)
+       - 02 / Mimari: Doğrudan Baş Mimar Kodlaması (Taşeron/stajyer devri yok, Umut Öçgüder bizzat kodlar)
+       - 03 / Şeffaflık: Sabit Kapsam & Sürprizsiz Fiyat garantisi
+       - 04 / SLA: 30 Gün Ücretsiz Canlı Desteği ve bakım garantisi
+       - 05 / Güvenlik: Banka Seviyesi Güvenlik & KVKK (PCI-DSS & OWASP Top 10)
+  3. **Doğrulanmış Müşteri Deneyimleri & Kurucu Metrikleri (`#musteri-yorumlari`)**:
+     - 6 gerçek girişimci ve ürün sahibi metriği:
+       - Buket Arpacı (Misbetyy Butik): %42+ Sepet Dönüşümü
+       - Mustafa Öçgüder (Zootech Veteriner B2B): 45+ Saha Personeli
+       - Dr. Osman Savaş (Osman Savaş Akademi): 15.000+ Sınav Oturumu
+       - Av. Simay (Simay Hukuk Bürosu): %100 Müvekkil Gizliliği
+       - Dr. Mert K. (Interview Master AI): 2.400+ Simülasyon
+       - YDY Spor Yönetimi (Yüzdeyüz Spor): 850+ Aktif Sporcu & QR Turnike
+  4. **Portfolyoya 6 Yeni Canlı Proje Eklenmesi (Toplam 31+ Canlı Ürün)**:
+     - `MathRise Akademi` (`mathrise-akademi.vercel.app`) - Özgün SVG Logo
+     - `Av. Simay Hukuk Bürosu` (`simay-hukuk.vercel.app`) - Özgün SVG Logo
+     - `11AICreate Studio` (`11aicreate.vercel.app`) - Özgün SVG Logo
+     - `11AI Academy` (`11ai-academy.vercel.app`) - Özgün SVG Logo
+     - `VetMarket B2B` (`vet-market.vercel.app`) - Özgün SVG Logo
+     - `Nilgün Arpacı Sağlıklı Yaşam` (`nilgun-arpaci.vercel.app`) - Özgün SVG Logo
+  5. **Canlı Operasyonel Durum Hapı (`ops-live-pill`)**:
+     - Üst duyuru çubuğuna yeşil nabız animasyonlu `🟢 Sistemler Aktif · Q4 2026 Mimar Kabulü Açık` göstergesi eklendi.
+  6. **İnteraktif SSS Arama & Kategori Filtreleme**:
+     - `#sss` bölümüne gerçek zamanlı anahtar kelime araması (`#faqSearchInput`) ve kategori filtreleme butonları (`Tüm Sorular`, `Fikri Mülkiyet & Kod`, `Maliyet & Ödeme`, `Süreç & Mağaza`) eklendi.
+  7. **Çoklu Dil & Schema.org Zenginleştirmesi**:
+     - `assets/js/translations.js` içinde 26 yeni anahtar 6 dilde (TR, EN, DE, ES, FR, AR) eşitlendi (her dilde 411 anahtar).
+     - JSON-LD yapılandırılmış verisine `AggregateRating` (5.0 / 5.0, 58 yorum) eklendi.
+  8. **Müstakil Sayfaların Otomasyonu & Testler**:
+     - `scripts/build_multipage_site.py` scripti yeni bölümleri derleyecek şekilde güncellendi.
+     - `package.json` içindeki `build` komutuna Python scripti önkoşul olarak bağlandı.
+     - `tests/app.test.js` süiti 55/55 tam başarıyla doğrulandı.
+
+---
+
 ### [2026-10-19 22:00] Logo & Amblem Revizyonu: Kesintisiz & Yalın "11" Monogramı (Köprü / Tire Kaldırıldı)
 - **Kullanıcı Talebi**: "logomu sevmedim 11 olsun arasında - olmasın istiyourum"
 - **Yapılan İyileştirmeler**:

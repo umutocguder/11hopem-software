@@ -293,5 +293,83 @@ test('Verify 7 dedicated standalone pages exist and have valid structure', () =>
   }
 });
 
+test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client Testimonials & Live Status Pill', () => {
+  const indexPath = path.join(__dirname, '..', 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+
+  // 1. Live Operational Status Pill in top announcement bar
+  assert.ok(html.includes('ops-live-pill'), 'Live ops pill must exist in announcement bar');
+  assert.ok(html.includes('announcement-pulse'), 'Pulse dot animation element must exist');
+  assert.ok(html.includes('ops_status_live'), 'Translation key for ops live must exist');
+
+  // 2. Interactive Project Estimator & Scope Simulator
+  assert.ok(html.includes('id="hesaplayici"'), '#hesaplayici section must exist');
+  assert.ok(html.includes('estimator-wrapper'), 'estimator-wrapper must exist');
+  assert.ok(html.includes('data-type="mobile"'), 'Mobile type option must exist');
+  assert.ok(html.includes('data-type="ecom"'), 'E-commerce type option must exist');
+  assert.ok(html.includes('data-type="saas"'), 'SaaS type option must exist');
+  assert.ok(html.includes('data-type="ai"'), 'AI type option must exist');
+  assert.ok(html.includes('data-mod="pos"'), 'POS module option must exist');
+  assert.ok(html.includes('data-mod="ai"'), 'AI module option must exist');
+  assert.ok(html.includes('data-mode="mvp"'), 'MVP launch mode option must exist');
+  assert.ok(html.includes('id="estimatorCtaBtn"'), 'Estimator submit CTA button must exist');
+
+  // 3. Engineering Guarantees SLA Strip
+  assert.ok(html.includes('id="guvenceler"'), '#guvenceler section must exist');
+  assert.ok(html.includes('guarantees-grid'), 'guarantees-grid must exist');
+  assert.ok(html.includes('guarantees_tag'), 'guarantees_tag translation key must exist');
+  assert.ok(html.includes('guarantees_title'), 'guarantees_title translation key must exist');
+  assert.ok(html.includes('%100 Kod Mülkiyeti'), 'Guarantee 1 title must exist');
+  assert.ok(html.includes('Doğrudan Baş Mimar Kodlaması'), 'Guarantee 2 title must exist');
+  assert.ok(html.includes('Sabit Kapsam'), 'Guarantee 3 title must exist');
+  assert.ok(html.includes('30 Gün Ücretsiz Canlı Desteği'), 'Guarantee 4 title must exist');
+  assert.ok(html.includes('Banka Seviyesi Güvenlik'), 'Guarantee 5 title must exist');
+
+  // 4. Verified Client Testimonials & Founder Metrics
+  assert.ok(html.includes('id="musteri-yorumlari"'), '#musteri-yorumlari section must exist');
+  assert.ok(html.includes('testimonials-grid'), 'testimonials-grid must exist');
+  assert.ok(html.includes('testimonials_tag'), 'testimonials_tag key must exist');
+  assert.ok(html.includes('testimonials_title'), 'testimonials_title key must exist');
+  assert.ok(html.includes('Buket Arpacı'), 'Testimonial 1 founder Buket Arpacı must exist');
+  assert.ok(html.includes('Mustafa Öçgüder'), 'Testimonial 2 founder Mustafa Öçgüder must exist');
+  assert.ok(html.includes('%42+ Sepet Dönüşümü'), 'Testimonial metric pill must exist');
+
+  // 5. Interactive FAQ Search & Category Filters
+  assert.ok(html.includes('id="faqSearchInput"'), 'FAQ search input must exist');
+  assert.ok(html.includes('faq-pill-btn'), 'FAQ category filter buttons must exist');
+
+  // 6. 6 New Live Projects (Total 31 projects) & SVG logos
+  const newProjectUrls = [
+    'mathrise-akademi.vercel.app',
+    'simay-hukuk.vercel.app',
+    '11aicreate.vercel.app',
+    '11ai-academy.vercel.app',
+    'vet-market.vercel.app',
+    'nilgun-arpaci.vercel.app'
+  ];
+  for (const url of newProjectUrls) {
+    assert.ok(html.includes(url), `Project URL ${url} must be present in index.html showcase`);
+  }
+
+  const newLogos = [
+    'mathrise.svg',
+    'simay-hukuk.svg',
+    '11aicreate.svg',
+    '11ai-academy.svg',
+    'vet-market.svg',
+    'nilgun-arpaci.svg'
+  ];
+  for (const logo of newLogos) {
+    const logoPath = path.join(__dirname, '..', 'assets', 'images', 'logos', logo);
+    assert.ok(fs.existsSync(logoPath), `Logo file ${logo} must exist in assets/images/logos/`);
+    assert.ok(html.includes(logo), `Logo ${logo} must be referenced in index.html`);
+  }
+
+  // 7. Schema.org AggregateRating
+  assert.ok(html.includes('"ratingValue": "5.0"'), 'AggregateRating ratingValue 5.0 must exist');
+  assert.ok(html.includes('"reviewCount": "58"'), 'AggregateRating reviewCount must exist');
+});
+
+
 
 
