@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Emaye</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:"Helvetica Neue",Arial,sans-serif;
+background:#11407f;position:relative}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.14),transparent 60%),
+radial-gradient(90% 70% at 10% 110%,rgba(0,0,0,.45),transparent 60%)}
+.frame{position:absolute;inset:34px;border:3px solid #f4ecd8;border-radius:5px}
+.bolt{position:absolute;width:17px;height:17px;border-radius:50%;
+background:radial-gradient(circle at 34% 30%,#fff,#9aa6b4 48%,#39444f);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.bolt.a{top:58px;left:58px}.bolt.b{top:58px;right:58px}.bolt.c{bottom:58px;left:58px}.bolt.d{bottom:58px;right:58px}
+.wrap{position:absolute;inset:34px;padding:92px 104px;display:flex;flex-direction:column}
+.stamp{font-size:15px;letter-spacing:.34em;color:#9fc0ec;font-weight:700}
+h1{margin-top:38px;font-size:104px;line-height:.92;letter-spacing:-.022em;color:#f7f1e1;
+font-weight:800;text-transform:uppercase;max-width:15ch;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+h1 em{font-style:normal;color:#f2c14b}
+p{margin-top:30px;max-width:46ch;font-size:23px;line-height:1.5;color:#cfe0f7}
+.acts{margin-top:auto;display:flex;gap:18px;align-items:flex-end}
+.plate{border:2px solid rgba(255,255,255,.5);border-radius:4px;padding:20px 34px;
+font-size:21px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;position:relative}
+.p1{background:#8f2318;color:#fff2e4}.p2{background:rgba(255,255,255,.07);color:#eaf1fb}
+.serial{margin-left:auto;text-align:right;font-size:15px;letter-spacing:.2em;color:#93b2dc;line-height:1.9}
+.rail{position:absolute;left:34px;right:34px;bottom:0;height:86px;display:flex;border-top:3px solid #f4ecd8}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;
+letter-spacing:.14em;color:#fff;text-transform:uppercase;border-right:2px solid rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<i class="bolt a"></i><i class="bolt b"></i><i class="bolt c"></i><i class="bolt d"></i>
+<div class="wrap">
+  <div class="stamp">11HOPEM · ANKARA · 24 SİSTEM SAHADA ÇALIŞIYOR</div>
+  <h1>İşletmenizde <em>gerçekten</em> çalışan yapay zekâ</h1>
+  <p>Demo değil. WhatsApp'tan sipariş alan, fatura okuyan, stok soran otonom ajanlar — şu anda gerçek işletmelerde çalışıyor.</p>
+  <div class="acts">
+    <div class="plate p1">Projeyi konuşalım</div>
+    <div class="plate p2">WhatsApp</div>
+    <div class="serial">SERİ 11H-2026<br>GARANTİ 30 GÜN · IP SİZDE</div>
+  </div>
+</div>
+<div class="rail">
+  <div class="tab" style="background:#8f2318">Zootech</div>
+  <div class="tab" style="background:#15603f">Misbetyy</div>
+  <div class="tab" style="background:#2c3e8f">ydyspor</div>
+  <div class="tab" style="background:#7a5a12">Museum AI</div>
+  <div class="tab" style="background:#5c1f52">Kargo Kapımda</div>
+  <div class="tab" style="background:#1f5f6b;border-right:none">Sigorta CRM</div>
+</div>
+</body>
+</html>

@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p><strong>Faaliyet (NACE 62.01):</strong> Bilgisayar Programlama, Mobil &amp; Web Platformları, FinTech, IoT Sistemleri</p>
           <p><strong>Merkez:</strong> Ankara, Türkiye</p>
           <p><strong>Resmi Web Sitesi:</strong> https://11hopem.com</p>
-          <p><strong>E-posta:</strong> info@11hopem.com | contact@11hopem.com</p>
+          <p><strong>E-posta:</strong> umutocgdr@gmail.com</p>
           <p><strong>Telefon:</strong> +90 (507) 490 26 05</p>
           <p><a href="/legal/sirket-kunyesi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Künye Sayfasını Aç →</a></p>
         `
@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p><strong>Activity (NACE 62.01):</strong> Computer Programming, Mobile &amp; Web Platforms, FinTech, IoT Systems</p>
           <p><strong>Headquarters:</strong> Ankara, Turkey</p>
           <p><strong>Official Website:</strong> https://11hopem.com</p>
-          <p><strong>Email:</strong> info@11hopem.com | contact@11hopem.com</p>
+          <p><strong>Email:</strong> umutocgdr@gmail.com</p>
           <p><strong>Phone:</strong> +90 (507) 490 26 05</p>
           <p><a href="/legal/sirket-kunyesi.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Imprint Page →</a></p>
         `
