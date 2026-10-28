@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Step Row</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#232323;position:relative;
+font-family:"Helvetica Neue",Arial,sans-serif;
+background-image:linear-gradient(#2a2a2a,#1b1b1b)}
+.panel{position:absolute;inset:40px;border:2px solid #3d3d3d;border-radius:8px;
+background:#262626;padding:54px 60px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.silk{font-size:14px;letter-spacing:.3em;color:#cfcfcf;text-transform:uppercase;font-weight:700}
+.readout{background:#140505;border:2px solid #000;border-radius:4px;padding:12px 22px;
+font-family:"Courier New",monospace;font-size:38px;color:#ff2d1a;letter-spacing:.1em;
+text-shadow:0 0 14px rgba(255,45,26,.75)}
+h1{margin-top:46px;font-size:82px;line-height:.98;letter-spacing:-.03em;color:#f2f2f2;
+font-weight:800;max-width:16ch}
+h1 em{font-style:normal;color:#ffb000}
+.steps{margin-top:auto;display:flex;gap:9px}
+.k{flex:1;height:112px;border-radius:5px;border:2px solid #111;position:relative;
+display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;
+font-size:12px;font-weight:700;letter-spacing:.06em;color:rgba(0,0,0,.62);text-align:center}
+.led{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#3a0d08}
+.on .led{background:#ff2d1a;box-shadow:0 0 12px #ff2d1a}
+.lbl{margin-top:16px;display:flex;gap:9px}
+.lbl div{flex:1;text-align:center;font-size:12px;letter-spacing:.1em;color:#8c8c8c;text-transform:uppercase}
+.cta{position:absolute;right:60px;bottom:206px;background:#ffb000;color:#1a1a1a;
+padding:20px 36px;border-radius:4px;font-size:21px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="top">
+    <div class="silk">11HOPEM · OTONOM AJAN · PATTERN 01</div>
+    <div class="readout">24 CANLI</div>
+  </div>
+  <h1>Ajan <em>çalışırken</em> izleyin</h1>
+  <div class="cta">Projeyi konuşalım</div>
+  <div class="steps">
+    <div class="k on" style="background:#e03b25">MESAJ</div>
+    <div class="k on" style="background:#e03b25">NİYET</div>
+    <div class="k" style="background:#e8762a">MÜŞTERİ</div>
+    <div class="k on" style="background:#e8762a">STOK</div>
+    <div class="k" style="background:#e8a22a">FİYAT</div>
+    <div class="k on" style="background:#e8c62a">TEKLİF</div>
+    <div class="k" style="background:#e8c62a">ONAY</div>
+    <div class="k on" style="background:#efefef">SİPARİŞ</div>
+    <div class="k" style="background:#efefef">FATURA</div>
+    <div class="k" style="background:#e03b25">KARGO</div>
+    <div class="k on" style="background:#e8762a">BİLDİRİM</div>
+    <div class="k" style="background:#e8a22a">TAKİP</div>
+    <div class="k" style="background:#e8c62a">TAHSİLAT</div>
+    <div class="k on" style="background:#efefef">KAYIT</div>
+    <div class="k" style="background:#e03b25">RAPOR</div>
+    <div class="k" style="background:#e8762a">DÖNGÜ</div>
+  </div>
+  <div class="lbl"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div></div>
+</div>
+</body>
+</html>

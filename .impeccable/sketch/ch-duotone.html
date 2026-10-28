@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Duotone</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#0a0a0a;position:relative;
+font-family:"Helvetica Neue",Arial,sans-serif;color:#FF4D00}
+.slab{position:absolute;top:-70px;left:-50px;right:-50px;height:380px;background:#FF4D00;
+transform:rotate(-11deg);transform-origin:left center}
+.slabtxt{position:absolute;top:66px;left:92px;right:300px;transform:rotate(-11deg);
+font-size:92px;line-height:.9;font-weight:800;letter-spacing:-.035em;color:#0a0a0a;text-transform:uppercase}
+.cols{position:absolute;top:400px;left:92px;right:340px;display:grid;
+grid-template-columns:repeat(3,1fr);gap:34px}
+.cols p{font-size:17px;line-height:1.55;color:#00E5FF}
+.cols p::first-line{font-weight:700}
+.gloss{position:absolute;top:92px;right:64px;width:244px;display:flex;flex-direction:column;gap:14px}
+.g{border:3px solid #00E5FF;padding:16px 18px}
+.g b{display:block;font-size:26px;color:#00E5FF;letter-spacing:-.02em;text-transform:uppercase}
+.g span{font-size:14px;line-height:1.4;color:#FF4D00;display:block;margin-top:7px}
+.g.on{background:#00E5FF}.g.on b{color:#0a0a0a}.g.on span{color:#0a0a0a}
+.duo{position:absolute;left:92px;bottom:92px;width:430px;height:210px;background:
+linear-gradient(135deg,#FF4D00 0%,#FF4D00 46%,#00E5FF 46%,#00E5FF 100%);
+mix-blend-mode:screen;filter:contrast(1.5)}
+.cta{position:absolute;right:340px;bottom:92px;background:#00E5FF;color:#0a0a0a;
+padding:22px 38px;font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.rule{position:absolute;left:92px;right:64px;top:372px;height:4px;background:#FF4D00}
+</style>
+</head>
+<body>
+<div class="slab"></div>
+<div class="slabtxt">Yapay zekâyı<br>işletmenize<br>kuran taraf</div>
+<div class="rule"></div>
+<div class="cols">
+  <p>Sahada çalışan otonom ajanlar. WhatsApp'tan gelen mesajı okur, niyeti anlar, stok sorar, fiyat verir, siparişi açar.</p>
+  <p>24 canlı sistem. Zootech, Misbetyy, ydyspor, Museum AI — hepsine şu anda girebilirsiniz. Mockup değil.</p>
+  <p>Teklifi veren kişi kodu yazan kişi. Ajans katmanı yok, taşeron yok. 30 gün garanti, IP sizde.</p>
+</div>
+<div class="gloss">
+  <div class="g on"><b>RAG</b><span>Şirketinizin kendi verisini modele bağlayan mimari</span></div>
+  <div class="g"><b>Ajan</b><span>Kendi başına adım atan, iş bitiren yazılım</span></div>
+  <div class="g"><b>Vision AI</b><span>Fatura ve irsaliyeyi okuyup veriye çeviren katman</span></div>
+  <div class="g"><b>LLMOps</b><span>Canlı izleme, maliyet ve kalite kontrolü</span></div>
+</div>
+<div class="duo"></div>
+<div class="cta">Projeyi konuşalım</div>
+</body>
+</html>
