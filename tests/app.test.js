@@ -297,10 +297,17 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
   const indexPath = path.join(__dirname, '..', 'index.html');
   const html = fs.readFileSync(indexPath, 'utf-8');
 
-  // 1. Live Operational Status Pill in top announcement bar
-  assert.ok(html.includes('ops-live-pill'), 'Live ops pill must exist in announcement bar');
-  assert.ok(html.includes('announcement-pulse'), 'Pulse dot animation element must exist');
-  assert.ok(html.includes('ops_status_live'), 'Translation key for ops live must exist');
+  // 1. Status mark in the top announcement bar.
+  //    The pulsing dot was removed on 29.10.2026: it animated on every load while
+  //    being wired to nothing, which made it an unbacked liveness claim. The mark
+  //    now links to the console that actually reports status.
+  assert.ok(html.includes('ops-live-pill'), 'Status mark must exist in announcement bar');
+  assert.ok(html.includes('ops_status_live'), 'Translation key for ops status must exist');
+  assert.ok(
+    /<a class="ops-live-pill" href="\/ops-console\.html"/.test(html),
+    'Status mark must link to the ops console rather than assert liveness decoratively'
+  );
+  assert.ok(!html.includes('announcement-pulse'), 'Unwired pulse dot must not return');
 
   // 2. Interactive Project Estimator & Scope Simulator
   assert.ok(html.includes('id="hesaplayici"'), '#hesaplayici section must exist');

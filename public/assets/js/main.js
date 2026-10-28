@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     // Update theme toggle buttons (Sun for dark mode, Moon for light mode)
     document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
-      btn.innerHTML = theme === 'light' ? '🌙' : '☀️';
+      btn.innerHTML = theme === 'light' ? THEME_ICON_DARK : THEME_ICON_LIGHT;
       const label = theme === 'light' ? 'Koyu Moda Geç (Dark Mode)' : 'Açık Moda Geç (Light Mode)';
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);

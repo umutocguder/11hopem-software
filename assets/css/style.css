@@ -1683,3 +1683,283 @@ ul, ol { list-style: none; }
 .comparison-wrapper { padding: var(--space-2); }
 .announcement-container { padding-block: var(--space-2); }
 .marquee-section > .container { padding-top: var(--space-2); }
+
+/* ==========================================================================
+   Fix batch — the centre of the page, rebuilt in the world rather than
+   dressed in it. The work table, the signature field and the ledger replace
+   the headline / subcopy / two-buttons / stat-box arrangement.
+   ========================================================================== */
+
+.hero-content { grid-template-columns: minmax(0, 1fr); }
+.hero-copy { grid-column: 1; max-width: none; }
+.hero-title { max-width: 19ch; }
+.hero-subtitle { max-width: 64ch; margin-bottom: var(--space-8); }
+
+/* --- The work order: ruled columns, no box, no cards --- */
+.work-order {
+  position: relative;
+  width: 100%;
+  margin-bottom: var(--space-10);
+  border-top: 4px double var(--rule-strong);
+}
+
+.work-order-head,
+.work-order-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-order-head { padding-block: var(--space-3); }
+
+.work-order-col-label {
+  font-family: var(--form);
+  font-size: var(--fs-field);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.work-order-row { color: var(--ink); transition: background-color 0.15s var(--ease); }
+.work-order-row:hover { background: var(--paper-sunk); }
+
+.work-order-job {
+  font-family: var(--display);
+  font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.work-order-row:hover .work-order-job { color: var(--stamp); }
+
+.work-order-time,
+.work-order-deliver {
+  font-family: var(--form);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The stamp lands on the table's right shoulder, and says a true count. */
+.work-order-stamp {
+  position: absolute;
+  top: -18px;
+  right: clamp(0px, 3vw, 48px);
+  background: var(--paper);
+  font-size: 0.8rem;
+}
+
+/* --- The signature field is the action --- */
+.signature-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-4);
+  width: 100%;
+  margin-bottom: var(--space-10);
+}
+
+.signature-field {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 17px 30px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-xs);
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.signature-field:hover { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+
+.signature-rule {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding-bottom: 7px;
+  border-bottom: 2px dashed var(--rule-strong);
+}
+
+.signature-note {
+  font-family: var(--form);
+  font-size: var(--fs-field);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.signature-alt {
+  font-family: var(--display);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.signature-alt:hover { color: var(--stamp); }
+
+/* --- Proof as a typed ledger, not an avatar cluster --- */
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0;
+  width: 100%;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+
+.ledger-row:last-child { border-right: none; }
+
+.ledger dt {
+  font-family: var(--form);
+  font-size: var(--fs-xs);
+  color: var(--ink-faint);
+  line-height: 1.4;
+}
+
+.ledger dd {
+  font-family: var(--form);
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--stamp);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ledger dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- The carbon copies are painted, not implied --- */
+body {
+  background:
+    linear-gradient(to right,
+      var(--carbon-blue) 0,
+      var(--carbon-blue) calc(var(--sheet-edge) * 0.34),
+      var(--carbon-pink) calc(var(--sheet-edge) * 0.34),
+      var(--carbon-pink) 100%);
+  background-repeat: no-repeat;
+  background-position: right 0 top 0;
+  background-size: var(--sheet-edge) 100%;
+  background-color: var(--paper-edge);
+}
+
+@media (max-width: 1024px) {
+  /* The recognition cue survives on mobile at a reduced width. */
+  :root { --sheet-edge: 16px; }
+  .work-order-head,
+  .work-order-row { grid-template-columns: minmax(0, 1.9fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--space-3); }
+}
+
+@media (max-width: 640px) {
+  :root { --sheet-edge: 10px; }
+  .work-order-head { display: none; }
+  .work-order-row {
+    grid-template-columns: 1fr auto;
+    row-gap: var(--space-1);
+  }
+  .work-order-job { grid-column: 1 / -1; }
+  .work-order-deliver { text-align: right; }
+  .work-order-stamp { position: static; display: inline-block; margin-top: var(--space-4); }
+  .signature-row { flex-direction: column; }
+  .signature-field { width: 100%; justify-content: center; }
+  .ledger-row { border-right: none; }
+}
+
+/* Drawn marks, one stroke weight, replacing the unicode stand-ins. */
+.icon { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.theme-toggle-btn .icon,
+.drawer-toggle-btn .icon,
+.drawer-close-btn .icon { color: currentColor; }
+
+/* The hero no longer has a right-hand panel; retire its rules rather than
+   leaving them to apply to nothing. */
+.hero-panel, .stats-grid, .stat-card, .hero-social-proof, .avatar-group, .avatar-item { display: none; }
+
+/* The stamp sits above the table's shoulder, clear of the column headers. */
+.work-order-stamp { top: -32px; right: 0; }
+
+@media (max-width: 900px) {
+  .work-order-stamp { position: static; display: inline-block; margin-bottom: var(--space-3); }
+  .work-order { margin-top: var(--space-2); }
+}
+
+/* ==========================================================================
+   Verdict pass — the three partials and the three regressions the fix batch
+   introduced.
+   ========================================================================== */
+
+/* The standing terms belong to the form, not to one row of it. */
+.work-order-terms {
+  padding: var(--space-4) 0 0;
+  font-family: var(--form);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--ink-faint);
+}
+
+/* The status mark points at the console that actually reports status. */
+.ops-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--live);
+  border-color: var(--live);
+  text-decoration: none;
+}
+
+.ops-live-pill:hover { background: var(--live-soft); }
+
+/* The signature rule is the line you sign on, so nothing else underlines
+   next to it. */
+.signature-alt { text-decoration: none; }
+.signature-alt:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  /* The stamp led the table instead of trailing it off the bottom of the page. */
+  .work-order { display: flex; flex-direction: column; }
+  .work-order-stamp { order: -1; align-self: flex-start; margin: 0 0 var(--space-4); }
+  .work-order-terms { order: 10; }
+}
+
+@media (max-width: 640px) {
+  /* The first viewport has to reach the table: the display line and the
+     subtitle were together taller than the frame. */
+  :root { --fs-display: clamp(2rem, 1.1rem + 3.6vw, 2.5rem); }
+  .hero-title { max-width: 100%; line-height: 1.04; margin-bottom: var(--space-4); }
+  .hero-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: var(--space-5);
+  }
+  .hero-section { padding-top: clamp(84px, 20vw, 108px); }
+  .work-order-terms { font-size: 0.78rem; }
+}
+
+@media (max-width: 640px) {
+  /* The masthead was tucking under the fixed header once the display line shrank. */
+  .hero-section { padding-top: clamp(112px, 26vw, 140px); }
+}
+
+/* The status pill shares one line with the bar's sentence; it never wraps. */
+.ops-live-pill { white-space: nowrap; flex-shrink: 0; padding: 3px 8px; }
