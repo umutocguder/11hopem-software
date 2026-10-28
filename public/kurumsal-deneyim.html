@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=1.5.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.5.3">
   <meta name="theme-color" content="#08090b">
 </head>
 <body>
@@ -25,11 +25,8 @@
     <div class="top-announcement-bar">
       <div class="container announcement-container">
         <p class="announcement-left">
-          <span class="ops-live-pill">
-            <span class="announcement-pulse"></span>
-            <span data-i18n="ops_status_live">Sistemler Aktif</span>
-          </span>
-          <span class="announcement-text" data-i18n="announcement_text">Q4 2026 Mimar Kabulü Açık · Doğrudan mimar seviyesinde proje desteği</span>
+          <a class="ops-live-pill" href="/ops-console.html" data-i18n="ops_status_live">Sistem durumu</a>
+          <span class="announcement-text" data-i18n="announcement_text">Her proje doğrudan kurucu mühendis tarafından yazılır — taşeron yok</span>
         </p>
         <div class="announcement-right">
           <a href="tel:+905074902605" class="announcement-wa-link">+90 507 490 26 05</a>
@@ -167,7 +164,7 @@
               <span class="dropdown-chevron" aria-hidden="true">▼</span>
             </a>
             <div class="dropdown-menu">
-              <a href="/hakkimizda.html#ceo" class="dropdown-item">
+              <a href="/hakkimizda.html#kurucu" class="dropdown-item">
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_ceo">Kurucu</strong>
                   <span>Umut Öçgüder teknik liderliği ve vizyonu</span>
@@ -207,9 +204,9 @@
           <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">☀</button>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
         <a href="/iletisim.html" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">İletişim</a>
-        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç">☰</button>
+        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
       </div>
     </div>
   </header>
@@ -225,9 +222,9 @@
         <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;">11Hopem</span>
       </div>
       <div class="drawer-header-actions">
-        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">☀</button>
+        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
         <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Kapat">
-          <span aria-hidden="true">✕</span> <span data-i18n="nav_close_btn">Kapat</span>
+          <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> <span data-i18n="nav_close_btn">Kapat</span>
         </button>
       </div>
     </div>
@@ -252,7 +249,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/referanslar.html">
-              <span class="drawer-icon">🚀</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_live_title">Canlı Web &amp; SaaS Projeleri</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_live_desc">Aktif çalışan gerçek platformlar ve demolar</span>
@@ -261,7 +257,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/referanslar.html#kayan-referanslar">
-              <span class="drawer-icon">✨</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_marquee_desc">Zootech, Misbetyy ve kurumsal marka akışı</span>
@@ -270,7 +265,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html#vakalar">
-              <span class="drawer-icon">📊</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_cases_title">Saha Vaka Analizleri</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_cases_desc">Milyonlara ulaşan mühendislik çözümleri</span>
@@ -286,7 +280,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/yapay-zeka.html">
-              <span class="drawer-icon">🤖</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ai_title">Yapay Zekâ &amp; LLM Entegrasyonu</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ai_desc">RAG, otonom ajanlar ve kurumsal AI otomasyonu</span>
@@ -295,7 +288,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-ecom">
-              <span class="drawer-icon">🛍️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_ecom_title">Butik E-Ticaret Paketi</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_ecom_desc">Dinamik vitrin, Instagram sipariş &amp; sepet akışı</span>
@@ -304,7 +296,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-saha">
-              <span class="drawer-icon">💼</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_b2b_title">Saha Satış &amp; B2B Sipariş</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_b2b_desc">Tablet saha yönetimi, GPS ve GM taban fiyatlama</span>
@@ -313,7 +304,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-crm">
-              <span class="drawer-icon">💬</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_crm_title">WhatsApp CRM &amp; Takip</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_crm_desc">Tek tıkla hatırlatma, poliçe ve müşteri otomasyonu</span>
@@ -322,7 +312,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-mvp">
-              <span class="drawer-icon">🚀</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_mvp_title">Özel MVP &amp; Yapay Zekâ</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_mvp_desc">4-6 haftada sıfırdan canlıya özel dijital ürün</span>
@@ -338,7 +327,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/hizmetler.html">
-              <span class="drawer-icon">📱</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_mobile_title">Mobil Uygulama Geliştirme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_mobile_desc">iOS (Swift) ve Android (Kotlin) yerel mimariler</span>
@@ -347,7 +335,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#fintech">
-              <span class="drawer-icon">💳</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_fintech_title">FinTech &amp; Güvenli Ödeme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_fintech_desc">Banka seviyesi KYC, NFC ve PCI-DSS altyapısı</span>
@@ -356,7 +343,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#iot">
-              <span class="drawer-icon">📡</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_iot_title">IoT &amp; Donanım Haberleşme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_iot_desc">MQTT, BLE ve gerçek zamanlı sensör telemetrisi</span>
@@ -365,7 +351,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#surec">
-              <span class="drawer-icon">⚙️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_process">Nasıl Çalışıyoruz?</span>
                 <span class="drawer-item-desc">Planlama, mimari analiz, geliştirme ve 7/24 canlı destek</span>
@@ -381,7 +366,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/kurumsal-deneyim.html">
-              <span class="drawer-icon">🏛️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_exp_title">Kurumsal Deneyim &amp; Geçmiş</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_exp_desc">İş Bankası, Softtech, Arçelik, ÇŞİB projeleri</span>
@@ -390,7 +374,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html">
-              <span class="drawer-icon">👤</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_ceo">Kurucu</span>
                 <span class="drawer-item-desc">Umut Öçgüder teknik liderliği ve vizyonu</span>
@@ -399,7 +382,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html#karsilastirma">
-              <span class="drawer-icon">⚖️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_why_us">Neden Biz?</span>
                 <span class="drawer-item-desc">Geleneksel ajanslar vs. 11Hopem mimarisi</span>
@@ -408,7 +390,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/iletisim.html#sss">
-              <span class="drawer-icon">❓</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_faq">SSS</span>
                 <span class="drawer-item-desc">Sıkça sorulan sorular ve şeffaf yanıtlar</span>
@@ -424,7 +405,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/ops-console.html">
-              <span class="drawer-icon">⚡</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title drawer-item-ops" data-i18n="nav_ops">Stabilite Konsolu</span>
                 <span class="drawer-item-desc">Canlı DevOps, uptime ve servis sağlığı</span>
@@ -433,9 +413,8 @@
           </li>
           <li class="drawer-link-item">
             <a href="/iletisim.html">
-              <span class="drawer-icon">✉️</span>
               <div class="drawer-item-content">
-                <span class="drawer-item-title" data-i18n="nav_contact">İletişim &amp; Teklif</span>
+                <span class="drawer-item-title" data-i18n="nav_contact">İletişim</span>
                 <span class="drawer-item-desc">Doğrudan mimar seviyesinde proje değerlendirmesi</span>
               </div>
             </a>
@@ -727,9 +706,7 @@
       <!-- Legal & Ethical Transparency Disclaimer -->
       <div class="legal-disclaimer-box">
         <div class="legal-disclaimer-icon">⚖️</div>
-        <div class="legal-disclaimer-text" data-i18n="exp_disclaimer">
-          <strong>Hukuki Bilgilendirme ve Şeffaflık Beyanı:</strong> Bu sayfada yer verilen Türkiye İş Bankası / İşCep, Softtech, Arçelik, DIAS, Intetra, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı gibi marka, unvan ve proje isimleri; <strong>11Hopem</strong> kurucusu <strong>Umut Öçgüder</strong>'in geçmiş profesyonel kariyeri boyunca bordrolu kıdemli mühendis veya proje yüklenicisi olarak bizzat mimarisinde, geliştirilmesinde veya kod denetiminde görev aldığı deneyimleri ve katkıları ifade eder. İlgili markaların, tescilli logoların ve ticari unvanların mülkiyeti kendi hak sahiplerine aittir. 11Hopem, söz konusu kurumsal mühendislik disiplinini, sıfır hata toleransını ve bankacılık seviyesi yazılım standartlarını yeni müşterilerine bağımsız bir teknoloji şirketi olarak sunmaktadır.
-        </div>
+        <div class="legal-disclaimer-text" data-i18n="exp_disclaimer">Önemli Not: Aşağıda listelenen kurumsal projeler 11Hopem'in şirket referansları olmayıp; kurucumuz Umut Öçgüder'in kurumsal kariyerinde Softtech (İş Bankası), Arçelik ve bakanlık projelerinde kıdemli yazılım mühendisi ve mimar olarak bizzat katkıda bulunduğu ve mimarisinde yer aldığı çalışmalardır.</div>
       </div>
     </div>
   </section>
@@ -777,16 +754,14 @@
 <section id="danismanlik" class="container">
     <div class="strategy-banner">
       <span class="badge-tag" style="margin-bottom: 16px;">ÜCRETSİZ 30 DAKİKALIK TEKNİK DANIŞMANLIK</span>
-      <h3 data-i18n="consult_title">Projenizi Doğru Mimariyle Başlatın</h3>
-      <p data-i18n="consult_desc">
-        Fikrinizin teknik uygulanabilirliğini, en uygun teknoloji yığınını (iOS / Cross / Web) ve maliyet optimizasyonunu bizzat Kurucu Mimar <strong>Umut Öçgüder</strong> ile 30 dakikalık 1-e-1 görüşmede ücretsiz masaya yatırın.
-      </p>
+      <h3 data-i18n="consult_title">Projenizi 30 Dakikada Birlikte Planlayalım</h3>
+      <p data-i18n="consult_desc">Fikrinizin teknik uygulanabilirliğini, mimari gereksinimlerini ve tahmini bütçesini kurucumuz Umut Öçgüder ile 30 dakikalık ücretsiz teknik danışmanlık görüşmesinde değerlendirin.</p>
       <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
         <a href="https://wa.me/905074902605?text=Merhaba%20Umut%20Bey,%2011hopem.com%20üzerinden%2030%20dakikalık%20ücretsiz%20teknik%20danışmanlık%20için%20uygun%20zamanınızı%20öğrenmek%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 14px 28px;">
-          <span data-i18n="consult_btn">📅 Görüşme Saati Belirleyin (WhatsApp)</span>
+          <span data-i18n="consult_btn">Görüşme Saati Belirleyin (WhatsApp)</span>
         </a>
         <a href="#iletisim" class="btn btn-secondary" style="padding: 14px 28px;">
-          <span data-i18n="consult_btn_form">✉️ Form Üzerinden Talep İletin</span>
+          <span data-i18n="consult_btn_form">Teklif Formunu Doldurun</span>
         </a>
       </div>
     </div>
@@ -802,17 +777,15 @@
       <div class="footer-grid">
         <div class="footer-col">
           <img src="/assets/images/logo.svg" alt="11Hopem Logo" style="height: 44px; margin-bottom: 20px;">
-          <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;" data-i18n="footer_desc">
-            <strong>11Hopem</strong>, kurumsal seviyede mobil ekosistemler, fintek mimarileri ve IoT çözümleri üreten Ankara merkezli bağımsız teknoloji şirketidir.
-          </p>
+          <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;" data-i18n="footer_desc">Milyonlarca kullanıcının güvendiği bankacılık ve IoT standartlarında, sıfır hata toleranslı yüksek mühendislik çözümleri sunan tescilli yazılım teknoloji şirketi.</p>
         </div>
 
         <div class="footer-col">
           <h4 data-i18n="nav_services">Hizmetler</h4>
           <ul class="footer-links">
-            <li><a href="/paketler.html" data-i18n="nav_solutions">Çözüm Paketleri</a></li>
+            <li><a href="/paketler.html" data-i18n="nav_solutions">Çözümler</a></li>
             <li><a href="#kayan-referanslar" data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</a></li>
-            <li><a href="/yapay-zeka.html" data-i18n="footer_link_ai">Yapay Zekâ &amp; LLM Entegrasyonu</a></li>
+            <li><a href="/yapay-zeka.html" data-i18n="footer_link_ai">Yapay Zekâ (AI) & LLM Entegrasyonu</a></li>
             <li><a href="/hizmetler.html">Mobil Yazılım (iOS/Android)</a></li>
             <li><a href="/hizmetler.html">FinTech &amp; Ödeme Sistemleri</a></li>
             <li><a href="/hizmetler.html">IoT &amp; MQTT Telemetri</a></li>
@@ -823,7 +796,7 @@
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footer_legal">Hukuki &amp; Mevzuat</h4>
+          <h4 data-i18n="footer_legal">Yasal Bilgiler</h4>
           <ul class="footer-links">
             <li><a href="/legal/kvkk.html" data-legal-trigger="kvkk">KVKK Aydınlatma Metni</a></li>
             <li><a href="/legal/gizlilik-politikasi.html" data-legal-trigger="privacy">Gizlilik Politikası</a></li>
@@ -834,7 +807,7 @@
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footer_contact_title">Kurumsal İletişim</h4>
+          <h4 data-i18n="footer_contact_title">İletişim & Merkez</h4>
           <ul class="footer-links">
             <li><span>Ankara, Türkiye</span></li>
             <li><a href="mailto:umutocgdr@gmail.com">umutocgdr@gmail.com</a></li>
@@ -856,7 +829,7 @@
   </footer>
 
   <!-- Core JavaScript Files -->
-  <script src="/assets/js/translations.js?v=1.5.0"></script>
-  <script src="/assets/js/main.js?v=1.5.0"></script>
+  <script src="/assets/js/translations.js?v=1.5.3"></script>
+  <script src="/assets/js/main.js?v=1.5.3"></script>
 </body>
 </html>

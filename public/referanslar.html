@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=1.5.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.5.3">
   <meta name="theme-color" content="#08090b">
 </head>
 <body>
@@ -25,11 +25,8 @@
     <div class="top-announcement-bar">
       <div class="container announcement-container">
         <p class="announcement-left">
-          <span class="ops-live-pill">
-            <span class="announcement-pulse"></span>
-            <span data-i18n="ops_status_live">Sistemler Aktif</span>
-          </span>
-          <span class="announcement-text" data-i18n="announcement_text">Q4 2026 Mimar Kabulü Açık · Doğrudan mimar seviyesinde proje desteği</span>
+          <a class="ops-live-pill" href="/ops-console.html" data-i18n="ops_status_live">Sistem durumu</a>
+          <span class="announcement-text" data-i18n="announcement_text">Her proje doğrudan kurucu mühendis tarafından yazılır — taşeron yok</span>
         </p>
         <div class="announcement-right">
           <a href="tel:+905074902605" class="announcement-wa-link">+90 507 490 26 05</a>
@@ -167,7 +164,7 @@
               <span class="dropdown-chevron" aria-hidden="true">▼</span>
             </a>
             <div class="dropdown-menu">
-              <a href="/hakkimizda.html#ceo" class="dropdown-item">
+              <a href="/hakkimizda.html#kurucu" class="dropdown-item">
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_ceo">Kurucu</strong>
                   <span>Umut Öçgüder teknik liderliği ve vizyonu</span>
@@ -207,9 +204,9 @@
           <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">☀</button>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
         <a href="/iletisim.html" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">İletişim</a>
-        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç">☰</button>
+        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
       </div>
     </div>
   </header>
@@ -225,9 +222,9 @@
         <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;">11Hopem</span>
       </div>
       <div class="drawer-header-actions">
-        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">☀</button>
+        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
         <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Kapat">
-          <span aria-hidden="true">✕</span> <span data-i18n="nav_close_btn">Kapat</span>
+          <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> <span data-i18n="nav_close_btn">Kapat</span>
         </button>
       </div>
     </div>
@@ -252,7 +249,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/referanslar.html">
-              <span class="drawer-icon">🚀</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_live_title">Canlı Web &amp; SaaS Projeleri</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_live_desc">Aktif çalışan gerçek platformlar ve demolar</span>
@@ -261,7 +257,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/referanslar.html#kayan-referanslar">
-              <span class="drawer-icon">✨</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_marquee_desc">Zootech, Misbetyy ve kurumsal marka akışı</span>
@@ -270,7 +265,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html#vakalar">
-              <span class="drawer-icon">📊</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_cases_title">Saha Vaka Analizleri</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_cases_desc">Milyonlara ulaşan mühendislik çözümleri</span>
@@ -286,7 +280,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/yapay-zeka.html">
-              <span class="drawer-icon">🤖</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ai_title">Yapay Zekâ &amp; LLM Entegrasyonu</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ai_desc">RAG, otonom ajanlar ve kurumsal AI otomasyonu</span>
@@ -295,7 +288,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-ecom">
-              <span class="drawer-icon">🛍️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_ecom_title">Butik E-Ticaret Paketi</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_ecom_desc">Dinamik vitrin, Instagram sipariş &amp; sepet akışı</span>
@@ -304,7 +296,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-saha">
-              <span class="drawer-icon">💼</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_b2b_title">Saha Satış &amp; B2B Sipariş</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_b2b_desc">Tablet saha yönetimi, GPS ve GM taban fiyatlama</span>
@@ -313,7 +304,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-crm">
-              <span class="drawer-icon">💬</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_crm_title">WhatsApp CRM &amp; Takip</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_crm_desc">Tek tıkla hatırlatma, poliçe ve müşteri otomasyonu</span>
@@ -322,7 +312,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-mvp">
-              <span class="drawer-icon">🚀</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_mvp_title">Özel MVP &amp; Yapay Zekâ</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_mvp_desc">4-6 haftada sıfırdan canlıya özel dijital ürün</span>
@@ -338,7 +327,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/hizmetler.html">
-              <span class="drawer-icon">📱</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_mobile_title">Mobil Uygulama Geliştirme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_mobile_desc">iOS (Swift) ve Android (Kotlin) yerel mimariler</span>
@@ -347,7 +335,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#fintech">
-              <span class="drawer-icon">💳</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_fintech_title">FinTech &amp; Güvenli Ödeme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_fintech_desc">Banka seviyesi KYC, NFC ve PCI-DSS altyapısı</span>
@@ -356,7 +343,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#iot">
-              <span class="drawer-icon">📡</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_iot_title">IoT &amp; Donanım Haberleşme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_iot_desc">MQTT, BLE ve gerçek zamanlı sensör telemetrisi</span>
@@ -365,7 +351,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#surec">
-              <span class="drawer-icon">⚙️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_process">Nasıl Çalışıyoruz?</span>
                 <span class="drawer-item-desc">Planlama, mimari analiz, geliştirme ve 7/24 canlı destek</span>
@@ -381,7 +366,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/kurumsal-deneyim.html">
-              <span class="drawer-icon">🏛️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_exp_title">Kurumsal Deneyim &amp; Geçmiş</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_exp_desc">İş Bankası, Softtech, Arçelik, ÇŞİB projeleri</span>
@@ -390,7 +374,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html">
-              <span class="drawer-icon">👤</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_ceo">Kurucu</span>
                 <span class="drawer-item-desc">Umut Öçgüder teknik liderliği ve vizyonu</span>
@@ -399,7 +382,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html#karsilastirma">
-              <span class="drawer-icon">⚖️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_why_us">Neden Biz?</span>
                 <span class="drawer-item-desc">Geleneksel ajanslar vs. 11Hopem mimarisi</span>
@@ -408,7 +390,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/iletisim.html#sss">
-              <span class="drawer-icon">❓</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_faq">SSS</span>
                 <span class="drawer-item-desc">Sıkça sorulan sorular ve şeffaf yanıtlar</span>
@@ -424,7 +405,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/ops-console.html">
-              <span class="drawer-icon">⚡</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title drawer-item-ops" data-i18n="nav_ops">Stabilite Konsolu</span>
                 <span class="drawer-item-desc">Canlı DevOps, uptime ve servis sağlığı</span>
@@ -433,9 +413,8 @@
           </li>
           <li class="drawer-link-item">
             <a href="/iletisim.html">
-              <span class="drawer-icon">✉️</span>
               <div class="drawer-item-content">
-                <span class="drawer-item-title" data-i18n="nav_contact">İletişim &amp; Teklif</span>
+                <span class="drawer-item-title" data-i18n="nav_contact">İletişim</span>
                 <span class="drawer-item-desc">Doğrudan mimar seviyesinde proje değerlendirmesi</span>
               </div>
             </a>
@@ -1165,7 +1144,7 @@
 
       <!-- Category Filter Tabs -->
       <div class="portfolio-tabs">
-        <button type="button" class="portfolio-tab-btn active" data-filter="all" data-i18n="filter_all">Tüm Projeler (31)</button>
+        <button type="button" class="portfolio-tab-btn active" data-filter="all" data-i18n="filter_all">Tüm Projeler</button>
         <button type="button" class="portfolio-tab-btn" data-filter="ecommerce" data-i18n="filter_ecom">E-Ticaret &amp; Perakende</button>
         <button type="button" class="portfolio-tab-btn" data-filter="ai" data-i18n="filter_ai">Yapay Zekâ (AI)</button>
         <button type="button" class="portfolio-tab-btn" data-filter="edtech" data-i18n="filter_edtech">EdTech &amp; Eğitim</button>
@@ -1187,9 +1166,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_misbetyy_title">Misbetyy Butik &amp; Marka Stüdyosu</h3>
             <a href="https://missbetyy.com" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>missbetyy.com</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_misbetyy_desc">
-              Butik mağazalar ve tasarımcılar için yeni nesil dinamik vitrin, interaktif ürün kataloğu, sipariş akışı, marka stüdyosu ve sosyal medya ürün planlama platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_misbetyy_desc">Butik mağazalar ve tasarımcılar için yeni nesil dinamik vitrin, interaktif ürün kataloğu, sipariş akışı, marka stüdyosu ve sosyal medya ürün planlama platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1200,7 +1177,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://missbetyy.com" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1217,9 +1194,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_yuzdeyuz_title">Yüzdeyüz Spor Merkezi</h3>
             <a href="https://ydyspor.com" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>ydyspor.com</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_yuzdeyuz_desc">
-              Ankara'nın öncü spor ve sağlıklı yaşam kulübü için tasarlanan; üyelik planları, PT antrenör rezervasyonu, grup ders takvimi ve interaktif beden kitle endeksi (BMI) hesaplama platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_yuzdeyuz_desc">Ankara'nın öncü spor ve sağlıklı yaşam kulübü için tasarlanan; üyelik planları, PT antrenör rezervasyonu, grup ders takvimi ve interaktif beden kitle endeksi (BMI) hesaplama platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1230,7 +1205,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://ydyspor.com" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1247,9 +1222,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_fitqueen_title">FitQueen Club &amp; FitPass Turnike</h3>
             <a href="https://fitqueen-club.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>fitqueen-club.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_fitqueen_desc">
-              Kadın spor ve wellness kulüpleri için geliştirilen; QR kodlu temassız turnike geçiş sistemi, üyelik süresi takibi, antrenman seansları ve anlık doluluk telemetrisi sunan entegre IoT ekosistemi.
-            </p>
+            <p class="ref-desc" data-i18n="proj_fitqueen_desc">Kadın spor ve wellness kulüpleri için geliştirilen; QR kodlu temassız turnike geçiş sistemi, üyelik süresi takibi, antrenman seansları ve anlık doluluk telemetrisi sunan entegre IoT ekosistemi.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1260,7 +1233,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://fitqueen-club.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1277,9 +1250,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_osman_title">Osman Savaş Akademi</h3>
             <a href="https://osman-savas-akademi.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>osman-savas-akademi.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_osman_desc">
-              KPSS &amp; YKS Coğrafya öğrencileri için canlı yayın entegrasyonu, video ders modülü, YouTube soru çözümleri ve öğrencilerin anlık net/puan hesaplamalarını yapan interaktif online deneme sınavı altyapısı.
-            </p>
+            <p class="ref-desc" data-i18n="proj_osman_desc">KPSS &amp; YKS Coğrafya öğrencileri için canlı yayın entegrasyonu, video ders modülü, YouTube soru çözümleri ve öğrencilerin anlık net/puan hesaplamalarını yapan interaktif online deneme sınavı altyapısı.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1290,7 +1261,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://osman-savas-akademi.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1307,9 +1278,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_elif_title">Elif Arışahin Hukuk Bürosu</h3>
             <a href="https://elif-arisahin-hukuk.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>elif-arisahin-hukuk.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_elif_desc">
-              Ağır ceza, aile hukuku, bilişim ve gayrimenkul davalarında uzmanlaşmış hukuk bürosu için geliştirilen; online müvekkil danışma, randevu planlama, hukuki makaleler ve KVKK uyumlu dijital portal.
-            </p>
+            <p class="ref-desc" data-i18n="proj_elif_desc">Ağır ceza, aile hukuku, bilişim ve gayrimenkul davalarında uzmanlaşmış hukuk bürosu için geliştirilen; online müvekkil danışma, randevu planlama, hukuki makaleler ve KVKK uyumlu dijital portal.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1320,7 +1289,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://elif-arisahin-hukuk.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1337,9 +1306,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_dijital_taki_title">Dijital Takı &amp; Düğün Davetiyesi</h3>
             <a href="https://dijital-taki-davetiye.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>dijital-taki-davetiye.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_dijital_taki_desc">
-              Yeni nesil dijital düğün, nişan ve kına organizasyonları için temassız IBAN ve gram altın takı gönderme, anlık LCV katılım bildirimi ve güvenli tebrik mesajı platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_dijital_taki_desc">Yeni nesil dijital düğün, nişan ve kına organizasyonları için temassız IBAN ve gram altın takı gönderme, anlık LCV katılım bildirimi ve güvenli tebrik mesajı platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1350,7 +1317,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://dijital-taki-davetiye.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1367,9 +1334,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_sigorta_title">Sigorta Takip &amp; WhatsApp CRM</h3>
             <a href="https://sigorta-takip-app.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>sigorta-takip-app.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_sigorta_desc">
-              Sigorta acentelerinin kasko, trafik, DASK ve sağlık poliçelerini dijital olarak takip edip bitiş tarihlerinde tek tıkla otomatik WhatsApp hatırlatması ve teklif sunumu yaptığı PWA platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_sigorta_desc">Sigorta acentelerinin kasko, trafik, DASK ve sağlık poliçelerini dijital olarak takip edip bitiş tarihlerinde tek tıkla otomatik WhatsApp hatırlatması ve teklif sunumu yaptığı PWA platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1380,7 +1345,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://sigorta-takip-app.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1397,9 +1362,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_interview_title">Interview Master AI</h3>
             <a href="https://interview-master-ai-umutocgdrs-projects.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>interview-master-ai...vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_interview_desc">
-              Yazılım mühendisleri ve adaylar için çok platformlu interaktif teknik mülakat simülatörü. Canlı sesli/yazılı soru-cevap, rol bazlı kodlama senaryoları ve anlık yapay zekâ mülakat koçluğu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_interview_desc">Yazılım mühendisleri ve adaylar için çok platformlu interaktif teknik mülakat simülatörü. Canlı sesli/yazılı soru-cevap, rol bazlı kodlama senaryoları ve anlık yapay zekâ mülakat koçluğu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1410,7 +1373,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://interview-master-ai-umutocgdrs-projects.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1427,9 +1390,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_muselum_title">Muselum AI Doküman &amp; Zihin Haritası</h3>
             <a href="https://muselum.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>muselum.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_muselum_desc">
-              Akademik yayınlar, PDF kitaplar ve karmaşık teknik dokümanları yapay zekâ ile saniyeler içinde analiz edip etkileşimli görsel zihin haritalarına (mindmap) ve yönetici özetlerine dönüştüren araştırma aracı.
-            </p>
+            <p class="ref-desc" data-i18n="proj_muselum_desc">Akademik yayınlar, PDF kitaplar ve karmaşık teknik dokümanları yapay zekâ ile saniyeler içinde analiz edip etkileşimli görsel zihin haritalarına (mindmap) ve yönetici özetlerine dönüştüren araştırma aracı.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1440,7 +1401,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://muselum.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1457,9 +1418,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_rugs_title">Custom Rugs &amp; Merch Studio</h3>
             <a href="https://custom-rugs.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>custom-rugs.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_rugs_desc">
-              Bireysel kullanıcılar ve şirketler için özel tasarımlı baskılı halı, kilim, kupa ve kurumsal promosyon ürünlerinin interaktif özelleştirilip sipariş edildiği print-on-demand e-ticaret platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_rugs_desc">Bireysel kullanıcılar ve şirketler için özel tasarımlı baskılı halı, kilim, kupa ve kurumsal promosyon ürünlerinin interaktif özelleştirilip sipariş edildiği print-on-demand e-ticaret platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1470,7 +1429,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://custom-rugs.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1487,9 +1446,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_ocguderler_title">Öçgüderler Sigorta Aracılık Hizmetleri</h3>
             <a href="https://ocguderler-sigorta.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>ocguderler-sigorta.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_ocguderler_desc">
-              Kasko, trafik, sağlık, konut ve DASK poliçelerinde 30'u aşkın acentelikten anında karşılaştırmalı teklif sunan ve poliçe yenileme takibi yapan dijital sigortacılık vitrini.
-            </p>
+            <p class="ref-desc" data-i18n="proj_ocguderler_desc">Kasko, trafik, sağlık, konut ve DASK poliçelerinde 30'u aşkın acentelikten anında karşılaştırmalı teklif sunan ve poliçe yenileme takibi yapan dijital sigortacılık vitrini.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1500,7 +1457,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://ocguderler-sigorta.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1517,9 +1474,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_perihan_title">Perihan Öçgüder Gayrimenkul &amp; Mimarlık</h3>
             <a href="https://perihan-ocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>perihan-ocguder.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_perihan_desc">
-              Lüks konut, villa, ticari gayrimenkul ve arsa portföyleri için filtreli mülk arama, sanal tur deneyimi, eksper değerleme talebi ve mimari danışmanlık platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_perihan_desc">Lüks konut, villa, ticari gayrimenkul ve arsa portföyleri için filtreli mülk arama, sanal tur deneyimi, eksper değerleme talebi ve mimari danışmanlık platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1530,7 +1485,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://perihan-ocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1547,9 +1502,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_kargokapimda_title">Kargo Kapımda (Kapında Dene)</h3>
             <a href="https://kargokapimda.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>kargokapimda.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_kargokapimda_desc">
-              Trendyol konseptli 'Kapında Dene' e-ticaret platformu; müşteriler almak istedikleri ürünleri kapılarına getirtip kurye beklerken 15 dakika aynada dener, sadece beğendiklerini anında satın alır.
-            </p>
+            <p class="ref-desc" data-i18n="proj_kargokapimda_desc">Trendyol konseptli 'Kapında Dene' e-ticaret platformu; müşteriler almak istedikleri ürünleri kapılarına getirtip kurye beklerken 15 dakika aynada dener, sadece beğendiklerini anında satın alır.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1560,7 +1513,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://kargokapimda.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1577,9 +1530,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_dorya_title">Dorya Dizayn &amp; Özel Mobilya</h3>
             <a href="https://dorya-dizayn.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>dorya-dizayn.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_dorya_desc">
-              Özel imalat mobilya, iç mimari projelendirme ve kişiselleştirilmiş mekan tasarımları için 3D görselleştirme, katalog inceleme ve mimari keşif randevusu platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_dorya_desc">Özel imalat mobilya, iç mimari projelendirme ve kişiselleştirilmiş mekan tasarımları için 3D görselleştirme, katalog inceleme ve mimari keşif randevusu platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1590,7 +1541,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://dorya-dizayn.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1607,9 +1558,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_nolte_title">Nolte Mimarlık &amp; Tasarım</h3>
             <a href="https://nolte-mimarlik.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>nolte-mimarlik.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_nolte_desc">
-              Lüks mutfak, banyo, modüler giyinme odaları ve anahtar teslim iç mekan mimarisi için proje portföyü, malzeme seçim katalogları ve online tasarım randevu sistemi.
-            </p>
+            <p class="ref-desc" data-i18n="proj_nolte_desc">Lüks mutfak, banyo, modüler giyinme odaları ve anahtar teslim iç mekan mimarisi için proje portföyü, malzeme seçim katalogları ve online tasarım randevu sistemi.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1620,7 +1569,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://nolte-mimarlik.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1635,11 +1584,9 @@
               </div>
               <span class="live-badge"><span class="pulse-dot"></span> Canlıda</span>
             </div>
-            <h3 class="ref-title" data-i18n="proj_vetmarket_title">VetMarket Veteriner Medikal Pazaryeri</h3>
+            <h3 class="ref-title" data-i18n="proj_vetmarket_title">VetMarket B2B</h3>
             <a href="https://vet-market.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>vet-market.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_vetmarket_desc">
-              Veteriner klinikleri, hekimler ve hayvan sağlığı uzmanları için tıbbi cihazlar, aşılar, sarf malzemeleri ve klinik ekipmanlarını tedarik eden B2B/B2C veteriner e-ticaret pazaryeri.
-            </p>
+            <p class="ref-desc" data-i18n="proj_vetmarket_desc">Veteriner klinikleri için toptan aşı, tıbbi sarf, medikal donanım ve mama tedarik pazaryeri; cari hesap ve toplu sipariş altyapısı.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1650,7 +1597,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://vet-market.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1667,9 +1614,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_social_title">Social Studio AI</h3>
             <a href="https://social-studio.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>social-studio.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_social_desc">
-              Sosyal medya yöneticileri ve markalar için yapay zekâ tabanlı görsel, video prompt ve metin üretimi, çok kanallı otomatik paylaşım ve etkileşim analiz motoru.
-            </p>
+            <p class="ref-desc" data-i18n="proj_social_desc">Sosyal medya yöneticileri ve markalar için yapay zekâ tabanlı görsel, video prompt ve metin üretimi, çok kanallı otomatik paylaşım ve etkileşim analiz motoru.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1680,7 +1625,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://social-studio.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1697,9 +1642,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_avukat_title">Avukat Ajandası &amp; Dava Takip CRM</h3>
             <a href="https://avukat-ajandasi.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>avukat-ajandasi.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_avukat_desc">
-              Hukuk büroları ve serbest avukatlar için dava dosyaları, duruşma tarihleri, icra takipleri, müvekkil hesapları ve otomatik SMS/WhatsApp duruşma uyarıları sunan LegalTech CRM platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_avukat_desc">Hukuk büroları ve serbest avukatlar için dava dosyaları, duruşma tarihleri, icra takipleri, müvekkil hesapları ve otomatik SMS/WhatsApp duruşma uyarıları sunan LegalTech CRM platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1710,7 +1653,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://avukat-ajandasi.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1727,9 +1670,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_task_agent_title">Task Agent Otonom AI Görev Yöneticisi</h3>
             <a href="https://task-agent.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>task-agent.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_task_agent_desc">
-              Çoklu yapay zekâ ajanlarını iş akışlarına bağlayan, arka planda otonom görev dağıtan, kod ve veri analizi yapıp sonuçları raporlayan yeni nesil AI Agent Dashboard'u.
-            </p>
+            <p class="ref-desc" data-i18n="proj_task_agent_desc">Çoklu yapay zekâ ajanlarını iş akışlarına bağlayan, arka planda otonom görev dağıtan, kod ve veri analizi yapıp sonuçları raporlayan yeni nesil AI Agent Dashboard'u.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1740,7 +1681,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://task-agent.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1757,9 +1698,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_hama_title">Hama Mobilya &amp; Ahşap Sanatı</h3>
             <a href="https://hama.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>hama.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_hama_desc">
-              Doğal masif ahşap masalar, özel el yapımı mobilyalar ve dekoratif ahşap ürünlerin sergilendiği, özel sipariş ve ölçü taleplerinin alındığı butik tasarım atölyesi vitrini.
-            </p>
+            <p class="ref-desc" data-i18n="proj_hama_desc">Doğal masif ahşap masalar, özel el yapımı mobilyalar ve dekoratif ahşap ürünlerin sergilendiği, özel sipariş ve ölçü taleplerinin alındığı butik tasarım atölyesi vitrini.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1770,7 +1709,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://hama.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1786,10 +1725,8 @@
               <span class="live-badge live-badge-tech">📱 iPadOS Native</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_zootech_title">Zootech Saha Satış &amp; GPS Takip</h3>
-            <span class="ref-domain-pill b2b-pill"><span data-i18n="badge_b2b_solution">📱 Özel B2B Kurumsal Çözüm</span></span>
-            <p class="ref-desc" data-i18n="proj_zootech_desc">
-              Veteriner ilaç üreticisi için geliştirilen; saha satış, hediye MF hesabı, çift fiyatlama (GM taban maliyeti), ecza deposu mutabakatı ve harita üzeri canlı GPS personel takip iPad ekosistemi.
-            </p>
+            <span class="ref-domain-pill b2b-pill"><span data-i18n="badge_b2b_solution">Özel B2B Kurumsal Çözüm</span></span>
+            <p class="ref-desc" data-i18n="proj_zootech_desc">Veteriner ilaç üreticisi için geliştirilen; saha satış, hediye MF hesabı, çift fiyatlama (GM taban maliyeti), ecza deposu mutabakatı ve harita üzeri canlı GPS personel takip iPad ekosistemi.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1800,7 +1737,7 @@
               <span class="ref-tech-tag">CoreLocation</span>
             </div>
             <div class="live-btn live-btn-app">
-              <span data-i18n="badge_b2b_solution">📱 Özel B2B Kurumsal Çözüm</span>
+              <span data-i18n="badge_b2b_solution">Özel B2B Kurumsal Çözüm</span>
             </div>
           </div>
         </div>
@@ -1816,10 +1753,8 @@
               <span class="live-badge live-badge-tech">💻 macOS &amp; Windows</span>
             </div>
             <h3 class="ref-title" data-i18n="proj_kurs_title">Kurs &amp; Dershane Yönetim Sistemi</h3>
-            <span class="ref-domain-pill erp-pill"><span data-i18n="badge_desktop_erp">💻 Kurumsal Masaüstü ERP</span></span>
-            <p class="ref-desc" data-i18n="proj_kurs_desc">
-              Özel okullar, dershaneler ve kurs merkezleri için öğrenci kayıt kabul, yoklama &amp; devamsızlık, veli otomatik WhatsApp/SMS bilgilendirme ve taksitli mali muhasebe takip masaüstü yönetim yazılımı.
-            </p>
+            <span class="ref-domain-pill erp-pill"><span data-i18n="badge_desktop_erp">Kurumsal Masaüstü ERP</span></span>
+            <p class="ref-desc" data-i18n="proj_kurs_desc">Özel okullar, dershaneler ve kurs merkezleri için öğrenci kayıt kabul, yoklama &amp; devamsızlık, veli otomatik WhatsApp/SMS bilgilendirme ve taksitli mali muhasebe takip masaüstü yönetim yazılımı.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1829,7 +1764,7 @@
               <span class="ref-tech-tag">Masaüstü ERP</span>
             </div>
             <div class="live-btn live-btn-app">
-              <span data-i18n="badge_desktop_erp">💻 Kurumsal Masaüstü ERP</span>
+              <span data-i18n="badge_desktop_erp">Kurumsal Masaüstü ERP</span>
             </div>
           </div>
         </div>
@@ -1846,9 +1781,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_umutelif_title">Umut &amp; Elif Özel İnteraktif Deneyimi</h3>
             <a href="https://umutelificokseviyor.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>umutelificokseviyor.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_umutelif_desc">
-              Umut &amp; Elif için özel olarak kodlanan; interaktif zaman tüneli, anı albümü, müzik çalar, özel animasyonlar ve şifreli hatıra kasası barındıran duygusal ve teknik açıdan zengin web platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_umutelif_desc">Umut &amp; Elif için özel olarak kodlanan; interaktif zaman tüneli, anı albümü, müzik çalar, özel animasyonlar ve şifreli hatıra kasası barındıran duygusal ve teknik açıdan zengin web platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1859,7 +1792,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://umutelificokseviyor.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1876,9 +1809,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_portfolio_title">Umut Öçgüder Kişisel Vitrin</h3>
             <a href="https://umutocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>umutocguder.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_portfolio_desc">
-              11Hopem kurucusu Umut Öçgüder'in iOS, Android, Web ve Bulut alanındaki mühendislik birikimini, teknik mimari makalelerini ve açık kaynak projelerini sergileyen interaktif mühendislik portfolyosu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_portfolio_desc">11Hopem kurucusu Umut Öçgüder'in iOS, Android, Web ve Bulut alanındaki mühendislik birikimini, teknik mimari makalelerini ve açık kaynak projelerini sergileyen interaktif mühendislik portfolyosu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1889,7 +1820,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://umutocguder.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1919,7 +1850,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://bahadir-duran.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1935,9 +1866,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_mathrise_title">MathRise Akademi</h3>
             <a href="https://mathrise-akademi.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>mathrise-akademi.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_mathrise_desc">
-              LGS &amp; YKS Matematik öğrencileri için yeni nesil soru çözüm motoru, interaktif online deneme sınavları, net/puan analizi ve veli takip sistemi.
-            </p>
+            <p class="ref-desc" data-i18n="proj_mathrise_desc">LGS &amp; YKS Matematik öğrencileri için yeni nesil soru çözüm motoru, interaktif online deneme sınavları, net/puan analizi ve veli takip sistemi.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1948,7 +1877,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://mathrise-akademi.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1965,9 +1894,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_simay_title">Simay Hukuk Bürosu</h3>
             <a href="https://simay-hukuk.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>simay-hukuk.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_simay_desc">
-              Şirketler, gayrimenkul ve bilişim hukuku için dijital müvekkil portali, online randevu ve KVKK uyumlu güvenli evrak asistanı.
-            </p>
+            <p class="ref-desc" data-i18n="proj_simay_desc">Şirketler, gayrimenkul ve bilişim hukuku için dijital müvekkil portali, online randevu ve KVKK uyumlu güvenli evrak asistanı.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -1978,7 +1905,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://simay-hukuk.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -1995,9 +1922,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_aicreate_title">11AICreate Studio</h3>
             <a href="https://11aicreate.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>11aicreate.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_aicreate_desc">
-              Kurumsal markalar için generative yapay zekâ görsel stüdyosu, çoklu model orkestrasyonu ve otomatik içerik hattı.
-            </p>
+            <p class="ref-desc" data-i18n="proj_aicreate_desc">Kurumsal markalar için generative yapay zekâ görsel stüdyosu, çoklu model orkestrasyonu ve otomatik içerik hattı.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -2008,7 +1933,7 @@
               <span class="ref-tech-tag">Supabase</span>
             </div>
             <a href="https://11aicreate.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -2025,9 +1950,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_aiacademy_title">11AI Academy</h3>
             <a href="https://11ai-academy.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>11ai-academy.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_aiacademy_desc">
-              Kurumsal ekipler ve yazılım mühendisleri için uygulamalı yapay zekâ adaptasyonu, prompt mühendisliği ve kurumsal RAG sistemleri eğitim platformu.
-            </p>
+            <p class="ref-desc" data-i18n="proj_aiacademy_desc">Kurumsal ekipler ve yazılım mühendisleri için uygulamalı yapay zekâ adaptasyonu, prompt mühendisliği ve kurumsal RAG sistemleri eğitim platformu.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -2038,7 +1961,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://11ai-academy.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -2055,9 +1978,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_vetmarket_title">VetMarket B2B</h3>
             <a href="https://vet-market.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>vet-market.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_vetmarket_desc">
-              Veteriner klinikleri için toptan aşı, tıbbi sarf, medikal donanım ve mama tedarik pazaryeri; cari hesap ve toplu sipariş altyapısı.
-            </p>
+            <p class="ref-desc" data-i18n="proj_vetmarket_desc">Veteriner klinikleri için toptan aşı, tıbbi sarf, medikal donanım ve mama tedarik pazaryeri; cari hesap ve toplu sipariş altyapısı.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -2068,7 +1989,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://vet-market.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -2085,9 +2006,7 @@
             </div>
             <h3 class="ref-title" data-i18n="proj_nilgun_title">Nilgün Arpacı Sağlıklı Yaşam</h3>
             <a href="https://nilgun-arpaci.vercel.app" target="_blank" rel="noopener noreferrer" class="ref-domain-pill"><span>nilgun-arpaci.vercel.app</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-            <p class="ref-desc" data-i18n="proj_nilgun_desc">
-              Klinik pilates, postür analizi ve bireysel wellness danışmanlığı için interaktif seans planlama, online randevu ve müvekkil takip sistemi.
-            </p>
+            <p class="ref-desc" data-i18n="proj_nilgun_desc">Klinik pilates, postür analizi ve bireysel wellness danışmanlığı için interaktif seans planlama, online randevu ve müvekkil takip sistemi.</p>
           </div>
           <div>
             <div class="ref-tech-list">
@@ -2098,7 +2017,7 @@
               <span class="ref-tech-tag">Vercel</span>
             </div>
             <a href="https://nilgun-arpaci.vercel.app" target="_blank" rel="noopener noreferrer" class="live-btn">
-              <span data-i18n="badge_live_visit">🌐 Canlı Siteyi Ziyaret Et ↗</span>
+              <span data-i18n="badge_live_visit">Canlı Siteyi Ziyaret Et</span>
             </a>
           </div>
         </div>
@@ -2228,16 +2147,14 @@
 <section id="danismanlik" class="container">
     <div class="strategy-banner">
       <span class="badge-tag" style="margin-bottom: 16px;">ÜCRETSİZ 30 DAKİKALIK TEKNİK DANIŞMANLIK</span>
-      <h3 data-i18n="consult_title">Projenizi Doğru Mimariyle Başlatın</h3>
-      <p data-i18n="consult_desc">
-        Fikrinizin teknik uygulanabilirliğini, en uygun teknoloji yığınını (iOS / Cross / Web) ve maliyet optimizasyonunu bizzat Kurucu Mimar <strong>Umut Öçgüder</strong> ile 30 dakikalık 1-e-1 görüşmede ücretsiz masaya yatırın.
-      </p>
+      <h3 data-i18n="consult_title">Projenizi 30 Dakikada Birlikte Planlayalım</h3>
+      <p data-i18n="consult_desc">Fikrinizin teknik uygulanabilirliğini, mimari gereksinimlerini ve tahmini bütçesini kurucumuz Umut Öçgüder ile 30 dakikalık ücretsiz teknik danışmanlık görüşmesinde değerlendirin.</p>
       <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
         <a href="https://wa.me/905074902605?text=Merhaba%20Umut%20Bey,%2011hopem.com%20üzerinden%2030%20dakikalık%20ücretsiz%20teknik%20danışmanlık%20için%20uygun%20zamanınızı%20öğrenmek%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 14px 28px;">
-          <span data-i18n="consult_btn">📅 Görüşme Saati Belirleyin (WhatsApp)</span>
+          <span data-i18n="consult_btn">Görüşme Saati Belirleyin (WhatsApp)</span>
         </a>
         <a href="#iletisim" class="btn btn-secondary" style="padding: 14px 28px;">
-          <span data-i18n="consult_btn_form">✉️ Form Üzerinden Talep İletin</span>
+          <span data-i18n="consult_btn_form">Teklif Formunu Doldurun</span>
         </a>
       </div>
     </div>
@@ -2253,17 +2170,15 @@
       <div class="footer-grid">
         <div class="footer-col">
           <img src="/assets/images/logo.svg" alt="11Hopem Logo" style="height: 44px; margin-bottom: 20px;">
-          <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;" data-i18n="footer_desc">
-            <strong>11Hopem</strong>, kurumsal seviyede mobil ekosistemler, fintek mimarileri ve IoT çözümleri üreten Ankara merkezli bağımsız teknoloji şirketidir.
-          </p>
+          <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;" data-i18n="footer_desc">Milyonlarca kullanıcının güvendiği bankacılık ve IoT standartlarında, sıfır hata toleranslı yüksek mühendislik çözümleri sunan tescilli yazılım teknoloji şirketi.</p>
         </div>
 
         <div class="footer-col">
           <h4 data-i18n="nav_services">Hizmetler</h4>
           <ul class="footer-links">
-            <li><a href="/paketler.html" data-i18n="nav_solutions">Çözüm Paketleri</a></li>
+            <li><a href="/paketler.html" data-i18n="nav_solutions">Çözümler</a></li>
             <li><a href="#kayan-referanslar" data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</a></li>
-            <li><a href="/yapay-zeka.html" data-i18n="footer_link_ai">Yapay Zekâ &amp; LLM Entegrasyonu</a></li>
+            <li><a href="/yapay-zeka.html" data-i18n="footer_link_ai">Yapay Zekâ (AI) & LLM Entegrasyonu</a></li>
             <li><a href="/hizmetler.html">Mobil Yazılım (iOS/Android)</a></li>
             <li><a href="/hizmetler.html">FinTech &amp; Ödeme Sistemleri</a></li>
             <li><a href="/hizmetler.html">IoT &amp; MQTT Telemetri</a></li>
@@ -2274,7 +2189,7 @@
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footer_legal">Hukuki &amp; Mevzuat</h4>
+          <h4 data-i18n="footer_legal">Yasal Bilgiler</h4>
           <ul class="footer-links">
             <li><a href="/legal/kvkk.html" data-legal-trigger="kvkk">KVKK Aydınlatma Metni</a></li>
             <li><a href="/legal/gizlilik-politikasi.html" data-legal-trigger="privacy">Gizlilik Politikası</a></li>
@@ -2285,7 +2200,7 @@
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footer_contact_title">Kurumsal İletişim</h4>
+          <h4 data-i18n="footer_contact_title">İletişim & Merkez</h4>
           <ul class="footer-links">
             <li><span>Ankara, Türkiye</span></li>
             <li><a href="mailto:umutocgdr@gmail.com">umutocgdr@gmail.com</a></li>
@@ -2307,7 +2222,7 @@
   </footer>
 
   <!-- Core JavaScript Files -->
-  <script src="/assets/js/translations.js?v=1.5.0"></script>
-  <script src="/assets/js/main.js?v=1.5.0"></script>
+  <script src="/assets/js/translations.js?v=1.5.3"></script>
+  <script src="/assets/js/main.js?v=1.5.3"></script>
 </body>
 </html>

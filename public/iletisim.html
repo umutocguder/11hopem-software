@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=1.5.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.5.3">
   <meta name="theme-color" content="#08090b">
 </head>
 <body>
@@ -25,11 +25,8 @@
     <div class="top-announcement-bar">
       <div class="container announcement-container">
         <p class="announcement-left">
-          <span class="ops-live-pill">
-            <span class="announcement-pulse"></span>
-            <span data-i18n="ops_status_live">Sistemler Aktif</span>
-          </span>
-          <span class="announcement-text" data-i18n="announcement_text">Q4 2026 Mimar Kabulü Açık · Doğrudan mimar seviyesinde proje desteği</span>
+          <a class="ops-live-pill" href="/ops-console.html" data-i18n="ops_status_live">Sistem durumu</a>
+          <span class="announcement-text" data-i18n="announcement_text">Her proje doğrudan kurucu mühendis tarafından yazılır — taşeron yok</span>
         </p>
         <div class="announcement-right">
           <a href="tel:+905074902605" class="announcement-wa-link">+90 507 490 26 05</a>
@@ -167,7 +164,7 @@
               <span class="dropdown-chevron" aria-hidden="true">▼</span>
             </a>
             <div class="dropdown-menu">
-              <a href="/hakkimizda.html#ceo" class="dropdown-item">
+              <a href="/hakkimizda.html#kurucu" class="dropdown-item">
                 <div class="dropdown-item-text">
                   <strong data-i18n="nav_ceo">Kurucu</strong>
                   <span>Umut Öçgüder teknik liderliği ve vizyonu</span>
@@ -207,9 +204,9 @@
           <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">☀</button>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
         <a href="/iletisim.html" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">İletişim</a>
-        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç">☰</button>
+        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
       </div>
     </div>
   </header>
@@ -225,9 +222,9 @@
         <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;">11Hopem</span>
       </div>
       <div class="drawer-header-actions">
-        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">☀</button>
+        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
         <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Kapat">
-          <span aria-hidden="true">✕</span> <span data-i18n="nav_close_btn">Kapat</span>
+          <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> <span data-i18n="nav_close_btn">Kapat</span>
         </button>
       </div>
     </div>
@@ -252,7 +249,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/referanslar.html">
-              <span class="drawer-icon">🚀</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_live_title">Canlı Web &amp; SaaS Projeleri</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_live_desc">Aktif çalışan gerçek platformlar ve demolar</span>
@@ -261,7 +257,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/referanslar.html#kayan-referanslar">
-              <span class="drawer-icon">✨</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_marquee_desc">Zootech, Misbetyy ve kurumsal marka akışı</span>
@@ -270,7 +265,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html#vakalar">
-              <span class="drawer-icon">📊</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_cases_title">Saha Vaka Analizleri</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_cases_desc">Milyonlara ulaşan mühendislik çözümleri</span>
@@ -286,7 +280,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/yapay-zeka.html">
-              <span class="drawer-icon">🤖</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ai_title">Yapay Zekâ &amp; LLM Entegrasyonu</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ai_desc">RAG, otonom ajanlar ve kurumsal AI otomasyonu</span>
@@ -295,7 +288,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-ecom">
-              <span class="drawer-icon">🛍️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_ecom_title">Butik E-Ticaret Paketi</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_ecom_desc">Dinamik vitrin, Instagram sipariş &amp; sepet akışı</span>
@@ -304,7 +296,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-saha">
-              <span class="drawer-icon">💼</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_b2b_title">Saha Satış &amp; B2B Sipariş</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_b2b_desc">Tablet saha yönetimi, GPS ve GM taban fiyatlama</span>
@@ -313,7 +304,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-crm">
-              <span class="drawer-icon">💬</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_crm_title">WhatsApp CRM &amp; Takip</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_crm_desc">Tek tıkla hatırlatma, poliçe ve müşteri otomasyonu</span>
@@ -322,7 +312,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/paketler.html#paket-mvp">
-              <span class="drawer-icon">🚀</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_pkg_mvp_title">Özel MVP &amp; Yapay Zekâ</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_pkg_mvp_desc">4-6 haftada sıfırdan canlıya özel dijital ürün</span>
@@ -338,7 +327,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/hizmetler.html">
-              <span class="drawer-icon">📱</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_mobile_title">Mobil Uygulama Geliştirme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_mobile_desc">iOS (Swift) ve Android (Kotlin) yerel mimariler</span>
@@ -347,7 +335,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#fintech">
-              <span class="drawer-icon">💳</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_fintech_title">FinTech &amp; Güvenli Ödeme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_fintech_desc">Banka seviyesi KYC, NFC ve PCI-DSS altyapısı</span>
@@ -356,7 +343,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#iot">
-              <span class="drawer-icon">📡</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_iot_title">IoT &amp; Donanım Haberleşme</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_iot_desc">MQTT, BLE ve gerçek zamanlı sensör telemetrisi</span>
@@ -365,7 +351,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hizmetler.html#surec">
-              <span class="drawer-icon">⚙️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_process">Nasıl Çalışıyoruz?</span>
                 <span class="drawer-item-desc">Planlama, mimari analiz, geliştirme ve 7/24 canlı destek</span>
@@ -381,7 +366,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/kurumsal-deneyim.html">
-              <span class="drawer-icon">🏛️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_sub_ref_exp_title">Kurumsal Deneyim &amp; Geçmiş</span>
                 <span class="drawer-item-desc" data-i18n="nav_sub_ref_exp_desc">İş Bankası, Softtech, Arçelik, ÇŞİB projeleri</span>
@@ -390,7 +374,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html">
-              <span class="drawer-icon">👤</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_ceo">Kurucu</span>
                 <span class="drawer-item-desc">Umut Öçgüder teknik liderliği ve vizyonu</span>
@@ -399,7 +382,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/hakkimizda.html#karsilastirma">
-              <span class="drawer-icon">⚖️</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_why_us">Neden Biz?</span>
                 <span class="drawer-item-desc">Geleneksel ajanslar vs. 11Hopem mimarisi</span>
@@ -408,7 +390,6 @@
           </li>
           <li class="drawer-link-item">
             <a href="/iletisim.html#sss">
-              <span class="drawer-icon">❓</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title" data-i18n="nav_faq">SSS</span>
                 <span class="drawer-item-desc">Sıkça sorulan sorular ve şeffaf yanıtlar</span>
@@ -424,7 +405,6 @@
         <ul class="drawer-links-list">
           <li class="drawer-link-item">
             <a href="/ops-console.html">
-              <span class="drawer-icon">⚡</span>
               <div class="drawer-item-content">
                 <span class="drawer-item-title drawer-item-ops" data-i18n="nav_ops">Stabilite Konsolu</span>
                 <span class="drawer-item-desc">Canlı DevOps, uptime ve servis sağlığı</span>
@@ -433,9 +413,8 @@
           </li>
           <li class="drawer-link-item">
             <a href="/iletisim.html">
-              <span class="drawer-icon">✉️</span>
               <div class="drawer-item-content">
-                <span class="drawer-item-title" data-i18n="nav_contact">İletişim &amp; Teklif</span>
+                <span class="drawer-item-title" data-i18n="nav_contact">İletişim</span>
                 <span class="drawer-item-desc">Doğrudan mimar seviyesinde proje değerlendirmesi</span>
               </div>
             </a>
@@ -470,9 +449,9 @@
 <section id="iletisim" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="badge-tag" data-i18n="contact_tag">İLETİŞİM &amp; PROJE BAŞLATMA</span>
-        <h2 data-i18n="contact_title">Yeni Projenizi Birlikte İnşa Edelim</h2>
-        <p data-i18n="contact_subtitle">Projenizin gereksinimlerini bize iletin, 11Hopem mühendislik ekibimiz en geç 24 saat içinde fizibilite ve teknik teklif ile dönsün.</p>
+        <span class="badge-tag" data-i18n="contact_tag">PROJENİZİ BAŞLATIN</span>
+        <h2 data-i18n="contact_title">Hemen Ücretsiz Teknik Değerlendirme Alın</h2>
+        <p data-i18n="contact_subtitle">Projenizin detaylarını paylaşın; 24 saat içinde teknik uygulanabilirlik, önerilen mimari ve bütçe/süre projeksiyonu ile geri dönüş yapalım.</p>
       </div>
 
       <div class="contact-wrapper">
@@ -507,7 +486,7 @@
 
           <div style="margin-top: 30px;">
             <button type="button" id="sendWhatsAppBtn" class="btn btn-whatsapp" style="width: 100%;">
-              <span data-i18n="contact_whatsapp_btn">💬 WhatsApp Üzerinden Hızlı Mesaj</span>
+              <span data-i18n="contact_whatsapp_btn">WhatsApp Üzerinden Hızlı Mesaj</span>
             </button>
           </div>
         </div>
@@ -578,16 +557,14 @@
                   <a href="#" data-legal-trigger="privacy" style="color: var(--stamp); text-decoration: underline;">Gizlilik Politikası</a>'nı okudum, anladım. Kişisel verilerimin bu kapsamda işlenmesini ve talebime ilişkin iletişime geçilmesini onaylıyorum.
                 </span>
               </label>
-              <div style="font-size: 0.78rem; color: var(--ink-faint); margin-top: 6px; line-height: 1.5;" data-i18n="form_privacy_notice">
-                🔒 Verileriniz 6563 sayılı ETK ve KVKK uyarınca yalnızca teklif iletişimi için kullanılır, izinsiz reklam veya bülten gönderilmez.
-              </div>
+              <div style="font-size: 0.78rem; color: var(--ink-faint); margin-top: 6px; line-height: 1.5;" data-i18n="form_privacy_notice">Verileriniz 6563 sayılı ETK ve KVKK uyarınca yalnızca teklif iletişimi için kullanılır, izinsiz reklam veya bülten gönderilmez.</div>
             </div>
 
             <div id="formFeedback" class="form-feedback"></div>
 
             <div class="form-group full-width" style="margin-top: 8px;">
               <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <span data-i18n="form_btn_submit">✉️ Proje Teklifini İlet</span>
+                <span data-i18n="form_btn_submit">Talebi Gönder ve 24 Saat İçinde Yanıt Al</span>
               </button>
             </div>
           </form>
@@ -737,9 +714,7 @@
             </div>
 
             <div class="estimator-actions">
-              <button type="button" class="btn btn-primary btn-lg" id="estimatorCtaBtn" style="width: 100%; justify-content: center;" data-i18n="estimator_cta">
-                Bu Yapılandırma ile Teklif Al →
-              </button>
+              <button type="button" class="btn btn-primary btn-lg" id="estimatorCtaBtn" style="width: 100%; justify-content: center;" data-i18n="estimator_cta">Bu Yapılandırma ile Teklif Al</button>
               <p style="font-size: var(--fs-xs); color: var(--text-dim); text-align: center; margin: 0;">
                 🔒 Bilgileriniz KVKK ve NDA gizlilik şartları altında korunur.
               </p>
@@ -772,61 +747,61 @@
       <div class="faq-list">
         <div class="faq-item" data-category="ip">
           <div class="faq-question">
-            <span data-i18n="faq1_q">Fikri mülkiyet (kaynak kodlar, tasarımlar) tamamen bize mi ait olacak?</span>
+            <span data-i18n="faq1_q">Geliştirilen yazılımın telif ve mülkiyet hakları kime ait olur?</span>
             <span class="faq-toggle-icon">+</span>
           </div>
           <div class="faq-answer">
-            <p data-i18n="faq1_a"><strong>Evet, kesinlikle.</strong> Proje başlangıcında imzaladığımız iki taraflı Gizlilik Sözleşmesi (NDA) ve Yazılım Hizmet Sözleşmesi uyarınca; yazılan her satır kod, veritabanı şeması ve tasarım varlığı %100 size ait olur. Kodlarınızı kendi GitHub/GitLab reponuza anlık olarak aktarırız.</p>
+            <p data-i18n="faq1_a">Yazılımın tüm kaynak kodları, fikri mülkiyet hakları, veri tabanı ve tasarım varlıkları <strong>%100 oranında sizin şirketinize ait olur</strong>. Müşterilerimize hiçbir zaman 'vendor lock-in' (bize bağımlı kalma) yaşatmayız.</p>
           </div>
         </div>
 
         <div class="faq-item" data-category="process">
           <div class="faq-question">
-            <span data-i18n="faq2_q">Proje teslim edildikten sonra hata çıkarsa ne olur?</span>
+            <span data-i18n="faq2_q">Projeye başlamadan önce Gizlilik Sözleşmesi (NDA) imzalıyor muyuz?</span>
             <span class="faq-toggle-icon">+</span>
           </div>
           <div class="faq-answer">
-            <p data-i18n="faq2_a">Tüm projelerimiz <strong>30 Günlük Ücretsiz Kod Garantisi</strong> ile teslim edilir. Canlıya alım sonrası belirlenen kapsam dahilinde ortaya çıkabilecek her türlü hata ve uyumsuzluk ek bir ücret talep edilmeksizin öncelikli olarak çözülür. İsteğe bağlı olarak 7/24 SLA bakım paketleri de sunmaktayız.</p>
+            <p data-i18n="faq2_a"><strong>Evet, kesinlikle.</strong> Proje detaylarınızı, iş fikrinizi veya teknik belgelerinizi bizimle paylaşmadan önce şirketimiz adına resmi Gizlilik Sözleşmesi (NDA) imzalıyoruz.</p>
           </div>
         </div>
 
         <div class="faq-item" data-category="cost">
           <div class="faq-question">
-            <span data-i18n="faq3_q">Proje bütçesi ve ödeme takvimi nasıl belirleniyor?</span>
+            <span data-i18n="faq3_q">Proje teslim edildikten sonra destek ve garanti veriyor musunuz?</span>
             <span class="faq-toggle-icon">+</span>
           </div>
           <div class="faq-answer">
-            <p data-i18n="faq3_a">Sürpriz faturalandırmalar yapmıyoruz. Sprint 0 aşamasında netleştirilen proje kapsamına göre sabit bir bütçe belirlenir. Ödemeler aşamalı (milestone bazlı) olarak gerçekleşir: Proje Başlangıcı (%30), İlk Çalışan TestFlight Demosu (%40) ve App Store/Lansman Yayını (%30).</p>
+            <p data-i18n="faq3_a">Evet. Tüm projelerimiz canlıya alındıktan sonra <strong>30 gün boyunca ücretsiz garanti kapsamındadır</strong>.</p>
           </div>
         </div>
 
         <div class="faq-item" data-category="process">
           <div class="faq-question">
-            <span data-i18n="faq4_q">Mevcut yarım kalmış veya hatalı bir projeyi devralabilir misiniz?</span>
+            <span data-i18n="faq4_q">Proje süreci ve fiyatlandırma nasıl belirlenir?</span>
             <span class="faq-toggle-icon">+</span>
           </div>
           <div class="faq-answer">
-            <p data-i18n="faq4_a"><strong>Evet.</strong> "Kod Denetimi (Code Audit) &amp; Mimari Devralma" servisimizle; mevcut kod tabanınızın performansını, güvenlik açıklarını ve mimari yapısını 3 gün içinde detaylı raporlarız. Ardından projeyi sıfırdan yazmadan, mevcut yatırımı kurtaracak şekilde ayağa kaldırırız.</p>
+            <p data-i18n="faq4_a">İlk 30 dakikalık ücretsiz teknik keşif görüşmemizin ardından projenizin kapsamını, mimari ihtiyaçlarını ve teslim kilometre taşlarını içeren detaylı bir yol haritası çıkarırız.</p>
           </div>
         </div>
 
         <div class="faq-item" data-category="process">
           <div class="faq-question">
-            <span data-i18n="faq5_q">Projenin ilerleyişini nasıl takip edeceğim?</span>
+            <span data-i18n="faq5_q">Mevcut yazılım projemizin kod denetimi ve refactoring'ini yapabilir misiniz?</span>
             <span class="faq-toggle-icon">+</span>
           </div>
           <div class="faq-answer">
-            <p data-i18n="faq5_a">Her cuma güncellenen çalışan <strong>TestFlight / APK</strong> sürümleri doğrudan telefonunuza iletilir. Ayrıca dilerseniz Jira, Trello veya GitHub Projects panolarımıza tam erişim verilir; sürecin her anına şeffaf şekilde tanıklık edersiniz.</p>
+            <p data-i18n="faq5_a">Evet. Mevcut uygulamanızın performans sorunları, güvenlik açıkları ve mimari eksiklikleri için kapsamlı <strong>Code Audit (Kod Denetimi)</strong> hizmeti sunuyoruz.</p>
           </div>
         </div>
 
         <div class="faq-item" data-category="process">
           <div class="faq-question">
-            <span data-i18n="faq6_q">Uygulamam App Store veya Google Play Store onayından geçer mi?</span>
+            <span data-i18n="faq6_q">Yurt dışındaki şirketler ve uluslararası projelerle çalışıyor musunuz?</span>
             <span class="faq-toggle-icon">+</span>
           </div>
           <div class="faq-answer">
-            <p data-i18n="faq6_a"><strong>%100 Onay Garantisi veriyoruz.</strong> Apple Human Interface Guidelines ve Google Play güvenlik politikalarına harfiyen uyuyoruz. Bugüne kadar kurucumuzun mimarisinde veya geliştirmesinde yer aldığı İşCep, HomeWhiz ve DOA gibi devasa projeler dahil, tüm uygulamalar App Store onayından başarıyla geçmiştir. Mağaza yayını tamamlanana kadar sorumluluk bizdedir.</p>
+            <p data-i18n="faq6_a">Evet. İngiltere, Avrupa ve Körfez bölgesinde yerel regülasyonlara ve çoklu para birimi sistemlerine uygun yazılım geliştirme deneyimine sahibiz.</p>
           </div>
         </div>
       </div>
@@ -843,17 +818,15 @@
       <div class="footer-grid">
         <div class="footer-col">
           <img src="/assets/images/logo.svg" alt="11Hopem Logo" style="height: 44px; margin-bottom: 20px;">
-          <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;" data-i18n="footer_desc">
-            <strong>11Hopem</strong>, kurumsal seviyede mobil ekosistemler, fintek mimarileri ve IoT çözümleri üreten Ankara merkezli bağımsız teknoloji şirketidir.
-          </p>
+          <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;" data-i18n="footer_desc">Milyonlarca kullanıcının güvendiği bankacılık ve IoT standartlarında, sıfır hata toleranslı yüksek mühendislik çözümleri sunan tescilli yazılım teknoloji şirketi.</p>
         </div>
 
         <div class="footer-col">
           <h4 data-i18n="nav_services">Hizmetler</h4>
           <ul class="footer-links">
-            <li><a href="/paketler.html" data-i18n="nav_solutions">Çözüm Paketleri</a></li>
+            <li><a href="/paketler.html" data-i18n="nav_solutions">Çözümler</a></li>
             <li><a href="#kayan-referanslar" data-i18n="nav_sub_ref_marquee_title">Kayan Canlı Referanslar</a></li>
-            <li><a href="/yapay-zeka.html" data-i18n="footer_link_ai">Yapay Zekâ &amp; LLM Entegrasyonu</a></li>
+            <li><a href="/yapay-zeka.html" data-i18n="footer_link_ai">Yapay Zekâ (AI) & LLM Entegrasyonu</a></li>
             <li><a href="/hizmetler.html">Mobil Yazılım (iOS/Android)</a></li>
             <li><a href="/hizmetler.html">FinTech &amp; Ödeme Sistemleri</a></li>
             <li><a href="/hizmetler.html">IoT &amp; MQTT Telemetri</a></li>
@@ -864,7 +837,7 @@
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footer_legal">Hukuki &amp; Mevzuat</h4>
+          <h4 data-i18n="footer_legal">Yasal Bilgiler</h4>
           <ul class="footer-links">
             <li><a href="/legal/kvkk.html" data-legal-trigger="kvkk">KVKK Aydınlatma Metni</a></li>
             <li><a href="/legal/gizlilik-politikasi.html" data-legal-trigger="privacy">Gizlilik Politikası</a></li>
@@ -875,7 +848,7 @@
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footer_contact_title">Kurumsal İletişim</h4>
+          <h4 data-i18n="footer_contact_title">İletişim & Merkez</h4>
           <ul class="footer-links">
             <li><span>Ankara, Türkiye</span></li>
             <li><a href="mailto:umutocgdr@gmail.com">umutocgdr@gmail.com</a></li>
@@ -897,7 +870,7 @@
   </footer>
 
   <!-- Core JavaScript Files -->
-  <script src="/assets/js/translations.js?v=1.5.0"></script>
-  <script src="/assets/js/main.js?v=1.5.0"></script>
+  <script src="/assets/js/translations.js?v=1.5.3"></script>
+  <script src="/assets/js/main.js?v=1.5.3"></script>
 </body>
 </html>
