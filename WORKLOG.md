@@ -2,6 +2,18 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-29 01:50] Tüm `@11hopem.com` E-postalarının Temizlenmesi (`kvkk@`, `privacy@`, `info@`, `contact@`)
+- **Kullanıcı Talebi**: "kvkk@11hopem.com bana ait değil @11hopem.com lu hiçbir şey benim değil bu uydurma mail adreslerini her yerden kaldır"
+- **Yapılan İyileştirmeler**:
+  - Hukuki dokümanlar (`legal/kvkk.html`, `legal/gizlilik-politikasi.html`, `legal/sirket-kunyesi.html`) ve bunların derlenmiş `public/` kopyalarındaki tüm `kvkk@11hopem.com` ve `privacy@11hopem.com` adresleri tamamen kaldırıldı; resmi iletişim ve tebligat adresi olarak yalnızca Umut'un gerçek e-postası `umutocgdr@gmail.com` tanımlandı.
+  - `assets/js/main.js` (ve `public/assets/js/main.js`) içerisindeki KVKK aydınlatma modalı Türkçe ve İngilizce metinlerindeki `kvkk@11hopem.com` adresleri `umutocgdr@gmail.com` olarak güncellendi.
+  - `README.md` içerisindeki kurumsal iletişim adresleri güncellendi.
+  - `PRODUCT.md` içerisindeki marka taahhütlerine `@11hopem.com` uzantılı hiçbir e-postanın var olmadığı ve asla yeniden eklenemeyeceği kural olarak işlendi.
+  - `scripts/build_multipage_site.py` ve `npm run build` ile tüm `public/` varlıkları güncellendi.
+  - `npm test` ile 55/55 test başarıyla doğrulandı.
+
+---
+
 ### [2026-10-24 18:55] Footer ve Kurumsal Metinlerden "CEO: Umut Öçgüder" İfadesinin Kaldırılması
 - **Kullanıcı Talebi**: "CEO: Umut Öçgüder kısmını kaldır"
 - **Yapılan İyileştirmeler**:
@@ -304,7 +316,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
        - Şirketin kanıtlanmış referans mirası: İş Bankası / İşCep (2M+ inceleme), Arçelik HomeWhiz (IoT & MQTT), T.C. Çevre Bakanlığı DOA Platformu (KYC & NFC).
      - **İnteraktif Proje & Teklif Formu**:
        - Ad Soyad, Şirket, E-posta, Telefon, Hizmet Türü, Bütçe Aralığı ve Proje Detayları alanları.
-       - Form doğrulama, dinamik geri bildirim, WhatsApp entegrasyonu ve kurumsal e-postalar (`info@11hopem.com`, `contact@11hopem.com`).
+       - Form doğrulama, dinamik geri bildirim, WhatsApp entegrasyonu ve doğrudan e-posta (`umutocgdr@gmail.com`).
      - **İnteraktif Modal ve Çerez Bildirimi (`assets/js/main.js`)**:
        - Kullanıcıların sayfadan ayrılmadan tüm yasal belgeleri okuyabileceği modal pencereler.
        - KVKK ve GDPR uyumlu, tercihleri `localStorage`'da saklayan çerez onay çubuğu.
@@ -485,7 +497,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
      - **KVKK / GDPR Önceden İşaretlenmiş Onay Kutusu İhlali**: Formdaki KVKK onay kutusunun önceden seçili (`checked`) gelmesi, KVKK Kurul Kararları (2019/157, 2020/212) ve GDPR Madde 7 uyarınca "açık rıza"yı hukuken geçersiz kılıyordu ve idari para cezası riski oluşturuyordu. Kutu varsayılan olarak boşaltıldı (`required` ancak seçimsiz); kullanıcının aktif irade beyanı zorunlu kılındı.
      - **6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun (ETK) İhlal Önlemi**: Toplanan iletişim verilerinin izinsiz reklam veya bülten için kullanılmayacağına dair yasal taahhüt eklendi.
      - **6102 Sayılı TTK md. 54-63 (Haksız Rekabet) Koruması**: `legal/kullanim-kosullari.html` ve `legal/sirket-kunyesi.html` içine kurucu deneyimlerinin 6102 sayılı TTK md. 54-63 hükümleri çerçevesinde Umut Öçgüder'in geçmiş profesyonel kariyerine dayandığını ve 3. taraf markaların tescilli haklarının saklı olduğunu belirten yasal koruma maddeleri eklendi.
-     - **Şirket Künyesi ve NACE Kodu**: `legal/sirket-kunyesi.html` içerisine NACE 62.01 bilgisayar programlama tanımı ve `kvkk@11hopem.com` resmi tebligat e-posta kanalı eklendi.
+     - **Şirket Künyesi ve NACE Kodu**: `legal/sirket-kunyesi.html` içerisine NACE 62.01 bilgisayar programlama tanımı ve `umutocgdr@gmail.com` resmi tebligat e-posta kanalı eklendi.
   2. **Siber Güvenlik Denetimi & İyileştirmeler**:
      - **DOM XSS (Cross-Site Scripting) Açığı**: `assets/js/main.js` içerisinde form gönderim geri bildirimine kullanıcıdan gelen `name` ve `email` değişkenleri doğrudan `innerHTML` ile yazılıyordu (`formFeedback.innerHTML = ...`). `escapeHTML()` sanitizasyon fonksiyonu oluşturularak XSS vektörü tamamen engellendi.
      - **Reverse Tabnabbing & Opener Zafiyeti**: `target="_blank"` kullanılan harici bağlantılarda `rel="noopener noreferrer"` eksikliği giderildi (WhatsApp butonları, sosyal medya linkleri, modal linkleri). Kötü niyetli yönlendirme ve `window.opener` istismarı engellendi.

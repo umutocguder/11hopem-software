@@ -81,9 +81,10 @@ registration number or VAT identity is claimed as a limited company.
   pixel-identical at 1:1, and the ICO/PNG set derives from the same render.
 - The founder is named **Umut Öçgüder**, identified as *Kurucu* (founder). The "CEO" title was
   removed by the user on 28.10.2026 and must not be reintroduced.
-- Contact e-mail is **umutocgdr@gmail.com**. `info@11hopem.com` and `contact@11hopem.com` are not
-  the owner's addresses and were removed; do not restore them. `kvkk@11hopem.com` still appears in
-  the legal pages and has not been confirmed as valid.
+- Contact e-mail is strictly **umutocgdr@gmail.com**. No `@11hopem.com` e-mail addresses exist
+  or belong to the owner (`info@11hopem.com`, `contact@11hopem.com`, `kvkk@11hopem.com`, `privacy@11hopem.com`
+  were all fabricated placeholders and have been completely removed across the entire repository).
+  Never reintroduce any `@11hopem.com` address.
 - The "Resmi Domain: 11hopem.com" callout was removed from marketing surfaces at the user's
   request; the domain row inside the legal company-information page remains as registry fact.
 

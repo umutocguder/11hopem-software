@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <h4>İşlenen Veriler</h4>
           <p>İletişim ve teklif formları vasıtasıyla paylaştığınız Ad, Soyad, E-posta, Telefon, Şirket adı ve proje açıklaması bilgileri, tarafınıza yazılım hizmeti ve teklif sunulması amacıyla işlenir.</p>
           <h4>Haklarınız</h4>
-          <p>KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltme, silinmesini talep etme haklarına sahipsiniz. Taleplerinizi <strong>kvkk@11hopem.com</strong> adresine iletebilirsiniz.</p>
+          <p>KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltme, silinmesini talep etme haklarına sahipsiniz. Taleplerinizi <strong>umutocgdr@gmail.com</strong> adresine iletebilirsiniz.</p>
           <p><a href="/legal/kvkk.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Tam Metni Ayrı Sayfada Aç →</a></p>
         `
       },
@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <h4>Processed Data</h4>
           <p>Data provided via quotation forms (Name, Email, Phone, Company, Project Details) is processed solely to assess engineering feasibility and deliver software development proposals.</p>
           <h4>Your Rights</h4>
-          <p>You retain full rights to query, correct, or request deletion of your records anytime. Direct requests to <strong>kvkk@11hopem.com</strong>.</p>
+          <p>You retain full rights to query, correct, or request deletion of your records anytime. Direct requests to <strong>umutocgdr@gmail.com</strong>.</p>
           <p><a href="/legal/kvkk.html" target="_blank" rel="noopener noreferrer" style="color:#06b6d4; text-decoration:underline;">Open Full Document in New Page →</a></p>
         `
       },

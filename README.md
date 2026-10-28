@@ -5,10 +5,10 @@
 ---
 
 ## 🏢 Şirket ve Künye Bilgileri
-- **Ticaret Unvanı:** 11Hopem (11Hopem)
-- **Kurucu & CEO:** Umut Öçgüder (`umutocgdr@gmail.com`)
+- **Ticaret Unvanı:** 11Hopem
+- **Kurucu:** Umut Öçgüder (`umutocgdr@gmail.com`)
 - **Resmi Web Sitesi:** [https://11hopem.com](https://11hopem.com)
-- **Kurumsal İletişim:** `info@11hopem.com` | `contact@11hopem.com`
+- **İletişim E-Posta:** `umutocgdr@gmail.com`
 - **Telefon:** +90 (507) 490 26 05
 - **Merkez:** Ankara, Türkiye
 - **Uzmanlık Alanları:** Kurumsal Mobil Uygulamalar (iOS / Swift, Android, React Native), FinTech & Güvenli Ödeme Mimarileri (KYC, NFC, Biyometri), IoT & Donanım Haberleşmesi (MQTT, BLE), Web & Bulut Platformları (Next.js, Node.js, PostgreSQL, Supabase).
