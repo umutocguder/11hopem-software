@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-29T00:00:00Z",
+  "title": "Design System: 11Hopem",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Newsprint Ivory",
+        "canonical": "#f4efe0",
+        "note": "The top copy. Page ground behind every region, painted by body::before inside the sheet edge.",
+        "tonalRamp": ["oklch(22% 0.012 85)", "oklch(32% 0.016 85)", "oklch(44% 0.020 85)", "oklch(58% 0.024 85)", "oklch(72% 0.028 85)", "oklch(84% 0.026 85)", "oklch(94% 0.021 85)", "oklch(98% 0.008 85)"]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Ruled Field",
+        "canonical": "#ece5d2",
+        "note": "The sunk fill inside a form: alternate sections, hovered rows, input grounds, table header cells, marquee band, footer."
+      },
+      "paper-edge": {
+        "role": "neutral",
+        "displayName": "Pad Stack",
+        "canonical": "#ded5bd",
+        "note": "Body ground under the sheet; reads as the cut edge of the pad."
+      },
+      "carbon-pink": {
+        "role": "tertiary",
+        "displayName": "Carbon Pink",
+        "canonical": "#e9b4bf",
+        "note": "The second copy. Painted as the outer band of the right-edge gradient, --sheet-edge wide.",
+        "tonalRamp": ["oklch(24% 0.030 10)", "oklch(34% 0.045 10)", "oklch(46% 0.060 10)", "oklch(58% 0.070 10)", "oklch(70% 0.070 10)", "oklch(81% 0.058 10)", "oklch(90% 0.038 10)", "oklch(96% 0.016 10)"]
+      },
+      "carbon-blue": {
+        "role": "tertiary",
+        "displayName": "Carbon Blue",
+        "canonical": "#c0cde0",
+        "note": "The third copy. Inner 34% of the right-edge gradient band.",
+        "tonalRamp": ["oklch(24% 0.030 255)", "oklch(34% 0.042 255)", "oklch(46% 0.052 255)", "oklch(58% 0.056 255)", "oklch(70% 0.052 255)", "oklch(82% 0.042 255)", "oklch(91% 0.028 255)", "oklch(96% 0.012 255)"]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Typewriter Near-Black",
+        "canonical": "#1a1a18",
+        "note": "Writing ink and structural ink at once: body text, display lines, every 2px component border, the filled signature field, the solid tag.",
+        "tonalRamp": ["oklch(15% 0.004 90)", "oklch(24% 0.006 90)", "oklch(36% 0.008 90)", "oklch(48% 0.010 90)", "oklch(62% 0.010 90)", "oklch(75% 0.008 90)", "oklch(88% 0.006 90)", "oklch(96% 0.003 90)"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4c483f",
+        "note": "Secondary prose, nav links at rest, tag text."
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#5f5b4f",
+        "note": "Field-label colour. A label tone, never a body tone."
+      },
+      "stamp": {
+        "role": "primary",
+        "displayName": "Rubber-Stamp Red",
+        "canonical": "#b2201c",
+        "note": "The stamp ink: every serial and metric figure, the rotated stamp mark, ledger values, hover state, focus ring, text selection. Never a background except on button hover.",
+        "tonalRamp": ["oklch(20% 0.060 28)", "oklch(30% 0.100 28)", "oklch(40% 0.140 28)", "oklch(48% 0.170 28)", "oklch(58% 0.165 28)", "oklch(70% 0.130 28)", "oklch(84% 0.078 28)", "oklch(95% 0.026 28)"]
+      },
+      "stamp-soft": {
+        "role": "primary",
+        "displayName": "Stamp Wash",
+        "canonical": "rgba(178, 32, 28, 0.12)",
+        "note": "Stamp red at 12% alpha. Reserved as a wash; carries no text."
+      },
+      "live": {
+        "role": "secondary",
+        "displayName": "Field Green",
+        "canonical": "#1d6b3f",
+        "note": "Reserved for machine state only: the status dot, live-system badges, operations-console links, WhatsApp button hover, verified rows in the comparison table.",
+        "tonalRamp": ["oklch(20% 0.040 150)", "oklch(30% 0.065 150)", "oklch(40% 0.085 150)", "oklch(50% 0.100 150)", "oklch(62% 0.105 150)", "oklch(74% 0.090 150)", "oklch(86% 0.060 150)", "oklch(95% 0.022 150)"]
+      },
+      "live-soft": {
+        "role": "secondary",
+        "displayName": "Field Green Wash",
+        "canonical": "rgba(29, 107, 63, 0.12)",
+        "note": "Hover fill on the operations-console pill."
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Row Rule",
+        "canonical": "rgba(26, 26, 24, 0.26)",
+        "note": "1px rules between grid cells and table rows. Ink at reduced alpha; there is no separate border hue."
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Double Rule / Perforation",
+        "canonical": "rgba(26, 26, 24, 0.62)",
+        "note": "4px double rules under mastheads, dashed section heads, the sheet perforation, the signature rule."
+      },
+      "rule-hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(26, 26, 24, 0.14)",
+        "note": "Separators inside a single list or block."
+      }
+    },
+    "themes": {
+      "light": {
+        "selector": ":root, [data-theme=\"light\"]",
+        "note": "The top copy, read in daylight. Canonical: all frontmatter values are the light values."
+      },
+      "dark": {
+        "selector": "[data-theme=\"dark\"]",
+        "note": "The carbon copy, read under a desk lamp at night. Same structure, same two-ink logic; only the ink and paper tones invert.",
+        "overrides": {
+          "paper": "#15161a",
+          "paper-sunk": "#1c1e23",
+          "paper-edge": "#0e0f12",
+          "carbon-pink": "#5e3c43",
+          "carbon-blue": "#33404f",
+          "ink": "#ece6d6",
+          "ink-soft": "#a8a293",
+          "ink-faint": "#918b78",
+          "stamp": "#e2564f",
+          "stamp-soft": "rgba(226, 86, 79, 0.16)",
+          "live": "#4cc07c",
+          "live-soft": "rgba(76, 192, 124, 0.14)",
+          "rule": "rgba(236, 230, 214, 0.24)",
+          "rule-strong": "rgba(236, 230, 214, 0.52)",
+          "rule-hair": "rgba(236, 230, 214, 0.12)"
+        }
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero line only, capped at 19ch. Shortened ramp below 640px so the work table stays inside the first viewport." },
+      "headline": { "displayName": "Headline", "purpose": "Section mastheads, left-aligned with the standfirst beside them in the right grid column." },
+      "title": { "displayName": "Title", "purpose": "The name of a ruled row or a form block." },
+      "lead": { "displayName": "Lead", "purpose": "Hero subtitle (max 64ch) and spotlight prose." },
+      "body": { "displayName": "Body", "purpose": "Prose. Section standfirsts max out around 58ch." },
+      "label": { "displayName": "Field Label", "purpose": "The way a form names a field: short mono tracked caps. Column heads, masthead items, group titles, form labels, the signature note. Never a sentence." },
+      "serial": { "displayName": "Typed Serial", "purpose": "Every serial, metric, duration, step index and ledger value, in stamp red with tabular figures." },
+      "form-data": { "displayName": "Form Data", "purpose": "Durations, delivery words, package feature lines, spec rows, input values." }
+    },
+    "fonts": [
+      { "family": "Archivo", "role": "display", "weights": [400, 500, 600, 700, 800], "subsets": ["latin", "latin-ext"], "selfHosted": true, "source": "assets/fonts/archivo-*.woff2", "declaredIn": "assets/css/fonts.css", "fontDisplay": "swap" },
+      { "family": "Courier Prime", "role": "form", "weights": [400, 700], "subsets": ["latin", "latin-ext"], "selfHosted": true, "source": "assets/fonts/courier-prime-*.woff2", "declaredIn": "assets/css/fonts.css", "fontDisplay": "swap" }
+    ],
+    "shadows": [
+      { "name": "none", "value": "none", "purpose": "The default. --shadow-sm, --shadow-card and --shadow-card-hover are all declared as none, and every inherited component resets box-shadow explicitly. Depth is paper depth and rule weight." },
+      { "name": "pop", "value": "0 18px 44px -22px rgba(26, 26, 24, 0.55)", "purpose": "The only shadow token. Reserved for the three things that genuinely float off the pad: the nav dropdown slip, the modal dialog, the pulled-out drawer. Dark theme: 0 18px 44px -20px rgba(0,0,0,0.8)." }
+    ],
+    "rules": [
+      { "name": "hairline", "value": "1px solid rgba(26, 26, 24, 0.14)", "purpose": "Separators inside one list or block." },
+      { "name": "row", "value": "1px solid rgba(26, 26, 24, 0.26)", "purpose": "Between grid cells and work-table rows." },
+      { "name": "double", "value": "4px double rgba(26, 26, 24, 0.62)", "purpose": "Under every masthead and above a block's footer. The world's primary structural device." },
+      { "name": "perforation-section", "value": "1px dashed rgba(26, 26, 24, 0.62)", "purpose": "The only section divider (border-top on .section)." },
+      { "name": "signature", "value": "2px dashed rgba(26, 26, 24, 0.62)", "purpose": "The line you sign on, beside the signature field." },
+      { "name": "block", "value": "2px solid #1a1a18", "purpose": "A form block's frame; 3px when featured." },
+      { "name": "perforation-sheet", "value": "repeating-linear-gradient(to bottom, rgba(26,26,24,0.62) 0 7px, transparent 7px 14px)", "purpose": "The sheet perforation at body::after, 1px wide at the --sheet-edge offset, and the drawer's 2px leading edge in full ink. Structural, not decoration: a mechanical stripe/gradient check flags it and it is kept on purpose." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The only easing curve in the system." },
+      { "name": "state-fast", "value": "0.15s", "purpose": "Colour and border changes on buttons, links, rows and inputs." },
+      { "name": "state", "value": "0.18s", "purpose": "Background fill on a hovered ruled row or form block." },
+      { "name": "overlay-dropdown", "value": "0.16s", "purpose": "Dropdown opacity and 6px translate." },
+      { "name": "overlay-drawer", "value": "0.32s", "purpose": "Drawer slide; its backdrop fades at 0.28s." },
+      { "name": "disclosure", "value": "0.3s", "purpose": "FAQ answer max-height and padding, unfolding like the sheet beneath." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition durations collapse under prefers-reduced-motion: reduce, and smooth scrolling is disabled." }
+    ],
+    "breakpoints": [
+      { "name": "xl", "value": "1025px", "note": "Hover dropdowns enabled; drawer toggle hidden." },
+      { "name": "lg", "value": "1024px", "note": "Nav collapses to the drawer, two-column layouts stack, --sheet-edge drops to 16px, work table narrows." },
+      { "name": "md", "value": "900px", "note": "The work-order stamp reorders to lead the table instead of trailing it off the page." },
+      { "name": "md-header", "value": "880px", "note": "Section masthead stacks to one column." },
+      { "name": "sm", "value": "640px", "note": "Single-column controls, --sheet-edge 10px, shortened display ramp, work-table column heads hidden." }
+    ],
+    "layout": {
+      "contentMax": "1200px",
+      "gutter": "clamp(18px, 3.4vw, 44px)",
+      "sectionRhythm": "clamp(64px, 7vw, 108px)",
+      "sheetEdge": "clamp(0px, 4vw, 74px)",
+      "headerHeight": "60px",
+      "scrollPaddingTop": "92px",
+      "note": "Every container adds --sheet-edge to its right padding so no content runs under the carbon band."
+    },
+    "icons": {
+      "style": "Drawn inline SVG only. 24-unit viewBox, fill: none, stroke: currentColor, stroke-width: 1.6, round caps, rendered at 15-18px.",
+      "inventory": ["sun (theme light)", "moon (theme dark)", "hamburger (drawer open)", "cross (drawer close)"],
+      "note": "Every inherited icon slot (.service-icon, .package-icon, .guarantee-icon, .ai-card-icon, .dropdown-icon and the rest) is set to font-size: 0 and then display: none. The slot was removed rather than refilled: one generic repeated mark reads as a placeholder, and a work-order pad has field labels, not pictograms."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A stamped field, not a pill. Filled ink that inverts to stamp red on hover.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">İletişim</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.35; cursor: pointer; white-space: nowrap; border: 2px solid var(--ink, #1a1a18); border-radius: 2px; background: none; color: var(--ink, #1a1a18); text-decoration: none; transition: background-color 0.15s cubic-bezier(0.22,1,0.36,1), color 0.15s cubic-bezier(0.22,1,0.36,1), border-color 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary { background: var(--ink, #1a1a18); color: var(--paper, #f4efe0); border-color: var(--ink, #1a1a18); } .ds-btn-primary:hover { background: var(--stamp, #b2201c); border-color: var(--stamp, #b2201c); color: #fff; } .ds-btn-primary:focus-visible { outline: 2px solid var(--stamp, #b2201c); outline-offset: 2px; border-radius: 0; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The same 2px ink frame, unfilled; fills to ink on hover. The WhatsApp variant is identical at rest and hovers to field green, the one place a button touches the reserved colour.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">Teklif formunu doldurun</a> <a class=\"ds-btn2 ds-btn2-wa\" href=\"#\">WhatsApp</a>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.35; border: 2px solid var(--ink, #1a1a18); border-radius: 2px; background: none; color: var(--ink, #1a1a18); text-decoration: none; cursor: pointer; transition: background-color 0.15s cubic-bezier(0.22,1,0.36,1), color 0.15s cubic-bezier(0.22,1,0.36,1), border-color 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-btn2:hover { background: var(--ink, #1a1a18); color: var(--paper, #f4efe0); } .ds-btn2-wa:hover { background: var(--live, #1d6b3f); border-color: var(--live, #1d6b3f); color: #fff; } .ds-btn2:focus-visible { outline: 2px solid var(--stamp, #b2201c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Signature Field",
+      "kind": "custom",
+      "refersTo": "signature-field",
+      "description": "Signature component. The hero's primary action is a filled field with a dashed signature rule beside it carrying the turnaround note and the secondary channel. The secondary link stays un-underlined until hover so nothing competes with the line you sign on.",
+      "html": "<div class=\"ds-sig-row\"><a class=\"ds-sig-field\" href=\"#\">Fişi aç — projeyi konuşalım</a><div class=\"ds-sig-rule\"><span class=\"ds-sig-note\">24 saatte dönüş · Bizzat kurucu mühendis</span><a class=\"ds-sig-alt\" href=\"#\">WhatsApp ile yazın</a></div></div>",
+      "css": ".ds-sig-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; width: 100%; } .ds-sig-field { display: inline-flex; align-items: center; background: var(--ink, #1a1a18); color: var(--paper, #f4efe0); font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.01em; padding: 17px 30px; border: 2px solid var(--ink, #1a1a18); border-radius: 2px; text-decoration: none; transition: background-color 0.15s cubic-bezier(0.22,1,0.36,1), border-color 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-sig-field:hover { background: var(--stamp, #b2201c); border-color: var(--stamp, #b2201c); color: #fff; } .ds-sig-field:focus-visible { outline: 2px solid var(--stamp, #b2201c); outline-offset: 2px; } .ds-sig-rule { flex: 1; min-width: 240px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding-bottom: 7px; border-bottom: 2px dashed var(--rule-strong, rgba(26,26,24,0.62)); } .ds-sig-note { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint, #5f5b4f); } .ds-sig-alt { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--ink, #1a1a18); text-decoration: none; } .ds-sig-alt:hover { color: var(--stamp, #b2201c); text-decoration: underline; text-underline-offset: 4px; }"
+    },
+    {
+      "name": "Work Order Table",
+      "kind": "custom",
+      "refersTo": "work-order-row",
+      "description": "Signature component. The offer written into the form: a three-column ruled table under a 4px double rule, one hairline-ruled link row per package, standing terms in faint mono beneath, and the rotated stamp hung off the table's right shoulder.",
+      "html": "<div class=\"ds-wo\"><span class=\"ds-wo-stamp\">24 sistem sahada çalışıyor</span><div class=\"ds-wo-head\"><span class=\"ds-wo-col\">Yapılacak iş</span><span class=\"ds-wo-col\">Süre</span><span class=\"ds-wo-col\">Teslim</span></div><a class=\"ds-wo-row\" href=\"#\"><span class=\"ds-wo-job\">Yapay zekâ ajanı &amp; özel MVP</span><span class=\"ds-wo-time\">4–6 hafta</span><span class=\"ds-wo-del\">Canlı sistem</span></a><a class=\"ds-wo-row\" href=\"#\"><span class=\"ds-wo-job\">Butik e-ticaret vitrini</span><span class=\"ds-wo-time\">3–4 hafta</span><span class=\"ds-wo-del\">Canlı vitrin</span></a><p class=\"ds-wo-terms\">Her işte geçerli: 30 gün ücretsiz kod garantisi · %100 fikri mülkiyet sizde · kaynak kod teslim</p></div>",
+      "css": ".ds-wo { position: relative; width: 100%; border-top: 4px double var(--rule-strong, rgba(26,26,24,0.62)); } .ds-wo-head, .ds-wo-row { display: grid; grid-template-columns: minmax(0,2.4fr) minmax(0,0.8fr) minmax(0,1fr); gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule, rgba(26,26,24,0.26)); text-decoration: none; } .ds-wo-head { padding-block: 12px; } .ds-wo-col { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; color: var(--ink-faint, #5f5b4f); } .ds-wo-row { color: var(--ink, #1a1a18); transition: background-color 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-wo-row:hover { background: var(--paper-sunk, #ece5d2); } .ds-wo-job { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.2rem); font-weight: 700; letter-spacing: -0.02em; } .ds-wo-row:hover .ds-wo-job { color: var(--stamp, #b2201c); } .ds-wo-time, .ds-wo-del { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.9rem; color: var(--ink-soft, #4c483f); font-variant-numeric: tabular-nums; } .ds-wo-terms { padding: 16px 0 0; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.84rem; line-height: 1.55; color: var(--ink-faint, #5f5b4f); } .ds-wo-stamp { position: absolute; top: -32px; right: 0; display: inline-block; background: var(--paper, #f4efe0); font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stamp, #b2201c); border: 2.5px solid var(--stamp, #b2201c); padding: 4px 10px; transform: rotate(-3.5deg); opacity: 0.86; }"
+    },
+    {
+      "name": "Ledger",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "Signature component. Proof as a typed ledger rather than an avatar cluster: an auto-fit gapless definition grid, mono faint-ink terms against stamp-red tabular values, cells meeting on shared rules.",
+      "html": "<dl class=\"ds-ledger\"><div class=\"ds-ledger-row\"><dt>Canlı sistem</dt><dd>24</dd></div><div class=\"ds-ledger-row\"><dt>Kod garantisi</dt><dd>30 gün</dd></div><div class=\"ds-ledger-row\"><dt>Fikri mülkiyet</dt><dd>%100</dd></div><div class=\"ds-ledger-row\"><dt>Erişilebilirlik hedefi</dt><dd>%99,99</dd></div></dl>",
+      "css": ".ds-ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; width: 100%; border-top: 1px solid var(--rule, rgba(26,26,24,0.26)); margin: 0; } .ds-ledger-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule, rgba(26,26,24,0.26)); border-right: 1px solid var(--rule, rgba(26,26,24,0.26)); } .ds-ledger-row:last-child { border-right: none; } .ds-ledger dt { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.84rem; color: var(--ink-faint, #5f5b4f); line-height: 1.4; } .ds-ledger dd { margin: 0; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 1.14rem; font-weight: 700; color: var(--stamp, #b2201c); font-variant-numeric: tabular-nums; white-space: nowrap; }"
+    },
+    {
+      "name": "Form Block",
+      "kind": "card",
+      "refersTo": "form-block",
+      "description": "One of the two container behaviours that replace cards. Transparent ground, 2px solid ink frame, 2px radius, no shadow and no backdrop filter; hairline rules inside, a 4px double rule above its footer, and a fill-only hover with no lift. 3px frame and a sunk ground when featured.",
+      "html": "<div class=\"ds-block\"><h3 class=\"ds-block-title\">Butik e-ticaret</h3><p class=\"ds-block-desc\">Vitrin, ödeme ve sipariş akışı; 3–4 haftada canlı.</p><ul class=\"ds-block-list\"><li>Kaynak kod teslimi</li><li>30 gün kod garantisi</li><li>Panel eğitimi</li></ul><div class=\"ds-block-footer\"><a class=\"ds-block-btn\" href=\"#\">Fişi aç</a></div></div>",
+      "css": ".ds-block { background: none; border: 2px solid var(--ink, #1a1a18); border-radius: 2px; box-shadow: none; padding: 24px; display: flex; flex-direction: column; transition: background-color 0.18s cubic-bezier(0.22,1,0.36,1); } .ds-block:hover { background: var(--paper-sunk, #ece5d2); transform: none; box-shadow: none; } .ds-block-title { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(1.2rem, 1.06rem + 0.6vw, 1.45rem); font-weight: 800; letter-spacing: -0.022em; color: var(--ink, #1a1a18); margin: 0 0 8px; } .ds-block-desc { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft, #4c483f); margin: 0 0 20px; } .ds-block-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; } .ds-block-list li { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.84rem; line-height: 1.5; color: var(--ink-soft, #4c483f); padding: 9px 0; border-bottom: 1px solid var(--rule-hair, rgba(26,26,24,0.14)); } .ds-block-list li:last-child { border-bottom: none; } .ds-block-footer { margin-top: auto; padding-top: 16px; border-top: 4px double var(--rule-strong, rgba(26,26,24,0.62)); } .ds-block-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 24px; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; font-weight: 700; line-height: 1.35; border: 2px solid var(--ink, #1a1a18); border-radius: 2px; background: var(--ink, #1a1a18); color: var(--paper, #f4efe0); text-decoration: none; transition: background-color 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-block-btn:hover { background: var(--stamp, #b2201c); border-color: var(--stamp, #b2201c); color: #fff; }"
+    },
+    {
+      "name": "Ruled Row",
+      "kind": "card",
+      "refersTo": "ruled-row",
+      "description": "The other container behaviour. No frame of its own and no radius: 1px right and bottom rules shared with its neighbours in a gapless grid, filling to the ruled-field tone on hover. Last-in-row and last-row rules are removed so the grid closes cleanly. This is what the inherited service and AI card classes now are.",
+      "html": "<div class=\"ds-rows\"><div class=\"ds-row\"><h3 class=\"ds-row-title\">Yapay zekâ &amp; LLM entegrasyonu</h3><p class=\"ds-row-desc\">Kurumsal RAG, otonom ajanlar, Vision AI, LLMOps.</p><div class=\"ds-row-tags\"><span class=\"ds-tag\">RAG</span><span class=\"ds-tag\">LLMOps</span></div></div><div class=\"ds-row\"><h3 class=\"ds-row-title\">Mobil uygulama</h3><p class=\"ds-row-desc\">iOS/Swift, Android/Kotlin, React Native.</p><div class=\"ds-row-tags\"><span class=\"ds-tag\">Swift</span><span class=\"ds-tag\">Kotlin</span></div></div></div>",
+      "css": ".ds-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; border-top: 1px solid var(--rule, rgba(26,26,24,0.26)); } .ds-row { background: none; border: none; border-right: 1px solid var(--rule, rgba(26,26,24,0.26)); border-bottom: 1px solid var(--rule, rgba(26,26,24,0.26)); border-radius: 0; box-shadow: none; padding: 32px 24px; transition: background-color 0.18s cubic-bezier(0.22,1,0.36,1); } .ds-row:last-child { border-right: none; } .ds-row:hover { background: var(--paper-sunk, #ece5d2); transform: none; box-shadow: none; } .ds-row-title { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(1.2rem, 1.06rem + 0.6vw, 1.45rem); font-weight: 700; letter-spacing: -0.022em; line-height: 1.25; color: var(--ink, #1a1a18); margin: 0 0 12px; } .ds-row-desc { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; line-height: 1.58; color: var(--ink-soft, #4c483f); margin: 0; } .ds-row-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .ds-tag { display: inline-flex; align-items: center; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft, #4c483f); background: none; border: 1px solid var(--rule, rgba(26,26,24,0.26)); border-radius: 2px; padding: 4px 9px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "One specification covers every inherited tag, pill and badge class: mono tracked caps on a transparent ground inside a 1px rule. The live variant swaps to field green because it reports machine state; the solid variant is ink with paper text.",
+      "html": "<span class=\"ds-chip\">Swift</span> <a class=\"ds-chip ds-chip-live\" href=\"#\">Sahada çalışıyor</a> <span class=\"ds-chip ds-chip-solid\">En çok tercih edilen</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft, #4c483f); background: none; border: 1px solid var(--rule, rgba(26,26,24,0.26)); border-radius: 2px; padding: 4px 9px; box-shadow: none; text-decoration: none; } .ds-chip-live { color: var(--live, #1d6b3f); border-color: var(--live, #1d6b3f); padding: 3px 8px; white-space: nowrap; flex-shrink: 0; } .ds-chip-live:hover { background: var(--live-soft, rgba(29,107,63,0.12)); } .ds-chip-solid { color: var(--paper, #f4efe0); background: var(--ink, #1a1a18); border-color: var(--ink, #1a1a18); padding: 4px 10px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Portfolio tabs, FAQ pills and estimator options. 2px rule frame at rest, frame and text going to full ink on hover, inverting to solid ink with paper text when active.",
+      "html": "<div class=\"ds-tabs\"><button type=\"button\" class=\"ds-tab ds-tab-active\">Tümü</button><button type=\"button\" class=\"ds-tab\">Mobil</button><button type=\"button\" class=\"ds-tab\">Yapay zekâ</button></div>",
+      "css": ".ds-tabs { display: flex; flex-wrap: wrap; gap: 8px; } .ds-tab { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft, #4c483f); background: none; border: 2px solid var(--rule, rgba(26,26,24,0.26)); border-radius: 2px; padding: 7px 13px; cursor: pointer; transition: all 0.2s cubic-bezier(0.22,1,0.36,1); } .ds-tab:hover { border-color: var(--ink, #1a1a18); color: var(--ink, #1a1a18); } .ds-tab:focus-visible { outline: 2px solid var(--stamp, #b2201c); outline-offset: 2px; } .ds-tab-active { background: var(--ink, #1a1a18); color: var(--paper, #f4efe0); border-color: var(--ink, #1a1a18); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "The contact form is itself a work order. Fields have no box: a sunk ground and one 2px bottom rule that turns stamp red on focus, under a mono tracked-caps label.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-job\">Yapılacak iş</label><input class=\"ds-input\" id=\"ds-job\" type=\"text\" placeholder=\"Örn. saha satış uygulaması\"></div>",
+      "css": ".ds-field { display: block; } .ds-field-label { display: block; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint, #5f5b4f); margin-bottom: 8px; } .ds-input { width: 100%; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.92rem; color: var(--ink, #1a1a18); background: var(--paper-sunk, #ece5d2); border: none; border-bottom: 2px solid var(--rule, rgba(26,26,24,0.26)); border-radius: 0; padding: 10px 12px; transition: border-color 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-input::placeholder { color: var(--ink-faint, #5f5b4f); } .ds-input:focus { outline: none; border-bottom-color: var(--stamp, #b2201c); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "A fixed 60px bar on a 94%-opaque paper ground with a saturating blur, borderless until scrolled. Links are mono tracked caps in soft ink going stamp red on hover and when active, with no underline and no indicator bar. The emblem is the full-colour 11H monogram, bound by product commitment to stay pixel-identical to the favicon.",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-nav-inner\"><span class=\"ds-nav-logo\">11<b>Hopem</b></span><nav class=\"ds-nav-menu\"><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\">Hizmetler</a><a class=\"ds-nav-link\" href=\"#\">Paketler</a><a class=\"ds-nav-link\" href=\"#\">Referanslar</a></nav><button type=\"button\" class=\"ds-nav-icon\" aria-label=\"Menüyü aç\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7h17M3.5 12h17M3.5 17h17\"/></svg></button></div></header>",
+      "css": ".ds-nav { background: rgba(244, 239, 224, 0.94); backdrop-filter: saturate(140%) blur(8px); border-bottom: 1px solid var(--rule-strong, rgba(26,26,24,0.62)); } .ds-nav-inner { display: flex; align-items: center; gap: 24px; height: 60px; padding-inline: 24px; } .ds-nav-logo { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 1.04rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink, #1a1a18); margin-right: auto; } .ds-nav-logo b { font-weight: 800; color: var(--stamp, #b2201c); } .ds-nav-menu { display: flex; align-items: center; gap: 4px; } .ds-nav-link { display: inline-flex; align-items: center; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft, #4c483f); padding: 7px 10px; text-decoration: none; white-space: nowrap; transition: color 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-nav-link:hover, .ds-nav-link-active { color: var(--stamp, #b2201c); background: none; } .ds-nav-link:focus-visible { outline: 2px solid var(--stamp, #b2201c); outline-offset: 2px; } .ds-nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; color: var(--ink-faint, #5f5b4f); background: none; border: none; border-radius: 0; cursor: pointer; transition: color 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-nav-icon:hover { color: var(--stamp, #b2201c); }"
+    },
+    {
+      "name": "Rubber Stamp Mark",
+      "kind": "custom",
+      "refersTo": "stamp-mark",
+      "description": "The system's only rotation (-3.5deg): mono tracked caps in stamp red inside a 2.5px stamp-red frame at 0.86 opacity, on a paper ground so it reads as ink pressed onto the sheet. Applied only to a statement the build can defend as true.",
+      "html": "<span class=\"ds-stamp\">24 sistem sahada çalışıyor</span>",
+      "css": ".ds-stamp { display: inline-block; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stamp, #b2201c); background: var(--paper, #f4efe0); border: 2.5px solid var(--stamp, #b2201c); border-radius: 0; padding: 4px 10px; transform: rotate(-3.5deg); opacity: 0.86; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "İrsaliye Koçanı — the carbonless work-order pad",
+    "overview": "Every surface of this site is the top copy of a numbered multi-part work-order pad. The page ground is newsprint ivory; the second and third copies show as a painted carbon-pink and carbon-blue band along the right edge, separated from the top sheet by a dashed perforation line. Structure comes from ruling, not from boxing: hairline row rules, 4px double rules under every masthead, dashed perforations as the only section divider. What the visitor is offered is written into the form — job, duration, delivery, standing terms — in the columns of a work table, rather than claimed in adjectives above a row of equal icon cards.\n\nThe density is that of a real printed form: tight leading on the display line (1.02), generous section rhythm (64–108px), and no decorative breathing room anywhere. Emphasis is carried by weight and by rule weight, never by gradient, glow, or shadow. The palette is deliberately two inks — a typewriter near-black and a rubber-stamp red — so that red reads as a stamp mark and not as a brand accent. A single third colour reports machine state and nothing else.\n\nThe confirmed rejection is the software-agency arrangement this category always ships: a centred headline over subcopy over two buttons over a row of equal icon-and-text cards. Nothing on this page is a card. Components inherited from the previous visual world keep their class names but have been re-specified as ruled rows and bordered form blocks; read them by behaviour, not by name.",
+    "keyCharacteristics": [
+      "Newsprint-ivory sheet with carbon copies painted at the right edge and a dashed perforation between them",
+      "Two inks only: typewriter near-black and rubber-stamp red; one reserved third colour for machine state",
+      "Ruled, never boxed: 1px hairline rules, 4px double rules under mastheads, dashed perforation as the only divider",
+      "Archivo as display voice, Courier Prime as form voice; every serial, duration and quantity in tabular mono",
+      "Flat by construction: no shadows at rest anywhere except the two overlays that must float",
+      "The .work-order / .signature-row / .ledger triad carries the hero; the rotated rubber stamp is applied only to statements that are true"
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Near-black and stamp red are the only inks on the sheet. Any new element picks one of them plus a paper tone; a new hue is a bug unless it is reporting machine state.", "section": "colors" },
+      { "name": "The Reserved Green Rule", "body": "Field green means \"this is running.\" If an element is not reporting the state of a live system, it does not get green.", "section": "colors" },
+      { "name": "The Stamp Means True Rule", "body": "Stamp red marks facts the build can defend — a counted number of live systems, a real duration, a real serial. It never decorates a claim.", "section": "colors" },
+      { "name": "The Typed Figure Rule", "body": "No number is ever set in the display face. Serials, quantities, durations and dates are Courier Prime 700 with font-variant-numeric: tabular-nums so columns of figures align like a printed form.", "section": "typography" },
+      { "name": "The Field Label Rule", "body": "Small tracked caps in the mono face are the only label device, and only for short labels. A sentence never gets tracked caps — the announcement bar explicitly drops back to sentence case at 0.01em tracking.", "section": "typography" },
+      { "name": "The No Kicker Rule", "body": "No eyebrow, kicker or tag label sits above a heading. Section mastheads carry their eyebrow slot as display: none, and the hero's label row was rebuilt as a masthead (11Hopem / Ankara left, İş Emri No 000247 right, 4px double rule beneath) — form furniture, not a kicker.", "section": "typography" },
+      { "name": "The Paper-Flat Rule", "body": "Surfaces are flat. If a new element wants depth, give it a rule or a sunk fill; --shadow-pop is for overlays only and nothing else may claim it.", "section": "elevation" },
+      { "name": "The Perforation Is Structure Rule", "body": "The repeating-linear-gradient at body::after (and the matching one on the drawer's leading edge) is the sheet's perforation, the device the whole world is recognised by. A mechanical stripe/gradient check flags it; it stays. Do not \"fix\" it.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build structure from rules: 1px hairline inside a list, 1px row rule between grid cells, 4px double under a masthead or above a block's footer, 2px dashed for a signature line or a section head.",
+      "Do set every serial, quantity, duration and date in Courier Prime 700 with font-variant-numeric: tabular-nums, in stamp red when it is a headline figure.",
+      "Do name fields with short mono tracked caps (0.78rem, 0.17em, uppercase, faint ink), and drop back to sentence case the moment the string becomes a sentence.",
+      "Do add --sheet-edge to the right padding of any new full-width container so content never runs under the carbon band.",
+      "Do express hover as a fill change to the ruled-field tone with transform: none.",
+      "Do keep the body::after perforation gradient and the drawer's dashed leading edge; they are the world's recognition cue, and a mechanical stripe check flagging them is a false positive.",
+      "Do draw any new icon as inline SVG with fill: none, stroke: currentColor, stroke-width: 1.6, round caps, at 15–18px.",
+      "Do apply the stamp mark only to a statement the build can defend as true."
+    ],
+    "donts": [
+      "Don't put an eyebrow, kicker or tag label above a heading. The slot is suppressed on purpose; a masthead row of form furniture is the replacement.",
+      "Don't stand a unicode glyph or emoji in for an icon — no ✓, ★, →, ·, or emoji as a mark. Draw it as SVG or delete the slot.",
+      "Don't introduce a third colour. Two inks plus paper tones; field green only when the element reports live machine state.",
+      "Don't ship a card: no boxed tile with its own radius, shadow, gradient edge or lifting hover. A new region is a set of ruled rows or bordered form blocks.",
+      "Don't add a shadow to anything that is not an overlay; --shadow-pop belongs to the dropdown, the modal and the drawer alone.",
+      "Don't use a radius above 2px on a content block, and don't make anything pill-shaped.",
+      "Don't set a number in Archivo, and don't use a gradient or coloured text fill for emphasis — .gradient-text resolves to flat stamp red for exactly this reason.",
+      "Don't reintroduce a decorative ::before accent bar or top-edge gradient on a block; those pseudo-elements are explicitly disabled.",
+      "Don't animate a state dot. A paper pad does not pulse, and the dots are not wired to live data; a static mark with its label is the honest version.",
+      "Don't let colour photography into the sheet; portraits are forced to greyscale with a slight contrast lift."
+    ]
+  }
+}
