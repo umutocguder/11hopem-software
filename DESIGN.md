@@ -61,6 +61,19 @@ typography:
     lineHeight: 1.1
     letterSpacing: "0.01em"
     fontFeature: "tabular-nums"
+  figure:
+    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.01em"
+    fontFeature: "tabular-nums"
+  quote:
+    fontFamily: "Archivo, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 800
+    lineHeight: 0.6
+    letterSpacing: "0em"
   form-data:
     fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
     fontSize: "0.9rem"
@@ -175,6 +188,10 @@ components:
     textColor: "{colors.stamp}"
     rounded: "0"
     padding: "4px 10px"
+  icon-check:
+    backgroundColor: "transparent"
+    textColor: "{colors.live}"
+    size: "13px"
   nav-link:
     backgroundColor: "transparent"
     textColor: "{colors.ink-soft}"
@@ -244,7 +261,7 @@ Two inks on newsprint ivory, with the pad's stack showing as pink and blue carbo
 **Body Font:** Archivo
 **Label/Mono Font:** Courier Prime (self-hosted, 400/700, latin + latin-ext; fallback 'Courier New', Courier)
 
-**Character:** A heavy industrial grotesk set as if typed over a printed form, against a true typewriter mono that carries everything a form would have in handwriting or a stamped figure. Both faces ship from `assets/fonts/` with latin-ext so Turkish diacritics never fall back.
+**Character:** A heavy industrial grotesk set as if typed over a printed form, against a true typewriter mono that carries everything a form would have in handwriting or a stamped figure. Both faces ship from `assets/fonts/` with latin-ext so Turkish diacritics never fall back. The ramp below is the normative source: ad-hoc sizes written during the build were snapped back onto these tokens rather than the tokens widened to accommodate them.
 
 ### Hierarchy
 - **Display** (800, `clamp(2.5rem, 1rem + 4.6vw, 4.75rem)`, 1.02, -0.04em): the hero line only, capped at 19ch. Below 640px the ramp is deliberately shortened to `clamp(2rem, 1.1rem + 3.6vw, 2.5rem)` so the work table stays inside the first viewport.
@@ -253,7 +270,9 @@ Two inks on newsprint ivory, with the pad's stack showing as pink and blue carbo
 - **Lead** (400, `clamp(1rem, 0.96rem + 0.26vw, 1.14rem)`, 1.6): the hero subtitle (max 64ch) and spotlight prose.
 - **Body** (400, 1rem, 1.6, -0.004em): prose; section standfirsts max out around 58ch.
 - **Label** (Courier Prime 700, 0.78rem, 0.17em, uppercase): the way a form names a field — column headers, masthead items, drawer and footer group titles, form labels, the signature note. Tracking drops to 0.14em on table headers and form labels, 0.1em on tags and nav links.
-- **Serial** (Courier Prime 700, tabular-nums, stamp red): every serial number, metric, duration, step index and ledger value. Sizes are local (1.14rem ledger, 1.5rem process/estimator, 1.6rem metric banner).
+- **Serial** (Courier Prime 700, tabular-nums, stamp red): every serial number, metric, duration and ledger value. The ledger sits at 1.14rem; a handful of counters still carry local sizes (1.6rem metric banner, 1.15rem case metric, 1.1rem estimator step).
+- **Figure** (`--fs-figure`, Courier Prime 700, 1.5rem, tabular-nums, stamp red): a serial or counter set as a figure rather than inline data — process numbers, AI step numbers, guarantee indices, the estimator's timeline output.
+- **Quote** (`--fs-quote`, Archivo 800, 2rem, line-height 0.6, stamp red): the hanging quote mark on the founder quote, set as a mark in the margin rather than a side tab.
 - **Form data** (Courier Prime 400, 0.84–0.92rem, tabular-nums): durations, delivery words, package feature lines, spec rows, input values.
 
 ### Named Rules
@@ -332,7 +351,7 @@ The primary action is a filled field, not a button: solid ink, display 700 at 1.
 Proof is a typed ledger, not an avatar cluster: a definition list in an auto-fit gapless grid, each cell a baseline-aligned row with a mono faint-ink term and a stamp-red tabular value, separated by shared 1px rules. Right rules drop on the last cell and on mobile.
 
 ### Icons
-Four drawn SVG marks total (theme toggle, menu, close — the close mark appearing once in the drawer), all 24-unit viewBox, `fill: none`, `stroke: currentColor`, `stroke-width: 1.6`, round caps, rendered at 15–18px. Every inherited icon slot (`.service-icon`, `.package-icon`, `.guarantee-icon`, `.ai-card-icon`, `.dropdown-icon`, and the rest) is set to `font-size: 0` and then `display: none` — the slot was removed rather than refilled, because one generic repeated mark reads as a placeholder and a work-order pad has field labels, not pictograms.
+Five drawn SVG marks, and only five: sun and moon (theme toggle), hamburger (drawer open), cross (drawer close) and the shared tick. All are a 24-unit viewBox with `fill: none`, `stroke: currentColor`, `stroke-width: 1.6` and round caps, rendered at 13–18px. The tick (`.icon-check`, `M4.5 12.5l5 5 10-11`, 13px, `vertical-align: -1px`) is the one mark that repeats: it carries every affirmative row in the comparison table, every package feature line and the estimator's deliverables list, in field green because it reports something that is the case. One mark reused across all of them is the system; a second tick drawn at a different weight is drift. Every inherited icon slot (`.service-icon`, `.package-icon`, `.guarantee-icon`, `.ai-card-icon`, `.dropdown-icon`, and the rest) is set to `font-size: 0` and then `display: none` — the slot was removed rather than refilled, because one generic repeated mark reads as a placeholder and a work-order pad has field labels, not pictograms.
 
 ### Brand Emblem (documented exception)
 The navbar and drawer emblem renders `favicon.svg`, a full-colour blue/cyan 11H monogram, at 27px with a 3px radius. It is the single source for the favicon and the ICO/PNG set, and PRODUCT.md binds the navbar emblem and the favicon to stay pixel-identical. It therefore remains full-colour inside a two-ink world by product commitment. This is the only sanctioned colour exception; do not generalise from it, and do not recolour the emblem to match the inks.
@@ -346,7 +365,7 @@ The navbar and drawer emblem renders `favicon.svg`, a full-colour blue/cyan 11H 
 - **Do** add `--sheet-edge` to the right padding of any new full-width container so content never runs under the carbon band.
 - **Do** express hover as a fill change to `{colors.paper-sunk}` with `transform: none`.
 - **Do** keep the `body::after` perforation gradient and the drawer's dashed leading edge; they are the world's recognition cue, and a mechanical stripe check flagging them is a false positive.
-- **Do** draw any new icon as inline SVG with `fill: none`, `stroke: currentColor`, `stroke-width: 1.6`, round caps, at 15–18px.
+- **Do** draw any new icon as inline SVG with `fill: none`, `stroke: currentColor`, `stroke-width: 1.6`, round caps, at 13–18px, and reuse an existing mark before drawing another one.
 - **Do** apply `.stamp-mark` only to a statement the build can defend as true.
 
 ### Don't:
@@ -360,3 +379,4 @@ The navbar and drawer emblem renders `favicon.svg`, a full-colour blue/cyan 11H 
 - **Don't** reintroduce a decorative `::before` accent bar or top-edge gradient on a block; those pseudo-elements are explicitly disabled.
 - **Don't** animate a state dot. A paper pad does not pulse, and the dots are not wired to live data; a static mark with its label is the honest version.
 - **Don't** let colour photography into the sheet; portraits are forced to greyscale with a slight contrast lift.
+- **Don't** give an identity tile its own hue. Initials and avatars sit on an ink or paper tone, the way the founder portrait is already forced to greyscale; a per-person colour is a hue the two-ink world does not have, and an inline style is not a token.

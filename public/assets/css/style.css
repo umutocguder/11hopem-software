@@ -815,12 +815,6 @@ ul, ol { list-style: none; }
 .stat-card:nth-last-child(-n+2) { border-bottom: none; }
 .stat-card:hover { background: var(--paper); }
 
-.stat-number {
-  display: block;
-  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
-  line-height: 1.1;
-  margin-bottom: var(--space-2);
-}
 
 .stat-label {
   font-family: var(--form);
@@ -1125,7 +1119,7 @@ ul, ol { list-style: none; }
 .ai-metrics-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; padding: 0; }
 .ai-metric-item { padding: var(--space-6); border-right: 1px solid var(--rule); text-align: left; }
 .ai-metric-item:last-child { border-right: none; }
-.ai-metric-num { display: block; font-size: 1.6rem; margin-bottom: var(--space-2); }
+.ai-metric-num { display: block; font-size: var(--fs-figure); margin-bottom: var(--space-2); }
 .ai-metric-label { font-family: var(--form); font-size: var(--fs-xs); color: var(--ink-faint); line-height: 1.4; }
 
 .ai-cta-bar, .strategy-banner {
@@ -1175,7 +1169,7 @@ ul, ol { list-style: none; }
 
 .ref-tech-list, .case-metrics-box { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
 .case-metrics-box { padding: var(--space-4); gap: var(--space-5); }
-.case-metric-val { display: block; font-size: 1.15rem; }
+.case-metric-val { display: block; font-size: var(--fs-h3); }
 .case-metric-desc { font-family: var(--form); font-size: var(--fs-field); color: var(--ink-faint); }
 .case-row { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-3); }
 .ref-role-box { padding: var(--space-4); margin-top: var(--space-4); }
@@ -1215,7 +1209,7 @@ ul, ol { list-style: none; }
 .ceo-avatar-frame { width: 116px; height: 116px; border: 2px solid var(--ink); border-radius: var(--r-xs); overflow: hidden; }
 .ceo-avatar-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
 .ceo-content { flex: 1; min-width: 260px; }
-.ceo-name { font-family: var(--display); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.028em; }
+.ceo-name { font-family: var(--display); font-size: var(--fs-h3); font-weight: 800; letter-spacing: -0.028em; }
 .ceo-role { font-family: var(--form); font-size: var(--fs-field); font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; color: var(--ink-faint); margin-top: var(--space-1); }
 .ceo-bio { font-size: var(--fs-sm); line-height: 1.6; color: var(--ink-soft); margin-top: var(--space-4); }
 .ceo-quote { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); margin-top: var(--space-5); }
@@ -1235,7 +1229,7 @@ ul, ol { list-style: none; }
   letter-spacing: -0.015em; cursor: pointer; color: var(--ink);
 }
 .faq-answer { padding: 0 var(--space-5) var(--space-5); font-size: var(--fs-sm); line-height: 1.6; color: var(--ink-soft); }
-.faq-toggle-icon::before { content: '+'; font-family: var(--form); font-size: 1.2rem; font-weight: 700; color: var(--stamp); }
+.faq-toggle-icon::before { content: '+'; font-family: var(--form); font-size: var(--fs-h3); font-weight: 700; color: var(--stamp); }
 .faq-item.active .faq-toggle-icon::before { content: '−'; }
 .faq-controls { margin-bottom: var(--space-6); }
 .faq-filter-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
@@ -1353,7 +1347,7 @@ ul, ol { list-style: none; }
 .estimator-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
 .estimator-step { padding: var(--space-5); margin-bottom: var(--space-4); }
 .estimator-step-header { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-4); }
-.estimator-step-num { font-size: 1.1rem; }
+.estimator-step-num { font-size: var(--fs-figure); }
 .estimator-opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-2); }
 .estimator-opt-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: var(--space-3); }
 .estimator-opt-name { font-family: var(--display); font-size: var(--fs-xs); font-weight: 700; text-transform: none; letter-spacing: -0.012em; }
@@ -1971,3 +1965,7 @@ body {
 .package-features li span.check { display: inline-flex; align-items: center; color: var(--live); }
 .status-badge-pro .icon-check { color: var(--live); }
 .estimator-spec-item .icon-check { color: var(--live); flex-shrink: 0; }
+
+
+/* Intake state reads as a field mark, not an inline colour. */
+.intake-open { color: var(--live); font-weight: 700; }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-29T00:00:00Z",
+  "generatedAt": "2026-10-29T12:00:00Z",
   "title": "Design System: 11Hopem",
   "extensions": {
     "colorMeta": {
@@ -9,7 +9,16 @@
         "displayName": "Newsprint Ivory",
         "canonical": "#f4efe0",
         "note": "The top copy. Page ground behind every region, painted by body::before inside the sheet edge.",
-        "tonalRamp": ["oklch(22% 0.012 85)", "oklch(32% 0.016 85)", "oklch(44% 0.020 85)", "oklch(58% 0.024 85)", "oklch(72% 0.028 85)", "oklch(84% 0.026 85)", "oklch(94% 0.021 85)", "oklch(98% 0.008 85)"]
+        "tonalRamp": [
+          "oklch(22% 0.012 85)",
+          "oklch(32% 0.016 85)",
+          "oklch(44% 0.020 85)",
+          "oklch(58% 0.024 85)",
+          "oklch(72% 0.028 85)",
+          "oklch(84% 0.026 85)",
+          "oklch(94% 0.021 85)",
+          "oklch(98% 0.008 85)"
+        ]
       },
       "paper-sunk": {
         "role": "neutral",
@@ -28,21 +37,48 @@
         "displayName": "Carbon Pink",
         "canonical": "#e9b4bf",
         "note": "The second copy. Painted as the outer band of the right-edge gradient, --sheet-edge wide.",
-        "tonalRamp": ["oklch(24% 0.030 10)", "oklch(34% 0.045 10)", "oklch(46% 0.060 10)", "oklch(58% 0.070 10)", "oklch(70% 0.070 10)", "oklch(81% 0.058 10)", "oklch(90% 0.038 10)", "oklch(96% 0.016 10)"]
+        "tonalRamp": [
+          "oklch(24% 0.030 10)",
+          "oklch(34% 0.045 10)",
+          "oklch(46% 0.060 10)",
+          "oklch(58% 0.070 10)",
+          "oklch(70% 0.070 10)",
+          "oklch(81% 0.058 10)",
+          "oklch(90% 0.038 10)",
+          "oklch(96% 0.016 10)"
+        ]
       },
       "carbon-blue": {
         "role": "tertiary",
         "displayName": "Carbon Blue",
         "canonical": "#c0cde0",
         "note": "The third copy. Inner 34% of the right-edge gradient band.",
-        "tonalRamp": ["oklch(24% 0.030 255)", "oklch(34% 0.042 255)", "oklch(46% 0.052 255)", "oklch(58% 0.056 255)", "oklch(70% 0.052 255)", "oklch(82% 0.042 255)", "oklch(91% 0.028 255)", "oklch(96% 0.012 255)"]
+        "tonalRamp": [
+          "oklch(24% 0.030 255)",
+          "oklch(34% 0.042 255)",
+          "oklch(46% 0.052 255)",
+          "oklch(58% 0.056 255)",
+          "oklch(70% 0.052 255)",
+          "oklch(82% 0.042 255)",
+          "oklch(91% 0.028 255)",
+          "oklch(96% 0.012 255)"
+        ]
       },
       "ink": {
         "role": "primary",
         "displayName": "Typewriter Near-Black",
         "canonical": "#1a1a18",
         "note": "Writing ink and structural ink at once: body text, display lines, every 2px component border, the filled signature field, the solid tag.",
-        "tonalRamp": ["oklch(15% 0.004 90)", "oklch(24% 0.006 90)", "oklch(36% 0.008 90)", "oklch(48% 0.010 90)", "oklch(62% 0.010 90)", "oklch(75% 0.008 90)", "oklch(88% 0.006 90)", "oklch(96% 0.003 90)"]
+        "tonalRamp": [
+          "oklch(15% 0.004 90)",
+          "oklch(24% 0.006 90)",
+          "oklch(36% 0.008 90)",
+          "oklch(48% 0.010 90)",
+          "oklch(62% 0.010 90)",
+          "oklch(75% 0.008 90)",
+          "oklch(88% 0.006 90)",
+          "oklch(96% 0.003 90)"
+        ]
       },
       "ink-soft": {
         "role": "neutral",
@@ -61,7 +97,16 @@
         "displayName": "Rubber-Stamp Red",
         "canonical": "#b2201c",
         "note": "The stamp ink: every serial and metric figure, the rotated stamp mark, ledger values, hover state, focus ring, text selection. Never a background except on button hover.",
-        "tonalRamp": ["oklch(20% 0.060 28)", "oklch(30% 0.100 28)", "oklch(40% 0.140 28)", "oklch(48% 0.170 28)", "oklch(58% 0.165 28)", "oklch(70% 0.130 28)", "oklch(84% 0.078 28)", "oklch(95% 0.026 28)"]
+        "tonalRamp": [
+          "oklch(20% 0.060 28)",
+          "oklch(30% 0.100 28)",
+          "oklch(40% 0.140 28)",
+          "oklch(48% 0.170 28)",
+          "oklch(58% 0.165 28)",
+          "oklch(70% 0.130 28)",
+          "oklch(84% 0.078 28)",
+          "oklch(95% 0.026 28)"
+        ]
       },
       "stamp-soft": {
         "role": "primary",
@@ -74,7 +119,16 @@
         "displayName": "Field Green",
         "canonical": "#1d6b3f",
         "note": "Reserved for machine state only: the status dot, live-system badges, operations-console links, WhatsApp button hover, verified rows in the comparison table.",
-        "tonalRamp": ["oklch(20% 0.040 150)", "oklch(30% 0.065 150)", "oklch(40% 0.085 150)", "oklch(50% 0.100 150)", "oklch(62% 0.105 150)", "oklch(74% 0.090 150)", "oklch(86% 0.060 150)", "oklch(95% 0.022 150)"]
+        "tonalRamp": [
+          "oklch(20% 0.040 150)",
+          "oklch(30% 0.065 150)",
+          "oklch(40% 0.085 150)",
+          "oklch(50% 0.100 150)",
+          "oklch(62% 0.105 150)",
+          "oklch(74% 0.090 150)",
+          "oklch(86% 0.060 150)",
+          "oklch(95% 0.022 150)"
+        ]
       },
       "live-soft": {
         "role": "secondary",
@@ -129,47 +183,196 @@
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The hero line only, capped at 19ch. Shortened ramp below 640px so the work table stays inside the first viewport." },
-      "headline": { "displayName": "Headline", "purpose": "Section mastheads, left-aligned with the standfirst beside them in the right grid column." },
-      "title": { "displayName": "Title", "purpose": "The name of a ruled row or a form block." },
-      "lead": { "displayName": "Lead", "purpose": "Hero subtitle (max 64ch) and spotlight prose." },
-      "body": { "displayName": "Body", "purpose": "Prose. Section standfirsts max out around 58ch." },
-      "label": { "displayName": "Field Label", "purpose": "The way a form names a field: short mono tracked caps. Column heads, masthead items, group titles, form labels, the signature note. Never a sentence." },
-      "serial": { "displayName": "Typed Serial", "purpose": "Every serial, metric, duration, step index and ledger value, in stamp red with tabular figures." },
-      "form-data": { "displayName": "Form Data", "purpose": "Durations, delivery words, package feature lines, spec rows, input values." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero line only, capped at 19ch. Shortened ramp below 640px so the work table stays inside the first viewport."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section mastheads, left-aligned with the standfirst beside them in the right grid column."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The name of a ruled row or a form block."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero subtitle (max 64ch) and spotlight prose."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose. Section standfirsts max out around 58ch."
+      },
+      "label": {
+        "displayName": "Field Label",
+        "purpose": "The way a form names a field: short mono tracked caps. Column heads, masthead items, group titles, form labels, the signature note. Never a sentence."
+      },
+      "serial": {
+        "displayName": "Typed Serial",
+        "purpose": "Every serial, metric, duration and ledger value, in stamp red with tabular figures. The ledger sits at 1.14rem."
+      },
+      "form-data": {
+        "displayName": "Form Data",
+        "purpose": "Durations, delivery words, package feature lines, spec rows, input values."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "A serial or counter set as a figure rather than inline data: process numbers, AI step numbers, guarantee indices, the estimator timeline output. Token --fs-figure."
+      },
+      "quote": {
+        "displayName": "Hanging Quote",
+        "purpose": "The quote mark on .ceo-quote::before, set as a mark in the margin rather than a side tab. Token --fs-quote."
+      }
     },
     "fonts": [
-      { "family": "Archivo", "role": "display", "weights": [400, 500, 600, 700, 800], "subsets": ["latin", "latin-ext"], "selfHosted": true, "source": "assets/fonts/archivo-*.woff2", "declaredIn": "assets/css/fonts.css", "fontDisplay": "swap" },
-      { "family": "Courier Prime", "role": "form", "weights": [400, 700], "subsets": ["latin", "latin-ext"], "selfHosted": true, "source": "assets/fonts/courier-prime-*.woff2", "declaredIn": "assets/css/fonts.css", "fontDisplay": "swap" }
+      {
+        "family": "Archivo",
+        "role": "display",
+        "weights": [
+          400,
+          500,
+          600,
+          700,
+          800
+        ],
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "selfHosted": true,
+        "source": "assets/fonts/archivo-*.woff2",
+        "declaredIn": "assets/css/fonts.css",
+        "fontDisplay": "swap"
+      },
+      {
+        "family": "Courier Prime",
+        "role": "form",
+        "weights": [
+          400,
+          700
+        ],
+        "subsets": [
+          "latin",
+          "latin-ext"
+        ],
+        "selfHosted": true,
+        "source": "assets/fonts/courier-prime-*.woff2",
+        "declaredIn": "assets/css/fonts.css",
+        "fontDisplay": "swap"
+      }
     ],
     "shadows": [
-      { "name": "none", "value": "none", "purpose": "The default. --shadow-sm, --shadow-card and --shadow-card-hover are all declared as none, and every inherited component resets box-shadow explicitly. Depth is paper depth and rule weight." },
-      { "name": "pop", "value": "0 18px 44px -22px rgba(26, 26, 24, 0.55)", "purpose": "The only shadow token. Reserved for the three things that genuinely float off the pad: the nav dropdown slip, the modal dialog, the pulled-out drawer. Dark theme: 0 18px 44px -20px rgba(0,0,0,0.8)." }
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "The default. --shadow-sm, --shadow-card and --shadow-card-hover are all declared as none, and every inherited component resets box-shadow explicitly. Depth is paper depth and rule weight."
+      },
+      {
+        "name": "pop",
+        "value": "0 18px 44px -22px rgba(26, 26, 24, 0.55)",
+        "purpose": "The only shadow token. Reserved for the three things that genuinely float off the pad: the nav dropdown slip, the modal dialog, the pulled-out drawer. Dark theme: 0 18px 44px -20px rgba(0,0,0,0.8)."
+      }
     ],
     "rules": [
-      { "name": "hairline", "value": "1px solid rgba(26, 26, 24, 0.14)", "purpose": "Separators inside one list or block." },
-      { "name": "row", "value": "1px solid rgba(26, 26, 24, 0.26)", "purpose": "Between grid cells and work-table rows." },
-      { "name": "double", "value": "4px double rgba(26, 26, 24, 0.62)", "purpose": "Under every masthead and above a block's footer. The world's primary structural device." },
-      { "name": "perforation-section", "value": "1px dashed rgba(26, 26, 24, 0.62)", "purpose": "The only section divider (border-top on .section)." },
-      { "name": "signature", "value": "2px dashed rgba(26, 26, 24, 0.62)", "purpose": "The line you sign on, beside the signature field." },
-      { "name": "block", "value": "2px solid #1a1a18", "purpose": "A form block's frame; 3px when featured." },
-      { "name": "perforation-sheet", "value": "repeating-linear-gradient(to bottom, rgba(26,26,24,0.62) 0 7px, transparent 7px 14px)", "purpose": "The sheet perforation at body::after, 1px wide at the --sheet-edge offset, and the drawer's 2px leading edge in full ink. Structural, not decoration: a mechanical stripe/gradient check flags it and it is kept on purpose." }
+      {
+        "name": "hairline",
+        "value": "1px solid rgba(26, 26, 24, 0.14)",
+        "purpose": "Separators inside one list or block."
+      },
+      {
+        "name": "row",
+        "value": "1px solid rgba(26, 26, 24, 0.26)",
+        "purpose": "Between grid cells and work-table rows."
+      },
+      {
+        "name": "double",
+        "value": "4px double rgba(26, 26, 24, 0.62)",
+        "purpose": "Under every masthead and above a block's footer. The world's primary structural device."
+      },
+      {
+        "name": "perforation-section",
+        "value": "1px dashed rgba(26, 26, 24, 0.62)",
+        "purpose": "The only section divider (border-top on .section)."
+      },
+      {
+        "name": "signature",
+        "value": "2px dashed rgba(26, 26, 24, 0.62)",
+        "purpose": "The line you sign on, beside the signature field."
+      },
+      {
+        "name": "block",
+        "value": "2px solid #1a1a18",
+        "purpose": "A form block's frame; 3px when featured."
+      },
+      {
+        "name": "perforation-sheet",
+        "value": "repeating-linear-gradient(to bottom, rgba(26,26,24,0.62) 0 7px, transparent 7px 14px)",
+        "purpose": "The sheet perforation at body::after, 1px wide at the --sheet-edge offset, and the drawer's 2px leading edge in full ink. Structural, not decoration: a mechanical stripe/gradient check flags it and it is kept on purpose."
+      }
     ],
     "motion": [
-      { "name": "ease", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The only easing curve in the system." },
-      { "name": "state-fast", "value": "0.15s", "purpose": "Colour and border changes on buttons, links, rows and inputs." },
-      { "name": "state", "value": "0.18s", "purpose": "Background fill on a hovered ruled row or form block." },
-      { "name": "overlay-dropdown", "value": "0.16s", "purpose": "Dropdown opacity and 6px translate." },
-      { "name": "overlay-drawer", "value": "0.32s", "purpose": "Drawer slide; its backdrop fades at 0.28s." },
-      { "name": "disclosure", "value": "0.3s", "purpose": "FAQ answer max-height and padding, unfolding like the sheet beneath." },
-      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition durations collapse under prefers-reduced-motion: reduce, and smooth scrolling is disabled." }
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The only easing curve in the system."
+      },
+      {
+        "name": "state-fast",
+        "value": "0.15s",
+        "purpose": "Colour and border changes on buttons, links, rows and inputs."
+      },
+      {
+        "name": "state",
+        "value": "0.18s",
+        "purpose": "Background fill on a hovered ruled row or form block."
+      },
+      {
+        "name": "overlay-dropdown",
+        "value": "0.16s",
+        "purpose": "Dropdown opacity and 6px translate."
+      },
+      {
+        "name": "overlay-drawer",
+        "value": "0.32s",
+        "purpose": "Drawer slide; its backdrop fades at 0.28s."
+      },
+      {
+        "name": "disclosure",
+        "value": "0.3s",
+        "purpose": "FAQ answer max-height and padding, unfolding like the sheet beneath."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All animation and transition durations collapse under prefers-reduced-motion: reduce, and smooth scrolling is disabled."
+      }
     ],
     "breakpoints": [
-      { "name": "xl", "value": "1025px", "note": "Hover dropdowns enabled; drawer toggle hidden." },
-      { "name": "lg", "value": "1024px", "note": "Nav collapses to the drawer, two-column layouts stack, --sheet-edge drops to 16px, work table narrows." },
-      { "name": "md", "value": "900px", "note": "The work-order stamp reorders to lead the table instead of trailing it off the page." },
-      { "name": "md-header", "value": "880px", "note": "Section masthead stacks to one column." },
-      { "name": "sm", "value": "640px", "note": "Single-column controls, --sheet-edge 10px, shortened display ramp, work-table column heads hidden." }
+      {
+        "name": "xl",
+        "value": "1025px",
+        "note": "Hover dropdowns enabled; drawer toggle hidden."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "note": "Nav collapses to the drawer, two-column layouts stack, --sheet-edge drops to 16px, work table narrows."
+      },
+      {
+        "name": "md",
+        "value": "900px",
+        "note": "The work-order stamp reorders to lead the table instead of trailing it off the page."
+      },
+      {
+        "name": "md-header",
+        "value": "880px",
+        "note": "Section masthead stacks to one column."
+      },
+      {
+        "name": "sm",
+        "value": "640px",
+        "note": "Single-column controls, --sheet-edge 10px, shortened display ramp, work-table column heads hidden."
+      }
     ],
     "layout": {
       "contentMax": "1200px",
@@ -181,9 +384,31 @@
       "note": "Every container adds --sheet-edge to its right padding so no content runs under the carbon band."
     },
     "icons": {
-      "style": "Drawn inline SVG only. 24-unit viewBox, fill: none, stroke: currentColor, stroke-width: 1.6, round caps, rendered at 15-18px.",
-      "inventory": ["sun (theme light)", "moon (theme dark)", "hamburger (drawer open)", "cross (drawer close)"],
-      "note": "Every inherited icon slot (.service-icon, .package-icon, .guarantee-icon, .ai-card-icon, .dropdown-icon and the rest) is set to font-size: 0 and then display: none. The slot was removed rather than refilled: one generic repeated mark reads as a placeholder, and a work-order pad has field labels, not pictograms."
+      "style": "Drawn inline SVG only. 24-unit viewBox, fill: none, stroke: currentColor, stroke-width: 1.6, round caps, rendered at 13-18px.",
+      "inventory": [
+        "sun (theme light)",
+        "moon (theme dark)",
+        "hamburger (drawer open)",
+        "cross (drawer close)",
+        "tick (.icon-check, shared)"
+      ],
+      "note": "Five marks and only five. The tick is the one that repeats - comparison table, package features, estimator deliverables - and is reused rather than redrawn; a second tick at another weight is drift. Every inherited icon slot (.service-icon, .package-icon, .guarantee-icon, .ai-card-icon, .dropdown-icon and the rest) is set to font-size: 0 and then display: none: the slot was removed rather than refilled, because one generic repeated mark reads as a placeholder and a work-order pad has field labels, not pictograms."
+    },
+    "typeScale": {
+      "note": "Normative source for every font-size. Ad-hoc sizes written during the build were snapped back onto these tokens rather than the tokens widened to accommodate them.",
+      "tokens": {
+        "--fs-display": "clamp(2.5rem, 1rem + 4.6vw, 4.75rem)",
+        "--fs-h2": "clamp(1.7rem, 1.05rem + 2vw, 2.6rem)",
+        "--fs-h3": "clamp(1.2rem, 1.06rem + 0.6vw, 1.45rem)",
+        "--fs-lead": "clamp(1rem, 0.96rem + 0.26vw, 1.14rem)",
+        "--fs-body": "1rem",
+        "--fs-sm": "0.9rem",
+        "--fs-xs": "0.84rem",
+        "--fs-field": "0.78rem",
+        "--fs-serial": "0.86rem",
+        "--fs-figure": "1.5rem",
+        "--fs-quote": "2rem"
+      }
     }
   },
   "components": [
@@ -282,6 +507,14 @@
       "description": "The system's only rotation (-3.5deg): mono tracked caps in stamp red inside a 2.5px stamp-red frame at 0.86 opacity, on a paper ground so it reads as ink pressed onto the sheet. Applied only to a statement the build can defend as true.",
       "html": "<span class=\"ds-stamp\">24 sistem sahada çalışıyor</span>",
       "css": ".ds-stamp { display: inline-block; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stamp, #b2201c); background: var(--paper, #f4efe0); border: 2.5px solid var(--stamp, #b2201c); border-radius: 0; padding: 4px 10px; transform: rotate(-3.5deg); opacity: 0.86; }"
+    },
+    {
+      "name": "Drawn Tick",
+      "kind": "custom",
+      "refersTo": "icon-check",
+      "description": "The one repeated mark in the system: a single drawn tick at the shared 1.6 stroke weight, in field green because it reports that something is the case. It replaced every unicode tick stand-in across the comparison table, the package feature lists and the estimator deliverables.",
+      "html": "<ul class=\"ds-check-list\"><li><svg class=\"ds-check\" viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12.5l5 5 10-11\"/></svg><span>Kaynak kod ve fikri mülkiyet teslimi</span></li><li><svg class=\"ds-check\" viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12.5l5 5 10-11\"/></svg><span>30 gün ücretsiz kod garantisi</span></li></ul>",
+      "css": ".ds-check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; } .ds-check-list li { display: flex; align-items: flex-start; gap: 8px; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 0.84rem; line-height: 1.5; color: var(--ink-soft, #4c483f); padding: 9px 0; border-bottom: 1px solid var(--rule-hair, rgba(26,26,24,0.14)); } .ds-check-list li:last-child { border-bottom: none; } .ds-check { display: inline-block; vertical-align: -1px; flex-shrink: 0; color: var(--live, #1d6b3f); }"
     }
   ],
   "narrative": {
@@ -296,14 +529,51 @@
       "The .work-order / .signature-row / .ledger triad carries the hero; the rotated rubber stamp is applied only to statements that are true"
     ],
     "rules": [
-      { "name": "The Two Inks Rule", "body": "Near-black and stamp red are the only inks on the sheet. Any new element picks one of them plus a paper tone; a new hue is a bug unless it is reporting machine state.", "section": "colors" },
-      { "name": "The Reserved Green Rule", "body": "Field green means \"this is running.\" If an element is not reporting the state of a live system, it does not get green.", "section": "colors" },
-      { "name": "The Stamp Means True Rule", "body": "Stamp red marks facts the build can defend — a counted number of live systems, a real duration, a real serial. It never decorates a claim.", "section": "colors" },
-      { "name": "The Typed Figure Rule", "body": "No number is ever set in the display face. Serials, quantities, durations and dates are Courier Prime 700 with font-variant-numeric: tabular-nums so columns of figures align like a printed form.", "section": "typography" },
-      { "name": "The Field Label Rule", "body": "Small tracked caps in the mono face are the only label device, and only for short labels. A sentence never gets tracked caps — the announcement bar explicitly drops back to sentence case at 0.01em tracking.", "section": "typography" },
-      { "name": "The No Kicker Rule", "body": "No eyebrow, kicker or tag label sits above a heading. Section mastheads carry their eyebrow slot as display: none, and the hero's label row was rebuilt as a masthead (11Hopem / Ankara left, İş Emri No 000247 right, 4px double rule beneath) — form furniture, not a kicker.", "section": "typography" },
-      { "name": "The Paper-Flat Rule", "body": "Surfaces are flat. If a new element wants depth, give it a rule or a sunk fill; --shadow-pop is for overlays only and nothing else may claim it.", "section": "elevation" },
-      { "name": "The Perforation Is Structure Rule", "body": "The repeating-linear-gradient at body::after (and the matching one on the drawer's leading edge) is the sheet's perforation, the device the whole world is recognised by. A mechanical stripe/gradient check flags it; it stays. Do not \"fix\" it.", "section": "elevation" }
+      {
+        "name": "The Two Inks Rule",
+        "body": "Near-black and stamp red are the only inks on the sheet. Any new element picks one of them plus a paper tone; a new hue is a bug unless it is reporting machine state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reserved Green Rule",
+        "body": "Field green means \"this is running.\" If an element is not reporting the state of a live system, it does not get green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamp Means True Rule",
+        "body": "Stamp red marks facts the build can defend — a counted number of live systems, a real duration, a real serial. It never decorates a claim.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typed Figure Rule",
+        "body": "No number is ever set in the display face. Serials, quantities, durations and dates are Courier Prime 700 with font-variant-numeric: tabular-nums so columns of figures align like a printed form.",
+        "section": "typography"
+      },
+      {
+        "name": "The Field Label Rule",
+        "body": "Small tracked caps in the mono face are the only label device, and only for short labels. A sentence never gets tracked caps — the announcement bar explicitly drops back to sentence case at 0.01em tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No eyebrow, kicker or tag label sits above a heading. Section mastheads carry their eyebrow slot as display: none, and the hero's label row was rebuilt as a masthead (11Hopem / Ankara left, İş Emri No 000247 right, 4px double rule beneath) — form furniture, not a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-Flat Rule",
+        "body": "Surfaces are flat. If a new element wants depth, give it a rule or a sunk fill; --shadow-pop is for overlays only and nothing else may claim it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Perforation Is Structure Rule",
+        "body": "The repeating-linear-gradient at body::after (and the matching one on the drawer's leading edge) is the sheet's perforation, the device the whole world is recognised by. A mechanical stripe/gradient check flags it; it stays. Do not \"fix\" it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Mark Rule",
+        "body": "Five drawn marks exist and the tick is the only one that repeats. Reuse it; a second tick drawn at another stroke weight, or a unicode character standing in for it, is drift.",
+        "section": "components"
+      }
     ],
     "dos": [
       "Do build structure from rules: 1px hairline inside a list, 1px row rule between grid cells, 4px double under a masthead or above a block's footer, 2px dashed for a signature line or a section head.",
@@ -312,7 +582,7 @@
       "Do add --sheet-edge to the right padding of any new full-width container so content never runs under the carbon band.",
       "Do express hover as a fill change to the ruled-field tone with transform: none.",
       "Do keep the body::after perforation gradient and the drawer's dashed leading edge; they are the world's recognition cue, and a mechanical stripe check flagging them is a false positive.",
-      "Do draw any new icon as inline SVG with fill: none, stroke: currentColor, stroke-width: 1.6, round caps, at 15–18px.",
+      "Do draw any new icon as inline SVG with fill: none, stroke: currentColor, stroke-width: 1.6, round caps, at 13–18px, and reuse an existing mark before drawing another one.",
       "Do apply the stamp mark only to a statement the build can defend as true."
     ],
     "donts": [
@@ -325,7 +595,8 @@
       "Don't set a number in Archivo, and don't use a gradient or coloured text fill for emphasis — .gradient-text resolves to flat stamp red for exactly this reason.",
       "Don't reintroduce a decorative ::before accent bar or top-edge gradient on a block; those pseudo-elements are explicitly disabled.",
       "Don't animate a state dot. A paper pad does not pulse, and the dots are not wired to live data; a static mark with its label is the honest version.",
-      "Don't let colour photography into the sheet; portraits are forced to greyscale with a slight contrast lift."
+      "Don't let colour photography into the sheet; portraits are forced to greyscale with a slight contrast lift.",
+      "Don't give an identity tile its own hue. Initials and avatars sit on an ink or paper tone, the way the founder portrait is already forced to greyscale; a per-person colour is a hue the two-ink world does not have, and an inline style is not a token."
     ]
   }
 }
