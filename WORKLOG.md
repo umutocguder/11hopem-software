@@ -59,7 +59,6 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
        - Dr. Mert K. (Interview Master AI): 2.400+ Simülasyon
        - YDY Spor Yönetimi (Yüzdeyüz Spor): 850+ Aktif Sporcu & QR Turnike
   4. **Portfolyoya 6 Yeni Canlı Proje Eklenmesi (Toplam 31+ Canlı Ürün)**:
-     - `MathRise Akademi` (`mathrise-akademi.vercel.app`) - Özgün SVG Logo
      - `Av. Simay Hukuk Bürosu` (`simay-hukuk.vercel.app`) - Özgün SVG Logo
      - `11AICreate Studio` (`11aicreate.vercel.app`) - Özgün SVG Logo
      - `11AI Academy` (`11ai-academy.vercel.app`) - Özgün SVG Logo

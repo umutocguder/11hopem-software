@@ -345,9 +345,8 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
   assert.ok(html.includes('id="faqSearchInput"'), 'FAQ search input must exist');
   assert.ok(html.includes('faq-pill-btn'), 'FAQ category filter buttons must exist');
 
-  // 6. 6 New Live Projects (Total 31 projects) & SVG logos
+  // 6. New Live Projects & SVG logos
   const newProjectUrls = [
-    'mathrise-akademi.vercel.app',
     'simay-hukuk.vercel.app',
     '11aicreate.vercel.app',
     '11ai-academy.vercel.app',
@@ -359,7 +358,6 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
   }
 
   const newLogos = [
-    'mathrise.svg',
     'simay-hukuk.svg',
     '11aicreate.svg',
     '11ai-academy.svg',
