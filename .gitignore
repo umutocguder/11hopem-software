@@ -7,6 +7,7 @@ build/
 .DS_Store
 *.log
 .vercel
+graphify-out/
 
 # Autonomous Backups (Rule 17)
 data/backups/11hopem_backup_*.json

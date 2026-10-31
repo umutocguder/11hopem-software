@@ -243,6 +243,107 @@ class FirestoreRulesSimulator {
     if ('createdAt' in next && 'createdAt' in prev && next.createdAt !== prev.createdAt) return false;
     return true;
   }
+
+  static isValidPayment(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+    const keys = Object.keys(data);
+    if (keys.length < 5 || keys.length > 30) return false;
+
+    const allowedFields = new Set([
+      'id', 'clientName', 'clientEmail', 'clientPhone', 'projectName',
+      'packageId', 'packageTitle', 'amount', 'currency', 'paymentMethod',
+      'installments', 'cardMasked', 'cardHolder', 'status', 'transactionRef',
+      'receiptToken', 'notes', 'createdAt', 'updatedAt'
+    ]);
+
+    for (const key of keys) {
+      if (!allowedFields.has(key)) return false;
+    }
+
+    if (!('id' in data) || typeof data.id !== 'string' || data.id.length < 1 || data.id.length > 100) return false;
+    if (!('clientName' in data) || typeof data.clientName !== 'string' || data.clientName.length < 1 || data.clientName.length > 150) return false;
+    if (!('clientEmail' in data) || typeof data.clientEmail !== 'string' || data.clientEmail.length < 3 || data.clientEmail.length > 100) return false;
+    if (!('amount' in data) || typeof data.amount !== 'number' || isNaN(data.amount) || data.amount < 1 || data.amount > 100000000) return false;
+    if (!('status' in data) || typeof data.status !== 'string' || data.status.length < 1 || data.status.length > 50) return false;
+    if (!('receiptToken' in data) || typeof data.receiptToken !== 'string' || data.receiptToken.length < 1 || data.receiptToken.length > 100) return false;
+    if (!('createdAt' in data) || (typeof data.createdAt !== 'string' || data.createdAt.length < 1 || data.createdAt.length > 50)) return false;
+
+    if ('clientPhone' in data && (typeof data.clientPhone !== 'string' || data.clientPhone.length > 50)) return false;
+    if ('projectName' in data && (typeof data.projectName !== 'string' || data.projectName.length > 100)) return false;
+    if ('packageId' in data && (typeof data.packageId !== 'string' || data.packageId.length > 50)) return false;
+    if ('packageTitle' in data && (typeof data.packageTitle !== 'string' || data.packageTitle.length > 150)) return false;
+    if ('currency' in data && (typeof data.currency !== 'string' || data.currency.length < 1 || data.currency.length > 10)) return false;
+    if ('paymentMethod' in data && (typeof data.paymentMethod !== 'string' || data.paymentMethod.length < 1 || data.paymentMethod.length > 30)) return false;
+    if ('installments' in data && (typeof data.installments !== 'number' || isNaN(data.installments) || data.installments < 1 || data.installments > 36)) return false;
+    if ('cardMasked' in data && (typeof data.cardMasked !== 'string' || data.cardMasked.length > 50)) return false;
+    if ('cardHolder' in data && (typeof data.cardHolder !== 'string' || data.cardHolder.length > 100)) return false;
+    if ('transactionRef' in data && (typeof data.transactionRef !== 'string' || data.transactionRef.length > 100)) return false;
+    if ('notes' in data && (typeof data.notes !== 'string' || data.notes.length > 2000)) return false;
+    if ('updatedAt' in data && (typeof data.updatedAt !== 'string' || data.updatedAt.length > 50)) return false;
+
+    return true;
+  }
+
+  static isPaymentImmutableUnchanged(prev, next) {
+    if (!prev || !next) return true;
+    if ('id' in next && 'id' in prev && next.id !== prev.id) return false;
+    if ('createdAt' in next && 'createdAt' in prev && next.createdAt !== prev.createdAt) return false;
+    if ('receiptToken' in next && 'receiptToken' in prev && next.receiptToken !== prev.receiptToken) return false;
+    return true;
+  }
+
+  static isValidTask(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+    const keys = Object.keys(data);
+    if (keys.length < 4 || keys.length > 25) return false;
+
+    const allowedFields = new Set([
+      'id', 'title', 'description', 'projectName', 'clientName',
+      'clientEmail', 'type', 'status', 'priority', 'assignedTo',
+      'source', 'order', 'resolutionNotes', 'errorPayload',
+      'completedAt', 'createdAt', 'updatedAt'
+    ]);
+
+    for (const key of keys) {
+      if (!allowedFields.has(key)) return false;
+    }
+
+    if (!('id' in data) || typeof data.id !== 'string' || data.id.length < 1 || data.id.length > 100) return false;
+    if (!('title' in data) || typeof data.title !== 'string' || data.title.length < 1 || data.title.length > 200) return false;
+    if (!('status' in data) || typeof data.status !== 'string' || data.status.length < 1 || data.status.length > 50) return false;
+    if (!('createdAt' in data) || (typeof data.createdAt !== 'string' || data.createdAt.length < 1 || data.createdAt.length > 50)) return false;
+
+    if ('description' in data && (typeof data.description !== 'string' || data.description.length > 5000)) return false;
+    if ('projectName' in data && (typeof data.projectName !== 'string' || data.projectName.length > 100)) return false;
+    if ('clientName' in data && (typeof data.clientName !== 'string' || data.clientName.length > 100)) return false;
+    if ('clientEmail' in data && (typeof data.clientEmail !== 'string' || data.clientEmail.length > 100)) return false;
+    if ('type' in data && (typeof data.type !== 'string' || data.type.length > 50)) return false;
+    if ('priority' in data && (typeof data.priority !== 'string' || data.priority.length > 30)) return false;
+    if ('assignedTo' in data && (typeof data.assignedTo !== 'string' || data.assignedTo.length > 100)) return false;
+    if ('source' in data && (typeof data.source !== 'string' || data.source.length > 50)) return false;
+    if ('order' in data && (typeof data.order !== 'number' || isNaN(data.order))) return false;
+    if ('resolutionNotes' in data && (typeof data.resolutionNotes !== 'string' || data.resolutionNotes.length > 3000)) return false;
+    if ('errorPayload' in data) {
+      if (typeof data.errorPayload === 'string') {
+        if (data.errorPayload.length > 5000) return false;
+      } else if (typeof data.errorPayload === 'object' && data.errorPayload !== null && !Array.isArray(data.errorPayload)) {
+        if (Object.keys(data.errorPayload).length > 30) return false;
+      } else {
+        return false;
+      }
+    }
+    if ('completedAt' in data && (typeof data.completedAt !== 'string' || data.completedAt.length > 50)) return false;
+    if ('updatedAt' in data && (typeof data.updatedAt !== 'string' || data.updatedAt.length > 50)) return false;
+
+    return true;
+  }
+
+  static isTaskImmutableUnchanged(prev, next) {
+    if (!prev || !next) return true;
+    if ('id' in next && 'id' in prev && next.id !== prev.id) return false;
+    if ('createdAt' in next && 'createdAt' in prev && next.createdAt !== prev.createdAt) return false;
+    return true;
+  }
 }
 
 describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
@@ -266,6 +367,8 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.match(content, /match \/ocguder_policies\/\{policyId\}/, 'Must match ocguder_policies');
     assert.match(content, /match \/ocguder_trash\/\{policyId\}/, 'Must match ocguder_trash');
     assert.match(content, /match \/ocguder_agency\/\{docId\}/, 'Must match ocguder_agency');
+    assert.match(content, /match \/hopem_payments\/\{paymentId\}/, 'Must match hopem_payments');
+    assert.match(content, /match \/hopem_tasks\/\{taskId\}/, 'Must match hopem_tasks');
 
     // Default Deny
     assert.match(content, /match \/\{document=\*\*\}\s*\{\s*allow read, write: if false;\s*\}/, 'Must enforce default deny at root');
@@ -283,6 +386,12 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.match(content, /remainingInstallmentAmount/, 'Must validate remainingInstallmentAmount');
     assert.match(content, /installments/, 'Must validate installments');
     assert.match(content, /partnerAgencyPhone/, 'Must validate partnerAgencyPhone');
+
+    // Hopem Payments & Tasks Validators
+    assert.match(content, /function isValidPayment/, 'Must define isValidPayment');
+    assert.match(content, /function isPaymentImmutableUnchanged/, 'Must define isPaymentImmutableUnchanged');
+    assert.match(content, /function isValidTask/, 'Must define isValidTask');
+    assert.match(content, /function isTaskImmutableUnchanged/, 'Must define isTaskImmutableUnchanged');
   });
 
   test('Valid log entry creation succeeds with appId and projectId', () => {
@@ -782,4 +891,355 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     }
     assert.strictEqual(FirestoreRulesSimulator.isValidAgencyDoc(bloatedAgency), false);
   });
+
+  // ===============================================================
+  // Hopem Payments Validation Tests (/hopem_payments/{paymentId})
+  // ===============================================================
+
+  test('isValidPayment accepts minimal valid payment payload', () => {
+    const minimalPayment = {
+      id: 'PAY-11H-1001',
+      clientName: 'Ahmet Yılmaz',
+      clientEmail: 'ahmet@example.com',
+      amount: 24500,
+      status: 'COMPLETED',
+      receiptToken: 'a1b2c3d4e5f67890123456789abcdef0123456789abcdef0123456789abcdef0',
+      createdAt: '2026-10-31T12:00:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(minimalPayment), true);
+  });
+
+  test('isValidPayment accepts full payment record with all optional fields', () => {
+    const fullPayment = {
+      id: 'PAY-11H-1002',
+      clientName: 'Zootech Veteriner Dağıtım Ltd.',
+      clientEmail: 'muhasebe@zootech.com.tr',
+      clientPhone: '+90 532 111 22 33',
+      projectName: 'Zootech B2B Saha Satış',
+      packageId: 'paket-saha',
+      packageTitle: 'Saha Satış & B2B Sipariş Ekosistemi',
+      amount: 48000.50,
+      currency: 'TRY',
+      paymentMethod: 'card',
+      installments: 6,
+      cardMasked: '5555 **** **** 1234',
+      cardHolder: 'Umut Öçgüder',
+      status: 'COMPLETED',
+      transactionRef: 'TRX-99887766',
+      receiptToken: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+      notes: 'Müşteri avans ödemesi onaylandı.',
+      createdAt: '2026-10-31T12:05:00.000Z',
+      updatedAt: '2026-10-31T12:05:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(fullPayment), true);
+  });
+
+  test('isValidPayment rejects missing required fields', () => {
+    const base = {
+      id: 'PAY-11H-1003',
+      clientName: 'Canan Can',
+      clientEmail: 'canan@example.com',
+      amount: 1500,
+      status: 'PENDING_CONFIRMATION',
+      receiptToken: 'tok123456',
+      createdAt: '2026-10-31T12:10:00.000Z'
+    };
+
+    // Missing id
+    const { id, ...noId } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(noId), false);
+
+    // Missing clientName
+    const { clientName, ...noName } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(noName), false);
+
+    // Missing clientEmail
+    const { clientEmail, ...noEmail } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(noEmail), false);
+
+    // Missing amount
+    const { amount, ...noAmount } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(noAmount), false);
+
+    // Missing status
+    const { status, ...noStatus } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(noStatus), false);
+
+    // Missing receiptToken
+    const { receiptToken, ...noToken } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(noToken), false);
+
+    // Missing createdAt
+    const { createdAt, ...noCreatedAt } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment(noCreatedAt), false);
+  });
+
+  test('isValidPayment validates amount bounds and numeric types (1 to 100,000,000)', () => {
+    const validBase = {
+      id: 'PAY-11H-AMT',
+      clientName: 'Test Client',
+      clientEmail: 'test@example.com',
+      status: 'COMPLETED',
+      receiptToken: 'tok123456789',
+      createdAt: '2026-10-31T12:15:00.000Z'
+    };
+
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, amount: 1 }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, amount: 100000000 }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, amount: 0 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, amount: -10 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, amount: 100000001 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, amount: '2500' }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, amount: NaN }), false);
+  });
+
+  test('isValidPayment validates string bounds and resource exhaustion protection', () => {
+    const validBase = {
+      id: 'PAY-11H-STR',
+      clientName: 'Test Client',
+      clientEmail: 'test@example.com',
+      amount: 100,
+      status: 'COMPLETED',
+      receiptToken: 'tok123456789',
+      createdAt: '2026-10-31T12:20:00.000Z'
+    };
+
+    // ClientName max 150
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, clientName: 'a'.repeat(150) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, clientName: 'a'.repeat(151) }), false);
+
+    // ClientEmail min 3, max 100
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, clientEmail: 'a@b' }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, clientEmail: 'ab' }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, clientEmail: 'a'.repeat(95) + '@b.co' }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, clientEmail: 'a'.repeat(101) }), false);
+
+    // Notes max 2000
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, notes: 'n'.repeat(2000) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, notes: 'n'.repeat(2001) }), false);
+
+    // Currency max 10
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, currency: 'TRY' }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, currency: 'TOOLONGCURR' }), false);
+
+    // Installments between 1 and 36
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, installments: 1 }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, installments: 36 }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, installments: 0 }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({ ...validBase, installments: 37 }), false);
+  });
+
+  test('isValidPayment rejects schema pollution and key count violations (5 to 30 keys)', () => {
+    const validBase = {
+      id: 'PAY-11H-SEC',
+      clientName: 'Client Secure',
+      clientEmail: 'sec@example.com',
+      amount: 5000,
+      status: 'COMPLETED',
+      receiptToken: 'tok_sec_123',
+      createdAt: '2026-10-31T12:25:00.000Z'
+    };
+
+    // Unknown field injection
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({
+      ...validBase,
+      cvv: '123'
+    }), false);
+
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({
+      ...validBase,
+      maliciousPayload: 'attack'
+    }), false);
+
+    // Too few keys (< 5)
+    assert.strictEqual(FirestoreRulesSimulator.isValidPayment({
+      id: 'PAY-1',
+      clientName: 'Ahmet',
+      clientEmail: 'a@b.c',
+      amount: 10
+    }), false);
+  });
+
+  test('isPaymentImmutableUnchanged guards payment ID, creation timestamp, and receiptToken', () => {
+    const original = {
+      id: 'PAY-ORIG-1',
+      createdAt: '2026-10-31T10:00:00.000Z',
+      receiptToken: 'hash123',
+      status: 'PENDING_CONFIRMATION'
+    };
+
+    // Valid update (status changed)
+    const validUpdate = {
+      ...original,
+      status: 'COMPLETED',
+      updatedAt: '2026-10-31T10:05:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isPaymentImmutableUnchanged(original, validUpdate), true);
+
+    // Tampered ID
+    const tamperedId = { ...original, id: 'PAY-HACKED' };
+    assert.strictEqual(FirestoreRulesSimulator.isPaymentImmutableUnchanged(original, tamperedId), false);
+
+    // Tampered createdAt
+    const tamperedCreated = { ...original, createdAt: '1970-01-01T00:00:00.000Z' };
+    assert.strictEqual(FirestoreRulesSimulator.isPaymentImmutableUnchanged(original, tamperedCreated), false);
+
+    // Tampered receiptToken
+    const tamperedToken = { ...original, receiptToken: 'fake_hash' };
+    assert.strictEqual(FirestoreRulesSimulator.isPaymentImmutableUnchanged(original, tamperedToken), false);
+  });
+
+  // ===============================================================
+  // Hopem Tasks Validation Tests (/hopem_tasks/{taskId})
+  // ===============================================================
+
+  test('isValidTask accepts minimal valid task payload', () => {
+    const minimalTask = {
+      id: 'TSK-11H-001',
+      title: 'Fix payment callback webhook',
+      status: 'BACKLOG',
+      createdAt: '2026-10-31T13:00:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask(minimalTask), true);
+  });
+
+  test('isValidTask accepts full task card with all optional fields and errorPayload', () => {
+    const fullTask = {
+      id: 'TSK-11H-002',
+      title: '[AUTO-BUG] Uncaught reference error in cart checkout',
+      description: 'Captured automatically by telemetry watchdog',
+      projectName: 'Misbetyy E-Ticaret',
+      clientName: 'Misbetyy Butik',
+      clientEmail: 'siparis@misbetyy.com',
+      type: 'AUTO_ERROR',
+      status: 'IN_PROGRESS',
+      priority: 'CRITICAL',
+      assignedTo: 'Umut Öçgüder',
+      source: 'AUTO_TELEMETRY',
+      order: 1,
+      resolutionNotes: 'Investigating payment hook logs.',
+      errorPayload: {
+        rawLogId: 'log-999',
+        stack: 'ReferenceError: window is not defined'
+      },
+      completedAt: '2026-10-31T13:30:00.000Z',
+      createdAt: '2026-10-31T13:00:00.000Z',
+      updatedAt: '2026-10-31T13:30:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask(fullTask), true);
+  });
+
+  test('isValidTask rejects missing required task fields', () => {
+    const base = {
+      id: 'TSK-11H-003',
+      title: 'Valid task title',
+      status: 'TESTING',
+      createdAt: '2026-10-31T13:10:00.000Z'
+    };
+
+    // Missing id
+    const { id, ...noId } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask(noId), false);
+
+    // Missing title
+    const { title, ...noTitle } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask(noTitle), false);
+
+    // Missing status
+    const { status, ...noStatus } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask(noStatus), false);
+
+    // Missing createdAt
+    const { createdAt, ...noCreatedAt } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask(noCreatedAt), false);
+  });
+
+  test('isValidTask validates string bounds and resource exhaustion protection', () => {
+    const validBase = {
+      id: 'TSK-11H-LIMITS',
+      title: 'Valid Task',
+      status: 'BACKLOG',
+      createdAt: '2026-10-31T13:15:00.000Z'
+    };
+
+    // Title max 200
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, title: 'T'.repeat(200) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, title: 'T'.repeat(201) }), false);
+
+    // Description max 5000
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, description: 'D'.repeat(5000) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, description: 'D'.repeat(5001) }), false);
+
+    // ResolutionNotes max 3000
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, resolutionNotes: 'R'.repeat(3000) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, resolutionNotes: 'R'.repeat(3001) }), false);
+
+    // ErrorPayload string max 5000
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, errorPayload: 'E'.repeat(5000) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, errorPayload: 'E'.repeat(5001) }), false);
+
+    // ErrorPayload map max 30 keys
+    const smallPayload = {};
+    for (let i = 0; i < 30; i++) smallPayload[`k${i}`] = i;
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, errorPayload: smallPayload }), true);
+
+    const oversizedPayload = {};
+    for (let i = 0; i < 31; i++) oversizedPayload[`k${i}`] = i;
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({ ...validBase, errorPayload: oversizedPayload }), false);
+  });
+
+  test('isValidTask rejects schema pollution and key count violations (4 to 25 keys)', () => {
+    const validBase = {
+      id: 'TSK-11H-SEC',
+      title: 'Task Security Check',
+      status: 'BACKLOG',
+      createdAt: '2026-10-31T13:20:00.000Z'
+    };
+
+    // Unknown field injection
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({
+      ...validBase,
+      rogueTaskField: 'injection'
+    }), false);
+
+    // Too few keys (< 4)
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask({
+      id: 'TSK-1',
+      title: 'Only two keys'
+    }), false);
+
+    // Bloated task (> 25 keys)
+    const bloatedTask = { ...validBase };
+    for (let i = 0; i < 22; i++) {
+      bloatedTask[`extra_${i}`] = 'val';
+    }
+    assert.strictEqual(FirestoreRulesSimulator.isValidTask(bloatedTask), false);
+  });
+
+  test('isTaskImmutableUnchanged guards task ID and creation timestamp', () => {
+    const original = {
+      id: 'TSK-ORIG-1',
+      createdAt: '2026-10-31T11:00:00.000Z',
+      title: 'Initial Title',
+      status: 'BACKLOG'
+    };
+
+    // Valid update (status and title changed)
+    const validUpdate = {
+      ...original,
+      status: 'DONE',
+      completedAt: '2026-10-31T11:30:00.000Z',
+      updatedAt: '2026-10-31T11:30:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isTaskImmutableUnchanged(original, validUpdate), true);
+
+    // Tampered ID
+    const tamperedId = { ...original, id: 'TSK-HIJACK' };
+    assert.strictEqual(FirestoreRulesSimulator.isTaskImmutableUnchanged(original, tamperedId), false);
+
+    // Tampered createdAt
+    const tamperedCreated = { ...original, createdAt: '1970-01-01T00:00:00.000Z' };
+    assert.strictEqual(FirestoreRulesSimulator.isTaskImmutableUnchanged(original, tamperedCreated), false);
+  });
 });
+
