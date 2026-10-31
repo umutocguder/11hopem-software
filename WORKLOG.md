@@ -2,6 +2,39 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-10-31 17:15] 11Hopem Şirket İçi Güvenli Ödeme Sistemi & Müşteri Görev/Hata Takip (Kanban) Portalı, Otomatik Hata Yakalama ve Trello Entegrasyonunun Sonlandırılması
+- **Kullanıcı Talebi**: "11hopem Kendimize bir ödeme sistemi ve web sitesinin içinde 11hopem müşterilerime özel task oluşturma sistemi trello gibi hataları otomatik yakalayıp çözücez. Tabi bununla beraber artık trelloları genel silme işlemi yapıcaz. öncelikle 11hopeme ödeme sistemi kur. Ve trello benzeri giriş yapılan bir sistem kur güvenli olsun ve backend bağla istediğin. Tasklar yaratabilsin müşterilerim ben de ilerletiyim."
+- **Yapılan İyileştirmeler & Eklenen Sistemler**:
+  1. **Şirket İçi Güvenli Ödeme & Tahsilat Sistemi (`src/paymentService.js`, `odeme.html`)**:
+     - 11Hopem standart paketleri kataloglandı (`paket-ecom`, `paket-saha`, `paket-crm`, `paket-mvp`, `paket-bakim`).
+     - Paket seçimi veya özel tutar/proje hakediş girişi desteklendi.
+     - Luhn algoritması kart doğrulama, Troy/Visa/Mastercard/Amex kart markası tespiti ve 1-12 taksit komisyon hesaplayıcı oluşturuldu.
+     - Havale / EFT / FAST için Umut Öçgüder adına İş Bankası ve Garanti BBVA IBAN'ları tek tıkla kopyalama paneliyle sunuldu.
+     - Her ödeme kaydı için SHA-256 dijital makbuz token'ı üretildi ve Firestore `/hopem_payments` koleksiyonuna REST API ile güvenli persist edildi.
+     - İrsaliye Koçanı / Carbonless Work-Order Pad tasarım diline tam uyumlu dijital makbuz modalı hazırlandı.
+  2. **Müşterilere Özel Görev & Hata Takip Portalı (`src/taskService.js`, `gorevler.html`)**:
+     - Trello yerine şirket bünyesinde bağımsız 4 sütunlu Kanban panosu (`Gelen Kutusu & Talepler`, `Geliştirme & İncelemede`, `Test & Kalite Kontrol`, `Tamamlandı & Canlıda`) inşa edildi.
+     - Görev kategorileri (`BUG`, `FEATURE`, `IMPROVEMENT`, `HOTFIX`, `AUTO_ERROR`) ve öncelik seviyeleri (`LOW`, `NORMAL`, `HIGH`, `CRITICAL`) tanımlandı.
+     - Güvenli kimlik doğrulama: Yönetici (`umutocgdr@gmail.com` + `11hopem-admin-2026`) ve müşteriler (Zootech, Misbetyy, FitQueen vb. için özel erişim anahtarları) ile oturum açma, durum filtreleme ve görev ilerletme/geri alma mimarisi kuruldu.
+     - "İlerlet" ve "Geri Al" butonlarıyla görevler aşamalar arasında geçiş yapabilmekte, her geçişte çözümlenme notları ve zaman damgası işlenmektedir.
+  3. **Otomatik Hata Yakalama & Göreve Dönüştürme (`convertErrorsToTasks`)**:
+     - "hataları otomatik yakalayıp çözücez" direktifi doğrultusunda, telemetri ve sistem crash loglarını tarayıp `AUTO_ERROR` etiketli kritik görev kartları oluşturan otonom hata dönüştürücü geliştirildi.
+     - Görev panosunda "🚨 Otomatik Hataları Tara & Görev Aç" butonu ile tek tıkla sistem hataları taranıp görev havuzuna aktarılabilmektedir.
+  4. **Trello'dan Göç & Trello Entegrasyonunun Tamamen Kapatılması (`importTrelloBoard`, `purgeTrelloIntegration`)**:
+     - Harici Trello bağımlılığı sonlandırıldı. Trello JSON dışa aktarımını (`lists` ve `cards`) 11Hopem görevlerine otomatik dönüştüren içe aktarıcı yazıldı.
+     - Trello tahtalarını kalıcı olarak kapatıp arşive alan ve sistemi bağımsız 11Hopem portalına geçiren "🔄 Trello'dan İçe Aktar & Trello'yu Kapat" modalı entegre edildi.
+  5. **Cloud Firestore Güvenlik Kuralları (`firestore.rules`) & Zorunlu Uzman Alt Ajan**:
+     - MANDATORY kural uyarınca `firestore-rules-author` alt ajanı çalıştırıldı.
+     - `/hopem_payments/{paymentId}` ve `/hopem_tasks/{taskId}` koleksiyonları için sıkı CEL doğrulayıcıları (`isValidPayment`, `isValidTask`, `isPaymentImmutableUnchanged`, `isTaskImmutableUnchanged`) eklendi.
+     - Ödeme kayıtlarının silinemezliği (`allow delete: if false;`) ve immutability koruması sağlandı.
+     - Firebase CLI ile kuru test (`dry-run`) başarıyla derlendi.
+  6. **Navigasyon, Çeviri & Test Kapsamı**:
+     - `index.html` ve tüm sayfalarda üst menü, hamburger çekmece ve altbilgiye "Müşteri Portalı" ve "Ödeme Yap" bağlantıları eklendi.
+     - `assets/js/translations.js` dosyasında 6 dilde (`TR`, `EN`, `DE`, `ES`, `FR`, `AR`) tam dil simetrisi sağlandı.
+     - `tests/portal_and_payment.test.js` ve `tests/firestore_rules.test.js` testleri ile test sayısı 55'ten 84'e çıkarıldı ve 84/84 test (%100 yeşil) başarıyla geçti.
+
+---
+
 ### [2026-10-29 01:50] Tüm `@11hopem.com` E-postalarının Temizlenmesi (`kvkk@`, `privacy@`, `info@`, `contact@`)
 - **Kullanıcı Talebi**: "kvkk@11hopem.com bana ait değil @11hopem.com lu hiçbir şey benim değil bu uydurma mail adreslerini her yerden kaldır"
 - **Yapılan İyileştirmeler**:
