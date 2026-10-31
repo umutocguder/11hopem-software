@@ -27,6 +27,10 @@ rules_version = '2';
 //    - Soft-deleted policies in Recycle Bin with recovery metadata.
 // 8. /ocguder_agency/{docId}
 //    - Agency profile, contact coordinates, and WhatsApp message templates.
+// 9. /hopem_payments/{paymentId}
+//    - Secure payment records, package checkouts, and digital receipt tracking for 11Hopem clients.
+// 10. /hopem_tasks/{taskId}
+//    - Trello-like Kanban task board and client bug tracker for 11Hopem ecosystem.
 //
 // Document Schema for Log Entries (Collections 1-5):
 //   - event: string (required, 1-100 characters) - Name or category of the log event.
@@ -102,11 +106,51 @@ rules_version = '2';
 //   - createdAt: string or timestamp (optional, 0-50 characters) - Creation timestamp.
 //   - updatedAt: string or timestamp (optional, 0-50 characters) - Last update timestamp.
 //
+// Document Schema for Hopem Payments (/hopem_payments/{paymentId}):
+//   - id: string (required, 1-100 characters, immutable) - Unique payment reference identifier.
+//   - clientName: string (required, 1-150 characters) - Client full name or company name.
+//   - clientEmail: string (required, 3-100 characters) - Client email address.
+//   - clientPhone: string (optional, 0-50 characters) - Client phone number.
+//   - projectName: string (optional, 0-100 characters) - Associated project name.
+//   - packageId: string (optional, 0-50 characters) - Selected package identifier.
+//   - packageTitle: string (optional, 0-150 characters) - Selected package title.
+//   - amount: number (required, int or float >= 1, <= 100000000) - Total payment amount in TRY/currency.
+//   - currency: string (optional, 1-10 characters) - Currency code (e.g. TRY, USD, EUR).
+//   - paymentMethod: string (optional, 1-30 characters) - Payment method (e.g. card, bank_transfer, fast).
+//   - installments: number (optional, int or float >= 1, <= 36) - Total number of installments.
+//   - cardMasked: string (optional, 0-50 characters) - Masked credit card display number.
+//   - cardHolder: string (optional, 0-100 characters) - Cardholder name.
+//   - status: string (required, 1-50 characters) - Payment status (COMPLETED, PENDING_CONFIRMATION, FAILED).
+//   - transactionRef: string (optional, 0-100 characters) - Gateway/Bank transaction reference.
+//   - receiptToken: string (required, 1-100 characters, immutable) - Cryptographic verification receipt token.
+//   - notes: string (optional, 0-2000 characters) - Order or payment notes.
+//   - createdAt: string or timestamp (required, 1-50 characters, immutable) - Creation timestamp.
+//   - updatedAt: string or timestamp (optional, 1-50 characters) - Last modification timestamp.
+//
+// Document Schema for Hopem Tasks (/hopem_tasks/{taskId}):
+//   - id: string (required, 1-100 characters, immutable) - Unique task identifier.
+//   - title: string (required, 1-200 characters) - Task title or issue summary.
+//   - description: string (optional, 0-5000 characters) - Detailed issue description.
+//   - projectName: string (optional, 0-100 characters) - Associated project name.
+//   - clientName: string (optional, 0-100 characters) - Client or reporter name.
+//   - clientEmail: string (optional, 0-100 characters) - Client or reporter email.
+//   - type: string (optional, 1-50 characters) - Task category (BUG, FEATURE, IMPROVEMENT, HOTFIX, AUTO_ERROR).
+//   - status: string (required, 1-50 characters) - Pipeline stage (BACKLOG, IN_PROGRESS, TESTING, DONE).
+//   - priority: string (optional, 1-30 characters) - Priority tier (LOW, NORMAL, HIGH, CRITICAL).
+//   - assignedTo: string (optional, 0-100 characters) - Assigned engineer or team member.
+//   - source: string (optional, 0-50 characters) - Creation source (CLIENT_PORTAL, AUTO_TELEMETRY, TRELLO_MIGRATION, ADMIN).
+//   - order: number (optional, int or float) - Kanban display order index.
+//   - resolutionNotes: string (optional, 0-3000 characters) - Resolution logs and engineering notes.
+//   - errorPayload: string or map (optional, string <= 5000 chars, map <= 30 keys) - Diagnostic context.
+//   - completedAt: string or timestamp (optional, 0-50 characters) - Task resolution timestamp.
+//   - createdAt: string or timestamp (required, 1-50 characters, immutable) - Creation timestamp.
+//   - updatedAt: string or timestamp (optional, 1-50 characters) - Last modification timestamp.
+//
 // Security Constraints:
 //   - Rate & size protection: document key counts strictly bounded.
 //   - String length bounds enforced on all strings to prevent resource exhaustion / DoS attacks.
 //   - Strict type safety on all fields (string, int/float, bool, map, timestamp).
-//   - Immutable fields: policy IDs and creation timestamps protected on update.
+//   - Immutable fields: policy/payment/task IDs and creation timestamps protected on update.
 //   - Access control: telemetry reads restricted to admins; agency collections open to Web REST API with strict schema validation.
 //   - Default deny: all other database collections and root paths are explicitly denied.
 // ===============================================================
@@ -301,6 +345,79 @@ service cloud.firestore {
              (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp);
     }
 
+    // Domain Validator: strictly validates 11Hopem client payment records and receipts
+    function isValidPayment(data) {
+      return data.keys().size() >= 5 &&
+             data.keys().size() <= 30 &&
+             data.keys().hasOnly([
+               'id', 'clientName', 'clientEmail', 'clientPhone', 'projectName',
+               'packageId', 'packageTitle', 'amount', 'currency', 'paymentMethod',
+               'installments', 'cardMasked', 'cardHolder', 'status', 'transactionRef',
+               'receiptToken', 'notes', 'createdAt', 'updatedAt'
+             ]) &&
+             ('id' in data) && (data.id is string && data.id.size() >= 1 && data.id.size() <= 100) &&
+             ('clientName' in data) && (data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 150) &&
+             ('clientEmail' in data) && (data.clientEmail is string && data.clientEmail.size() >= 3 && data.clientEmail.size() <= 100) &&
+             ('amount' in data) && ((data.amount is int || data.amount is float) && data.amount >= 1 && data.amount <= 100000000) &&
+             ('status' in data) && (data.status is string && data.status.size() >= 1 && data.status.size() <= 50) &&
+             ('receiptToken' in data) && (data.receiptToken is string && data.receiptToken.size() >= 1 && data.receiptToken.size() <= 100) &&
+             ('createdAt' in data) && ((data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
+             (!('clientPhone' in data) || (data.clientPhone is string && data.clientPhone.size() <= 50)) &&
+             (!('projectName' in data) || (data.projectName is string && data.projectName.size() <= 100)) &&
+             (!('packageId' in data) || (data.packageId is string && data.packageId.size() <= 50)) &&
+             (!('packageTitle' in data) || (data.packageTitle is string && data.packageTitle.size() <= 150)) &&
+             (!('currency' in data) || (data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 10)) &&
+             (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() >= 1 && data.paymentMethod.size() <= 30)) &&
+             (!('installments' in data) || ((data.installments is int || data.installments is float) && data.installments >= 1 && data.installments <= 36)) &&
+             (!('cardMasked' in data) || (data.cardMasked is string && data.cardMasked.size() <= 50)) &&
+             (!('cardHolder' in data) || (data.cardHolder is string && data.cardHolder.size() <= 100)) &&
+             (!('transactionRef' in data) || (data.transactionRef is string && data.transactionRef.size() <= 100)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+             (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp);
+    }
+
+    // Protects immutable payment fields during update
+    function isPaymentImmutableUnchanged() {
+      return (!('id' in request.resource.data) || !('id' in resource.data) || request.resource.data.id == resource.data.id) &&
+             (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt) &&
+             (!('receiptToken' in request.resource.data) || !('receiptToken' in resource.data) || request.resource.data.receiptToken == resource.data.receiptToken);
+    }
+
+    // Domain Validator: strictly validates 11Hopem Kanban tasks and issue reports
+    function isValidTask(data) {
+      return data.keys().size() >= 4 &&
+             data.keys().size() <= 25 &&
+             data.keys().hasOnly([
+               'id', 'title', 'description', 'projectName', 'clientName',
+               'clientEmail', 'type', 'status', 'priority', 'assignedTo',
+               'source', 'order', 'resolutionNotes', 'errorPayload',
+               'completedAt', 'createdAt', 'updatedAt'
+             ]) &&
+             ('id' in data) && (data.id is string && data.id.size() >= 1 && data.id.size() <= 100) &&
+             ('title' in data) && (data.title is string && data.title.size() >= 1 && data.title.size() <= 200) &&
+             ('status' in data) && (data.status is string && data.status.size() >= 1 && data.status.size() <= 50) &&
+             ('createdAt' in data) && ((data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 5000)) &&
+             (!('projectName' in data) || (data.projectName is string && data.projectName.size() <= 100)) &&
+             (!('clientName' in data) || (data.clientName is string && data.clientName.size() <= 100)) &&
+             (!('clientEmail' in data) || (data.clientEmail is string && data.clientEmail.size() <= 100)) &&
+             (!('type' in data) || (data.type is string && data.type.size() <= 50)) &&
+             (!('priority' in data) || (data.priority is string && data.priority.size() <= 30)) &&
+             (!('assignedTo' in data) || (data.assignedTo is string && data.assignedTo.size() <= 100)) &&
+             (!('source' in data) || (data.source is string && data.source.size() <= 50)) &&
+             (!('order' in data) || (data.order is int || data.order is float)) &&
+             (!('resolutionNotes' in data) || (data.resolutionNotes is string && data.resolutionNotes.size() <= 3000)) &&
+             (!('errorPayload' in data) || (data.errorPayload is string && data.errorPayload.size() <= 5000) || (data.errorPayload is map && data.errorPayload.keys().size() <= 30)) &&
+             (!('completedAt' in data) || (data.completedAt is string && data.completedAt.size() <= 50) || data.completedAt is timestamp) &&
+             (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp);
+    }
+
+    // Protects immutable task fields during update
+    function isTaskImmutableUnchanged() {
+      return (!('id' in request.resource.data) || !('id' in resource.data) || request.resource.data.id == resource.data.id) &&
+             (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+    }
+
     // ===============================================================
     // Collection Match Rules
     // ===============================================================
@@ -367,6 +484,22 @@ service cloud.firestore {
       allow create: if isValidAgencyDoc(request.resource.data);
       allow update: if isValidAgencyDoc(request.resource.data);
       allow delete: if true;
+    }
+
+    // 9. Hopem Payments: Secure payment records, package checkouts, and digital receipt tracking
+    match /hopem_payments/{paymentId} {
+      allow read: if true;
+      allow create: if isValidPayment(request.resource.data);
+      allow update: if isAdmin() && isValidPayment(request.resource.data) && isPaymentImmutableUnchanged();
+      allow delete: if false;
+    }
+
+    // 10. Hopem Tasks: Kanban task board and client bug tracker
+    match /hopem_tasks/{taskId} {
+      allow read: if true;
+      allow create: if isValidTask(request.resource.data);
+      allow update: if isValidTask(request.resource.data) && isTaskImmutableUnchanged();
+      allow delete: if isAdmin();
     }
 
     // ===============================================================
