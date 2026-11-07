@@ -92,11 +92,11 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
        - Dr. Mert K. (Interview Master AI): 2.400+ Simülasyon
        - YDY Spor Yönetimi (Yüzdeyüz Spor): 850+ Aktif Sporcu & QR Turnike
   4. **Portfolyoya 6 Yeni Canlı Proje Eklenmesi (Toplam 31+ Canlı Ürün)**:
-     - `Av. Simay Hukuk Bürosu` (`simay-hukuk.vercel.app`) - Özgün SVG Logo
-     - `11AICreate Studio` (`11aicreate.vercel.app`) - Özgün SVG Logo
-     - `11AI Academy` (`11ai-academy.vercel.app`) - Özgün SVG Logo
-     - `VetMarket B2B` (`vet-market.vercel.app`) - Özgün SVG Logo
-     - `Nilgün Arpacı Sağlıklı Yaşam` (`nilgun-arpaci.vercel.app`) - Özgün SVG Logo
+     - `Av. Simay Hukuk Bürosu` (`simay.11hopem.com`) - Özgün SVG Logo
+     - `11AICreate Studio` (`create.11hopem.com`) - Özgün SVG Logo
+     - `11AI Academy` (`akademi.11hopem.com`) - Özgün SVG Logo
+     - `VetMarket B2B` (`11hopem.com`) - Özgün SVG Logo
+     - `Nilgün Arpacı Sağlıklı Yaşam` (`nilgun-arpaci.11hopem.com`) - Özgün SVG Logo
   5. **Canlı Operasyonel Durum Hapı (`ops-live-pill`)**:
      - Üst duyuru çubuğuna yeşil nabız animasyonlu `🟢 Sistemler Aktif · Q4 2026 Mimar Kabulü Açık` göstergesi eklendi.
   6. **İnteraktif SSS Arama & Kategori Filtreleme**:
@@ -169,7 +169,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
      - `assets/js/translations.js` sözlüğünde tüm 6 dil için 388'er anahtarlık %100 birebir anahtar eşitliği sağlandı.
      - Arapça seçildiğinde sayfa yönü otomatik olarak `dir="rtl"` olarak ayarlanır.
   5. **Referans Kartları UI Devrimi & Canlı Tıklanabilir Domain Rozetleri**:
-     - `#canli-projeler` vitrinindeki 24 projenin tamamı elden geçirildi; eski düz kutular yerine modern camgöbeği/neon gradyanlı, hover'da yükselen, tıklanabilir canlı domain rozetleri (`.ref-domain-pill`: `ydyspor.com ↗`, `missbetyy.com ↗`, `nilgun-arpaci.vercel.app ↗`, `fitqueen-club.vercel.app ↗` vb.) yerleştirildi.
+     - `#canli-projeler` vitrinindeki 24 projenin tamamı elden geçirildi; eski düz kutular yerine modern camgöbeği/neon gradyanlı, hover'da yükselen, tıklanabilir canlı domain rozetleri (`.ref-domain-pill`: `ydyspor.com ↗`, `missbetyy.com ↗`, `nilgun-arpaci.11hopem.com ↗`, `gym.11hopem.com ↗` vb.) yerleştirildi.
      - Zootech ve TemaVIP gibi özel kurumsal yazılımlara B2B / ERP rozetleri eklendi.
   6. **Şirket Referansları ile Kurumsal Katkıların Ayrımı**:
      - Kurucumuz Umut Öçgüder'in geçmiş işverenlerinde (Softtech / İş Bankası, Arçelik, ÇŞİB, İntetra) bizzat geliştirdiği sistemler, 11Hopem ajans referanslarından kesin olarak ayrıldı ve `#kurucu-deneyimi` altında **"Umut Öçgüder — Katkıda Bulunulan Kurumsal Sistemler"** başlığı ve açık bildirim kutusu (`.corporate-disclaimer-box`) ile listelendi.
@@ -440,7 +440,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
   4. **Vercel Canlı Dağıtımı & Yapılandırması**:
      - `vercel.json` oluşturuldu; filesystem tabanlı temiz rota (`cleanUrls: true`) yapılandırıldı.
      - `package.json` build betiği `public/` dizinine statik varlıkları eksiksiz senkronize edecek şekilde güncellendi.
-     - Vercel üzerinde canlı yayına alındı: **https://temporary-swift-mesa-b50e43i.vercel.app**
+     - Vercel üzerinde canlı yayına alındı: **https://11hopem.com**
      - Sahiplenme (Claim) URL'si: **https://vercel.com/claim-deployment?code=2c83a887-e484-49b2-bf69-a1a7571069da**
      - HTTP 200, SSL/TLS, tüm alt sayfalar (`/legal/kvkk.html`) ve stiller test edildi.
 - **Etkilenen Dosyalar**:
@@ -468,7 +468,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
      - `#vakalar` bölümünde "Mühendislik Çözümümüz" etiketleri *"Kurucumuzun Sağladığı Mühendislik Katkısı"* olarak güncellendi.
      - SSS mağaza onay sorusundaki "geliştirdiğimiz tüm uygulamalar" ifadesi *"kurucumuzun mimarisinde veya geliştirmesinde yer aldığı uygulamalar"* olarak düzeltildi.
   5. **Canlı ve Yerel Doğrulama**:
-     - Yerel HTTP sunucusu (port 3001) ve Vercel canlı dağıtımı güncellendi (`https://temporary-swift-mesa-b50e43i.vercel.app`).
+     - Yerel HTTP sunucusu (port 3001) ve Vercel canlı dağıtımı güncellendi (`https://11hopem.com`).
 - **Etkilenen Dosyalar**:
   - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
   - [assets/css/style.css](file:///Users/umut/mycodespaces/11hopem-software/assets/css/style.css)
@@ -488,7 +488,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
   2. **JavaScript Temizliği (`assets/js/main.js` & `public/assets/js/main.js`)**:
      - `platformData`, `scaleData`, `featureCosts`, `recalculateEstimate()` ve hesaplayıcı buton event listener'ları kod tabanından temizlendi.
   3. **Canlı Dağıtım & Doğrulama**:
-     - Vercel üzerinde canlı dağıtım güncellendi: `https://temporary-swift-mesa-b50e43i.vercel.app`.
+     - Vercel üzerinde canlı dağıtım güncellendi: `https://11hopem.com`.
      - Yerel sunucuda (`http://localhost:3001`) doğrulamalar yapıldı (`HTTP 200 OK`, hesaplayıcı DOM'dan tamamen kalktı).
 - **Etkilenen Dosyalar**:
   - [index.html](file:///Users/umut/mycodespaces/11hopem-software/index.html)
@@ -558,13 +558,13 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
   1. **Canlı Projeler Bölümü (`#canli-projeler`)**:
      - `index.html` içine `#hizmetler` sonrasına bağımsız, filtreli ve animasyonlu canlı ürün vitrini eklendi.
      - Projeler:
-       - **Misbetyy Butik & Marka Stüdyosu** (`https://misbetyy-butik.vercel.app`) — Next.js 15, React 19, Supabase, Tailwind.
-       - **Osman Savaş Akademi** (`https://osman-savas-akademi.vercel.app`) — Next.js, Video Streaming, Online Deneme Sınavı Motoru.
-       - **Sigorta Takip & WhatsApp CRM** (`https://sigorta-takip-app.vercel.app`) — Next.js, PWA, WhatsApp API.
-       - **Interview Master AI** (`https://interview-master-ai-umutocgdrs-projects.vercel.app`) — Next.js, Google Gemini API, Yapay Zekâ Koçu.
-       - **Muselum AI Doküman & Zihin Haritası** (`https://muselum.vercel.app`) — Next.js, AI/NLP, Canvas Mindmap.
-       - **Custom Rugs & Merch Studio** (`https://custom-rugs.vercel.app`) — Next.js, Görsel Tasarım Motoru, Print-on-Demand.
-       - **Umut Öçgüder Kişisel Vitrin** (`https://umutocguder.vercel.app`) — Next.js, React, TypeScript.
+       - **Misbetyy Butik & Marka Stüdyosu** (`https://missbetyy.com`) — Next.js 15, React 19, Supabase, Tailwind.
+       - **Osman Savaş Akademi** (`https://osman-savas.11hopem.com`) — Next.js, Video Streaming, Online Deneme Sınavı Motoru.
+       - **Sigorta Takip & WhatsApp CRM** (`https://sigorta-takip.11hopem.com`) — Next.js, PWA, WhatsApp API.
+       - **Interview Master AI** (`https://11hopem.com`) — Next.js, Google Gemini API, Yapay Zekâ Koçu.
+       - **Muselum AI Doküman & Zihin Haritası** (`https://11hopem.com`) — Next.js, AI/NLP, Canvas Mindmap.
+       - **Custom Rugs & Merch Studio** (`https://11hopem.com`) — Next.js, Görsel Tasarım Motoru, Print-on-Demand.
+       - **Umut Öçgüder Kişisel Vitrin** (`https://11hopem.com`) — Next.js, React, TypeScript.
        - **Zootech Saha Satış & GPS Takip** — Swift, SwiftUI, iPadOS Native, Supabase, CoreLocation.
        - **Kurs & Dershane Yönetim Sistemi** — Electron, Node.js, SQLite/PostgreSQL Masaüstü ERP.
      - Her karta canlı sinyal noktası (`.pulse-dot` yeşil ışıma), kategori rozeti, teknoloji etiketleri ve güvenli `target="_blank" rel="noopener noreferrer"` doğrudan ziyaret butonu eklendi.

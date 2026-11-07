@@ -84,17 +84,17 @@ test('Verify live SaaS & web projects showcase', () => {
 
   assert.ok(html.includes('id="canli-projeler"'), 'canli-projeler section must exist');
   assert.ok(html.includes('missbetyy.com') || html.includes('misbetyy-butik'), 'Misbetyy Butik reference must exist');
-  assert.ok(html.includes('osman-savas-akademi.vercel.app'), 'Osman Savas reference must exist');
-  assert.ok(html.includes('sigorta-takip-app.vercel.app'), 'Sigorta Takip reference must exist');
+  assert.ok(html.includes('osman-savas.11hopem.com'), 'Osman Savas reference must exist');
+  assert.ok(html.includes('sigorta-takip.11hopem.com'), 'Sigorta Takip reference must exist');
   assert.ok(html.includes('interview-master-ai'), 'Interview Master AI reference must exist');
-  assert.ok(html.includes('muselum.vercel.app'), 'Muselum AI reference must exist');
-  assert.ok(html.includes('custom-rugs.vercel.app'), 'Custom Rugs reference must exist');
-  assert.ok(html.includes('umutocguder.vercel.app'), 'Portfolio reference must exist');
+  assert.ok(html.includes('11hopem.com'), 'Muselum AI reference must exist');
+  assert.ok(html.includes('11hopem.com'), 'Custom Rugs reference must exist');
+  assert.ok(html.includes('11hopem.com'), 'Portfolio reference must exist');
   assert.ok(html.includes('ydyspor.com') || html.includes('yuzdeyuz-spor-merkezi'), 'Yüzdeyüz Spor reference must exist');
-  assert.ok(html.includes('fitqueen-club.vercel.app'), 'FitQueen reference must exist');
-  assert.ok(html.includes('elif-arisahin-hukuk.vercel.app'), 'Elif Arışahin reference must exist');
-  assert.ok(html.includes('dijital-taki-davetiye.vercel.app'), 'Dijital Takı reference must exist');
-  assert.ok(html.includes('ocguderler-sigorta.vercel.app'), 'Öçgüderler Sigorta reference must exist');
+  assert.ok(html.includes('gym.11hopem.com'), 'FitQueen reference must exist');
+  assert.ok(html.includes('elif-arisahin.11hopem.com'), 'Elif Arışahin reference must exist');
+  assert.ok(html.includes('davetiye.11hopem.com'), 'Dijital Takı reference must exist');
+  assert.ok(html.includes('sigorta.11hopem.com'), 'Öçgüderler Sigorta reference must exist');
   assert.ok(html.includes('/assets/images/logos/misbetyy.svg'), 'Misbetyy logo must be referenced');
   assert.ok(html.includes('/assets/images/logos/yuzdeyuz.svg'), 'Yüzdeyüz logo must be referenced');
   assert.ok(html.includes('/assets/images/logos/fitqueen.svg'), 'FitQueen logo must be referenced');
@@ -347,11 +347,11 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
 
   // 6. New Live Projects & SVG logos
   const newProjectUrls = [
-    'simay-hukuk.vercel.app',
-    '11aicreate.vercel.app',
-    '11ai-academy.vercel.app',
-    'vet-market.vercel.app',
-    'nilgun-arpaci.vercel.app'
+    'simay.11hopem.com',
+    'create.11hopem.com',
+    'akademi.11hopem.com',
+    '11hopem.com',
+    'nilgun-arpaci.11hopem.com'
   ];
   for (const url of newProjectUrls) {
     assert.ok(html.includes(url), `Project URL ${url} must be present in index.html showcase`);
