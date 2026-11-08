@@ -21,7 +21,7 @@ sec_paketler = extract_section('paketler', index_html)
 sec_guvenceler = extract_section('guvenceler', index_html)
 sec_canli_projeler = extract_section('canli-projeler', index_html)
 sec_musteri_yorumlari = extract_section('musteri-yorumlari', index_html)
-sec_kurucu_deneyimi = extract_section('kurucu-deneyimi', index_html)
+sec_kurucu_deneyimi = ""
 sec_vakalar = extract_section('vakalar', index_html)
 sec_surec = extract_section('surec', index_html)
 sec_karsilastirma = extract_section('karsilastirma', index_html)
@@ -59,7 +59,7 @@ def update_nav_links(html):
         ('href="#guvenceler"', 'href="/paketler.html#guvenceler"'),
         ('href="#canli-projeler"', 'href="/referanslar.html"'),
         ('href="#musteri-yorumlari"', 'href="/hakkimizda.html#musteri-yorumlari"'),
-        ('href="#kurucu-deneyimi"', 'href="/kurumsal-deneyim.html"'),
+        ('href="#kurucu-deneyimi"', 'href="/referanslar.html"'),
         ('href="#vakalar"', 'href="/hakkimizda.html#vakalar"'),
         ('href="#surec"', 'href="/hizmetler.html#surec"'),
         ('href="#karsilastirma"', 'href="/hakkimizda.html#karsilastirma"'),
@@ -141,16 +141,24 @@ build_standalone_page(
     f"{sec_marquee}\n{sec_canli_projeler}\n{sec_musteri_yorumlari}\n{sec_danismanlik}"
 )
 
-# 2. kurumsal-deneyim.html
-build_standalone_page(
-    'kurumsal-deneyim.html',
-    'Umut Öçgüder — Katkıda Bulunulan Kurumsal Sistemler | 11Hopem',
-    'Umut Öçgüder\'in kurumsal kariyerinde Softtech (İş Bankası), Arçelik, ÇŞİB ve İntetra bünyesinde bizzat mimarisinde ve kod tabanında yer aldığı seçkin kurumsal sistemler.',
-    'KURUCU MÜHENDİSLİK GEÇMİŞİ',
-    'Umut Öçgüder — <span class="gradient-text">Kurumsal Sistem Katkıları</span>',
-    'Softtech (İş Bankası), Arçelik, ÇŞİB (DOA) ve İntetra teknoloji devlerinde kıdemli yazılım mühendisi ve mimar olarak bizzat mimarisinde, geliştirme süreçlerinde ve kod tabanında yer alınan seçkin projeler.',
-    f"{sec_kurucu_deneyimi}\n{sec_guvenceler}\n{sec_danismanlik}"
-)
+# 2. kurumsal-deneyim.html (Legacy Redirect to /referanslar.html)
+redirect_doc = '''<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=/referanslar.html">
+  <link rel="canonical" href="https://11hopem.com/referanslar.html">
+  <title>Yönlendiriliyorsunuz | 11Hopem Referanslar</title>
+  <script>window.location.replace("/referanslar.html");</script>
+</head>
+<body style="background:#08090b;color:#f3f4f6;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
+  <p>Yönlendiriliyorsunuz... <a href="/referanslar.html" style="color:#00e5ff;">Referanslar sayfamıza gitmek için tıklayın</a>.</p>
+</body>
+</html>
+'''
+with open('kurumsal-deneyim.html', 'w', encoding='utf-8') as pf:
+    pf.write(redirect_doc)
+print("Generated kurumsal-deneyim.html (Redirect to /referanslar.html)")
 
 # 3. yapay-zeka.html
 build_standalone_page(
@@ -192,7 +200,7 @@ build_standalone_page(
     '11Hopem kurucusu Umut Öçgüder teknik liderliği, geleneksel ajanslar vs. 11Hopem mimarisi ve saha vaka analizleri.',
     'KURUCU VİZYONU & ŞİRKET KÜLTÜRÜ',
     'Geleneksel Ajans Değil, <span class="gradient-text">Yazılım Mimarları</span>',
-    'Milyonlarca kullanıcıya hizmet veren bankacılık ve IoT sistemlerinin tecrübesiyle kurulan 11Hopem; taşeron kullanmaz, doğrudan mimar seviyesinde kod yazar.',
+    'Yüksek güvenlikli bulut, mobil ve yapay zekâ sistemleri mimarisiyle kurulan 11Hopem; taşeron kullanmaz, doğrudan mimar seviyesinde kod yazar.',
     f"{sec_ceo}\n{sec_musteri_yorumlari}\n{sec_karsilastirma}\n{sec_vakalar}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
@@ -207,4 +215,4 @@ build_standalone_page(
     f"{sec_iletisim}\n{sec_hesaplayici}\n{sec_sss}"
 )
 
-print("All 7 standalone pages built successfully!")
+print("All standalone pages built successfully!")

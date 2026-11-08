@@ -273,16 +273,16 @@ test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded 
   assert.ok(html.includes('https://missbetyy.com') && html.includes('missbetyy.com'), 'Misbetyy live domain pill must exist');
   assert.ok(html.includes('badge_b2b_solution'), 'Zootech custom B2B pill must exist');
 
-  // 5. Corporate Projects Separation & Disclaimer
-  assert.ok(html.includes('corporate-disclaimer-box'), 'Corporate engineering disclaimer box must exist');
-  assert.ok(html.includes('data-i18n="exp_disclaimer"'), 'exp_disclaimer translation must be attached');
-  assert.ok(html.includes('Umut Öçgüder — Katkıda Bulunulan Kurumsal Sistemler'), 'Section title must frame corporate projects under Umut Öçgüder');
+  // 5. Clean 11Hopem Portfolio (Zero Corporate Past Mentions)
+  assert.ok(!html.includes('iscep.svg'), 'index.html must not contain iscep.svg');
+  assert.ok(!html.includes('homewhiz.svg'), 'index.html must not contain homewhiz.svg');
+  assert.ok(!html.includes('csib-doa.svg'), 'index.html must not contain csib-doa.svg');
+  assert.ok(!html.includes('id="kurucu-deneyimi"'), 'index.html must not contain legacy corporate projects section');
 });
 
-test('Verify 7 dedicated standalone pages exist and have valid structure', () => {
+test('Verify dedicated standalone pages exist and have valid structure, with redirect for legacy page', () => {
   const pages = [
     'referanslar.html',
-    'kurumsal-deneyim.html',
     'yapay-zeka.html',
     'paketler.html',
     'hizmetler.html',
@@ -300,6 +300,12 @@ test('Verify 7 dedicated standalone pages exist and have valid structure', () =>
     assert.ok(content.includes('id="navDrawer"'), `${page} must include hamburger drawer`);
     assert.ok(content.includes('id="themeToggleBtn"'), `${page} must include theme switcher`);
   }
+
+  // Verify kurumsal-deneyim.html safely redirects to /referanslar.html
+  const legacyPagePath = path.join(__dirname, '..', 'kurumsal-deneyim.html');
+  assert.ok(fs.existsSync(legacyPagePath), 'Legacy kurumsal-deneyim.html must exist as redirect file');
+  const legacyContent = fs.readFileSync(legacyPagePath, 'utf-8');
+  assert.ok(legacyContent.includes('referanslar.html'), 'Legacy page must redirect to referanslar.html');
 });
 
 test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client Testimonials & Live Status Pill', () => {
