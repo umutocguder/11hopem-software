@@ -88,11 +88,10 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
        - Buket Arpacı (Misbetyy Butik): %42+ Sepet Dönüşümü
        - Mustafa Öçgüder (Zootech Veteriner B2B): 45+ Saha Personeli
        - Dr. Osman Savaş (Osman Savaş Akademi): 15.000+ Sınav Oturumu
-       - Müvekkil Portalı: %100 Müvekkil Gizliliği
+       - Av. Simay (Simay Hukuk Bürosu): %100 Müvekkil Gizliliği
        - Dr. Mert K. (Interview Master AI): 2.400+ Simülasyon
        - YDY Spor Yönetimi (Yüzdeyüz Spor): 850+ Aktif Sporcu & QR Turnike
   4. **Portfolyoya 6 Yeni Canlı Proje Eklenmesi (Toplam 31+ Canlı Ürün)**:
-     - `Av. Simay Hukuk Bürosu` (`.11hopem.com`) - Özgün SVG Logo
      - `11AICreate Studio` (`create.11hopem.com`) - Özgün SVG Logo
      - `11AI Academy` (`akademi.11hopem.com`) - Özgün SVG Logo
      - `VetMarket B2B` (`11hopem.com`) - Özgün SVG Logo
