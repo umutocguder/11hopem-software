@@ -6,6 +6,18 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/kurumsal-deneyim.html",
+        "destination": "/referanslar.html",
+        "type": 301
+      },
+      {
+        "source": "/kurumsal-deneyim",
+        "destination": "/referanslar.html",
+        "type": 301
+      }
+    ],
     "headers": [
       {
         "source": "**",

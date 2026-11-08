@@ -2,6 +2,38 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-11-08 22:30] Eski Kurumsal Geçmiş Projelerinin (İş Bankası / İşCep, Softtech, Arçelik / HomeWhiz, DOA) 11Hopem Referanslarından Çıkartılması
+- **Kullanıcı Talebi**: "11hopem üzerindeki eski büyük projelerim var ya onları çıkart referanslardan iş bankası doa gibi şeyler var ya onları uçur. Onları şahsi hesabımızda tutarız da 11hopemde bunları göstermeyelim"
+- **Yapılan İyileştirmeler**:
+  1. **Navbar Dropdown & Mobil Çekmece (Drawer)**:
+     - Üst menüden ve hamburger çekmeceden `/kurumsal-deneyim.html` bağlantısı kaldırıldı.
+     - Referanslar alt menüsü ve Kurumsal Liderlik grubu doğrudan canlı 11Hopem projelerine (`/referanslar.html`, `/hakkimizda.html#vakalar`, `/hakkimizda.html#musteri-yorumlari`) yönlendirildi.
+  2. **Anasayfa Güven Rozetleri (`.trust-strip`)**:
+     - Eski banka/bakanlık rozetleri kaldırılarak yerine 11Hopem'in çekirdek mühendislik standartları yerleştirildi: Kıdemli Mimar Seviyesinde Kodlama, Yapay Zekâ & Otonom Ajan Entegrasyonu, Alt-Saniye Web & Bulut Performansı, Banka Seviyesinde Güvenlik & KVKK, App Store Onay Güvencesi.
+  3. **Kayan Logo Akışı (`#kayan-referanslar`)**:
+     - Set 1 ve Set 2'deki 3 kurumsal kart (`Softtech / İşCep`, `Arçelik HomeWhiz`, `T.C. ÇŞİB DOA`) kaldırıldı. Marquee tamamen %100 canlı 11Hopem ekosistemi ve müşteri markalarından (Misbetyy, Zootech, Yüzdeyüz Spor, FitQueen vb.) oluşacak şekilde arındırıldı.
+  4. **Kurucu Deneyimi Bölümü (`#kurucu-deneyimi`)**:
+     - 9 kurumsal geçmiş projesini listeleyen `#kurucu-deneyimi` bölümü ve kurumsal disclaimer kutuları `index.html`'den tamamen silindi.
+  5. **Saha Vaka Analizleri (`#vakalar`)**:
+     - Eski kurumsal vakalar yerine gerçek 11Hopem müşteri başarıları konumlandırıldı:
+       - Vaka 1: Misbetyy Butik (<0.8s açılış hızı, +%45 mobil dönüşüm, 12 taksitli sanal POS).
+       - Vaka 2: Zootech Veteriner B2B (Offline-first SQLite/React Native, 50+ klinik ağı, <2 sn senkronizasyon).
+       - Vaka 3: FitQueen Club Turnike & FitPass (ESP32/RPi QR turnike otomasyonu, <200ms tepki, 7/24 teleometri).
+       - Vaka 4: 11Hopem Web & Bulut Mikroservisleri (%70 düşük bulut maliyeti, 99+ Lighthouse, <80ms global API).
+  6. **Kurucu & Liderlik Bölümü (`#kurucu`)**:
+     - Umut Öçgüder'in unvanı `Kurucu & Baş Sistem Mimarı / AI & Bulut Sistemleri` olarak güncellendi.
+     - Bio ve `proven-track` kutuları kurumsal geçmiş işveren adlarından arındırılıp doğrudan 11Hopem ekosistemi (Misbetyy, Zootech, Yüzdeyüz Spor, FitQueen) ve otonom yapay zekâ yeteneklerine odaklandı.
+  7. **Çoklu Dil Sözlüğü (`translations.js`)**:
+     - 6 dilde (`TR`, `EN`, `DE`, `ES`, `FR`, `AR`) `ceo_bio`, `eng4_desc`, `exp_subtitle`, `exp_disclaimer`, `case_tag`, `case_title`, `case_subtitle`, `nav_sub_ref_exp_desc`, `nav_sub_ref_cases_desc` anahtarları tamamen kurumsal işverenlerden arındırılarak güncellendi; 6 dilde %100 simetri ve anahtar sayısı güvencesi korundu.
+  8. **Yönlendirme & SEO (301 Redirect)**:
+     - `kurumsal-deneyim.html` sayfası `/referanslar.html` adresine anında HTML meta-refresh ve JavaScript ile yönlendirilecek şekilde hafif bir yönlendirme şablonuna çevrildi.
+     - `firebase.json` dosyasına `/kurumsal-deneyim.html` ve `/kurumsal-deneyim` için 301 kalıcı yönlendirme kuralı eklendi.
+     - `sitemap.xml` ve `public/sitemap.xml` dosyalarından `kurumsal-deneyim.html` temizlendi.
+  9. **Derleme & Otomatik Testler**:
+     - `python3 scripts/build_multipage_site.py` ve `npm run build` ile tüm sayfalar (`referanslar.html`, `hakkimizda.html`, `paketler.html`, `yapay-zeka.html`, `hizmetler.html`, `iletisim.html`) ve `public/` kopyaları yeniden derlendi.
+     - `npm test` çalıştırıldı: 84/84 test (%100 yeşil) başarıyla geçti.
+
+
 ### [2026-10-31 17:15] 11Hopem Şirket İçi Güvenli Ödeme Sistemi & Müşteri Görev/Hata Takip (Kanban) Portalı, Otomatik Hata Yakalama ve Trello Entegrasyonunun Sonlandırılması
 - **Kullanıcı Talebi**: "11hopem Kendimize bir ödeme sistemi ve web sitesinin içinde 11hopem müşterilerime özel task oluşturma sistemi trello gibi hataları otomatik yakalayıp çözücez. Tabi bununla beraber artık trelloları genel silme işlemi yapıcaz. öncelikle 11hopeme ödeme sistemi kur. Ve trello benzeri giriş yapılan bir sistem kur güvenli olsun ve backend bağla istediğin. Tasklar yaratabilsin müşterilerim ben de ilerletiyim."
 - **Yapılan İyileştirmeler & Eklenen Sistemler**:
