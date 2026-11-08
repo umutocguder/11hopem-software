@@ -45,16 +45,25 @@ test('Verify brand theme colors and assets', () => {
   assert.ok(favicon.includes('<svg'), 'favicon must be valid SVG');
 });
 
-test('Verify security headers in vercel.json', () => {
+test('Verify security headers in _headers', () => {
+  const headersPath = path.join(__dirname, '..', '_headers');
   const vercelPath = path.join(__dirname, '..', 'vercel.json');
-  assert.ok(fs.existsSync(vercelPath), 'vercel.json must exist');
-  const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, 'utf-8'));
-  assert.ok(vercelConfig.headers && vercelConfig.headers.length > 0, 'headers must be defined');
-  const headerKeys = vercelConfig.headers[0].headers.map(h => h.key);
-  assert.ok(headerKeys.includes('X-Frame-Options'), 'X-Frame-Options required');
-  assert.ok(headerKeys.includes('X-Content-Type-Options'), 'X-Content-Type-Options required');
-  assert.ok(headerKeys.includes('Strict-Transport-Security'), 'Strict-Transport-Security required');
-  assert.ok(headerKeys.includes('Content-Security-Policy'), 'Content-Security-Policy required');
+  if (fs.existsSync(headersPath)) {
+    const content = fs.readFileSync(headersPath, 'utf-8');
+    assert.ok(content.includes('X-Frame-Options'), 'X-Frame-Options required');
+    assert.ok(content.includes('X-Content-Type-Options'), 'X-Content-Type-Options required');
+    assert.ok(content.includes('Strict-Transport-Security'), 'Strict-Transport-Security required');
+    assert.ok(content.includes('Content-Security-Policy'), 'Content-Security-Policy required');
+  } else {
+    assert.ok(fs.existsSync(vercelPath), 'vercel.json or _headers must exist');
+    const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, 'utf-8'));
+    assert.ok(vercelConfig.headers && vercelConfig.headers.length > 0, 'headers must be defined');
+    const headerKeys = vercelConfig.headers[0].headers.map(h => h.key);
+    assert.ok(headerKeys.includes('X-Frame-Options'), 'X-Frame-Options required');
+    assert.ok(headerKeys.includes('X-Content-Type-Options'), 'X-Content-Type-Options required');
+    assert.ok(headerKeys.includes('Strict-Transport-Security'), 'Strict-Transport-Security required');
+    assert.ok(headerKeys.includes('Content-Security-Policy'), 'Content-Security-Policy required');
+  }
 });
 
 test('Verify KVKK consent compliance and security protections in index.html', () => {
@@ -347,7 +356,7 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
 
   // 6. New Live Projects & SVG logos
   const newProjectUrls = [
-    'simay.11hopem.com',
+    'bahadir-duran.11hopem.com',
     'create.11hopem.com',
     'akademi.11hopem.com',
     '11hopem.com',
@@ -358,7 +367,7 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
   }
 
   const newLogos = [
-    'simay-hukuk.svg',
+    'bahadir-duran.svg',
     '11aicreate.svg',
     '11ai-academy.svg',
     'vet-market.svg',
