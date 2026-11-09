@@ -95,7 +95,7 @@ registration number or VAT identity is claimed as a limited company.
   Zootech Veteriner, Misbetyy Butik, Yüzdeyüz Spor (ydyspor.com), Kargo Kapımda, Museum AI,
   Custom Rugs Merch, Interview Master AI, Sigorta Takip CRM, Dorya Dizayn, Nolte Mimarlık,
   Osman Savaş Akademi, Vet Market, Social Studio, Elif Arısahin Hukuk and others.
-- 11Hopem real-world deployments: Zootech B2B Saha, Misbetyy E-Ticaret, FitQueen Club IoT, Yüzdeyüz Spor, and others.
+- 11Hopem real-world deployments: Zootech B2B Saha, Misbetyy E-Ticaret, Yüzdeyüz Spor, Osman Savaş Akademi, and others.
 - Live operations console at `/ops-console.html` and `/status.html`.
 - Legal pages exist and are real: KVKK, privacy, cookie policy, terms, company information.
 

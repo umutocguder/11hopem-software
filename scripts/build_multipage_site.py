@@ -25,7 +25,7 @@ sec_kurucu_deneyimi = ""
 sec_vakalar = extract_section('vakalar', index_html)
 sec_surec = extract_section('surec', index_html)
 sec_karsilastirma = extract_section('karsilastirma', index_html)
-sec_ceo = extract_section('ceo', index_html)
+sec_ceo = ""
 sec_sss = extract_section('sss', index_html)
 sec_iletisim = extract_section('iletisim', index_html)
 sec_danismanlik = extract_section('danismanlik', index_html)
@@ -64,6 +64,7 @@ def update_nav_links(html):
         ('href="#surec"', 'href="/hizmetler.html#surec"'),
         ('href="#karsilastirma"', 'href="/hakkimizda.html#karsilastirma"'),
         ('href="#ceo"', 'href="/hakkimizda.html"'),
+        ('href="#kurucu"', 'href="/hakkimizda.html"'),
         ('href="#sss"', 'href="/iletisim.html#sss"'),
         ('href="#iletisim"', 'href="/iletisim.html"'),
     ]
@@ -196,12 +197,12 @@ build_standalone_page(
 # 6. hakkimizda.html
 build_standalone_page(
     'hakkimizda.html',
-    'Hakkımızda & Kurucu Liderlik | 11Hopem',
-    '11Hopem kurucusu Umut Öçgüder teknik liderliği, geleneksel ajanslar vs. 11Hopem mimarisi ve saha vaka analizleri.',
-    'KURUCU VİZYONU & ŞİRKET KÜLTÜRÜ',
+    'Hakkımızda & Şirket Kültürü | 11Hopem',
+    '11Hopem mühendislik vizyonu, şeffaf çalışma prensipleri, geleneksel ajanslar vs. 11Hopem mimarisi ve saha vaka analizleri.',
+    'ŞİRKET KÜLTÜRÜ & MÜHENDİSLİK VİZYONU',
     'Geleneksel Ajans Değil, <span class="gradient-text">Yazılım Mimarları</span>',
-    'Yüksek güvenlikli bulut, mobil ve yapay zekâ sistemleri mimarisiyle kurulan 11Hopem; taşeron kullanmaz, doğrudan mimar seviyesinde kod yazar.',
-    f"{sec_ceo}\n{sec_musteri_yorumlari}\n{sec_karsilastirma}\n{sec_vakalar}\n{sec_guvenceler}\n{sec_danismanlik}"
+    'Yüksek güvenlikli bulut, mobil ve yapay zekâ sistemleri mimarisiyle çalışan 11Hopem; taşeron kullanmaz, doğrudan mimar seviyesinde kod yazar.',
+    f"{sec_musteri_yorumlari}\n{sec_karsilastirma}\n{sec_vakalar}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
 # 7. iletisim.html
