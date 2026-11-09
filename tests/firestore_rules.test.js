@@ -344,6 +344,57 @@ class FirestoreRulesSimulator {
     if ('createdAt' in next && 'createdAt' in prev && next.createdAt !== prev.createdAt) return false;
     return true;
   }
+
+  static isValidUser(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+    const keys = Object.keys(data);
+    if (keys.length < 7 || keys.length > 15) return false;
+
+    const allowedFields = new Set([
+      'id', 'fullName', 'email', 'passwordHash', 'salt', 'companyOrProject',
+      'phone', 'role', 'createdAt', 'updatedAt', 'lastLoginAt'
+    ]);
+
+    for (const key of keys) {
+      if (!allowedFields.has(key)) return false;
+    }
+
+    if (!('id' in data) || typeof data.id !== 'string' || data.id.length < 1 || data.id.length > 100) return false;
+    if (!('fullName' in data) || typeof data.fullName !== 'string' || data.fullName.length < 1 || data.fullName.length > 150) return false;
+    if (!('email' in data) || typeof data.email !== 'string' || data.email.length < 3 || data.email.length > 100) return false;
+    if (!('passwordHash' in data) || typeof data.passwordHash !== 'string' || data.passwordHash.length < 1 || data.passwordHash.length > 128) return false;
+    if (!('salt' in data) || typeof data.salt !== 'string' || data.salt.length < 1 || data.salt.length > 64) return false;
+    if (!('companyOrProject' in data) || typeof data.companyOrProject !== 'string' || data.companyOrProject.length < 1 || data.companyOrProject.length > 150) return false;
+    if (!('role' in data) || typeof data.role !== 'string' || data.role.length < 1 || data.role.length > 20) return false;
+
+    if (!('createdAt' in data)) return false;
+    const isCreatedAtString = typeof data.createdAt === 'string' && data.createdAt.length >= 1 && data.createdAt.length <= 50;
+    const isCreatedAtTimestamp = typeof data.createdAt === 'object' && data.createdAt !== null;
+    if (!isCreatedAtString && !isCreatedAtTimestamp) return false;
+
+    if ('phone' in data && (typeof data.phone !== 'string' || data.phone.length > 50)) return false;
+
+    if ('updatedAt' in data) {
+      const isUpdatedAtString = typeof data.updatedAt === 'string' && data.updatedAt.length <= 50;
+      const isUpdatedAtTimestamp = typeof data.updatedAt === 'object' && data.updatedAt !== null;
+      if (!isUpdatedAtString && !isUpdatedAtTimestamp) return false;
+    }
+
+    if ('lastLoginAt' in data) {
+      const isLastLoginString = typeof data.lastLoginAt === 'string' && data.lastLoginAt.length <= 50;
+      const isLastLoginTimestamp = typeof data.lastLoginAt === 'object' && data.lastLoginAt !== null;
+      if (!isLastLoginString && !isLastLoginTimestamp) return false;
+    }
+
+    return true;
+  }
+
+  static isUserImmutableUnchanged(prev, next) {
+    if (!prev || !next) return true;
+    if ('id' in next && 'id' in prev && next.id !== prev.id) return false;
+    if ('createdAt' in next && 'createdAt' in prev && next.createdAt !== prev.createdAt) return false;
+    return true;
+  }
 }
 
 describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
@@ -369,6 +420,7 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.match(content, /match \/ocguder_agency\/\{docId\}/, 'Must match ocguder_agency');
     assert.match(content, /match \/hopem_payments\/\{paymentId\}/, 'Must match hopem_payments');
     assert.match(content, /match \/hopem_tasks\/\{taskId\}/, 'Must match hopem_tasks');
+    assert.match(content, /match \/hopem_users\/\{userId\}/, 'Must match hopem_users');
 
     // Default Deny
     assert.match(content, /match \/\{document=\*\*\}\s*\{\s*allow read, write: if false;\s*\}/, 'Must enforce default deny at root');
@@ -387,11 +439,13 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.match(content, /installments/, 'Must validate installments');
     assert.match(content, /partnerAgencyPhone/, 'Must validate partnerAgencyPhone');
 
-    // Hopem Payments & Tasks Validators
+    // Hopem Payments, Tasks & Users Validators
     assert.match(content, /function isValidPayment/, 'Must define isValidPayment');
     assert.match(content, /function isPaymentImmutableUnchanged/, 'Must define isPaymentImmutableUnchanged');
     assert.match(content, /function isValidTask/, 'Must define isValidTask');
     assert.match(content, /function isTaskImmutableUnchanged/, 'Must define isTaskImmutableUnchanged');
+    assert.match(content, /function isValidUser/, 'Must define isValidUser');
+    assert.match(content, /function isUserImmutableUnchanged/, 'Must define isUserImmutableUnchanged');
   });
 
   test('Valid log entry creation succeeds with appId and projectId', () => {
@@ -1240,6 +1294,242 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     // Tampered createdAt
     const tamperedCreated = { ...original, createdAt: '1970-01-01T00:00:00.000Z' };
     assert.strictEqual(FirestoreRulesSimulator.isTaskImmutableUnchanged(original, tamperedCreated), false);
+  });
+
+  // ===============================================================
+  // Hopem Users Validation Tests (/hopem_users/{userId})
+  // ===============================================================
+
+  test('isValidUser accepts minimal valid user payload', () => {
+    const minimalUser = {
+      id: 'USR-11H-001',
+      fullName: 'Ahmet Yılmaz',
+      email: 'ahmet@example.com',
+      passwordHash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+      salt: 'salt1234567890abcdef1234567890abcdef',
+      companyOrProject: 'Acme Corp',
+      role: 'client',
+      createdAt: '2026-11-09T10:00:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(minimalUser), true);
+  });
+
+  test('isValidUser accepts full user record with all optional fields', () => {
+    const fullUser = {
+      id: 'USR-11H-002',
+      fullName: 'Mehmet Demir',
+      email: 'mehmet@demir.com',
+      passwordHash: '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918',
+      salt: 'somesaltvalue987654321',
+      companyOrProject: 'Demir Mimarlık',
+      phone: '+90 555 123 4567',
+      role: 'admin',
+      createdAt: '2026-11-09T10:00:00.000Z',
+      updatedAt: '2026-11-09T10:30:00.000Z',
+      lastLoginAt: '2026-11-09T10:30:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(fullUser), true);
+  });
+
+  test('isValidUser accepts timestamp objects for createdAt, updatedAt, lastLoginAt', () => {
+    const userWithTimestamps = {
+      id: 'USR-11H-003',
+      fullName: 'Ayşe Kaya',
+      email: 'ayse@kaya.com',
+      passwordHash: '7d56e017684039b56f874bc05658e38f654b0388484e1b71458e0a17f6c3eb79',
+      salt: 'saltsalt123',
+      companyOrProject: 'Kaya Yazılım',
+      role: 'client',
+      createdAt: { seconds: 1762682400, nanoseconds: 0 },
+      updatedAt: { seconds: 1762682500, nanoseconds: 0 },
+      lastLoginAt: { seconds: 1762682500, nanoseconds: 0 }
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(userWithTimestamps), true);
+  });
+
+  test('isValidUser rejects missing required user fields', () => {
+    const base = {
+      id: 'USR-11H-004',
+      fullName: 'Fatma Şahin',
+      email: 'fatma@sahin.com',
+      passwordHash: 'cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce',
+      salt: 'salt1234',
+      companyOrProject: 'Şahin Holding',
+      role: 'client',
+      createdAt: '2026-11-09T10:00:00.000Z'
+    };
+
+    // Missing id
+    const { id, ...noId } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(noId), false);
+
+    // Missing fullName
+    const { fullName, ...noFullName } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(noFullName), false);
+
+    // Missing email
+    const { email, ...noEmail } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(noEmail), false);
+
+    // Missing passwordHash
+    const { passwordHash, ...noPasswordHash } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(noPasswordHash), false);
+
+    // Missing salt
+    const { salt, ...noSalt } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(noSalt), false);
+
+    // Missing companyOrProject
+    const { companyOrProject, ...noCompany } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(noCompany), false);
+
+    // Missing role
+    const { role, ...noRole } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(noRole), false);
+
+    // Missing createdAt
+    const { createdAt, ...noCreatedAt } = base;
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(noCreatedAt), false);
+  });
+
+  test('isValidUser validates string bounds and resource exhaustion protection', () => {
+    const validBase = {
+      id: 'USR-11H-LIMITS',
+      fullName: 'Valid Name',
+      email: 'valid@example.com',
+      passwordHash: 'hash1234',
+      salt: 'salt1234',
+      companyOrProject: 'Company XYZ',
+      role: 'client',
+      createdAt: '2026-11-09T10:00:00.000Z'
+    };
+
+    // id max 100
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, id: 'U'.repeat(100) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, id: 'U'.repeat(101) }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, id: '' }), false);
+
+    // fullName max 150
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, fullName: 'N'.repeat(150) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, fullName: 'N'.repeat(151) }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, fullName: '' }), false);
+
+    // email min 3, max 100
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, email: 'a@b' }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, email: 'ab' }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, email: 'a'.repeat(90) + '@gmail.com' }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, email: 'a'.repeat(91) + '@gmail.com' }), false);
+
+    // passwordHash max 128
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, passwordHash: 'P'.repeat(128) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, passwordHash: 'P'.repeat(129) }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, passwordHash: '' }), false);
+
+    // salt max 64
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, salt: 'S'.repeat(64) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, salt: 'S'.repeat(65) }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, salt: '' }), false);
+
+    // companyOrProject max 150
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, companyOrProject: 'C'.repeat(150) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, companyOrProject: 'C'.repeat(151) }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, companyOrProject: '' }), false);
+
+    // role max 20
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, role: 'R'.repeat(20) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, role: 'R'.repeat(21) }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, role: '' }), false);
+
+    // phone optional max 50
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, phone: '0'.repeat(50) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, phone: '0'.repeat(51) }), false);
+
+    // createdAt max 50
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, createdAt: '2'.repeat(50) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, createdAt: '2'.repeat(51) }), false);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, createdAt: '' }), false);
+
+    // updatedAt optional max 50
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, updatedAt: '2'.repeat(50) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, updatedAt: '2'.repeat(51) }), false);
+
+    // lastLoginAt optional max 50
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, lastLoginAt: '2'.repeat(50) }), true);
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({ ...validBase, lastLoginAt: '2'.repeat(51) }), false);
+  });
+
+  test('isValidUser rejects schema pollution and key count violations (7 to 15 keys)', () => {
+    const validBase = {
+      id: 'USR-11H-SEC',
+      fullName: 'Security Test',
+      email: 'sec@11hopem.com',
+      passwordHash: 'hashpass',
+      salt: 'saltsalt',
+      companyOrProject: 'Hopem Workspace',
+      role: 'client',
+      createdAt: '2026-11-09T10:00:00.000Z'
+    };
+
+    // Unknown field injection
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({
+      ...validBase,
+      rogueUserField: 'injection'
+    }), false);
+
+    // Too few keys (< 7)
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser({
+      id: 'USR-1',
+      fullName: 'Too Few'
+    }), false);
+
+    // Bloated user (> 15 keys)
+    const bloatedUser = { ...validBase };
+    for (let i = 0; i < 10; i++) {
+      bloatedUser[`extra_${i}`] = 'polluted';
+    }
+    assert.strictEqual(FirestoreRulesSimulator.isValidUser(bloatedUser), false);
+  });
+
+  test('isUserImmutableUnchanged guards user ID and creation timestamp', () => {
+    const original = {
+      id: 'USR-ORIG-1',
+      fullName: 'Original User',
+      email: 'original@11hopem.com',
+      passwordHash: 'hash1',
+      salt: 'salt1',
+      companyOrProject: 'Hopem Project',
+      role: 'client',
+      createdAt: '2026-11-09T10:00:00.000Z'
+    };
+
+    // Valid update (fullName, lastLoginAt, updatedAt changed)
+    const validUpdate = {
+      ...original,
+      fullName: 'Updated User Name',
+      lastLoginAt: '2026-11-09T11:00:00.000Z',
+      updatedAt: '2026-11-09T11:00:00.000Z'
+    };
+    assert.strictEqual(FirestoreRulesSimulator.isUserImmutableUnchanged(original, validUpdate), true);
+
+    // Tampered ID
+    const tamperedId = { ...original, id: 'USR-HIJACK' };
+    assert.strictEqual(FirestoreRulesSimulator.isUserImmutableUnchanged(original, tamperedId), false);
+
+    // Tampered createdAt
+    const tamperedCreated = { ...original, createdAt: '1970-01-01T00:00:00.000Z' };
+    assert.strictEqual(FirestoreRulesSimulator.isUserImmutableUnchanged(original, tamperedCreated), false);
+  });
+
+  test('Hopem Users rules enforce read, create, update, and delete access in firestore.rules', () => {
+    const content = fs.readFileSync(rulesPath, 'utf8');
+    const userMatch = content.match(/match \/hopem_users\/\{userId\}\s*\{([\s\S]*?)\}/);
+    assert.ok(userMatch, 'Must define match /hopem_users/{userId}');
+    const rulesBody = userMatch[1];
+
+    assert.match(rulesBody, /allow read:\s*if true;/, 'Read must be allowed for public client portal');
+    assert.match(rulesBody, /allow create:\s*if isValidUser\(request\.resource\.data\);/, 'Create must enforce isValidUser');
+    assert.match(rulesBody, /allow update:\s*if isValidUser\(request\.resource\.data\) && isUserImmutableUnchanged\(\);/, 'Update must enforce isValidUser and isUserImmutableUnchanged');
+    assert.match(rulesBody, /allow delete:\s*if isAdmin\(\);/, 'Delete must be restricted to isAdmin');
   });
 });
 

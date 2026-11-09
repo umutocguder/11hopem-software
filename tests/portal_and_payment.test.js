@@ -23,6 +23,10 @@ import {
   TASK_COLUMNS,
   TASK_TYPES,
   TASK_PRIORITIES,
+  universalSha256,
+  getUserInitials,
+  hashPassword,
+  registerUser,
   authenticateUser,
   sanitizeTaskRecord,
   transitionTaskStatus,
@@ -169,6 +173,111 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
     assert.ok(TASK_PRIORITIES.CRITICAL);
   });
 
+  test('universalSha256 produces valid 64-char hex SHA-256 hash', () => {
+    // Known SHA-256 test vectors
+    // SHA-256("") = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    assert.strictEqual(
+      universalSha256(''),
+      'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+    );
+    // SHA-256("11hopem") = 7a3c3e7f...
+    const hash = universalSha256('11hopem');
+    assert.strictEqual(typeof hash, 'string');
+    assert.strictEqual(hash.length, 64);
+    assert.strictEqual(/^[0-9a-f]{64}$/.test(hash), true);
+  });
+
+  test('getUserInitials extracts 2-letter uppercase initials correctly', () => {
+    assert.strictEqual(getUserInitials('Umut Öçgüder'), 'UÖ');
+    assert.strictEqual(getUserInitials('Misbetyy Butik'), 'MB');
+    assert.strictEqual(getUserInitials('Zootech'), 'ZO');
+    assert.strictEqual(getUserInitials(' Ahmet '), 'AH');
+    assert.strictEqual(getUserInitials(''), '11');
+    assert.strictEqual(getUserInitials(null), '11');
+  });
+
+  test('hashPassword creates salted SHA-256 hash', () => {
+    const res = hashPassword('secret123');
+    assert.ok(res.salt);
+    assert.ok(res.hash);
+    assert.strictEqual(res.hash.length, 64);
+
+    // Deterministic with explicit salt
+    const explicit = hashPassword('secret123', 'fixed_salt_456');
+    assert.strictEqual(explicit.salt, 'fixed_salt_456');
+    assert.strictEqual(explicit.hash, universalSha256('secret123:fixed_salt_456'));
+  });
+
+  test('registerUser creates valid client record and session token', () => {
+    const payload = {
+      fullName: 'Bora Aksoy',
+      email: 'bora@aksoylojistik.com',
+      password: 'guvenliSifre2026',
+      companyOrProject: 'Aksoy Lojistik ERP',
+      phone: '+90 532 987 6543'
+    };
+
+    const result = registerUser(payload);
+    assert.strictEqual(result.success, true);
+    assert.ok(result.userRecord.id.startsWith('USR-11H-'));
+    assert.strictEqual(result.userRecord.fullName, 'Bora Aksoy');
+    assert.strictEqual(result.userRecord.email, 'bora@aksoylojistik.com');
+    assert.strictEqual(result.userRecord.companyOrProject, 'Aksoy Lojistik ERP');
+    assert.strictEqual(result.userRecord.role, 'client');
+    assert.ok(result.userRecord.passwordHash);
+    assert.ok(result.userRecord.salt);
+    assert.strictEqual(result.user.initials, 'BA');
+    assert.ok(result.sessionToken);
+  });
+
+  test('registerUser validates inputs and rejects invalid or duplicate registrations', () => {
+    // Missing payload
+    assert.throws(() => registerUser(null), /Kayıt bilgileri eksik veya geçersiz/);
+
+    // Short full name
+    assert.throws(
+      () => registerUser({ fullName: 'A', email: 'test@firma.com', password: 'password123', companyOrProject: 'Proje' }),
+      /Ad Soyad en az 2, en fazla 150 karakter olmalıdır/
+    );
+
+    // Invalid email
+    assert.throws(
+      () => registerUser({ fullName: 'Ali Veli', email: 'invalid-email', password: 'password123', companyOrProject: 'Proje' }),
+      /Geçerli bir e-posta adresi giriniz/
+    );
+
+    // Short password (<6 chars)
+    assert.throws(
+      () => registerUser({ fullName: 'Ali Veli', email: 'ali@veli.com', password: '123', companyOrProject: 'Proje' }),
+      /Şifre en az 6 karakterden oluşmalıdır/
+    );
+
+    // Short company/project (<2 chars)
+    assert.throws(
+      () => registerUser({ fullName: 'Ali Veli', email: 'ali@veli.com', password: 'password123', companyOrProject: '' }),
+      /Şirket veya proje adı en az 2 karakter olmalıdır/
+    );
+
+    // Reserved admin email
+    assert.throws(
+      () => registerUser({ fullName: 'Umut Taklit', email: 'umutocgdr@gmail.com', password: 'password123', companyOrProject: 'Hopem' }),
+      /Bu e-posta adresi yönetici hesabı için ayrılmıştır/
+    );
+
+    // Duplicate email in partner clients
+    assert.throws(
+      () => registerUser({ fullName: 'Zootech Klon', email: 'bilgi@zootech.com.tr', password: 'password123', companyOrProject: 'Zootech' }),
+      /Bu e-posta adresiyle zaten kayıtlı bir hesap bulunmaktadır/
+    );
+
+    // Duplicate email in existing dynamic users
+    const existing = [{ id: 'USR-EXISTING', email: 'mevcut@musteri.com', fullName: 'Mevcut' }];
+    assert.throws(
+      () => registerUser({ fullName: 'Yeni Kisi', email: 'mevcut@musteri.com', password: 'password123', companyOrProject: 'Yeni Proje' }, existing),
+      /Bu e-posta adresiyle zaten kayıtlı bir hesap bulunmaktadır/
+    );
+  });
+
   test('authenticateUser handles admin, known clients, and dynamic clients', () => {
     // 1. Admin login
     const adminAuth = authenticateUser('umutocgdr@gmail.com', '11hopem-admin-2026');
@@ -183,12 +292,34 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
     assert.strictEqual(clientAuth.role, 'client');
     assert.strictEqual(clientAuth.user.project, 'Zootech B2B Saha Satış');
 
-    // 3. Dynamic client with valid email
+    // 3. Dynamic registered user authentication
+    const regResult = registerUser({
+      fullName: 'Cemre Deniz',
+      email: 'cemre@deniztasarim.com',
+      password: 'tasarimSifre2026',
+      companyOrProject: 'Deniz Tasarım Stüdyosu'
+    });
+    const existingUsers = [regResult.userRecord];
+
+    // Correct password
+    const userAuthSuccess = authenticateUser('cemre@deniztasarim.com', 'tasarimSifre2026', existingUsers);
+    assert.strictEqual(userAuthSuccess.authenticated, true);
+    assert.strictEqual(userAuthSuccess.role, 'client');
+    assert.strictEqual(userAuthSuccess.user.name, 'Cemre Deniz');
+    assert.strictEqual(userAuthSuccess.user.project, 'Deniz Tasarım Stüdyosu');
+    assert.strictEqual(userAuthSuccess.user.initials, 'CD');
+
+    // Wrong password for registered user
+    const userAuthWrongPass = authenticateUser('cemre@deniztasarim.com', 'yanlisSifre', existingUsers);
+    assert.strictEqual(userAuthWrongPass.authenticated, false);
+    assert.strictEqual(userAuthWrongPass.error, 'Girilen şifre hatalı.');
+
+    // 4. Dynamic client fallback with valid email
     const dynamicAuth = authenticateUser('musteri@firma.com', 'musteri1234');
     assert.strictEqual(dynamicAuth.authenticated, true);
     assert.strictEqual(dynamicAuth.role, 'client');
 
-    // 4. Invalid credentials
+    // 5. Invalid credentials
     const invalidAuth = authenticateUser('not-a-client', '12');
     assert.strictEqual(invalidAuth.authenticated, false);
     assert.strictEqual(invalidAuth.role, null);
@@ -355,5 +486,18 @@ describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
       assert.ok(!content.includes('@11hopem.com'), `${p} must NOT contain any @11hopem.com fake email`);
       assert.ok(content.includes('umutocgdr@gmail.com'), `${p} must contain umutocgdr@gmail.com`);
     }
+  });
+
+  test('gorevler.html contains complete Trello-like registration, login and avatar workspace flow', () => {
+    const content = fs.readFileSync(path.resolve('gorevler.html'), 'utf-8');
+    assert.ok(content.includes('id="tabBtnLogin"'), 'Must have Login tab button');
+    assert.ok(content.includes('id="tabBtnRegister"'), 'Must have Register tab button');
+    assert.ok(content.includes('id="registerForm"'), 'Must have client registration form');
+    assert.ok(content.includes('id="loginForm"'), 'Must have login form');
+    assert.ok(content.includes('id="userAvatarCircle"'), 'Must have user initials avatar circle');
+    assert.ok(content.includes('id="userDropdownMenu"'), 'Must have user profile dropdown menu');
+    assert.ok(content.includes('id="guestWelcomeBanner"'), 'Must have guest onboarding banner');
+    assert.ok(content.includes('registerUser'), 'Must import or use registerUser');
+    assert.ok(content.includes('persistUserToFirestore'), 'Must import or use persistUserToFirestore');
   });
 });

@@ -206,17 +206,129 @@
       color: var(--paper);
     }
     .login-modal-box {
-      max-width: 480px;
-      margin: 60px auto;
+      max-width: 520px;
+      margin: 40px auto;
       background: var(--paper-sunk);
       border: 2px solid var(--rule-strong);
-      padding: 32px;
+      padding: 30px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
     }
     .quick-login-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 14px;
+    }
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--stamp) 0%, #3b82f6 100%);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      font-family: var(--font-mono, 'Courier Prime', monospace);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      flex-shrink: 0;
+    }
+    .user-menu-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .user-profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      padding: 5px 12px;
+      cursor: pointer;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.85rem;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .user-profile-btn:hover {
+      border-color: var(--stamp);
+      background: var(--paper-sunk);
+    }
+    .user-dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 300px;
+      background: var(--paper);
+      border: 2px solid var(--rule-strong);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      z-index: 1000;
+      padding: 16px;
+      display: none;
+    }
+    .user-dropdown-menu.active {
+      display: block;
+    }
+    .dropdown-user-header {
+      border-bottom: 1px dashed var(--rule-strong);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .dropdown-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trello-auth-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--rule-strong);
+      margin-bottom: 20px;
+      gap: 8px;
+    }
+    .trello-tab-btn {
+      flex: 1;
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-family: var(--font-mono, monospace);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: all 0.15s;
+    }
+    .trello-tab-btn:hover {
+      color: var(--ink);
+    }
+    .trello-tab-btn.active {
+      color: var(--stamp);
+      border-bottom-color: var(--stamp);
+    }
+    .welcome-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%);
+      border: 1px solid var(--rule-strong);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .welcome-banner-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .welcome-banner-text {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin: 0;
     }
   </style>
 </head>
@@ -277,20 +389,64 @@
 
   <!-- Main Portal Workspace -->
   <main class="portal-wrap">
+    <!-- Guest Onboarding Callout Banner (Visible when unauthenticated) -->
+    <div class="welcome-banner" id="guestWelcomeBanner">
+      <div>
+        <div class="welcome-banner-title">🚀 11Hopem Şeffaf Müşteri Portalı</div>
+        <p class="welcome-banner-text">
+          Trello benzeri bağımsız Kanban paneliyle tüm görev ve hata bildirimlerinizi doğrudan yönetin. Kendi şirket çalışma alanınızı oluşturun veya mevcut hesabınızla bağlanın.
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" id="bannerLoginBtn" style="padding:8px 16px; font-size:0.85rem;">🔑 Giriş Yap</button>
+        <button type="button" class="btn btn-primary" id="bannerRegisterBtn" style="padding:8px 18px; font-size:0.85rem;">✨ Kayıt Ol (Çalışma Alanı Aç)</button>
+      </div>
+    </div>
+
     <!-- Auth Status Strip -->
     <div class="portal-auth-bar" id="portalAuthBar">
-      <div id="authStatusLeft" style="display:flex; align-items:center; gap:12px;">
-        <span>OTURUM:</span>
-        <div class="user-pill">
-          <span id="sessionUserName">Misafir Müşteri</span>
+      <div id="authStatusLeft" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span id="sessionStatusLabel" style="font-weight:700;">OTURUM:</span>
+        <div class="user-pill" id="guestUserPill">
+          <span id="sessionUserName">Misafir İzleyici</span>
           <span class="user-role-badge" id="sessionUserRole">Giriş Yapılmadı</span>
         </div>
         <span id="sessionProjectBadge" style="color:var(--stamp); font-weight:700;"></span>
       </div>
 
-      <div id="authStatusRight">
-        <button type="button" class="btn btn-primary" id="openLoginModalBtn" style="padding:6px 14px; font-size:0.8rem;">Giriş Yap</button>
-        <button type="button" class="btn btn-secondary" id="logoutBtn" style="padding:6px 14px; font-size:0.8rem; display:none;">Güvenli Çıkış</button>
+      <div id="authStatusRight" style="display:flex; align-items:center; gap:10px;">
+        <!-- Guest Actions -->
+        <div id="guestActionButtons" style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-secondary" id="openLoginModalBtn" style="padding:6px 14px; font-size:0.8rem;">🔑 Giriş Yap</button>
+          <button type="button" class="btn btn-primary" id="openRegisterModalBtn" style="padding:6px 14px; font-size:0.8rem;">✨ Kayıt Ol</button>
+        </div>
+
+        <!-- Authenticated User Menu with Avatar & Initials -->
+        <div class="user-menu-wrapper" id="userMenuWrapper" style="display:none;">
+          <button type="button" class="user-profile-btn" id="userProfileBtn" title="Kullanıcı Menüsü">
+            <div class="avatar-circle" id="userAvatarCircle">11</div>
+            <div style="display:flex; flex-direction:column; text-align:left; line-height:1.2;">
+              <span id="profileDisplayName" style="font-weight:700;">Kullanıcı Adı</span>
+              <span id="profileRoleTag" style="font-size:0.7rem; color:var(--ink-soft);">Müşteri</span>
+            </div>
+            <span style="font-size:0.75rem; margin-left:4px;">▼</span>
+          </button>
+
+          <!-- Dropdown Popup -->
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <div class="dropdown-user-header">
+              <div style="font-weight:700; font-size:0.95rem;" id="dropdownUserName">Kullanıcı</div>
+              <div style="font-size:0.78rem; color:var(--ink-soft); font-family:var(--font-mono);" id="dropdownUserEmail">email@domain.com</div>
+              <div style="font-size:0.78rem; color:var(--stamp); font-weight:700; margin-top:4px;" id="dropdownUserProject">Çalışma Alanı</div>
+            </div>
+            <div class="dropdown-actions">
+              <button type="button" class="btn btn-primary" id="dropdownNewTaskBtn" style="padding:8px; font-size:0.8rem; text-align:center;">+ Yeni Görev / Talep Aç</button>
+              <button type="button" class="btn btn-secondary" id="dropdownFilterMyProjectBtn" style="padding:8px; font-size:0.8rem; text-align:center;">🎯 Yalnızca Benim Projemi Göster</button>
+              <button type="button" class="btn btn-secondary" id="dropdownFilterAllBtn" style="padding:8px; font-size:0.8rem; text-align:center;">🌐 Tüm Projeleri Göster</button>
+              <button type="button" class="btn btn-secondary" id="logoutBtn" style="padding:8px; font-size:0.8rem; border-color:var(--stamp); color:var(--stamp); text-align:center; margin-top:6px;">🔒 Güvenli Çıkış</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -363,35 +519,87 @@
     </div>
   </main>
 
-  <!-- Login Modal -->
+  <!-- Trello-Style Auth Modal (Login & Registration Tabs) -->
   <div id="loginModal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true">
     <div class="login-modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--rule-strong); padding-bottom:12px; margin-bottom:16px;">
-        <strong style="font-size:1.1rem; font-family:var(--font-mono);">11Hopem Portal Girişi</strong>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <img src="/favicon.svg" alt="" width="22" height="22">
+          <strong style="font-size:1.1rem; font-family:var(--font-mono);">11Hopem Portal</strong>
+        </div>
         <button type="button" class="modal-close-btn" id="closeLoginModalBtn">&times;</button>
       </div>
 
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="loginIdentifier">Müşteri E-Posta veya Erişim Kodu</label>
-          <input type="text" id="loginIdentifier" class="form-control" placeholder="örn: siparis@misbetyy.com veya ZT-2026" required>
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">Şifre / Erişim Anahtarı</label>
-          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Portala Giriş Yap</button>
-      </form>
+      <!-- Tab Switcher -->
+      <div class="trello-auth-tabs">
+        <button type="button" class="trello-tab-btn active" id="tabBtnLogin">🔑 Giriş Yap</button>
+        <button type="button" class="trello-tab-btn" id="tabBtnRegister">✨ Kayıt Ol (Çalışma Alanı Aç)</button>
+      </div>
 
-      <div style="margin-top:20px; border-top:1px dashed var(--rule-strong); padding-top:14px;">
-        <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--ink-soft);">HIZLI DEMO GİRİŞ SEÇENEKLERİ:</span>
-        <div class="quick-login-grid">
-          <button type="button" class="btn btn-secondary quick-auth-btn" data-id="umutocgdr@gmail.com" data-pass="11hopem-admin-2026" style="padding:6px; font-size:0.75rem;">🔑 Umut (Yönetici)</button>
-          <button type="button" class="btn btn-secondary quick-auth-btn" data-id="misbetyy" data-pass="MB-2026" style="padding:6px; font-size:0.75rem;">🛍️ Misbetyy Butik</button>
-          <button type="button" class="btn btn-secondary quick-auth-btn" data-id="zootech" data-pass="ZT-2026" style="padding:6px; font-size:0.75rem;">💊 Zootech B2B</button>
-          <button type="button" class="btn btn-secondary quick-auth-btn" data-id="ocguderler" data-pass="OS-2026" style="padding:6px; font-size:0.75rem;">🛡️ Öçgüderler Sigorta</button>
+      <!-- Auth Alert Box -->
+      <div id="authAlertBox" style="display:none; padding:10px 14px; margin-bottom:16px; font-size:0.82rem; font-family:var(--font-mono); border:1px solid; line-height:1.4;"></div>
+
+      <!-- 1. LOGIN PANE -->
+      <div id="paneLogin">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginIdentifier">Müşteri E-Posta veya Erişim Kodu *</label>
+            <input type="text" id="loginIdentifier" class="form-control" placeholder="örn: siparis@misbetyy.com veya ZT-2026" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Şifre / Erişim Anahtarı *</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%; padding:12px; font-weight:700;">Portala Giriş Yap</button>
+        </form>
+
+        <div style="margin-top:20px; border-top:1px dashed var(--rule-strong); padding-top:14px;">
+          <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--ink-soft);">HIZLI DEMO GİRİŞ SEÇENEKLERİ:</span>
+          <div class="quick-login-grid">
+            <button type="button" class="btn btn-secondary quick-auth-btn" data-id="umutocgdr@gmail.com" data-pass="11hopem-admin-2026" style="padding:6px; font-size:0.75rem;">🔑 Umut (Yönetici)</button>
+            <button type="button" class="btn btn-secondary quick-auth-btn" data-id="misbetyy" data-pass="MB-2026" style="padding:6px; font-size:0.75rem;">🛍️ Misbetyy Butik</button>
+            <button type="button" class="btn btn-secondary quick-auth-btn" data-id="zootech" data-pass="ZT-2026" style="padding:6px; font-size:0.75rem;">💊 Zootech B2B</button>
+            <button type="button" class="btn btn-secondary quick-auth-btn" data-id="ocguderler" data-pass="OS-2026" style="padding:6px; font-size:0.75rem;">🛡️ Öçgüderler Sigorta</button>
+          </div>
         </div>
       </div>
+
+      <!-- 2. REGISTER PANE -->
+      <div id="paneRegister" style="display:none;">
+        <p style="font-size:0.82rem; color:var(--ink-soft); line-height:1.5; margin-bottom:14px;">
+          11Hopem Müşteri Ekosistemi'ne katılarak şirketinize/projenize özel Trello benzeri şeffaf bir çalışma alanı oluşturun.
+        </p>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regFullName">Adınız ve Soyadınız *</label>
+            <input type="text" id="regFullName" class="form-control" placeholder="örn: Selin Vural" required maxlength="150" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="regCompany">Şirket veya Proje Adı (Çalışma Alanı) *</label>
+            <input type="text" id="regCompany" class="form-control" placeholder="örn: Vural Mimarlık Portalı" required maxlength="150">
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Kurumsal E-Posta Adresi *</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="örn: selin@vuralmimarlik.com" required maxlength="100" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Telefon Numarası (Opsiyonel)</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="örn: +90 532 000 00 00" maxlength="50" autocomplete="tel">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label for="regPassword">Şifre * (min. 6)</label>
+              <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label for="regPasswordConfirm">Şifre Tekrarı *</label>
+              <input type="password" id="regPasswordConfirm" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="registerSubmitBtn" style="width:100%; padding:12px; font-weight:700;">✨ Çalışma Alanını Oluştur ve Portala Başla</button>
+        </form>
+      </div>
+
     </div>
   </div>
 
@@ -570,23 +778,69 @@
       TASK_COLUMNS,
       TASK_TYPES,
       TASK_PRIORITIES,
+      universalSha256,
+      getUserInitials,
+      hashPassword,
+      registerUser,
       authenticateUser,
       sanitizeTaskRecord,
       transitionTaskStatus,
       convertErrorsToTasks,
       importTrelloBoard,
       purgeTrelloIntegration,
-      persistTaskToFirestore
+      persistTaskToFirestore,
+      persistUserToFirestore
     } from '/src/taskService.js';
 
     document.addEventListener('DOMContentLoaded', () => {
       // Storage keys
       const STORAGE_SESSION_KEY = '11hopem_portal_session';
       const STORAGE_TASKS_KEY = '11hopem_tasks_store';
+      const STORAGE_USERS_KEY = '11hopem_registered_users';
 
       let currentUser = null;
       let activeTasks = [];
       let currentViewingTask = null;
+
+      // Dynamic User Database Loader
+      function loadRegisteredUsers() {
+        try {
+          const raw = localStorage.getItem(STORAGE_USERS_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveRegisteredUsers(users) {
+        try {
+          localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+        } catch {}
+      }
+
+      // Dynamic Project Select Synchronizer
+      function ensureProjectInSelects(projectName) {
+        if (!projectName || typeof projectName !== 'string') return;
+        const cleanName = projectName.trim();
+        if (!cleanName) return;
+
+        const filterSelect = document.getElementById('filterProject');
+        const taskProjectSelect = document.getElementById('taskProject');
+
+        const appendOption = (selectEl) => {
+          if (!selectEl) return;
+          const exists = Array.from(selectEl.options).some(o => o.value.toLowerCase() === cleanName.toLowerCase());
+          if (!exists) {
+            const opt = document.createElement('option');
+            opt.value = cleanName;
+            opt.textContent = cleanName;
+            selectEl.appendChild(opt);
+          }
+        };
+
+        appendOption(filterSelect);
+        appendOption(taskProjectSelect);
+      }
 
       // Seed Initial Tasks if empty
       const initialSeedTasks = [
@@ -671,33 +925,64 @@
           const raw = localStorage.getItem(STORAGE_SESSION_KEY);
           if (raw) {
             currentUser = JSON.parse(raw);
+            if (currentUser && currentUser.project) {
+              ensureProjectInSelects(currentUser.project);
+              if (currentUser.role !== 'admin') {
+                document.getElementById('filterProject').value = currentUser.project;
+              }
+            }
           }
         } catch {}
         renderAuthUI();
       }
 
       function renderAuthUI() {
-        const sessionUserName = document.getElementById('sessionUserName');
-        const sessionUserRole = document.getElementById('sessionUserRole');
+        const guestWelcomeBanner = document.getElementById('guestWelcomeBanner');
+        const guestUserPill = document.getElementById('guestUserPill');
+        const guestActionButtons = document.getElementById('guestActionButtons');
+        const userMenuWrapper = document.getElementById('userMenuWrapper');
+        const sessionStatusLabel = document.getElementById('sessionStatusLabel');
         const sessionProjectBadge = document.getElementById('sessionProjectBadge');
-        const openLoginModalBtn = document.getElementById('openLoginModalBtn');
-        const logoutBtn = document.getElementById('logoutBtn');
-        const resolutionNotesGroup = document.getElementById('resolutionNotesGroup');
+
+        const userAvatarCircle = document.getElementById('userAvatarCircle');
+        const profileDisplayName = document.getElementById('profileDisplayName');
+        const profileRoleTag = document.getElementById('profileRoleTag');
+
+        const dropdownUserName = document.getElementById('dropdownUserName');
+        const dropdownUserEmail = document.getElementById('dropdownUserEmail');
+        const dropdownUserProject = document.getElementById('dropdownUserProject');
 
         if (currentUser) {
-          sessionUserName.textContent = currentUser.name;
-          sessionUserRole.textContent = currentUser.role === 'admin' ? 'YÖNETİCİ' : 'MÜŞTERİ';
-          sessionUserRole.className = `user-role-badge ${currentUser.role}`;
-          sessionProjectBadge.textContent = currentUser.project ? `(${currentUser.project})` : '';
-          openLoginModalBtn.style.display = 'none';
-          logoutBtn.style.display = 'inline-block';
+          // Logged In
+          if (guestWelcomeBanner) guestWelcomeBanner.style.display = 'none';
+          if (guestUserPill) guestUserPill.style.display = 'none';
+          if (guestActionButtons) guestActionButtons.style.display = 'none';
+          if (userMenuWrapper) userMenuWrapper.style.display = 'inline-block';
+
+          if (sessionStatusLabel) sessionStatusLabel.textContent = 'ÇALIŞMA ALANI:';
+          if (sessionProjectBadge) sessionProjectBadge.textContent = currentUser.project || '11Hopem Master Workspace';
+
+          const initials = currentUser.initials || getUserInitials(currentUser.name);
+          if (userAvatarCircle) userAvatarCircle.textContent = initials;
+          if (profileDisplayName) profileDisplayName.textContent = currentUser.name;
+          if (profileRoleTag) profileRoleTag.textContent = currentUser.role === 'admin' ? 'YÖNETİCİ' : (currentUser.project || 'MÜŞTERİ');
+
+          if (dropdownUserName) dropdownUserName.textContent = currentUser.name;
+          if (dropdownUserEmail) dropdownUserEmail.textContent = currentUser.email || '';
+          if (dropdownUserProject) dropdownUserProject.textContent = `🏢 ${currentUser.project || 'Genel Proje'}`;
+
+          if (currentUser.project) {
+            ensureProjectInSelects(currentUser.project);
+          }
         } else {
-          sessionUserName.textContent = 'Misafir İzleyici';
-          sessionUserRole.textContent = 'Giriş Yapılmadı';
-          sessionUserRole.className = 'user-role-badge';
-          sessionProjectBadge.textContent = '';
-          openLoginModalBtn.style.display = 'inline-block';
-          logoutBtn.style.display = 'none';
+          // Guest
+          if (guestWelcomeBanner) guestWelcomeBanner.style.display = 'flex';
+          if (guestUserPill) guestUserPill.style.display = 'inline-flex';
+          if (guestActionButtons) guestActionButtons.style.display = 'flex';
+          if (userMenuWrapper) userMenuWrapper.style.display = 'none';
+
+          if (sessionStatusLabel) sessionStatusLabel.textContent = 'OTURUM:';
+          if (sessionProjectBadge) sessionProjectBadge.textContent = '';
         }
       }
 
@@ -818,47 +1103,253 @@
         document.getElementById('taskDetailModal').style.display = 'block';
       }
 
-      // Login Modal Handling
+      // Auth Modal & Tab Management (Trello-style Login & Register)
       const loginModal = document.getElementById('loginModal');
-      document.getElementById('openLoginModalBtn').addEventListener('click', () => { loginModal.style.display = 'block'; });
-      document.getElementById('closeLoginModalBtn').addEventListener('click', () => { loginModal.style.display = 'none'; });
+      const paneLogin = document.getElementById('paneLogin');
+      const paneRegister = document.getElementById('paneRegister');
+      const tabBtnLogin = document.getElementById('tabBtnLogin');
+      const tabBtnRegister = document.getElementById('tabBtnRegister');
 
+      function showAuthAlert(msg, isSuccess = false) {
+        const alertBox = document.getElementById('authAlertBox');
+        if (!alertBox) return;
+        alertBox.style.display = 'block';
+        alertBox.style.borderColor = isSuccess ? 'var(--live)' : 'var(--stamp)';
+        alertBox.style.color = isSuccess ? 'var(--live)' : 'var(--stamp)';
+        alertBox.style.background = isSuccess ? 'var(--live-soft)' : 'var(--stamp-soft)';
+        alertBox.textContent = msg;
+      }
+
+      function clearAuthAlert() {
+        const alertBox = document.getElementById('authAlertBox');
+        if (!alertBox) return;
+        alertBox.style.display = 'none';
+        alertBox.textContent = '';
+      }
+
+      function switchAuthTab(tab) {
+        clearAuthAlert();
+        if (tab === 'login') {
+          if (tabBtnLogin) tabBtnLogin.classList.add('active');
+          if (tabBtnRegister) tabBtnRegister.classList.remove('active');
+          if (paneLogin) paneLogin.style.display = 'block';
+          if (paneRegister) paneRegister.style.display = 'none';
+        } else {
+          if (tabBtnLogin) tabBtnLogin.classList.remove('active');
+          if (tabBtnRegister) tabBtnRegister.classList.add('active');
+          if (paneLogin) paneLogin.style.display = 'none';
+          if (paneRegister) paneRegister.style.display = 'block';
+        }
+      }
+
+      function openAuthModal(tab = 'login') {
+        switchAuthTab(tab);
+        if (loginModal) loginModal.style.display = 'block';
+      }
+
+      function closeAuthModal() {
+        if (loginModal) loginModal.style.display = 'none';
+        clearAuthAlert();
+      }
+
+      // Modal Triggers
+      const openLoginModalBtn = document.getElementById('openLoginModalBtn');
+      if (openLoginModalBtn) openLoginModalBtn.addEventListener('click', () => openAuthModal('login'));
+
+      const openRegisterModalBtn = document.getElementById('openRegisterModalBtn');
+      if (openRegisterModalBtn) openRegisterModalBtn.addEventListener('click', () => openAuthModal('register'));
+
+      const bannerLoginBtn = document.getElementById('bannerLoginBtn');
+      if (bannerLoginBtn) bannerLoginBtn.addEventListener('click', () => openAuthModal('login'));
+
+      const bannerRegisterBtn = document.getElementById('bannerRegisterBtn');
+      if (bannerRegisterBtn) bannerRegisterBtn.addEventListener('click', () => openAuthModal('register'));
+
+      const closeLoginModalBtn = document.getElementById('closeLoginModalBtn');
+      if (closeLoginModalBtn) closeLoginModalBtn.addEventListener('click', closeAuthModal);
+
+      if (tabBtnLogin) tabBtnLogin.addEventListener('click', () => switchAuthTab('login'));
+      if (tabBtnRegister) tabBtnRegister.addEventListener('click', () => switchAuthTab('register'));
+
+      // User Profile Menu & Dropdown
+      const userMenuWrapper = document.getElementById('userMenuWrapper');
+      const userProfileBtn = document.getElementById('userProfileBtn');
+      const userDropdownMenu = document.getElementById('userDropdownMenu');
+
+      if (userProfileBtn && userDropdownMenu) {
+        userProfileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          userDropdownMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (userMenuWrapper && !userMenuWrapper.contains(e.target)) {
+            userDropdownMenu.classList.remove('active');
+          }
+        });
+      }
+
+      const dropdownNewTaskBtn = document.getElementById('dropdownNewTaskBtn');
+      if (dropdownNewTaskBtn) {
+        dropdownNewTaskBtn.addEventListener('click', () => {
+          if (userDropdownMenu) userDropdownMenu.classList.remove('active');
+          document.getElementById('btnNewTask').click();
+        });
+      }
+
+      const dropdownFilterMyProjectBtn = document.getElementById('dropdownFilterMyProjectBtn');
+      if (dropdownFilterMyProjectBtn) {
+        dropdownFilterMyProjectBtn.addEventListener('click', () => {
+          if (userDropdownMenu) userDropdownMenu.classList.remove('active');
+          if (currentUser && currentUser.project) {
+            document.getElementById('filterProject').value = currentUser.project;
+            renderBoard();
+          }
+        });
+      }
+
+      const dropdownFilterAllBtn = document.getElementById('dropdownFilterAllBtn');
+      if (dropdownFilterAllBtn) {
+        dropdownFilterAllBtn.addEventListener('click', () => {
+          if (userDropdownMenu) userDropdownMenu.classList.remove('active');
+          document.getElementById('filterProject').value = 'ALL';
+          renderBoard();
+        });
+      }
+
+      // 1. Login Form Submission
       document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const idVal = document.getElementById('loginIdentifier').value;
-        const passVal = document.getElementById('loginPassword').value;
+        clearAuthAlert();
 
-        const auth = authenticateUser(idVal, passVal);
+        const idVal = document.getElementById('loginIdentifier').value.trim();
+        const passVal = document.getElementById('loginPassword').value.trim();
+
+        const existingUsers = loadRegisteredUsers();
+        const auth = authenticateUser(idVal, passVal, existingUsers);
+
         if (auth.authenticated) {
           currentUser = auth.user;
           localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(currentUser));
+
+          if (currentUser.project) {
+            ensureProjectInSelects(currentUser.project);
+            if (currentUser.role !== 'admin') {
+              document.getElementById('filterProject').value = currentUser.project;
+            }
+          }
+
           renderAuthUI();
-          loginModal.style.display = 'none';
+          closeAuthModal();
           renderBoard();
         } else {
-          alert('Geçersiz kullanıcı kimliği veya şifre.');
+          showAuthAlert(auth.error || 'Geçersiz kullanıcı kimliği veya şifre.');
         }
       });
 
+      // Quick Demo Buttons
       document.querySelectorAll('.quick-auth-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          switchAuthTab('login');
           document.getElementById('loginIdentifier').value = btn.dataset.id;
           document.getElementById('loginPassword').value = btn.dataset.pass;
           document.getElementById('loginForm').dispatchEvent(new Event('submit'));
         });
       });
 
-      document.getElementById('logoutBtn').addEventListener('click', () => {
+      // 2. Register Form Submission (Trello-like Client Self-Service Onboarding)
+      const registerForm = document.getElementById('registerForm');
+      if (registerForm) {
+        registerForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clearAuthAlert();
+
+          const fullName = document.getElementById('regFullName').value.trim();
+          const companyOrProject = document.getElementById('regCompany').value.trim();
+          const email = document.getElementById('regEmail').value.trim();
+          const phone = document.getElementById('regPhone').value.trim();
+          const password = document.getElementById('regPassword').value;
+          const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+
+          if (password !== passwordConfirm) {
+            showAuthAlert('Girilen şifreler birbiriyle eşleşmiyor. Lütfen kontrol ediniz.');
+            return;
+          }
+
+          const existingUsers = loadRegisteredUsers();
+
+          try {
+            const regResult = registerUser({
+              fullName,
+              companyOrProject,
+              email,
+              phone,
+              password
+            }, existingUsers);
+
+            // Persist to local dynamic user store
+            existingUsers.push(regResult.userRecord);
+            saveRegisteredUsers(existingUsers);
+
+            // Cloud Firestore persistence for /hopem_users
+            persistUserToFirestore(regResult.userRecord).catch(err => {
+              console.warn('[11Hopem Auth] Firestore user sync notice:', err);
+            });
+
+            // Set current session
+            currentUser = regResult.user;
+            localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(currentUser));
+
+            // Sync workspace select
+            ensureProjectInSelects(currentUser.project);
+            document.getElementById('filterProject').value = currentUser.project;
+
+            // Generate Welcome Card in Backlog
+            const welcomeTask = sanitizeTaskRecord({
+              title: `[Hoş Geldiniz] ${currentUser.project} çalışma alanınız hazır!`,
+              description: `11Hopem Müşteri Görev Portalı'na hoş geldiniz! Projenizle ilgili her türlü yeni geliştirme, hata bildirimi veya iyileştirme talebini doğrudan bu panodan "+ Yeni Görev / Talep Oluştur" butonuna basarak açabilirsiniz. Talepleriniz Umut Öçgüder tarafından doğrudan incelenecek ve statüsü canlı olarak ilerletilecektir.`,
+              projectName: currentUser.project,
+              clientName: currentUser.name,
+              clientEmail: currentUser.email,
+              type: 'FEATURE',
+              priority: 'NORMAL',
+              status: 'BACKLOG',
+              source: 'CLIENT_PORTAL'
+            });
+
+            activeTasks.unshift(welcomeTask);
+            saveTasks();
+            persistTaskToFirestore(welcomeTask).catch(() => {});
+
+            renderAuthUI();
+            renderBoard();
+            closeAuthModal();
+
+            alert(`🎉 Hoş geldiniz Sayın ${currentUser.name}!\n\n"${currentUser.project}" çalışma alanınız başarıyla oluşturuldu. İlk karşılama göreviniz Gelen Kutusu panosuna eklendi.`);
+          } catch (err) {
+            showAuthAlert(err.message || 'Kayıt sırasında bir hata oluştu.');
+          }
+        });
+      }
+
+      // Logout handler
+      function handleLogout() {
         currentUser = null;
         localStorage.removeItem(STORAGE_SESSION_KEY);
+        if (userDropdownMenu) userDropdownMenu.classList.remove('active');
+        document.getElementById('filterProject').value = 'ALL';
         renderAuthUI();
         renderBoard();
-      });
+      }
+
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
 
       // New Task Modal
       const newTaskModal = document.getElementById('newTaskModal');
       document.getElementById('btnNewTask').addEventListener('click', () => {
         if (currentUser && currentUser.project) {
+          ensureProjectInSelects(currentUser.project);
           document.getElementById('taskProject').value = currentUser.project;
           document.getElementById('taskReporter').value = currentUser.name;
         }
