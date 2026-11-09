@@ -31,6 +31,8 @@ rules_version = '2';
 //    - Secure payment records, package checkouts, and digital receipt tracking for 11Hopem clients.
 // 10. /hopem_tasks/{taskId}
 //    - Trello-like Kanban task board and client bug tracker for 11Hopem ecosystem.
+// 11. /hopem_users/{userId}
+//    - Registered client and workspace accounts for 11Hopem Portal (Trello-like client login/register).
 //
 // Document Schema for Log Entries (Collections 1-5):
 //   - event: string (required, 1-100 characters) - Name or category of the log event.
@@ -146,11 +148,24 @@ rules_version = '2';
 //   - createdAt: string or timestamp (required, 1-50 characters, immutable) - Creation timestamp.
 //   - updatedAt: string or timestamp (optional, 1-50 characters) - Last modification timestamp.
 //
+// Document Schema for Hopem Users (/hopem_users/{userId}):
+//   - id: string (required, 1-100 characters, immutable) - Unique user identifier.
+//   - fullName: string (required, 1-150 characters) - User full name or account owner.
+//   - email: string (required, 3-100 characters) - Client email address.
+//   - passwordHash: string (required, 1-128 characters) - Cryptographic password hash (e.g. SHA-256 / scrypt).
+//   - salt: string (required, 1-64 characters) - Cryptographic password salt.
+//   - companyOrProject: string (required, 1-150 characters) - Associated client company or project name.
+//   - phone: string (optional, 0-50 characters) - Contact telephone number.
+//   - role: string (required, 1-20 characters, e.g. client, admin) - User access role.
+//   - createdAt: string or timestamp (required, 1-50 characters, immutable) - Account creation timestamp.
+//   - updatedAt: string or timestamp (optional, 0-50 characters) - Profile update timestamp.
+//   - lastLoginAt: string or timestamp (optional, 0-50 characters) - Last session authentication timestamp.
+//
 // Security Constraints:
 //   - Rate & size protection: document key counts strictly bounded.
 //   - String length bounds enforced on all strings to prevent resource exhaustion / DoS attacks.
 //   - Strict type safety on all fields (string, int/float, bool, map, timestamp).
-//   - Immutable fields: policy/payment/task IDs and creation timestamps protected on update.
+//   - Immutable fields: policy/payment/task/user IDs and creation timestamps protected on update.
 //   - Access control: telemetry reads restricted to admins; agency collections open to Web REST API with strict schema validation.
 //   - Default deny: all other database collections and root paths are explicitly denied.
 // ===============================================================
@@ -418,6 +433,33 @@ service cloud.firestore {
              (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
     }
 
+    // Domain Validator: strictly validates 11Hopem Portal client and workspace users
+    function isValidUser(data) {
+      return data.keys().size() >= 7 &&
+             data.keys().size() <= 15 &&
+             data.keys().hasOnly([
+               'id', 'fullName', 'email', 'passwordHash', 'salt', 'companyOrProject',
+               'phone', 'role', 'createdAt', 'updatedAt', 'lastLoginAt'
+             ]) &&
+             ('id' in data) && (data.id is string && data.id.size() >= 1 && data.id.size() <= 100) &&
+             ('fullName' in data) && (data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 150) &&
+             ('email' in data) && (data.email is string && data.email.size() >= 3 && data.email.size() <= 100) &&
+             ('passwordHash' in data) && (data.passwordHash is string && data.passwordHash.size() >= 1 && data.passwordHash.size() <= 128) &&
+             ('salt' in data) && (data.salt is string && data.salt.size() >= 1 && data.salt.size() <= 64) &&
+             ('companyOrProject' in data) && (data.companyOrProject is string && data.companyOrProject.size() >= 1 && data.companyOrProject.size() <= 150) &&
+             ('role' in data) && (data.role is string && data.role.size() >= 1 && data.role.size() <= 20) &&
+             ('createdAt' in data) && ((data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 50)) &&
+             (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp) &&
+             (!('lastLoginAt' in data) || (data.lastLoginAt is string && data.lastLoginAt.size() <= 50) || data.lastLoginAt is timestamp);
+    }
+
+    // Protects immutable user fields during update
+    function isUserImmutableUnchanged() {
+      return (!('id' in request.resource.data) || !('id' in resource.data) || request.resource.data.id == resource.data.id) &&
+             (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+    }
+
     // ===============================================================
     // Collection Match Rules
     // ===============================================================
@@ -499,6 +541,14 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isValidTask(request.resource.data);
       allow update: if isValidTask(request.resource.data) && isTaskImmutableUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // 11. Hopem Users: Registered client and workspace accounts for 11Hopem Portal
+    match /hopem_users/{userId} {
+      allow read: if true;
+      allow create: if isValidUser(request.resource.data);
+      allow update: if isValidUser(request.resource.data) && isUserImmutableUnchanged();
       allow delete: if isAdmin();
     }
 
