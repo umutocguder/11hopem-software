@@ -100,15 +100,17 @@ test('Verify live SaaS & web projects showcase', () => {
   assert.ok(html.includes('11hopem.com'), 'Custom Rugs reference must exist');
   assert.ok(html.includes('11hopem.com'), 'Portfolio reference must exist');
   assert.ok(html.includes('ydyspor.com') || html.includes('yuzdeyuz-spor-merkezi'), 'Yüzdeyüz Spor reference must exist');
-  assert.ok(html.includes('gym.11hopem.com'), 'FitQueen reference must exist');
+  assert.ok(!html.includes('gym.11hopem.com'), 'FitQueen reference must not exist');
   assert.ok(html.includes('elif-arisahin.11hopem.com'), 'Elif Arışahin reference must exist');
   assert.ok(html.includes('davetiye.11hopem.com'), 'Dijital Takı reference must exist');
   assert.ok(html.includes('sigorta.11hopem.com'), 'Öçgüderler Sigorta reference must exist');
+  assert.ok(html.includes('perihan-ocguder.11hopem.com'), 'Perihan Öçgüder reference must exist');
   assert.ok(html.includes('/assets/images/logos/misbetyy.svg'), 'Misbetyy logo must be referenced');
   assert.ok(html.includes('/assets/images/logos/yuzdeyuz.svg'), 'Yüzdeyüz logo must be referenced');
-  assert.ok(html.includes('/assets/images/logos/fitqueen.svg'), 'FitQueen logo must be referenced');
+  assert.ok(!html.includes('/assets/images/logos/fitqueen.svg'), 'FitQueen logo must not be referenced in index.html');
   assert.ok(html.includes('/assets/images/logos/elif-arisahin.svg'), 'Elif Arışahin logo must be referenced');
   assert.ok(html.includes('/assets/images/logos/zootech.svg'), 'Zootech logo must be referenced');
+  assert.ok(html.includes('/assets/images/logos/perihan-ocguder.svg'), 'Perihan Öçgüder logo must be referenced');
 });
 
 test('Verify Multi-Language (TR/EN/DE/ES/FR/AR) dictionary parity and structure', async () => {
@@ -278,6 +280,7 @@ test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded 
   assert.ok(!html.includes('homewhiz.svg'), 'index.html must not contain homewhiz.svg');
   assert.ok(!html.includes('csib-doa.svg'), 'index.html must not contain csib-doa.svg');
   assert.ok(!html.includes('id="kurucu-deneyimi"'), 'index.html must not contain legacy corporate projects section');
+  assert.ok(!html.includes('id="kurucu"'), 'index.html must not contain kurucu leadership section');
 });
 
 test('Verify dedicated standalone pages exist and have valid structure, with redirect for legacy page', () => {

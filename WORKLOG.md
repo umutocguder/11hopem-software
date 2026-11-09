@@ -2,6 +2,26 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-11-09 09:20] Kurucu Lider Bölümünün Kaldırılması, FitQueen'in Referanslardan Çıkartılması ve "Kayan Referanslar" İfadelerinin "Çalıştığımız Markalar" Olarak Güncellenmesi
+- **Kullanıcı Talebi**: "kurucu lider kısmını silebiliriz / FitQueen Turnike & FitPass bunu silebiliriz referans kısmından / kayan referanslar diye yazma"
+- **Yapılan İyileştirmeler**:
+  1. **Kurucu & Liderlik Bölümünün Kaldırılması (`#kurucu`)**:
+     - `index.html`'den `<section id="kurucu" class="section">` (Umut Öçgüder kurucu liderlik, bio, CEO alıntısı ve proven-track kutuları) tamamen silindi.
+     - Navbar dropdown ve hamburger çekmecedeki "Kurucu" linki "Hakkımızda" olarak değiştirildi; şirket vizyonu ve ilkelerine yönlendirildi.
+     - `build_multipage_site.py` scriptinde `hakkimizda.html` sayfası doğrudan şirket kültürü, müşteri değerlendirmeleri, ajans karşılaştırması ve saha vakalarına odaklanacak şekilde güncellendi.
+  2. **FitQueen Turnike & FitPass'in Referanslardan Çıkartılması**:
+     - Marquee Set 1 ve Set 2'den FitQueen Turnike kartları kaldırıldı.
+     - Canlı projeler vitrininden (`#canli-projeler`) FitQueen Club kartı tamamen çıkarıldı.
+     - Saha vaka analizlerindeki (`#vakalar`) Vaka 3, FitQueen yerine gerçek 11Hopem canlı projesi olan **Yüzdeyüz Spor Merkezi** (`ydyspor.com`) olarak yeniden kurgulandı (<0.7s açılış, 1000+ sporcu kapasitesi).
+     - `tests/app.test.js` içerisindeki FitQueen referans beklentisi kaldırılarak diğer canlı projeler (Perihan Öçgüder vb.) ile doğrulandı.
+  3. **"Kayan Referanslar" İfadesinin "Çalıştığımız Markalar" Olarak Yenilenmesi**:
+     - Navbar dropdown, mobil çekmece ve altbilgi (footer) menülerindeki tüm "Kayan Canlı Referanslar" metinleri "Çalıştığımız Markalar" olarak değiştirildi.
+     - `translations.js` dosyasında 6 dilde (`TR`, `EN`, `DE`, `ES`, `FR`, `AR`) `nav_sub_ref_marquee_title` ("Çalıştığımız Markalar", "Brands & Partners") ve `nav_sub_ref_marquee_desc` ("Zootech, Misbetyy, Yüzdeyüz Spor ve marka vitrini") anahtarları güncellendi.
+  4. **Derleme & Test**:
+     - `npm run build` ile tüm statik ve `public/` sayfaları güncellendi.
+     - `npm test` ile 84/84 test (%100 yeşil) başarıyla doğrulandı.
+
+
 ### [2026-11-08 22:30] Eski Kurumsal Geçmiş Projelerinin (İş Bankası / İşCep, Softtech, Arçelik / HomeWhiz, DOA) 11Hopem Referanslarından Çıkartılması
 - **Kullanıcı Talebi**: "11hopem üzerindeki eski büyük projelerim var ya onları çıkart referanslardan iş bankası doa gibi şeyler var ya onları uçur. Onları şahsi hesabımızda tutarız da 11hopemde bunları göstermeyelim"
 - **Yapılan İyileştirmeler**:
