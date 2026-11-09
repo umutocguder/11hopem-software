@@ -2,6 +2,36 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-11-09 10:05] Trello Benzeri Müşteri Kayıt & Giriş Akışları, Çalışma Alanı Yönetimi ve Firestore Güvenlik Kuralları
+- **Kullanıcı Talebi**: "register login akışlarını oturt trello gibi"
+- **Yapılan İyileştirmeler**:
+  1. **Trello Çift Sekmeli Giriş & Kayıt Deneyimi (`gorevler.html`)**:
+     - Modal arayüzü Trello standartlarında iki sekmeli yapıya (`🔑 Giriş Yap` ve `✨ Kayıt Ol (Çalışma Alanı Aç)`) kavuşturuldu.
+     - Kayıt formu: Ad Soyad, Şirket veya Proje Adı (Çalışma Alanı), Kurumsal E-Posta, Telefon Numarası (opsiyonel), Şifre ve Şifre Tekrarı alanlarını kapsar.
+     - Giriş formu: Hem önceden tanımlı partner müşterileri (Zootech, Misbetyy, Öçgüderler vb.), hem yönetici Umut Öçgüder'i (`umutocgdr@gmail.com`), hem de dinamik kayıt olan müşterileri destekler. Hızlı demo giriş butonları korunarak geliştirme ve test hızlandırıldı.
+  2. **İstemci Tarafı Güvenli Kimlik Doğrulama (`src/taskService.js`)**:
+     - Tarayıcı ES modüllerinde Node.js `node:crypto` bağımlılık hatasını (`Failed to resolve module specifier`) tamamen ortadan kaldıran saf, sıfır bağımlılıklı senkron `universalSha256(ascii)` fonksiyonu uygulandı.
+     - `hashPassword(password, salt)` ile rastgele 16 baytlık tuz (salt) ve SHA-256 ile şifreler şifrelendi.
+     - `getUserInitials(name)` ile Trello tarzı 2 harfli büyük baş harf türetimi (örn. 'Umut Öçgüder' -> 'UÖ', 'Misbetyy Butik' -> 'MB') sağlandı.
+     - `registerUser(payload, existingUsers)` ile e-posta biçimi, ad-soyad, şifre uzunluğu (en az 6 karakter), şirket/çalışma alanı adı ve e-posta benzersizliği kontrol edildi; yönetici e-postası `umutocgdr@gmail.com` rezervasyonu korundu.
+     - `authenticateUser(identifier, password, existingUsers)` tuzlu hash karşılaştırması ve yetkilendirme akışı ile genişletildi.
+  3. **Trello Tarzı Üst Panel & Kullanıcı Avatar Menüsü**:
+     - Giriş yapılmadığında üst kısımda çağrı ve yönlendirme afişi (`#guestWelcomeBanner`) gösterilir; "Giriş Yap" ve "Kayıt Ol" butonları sunulur.
+     - Giriş yapıldığında afiş gizlenir; üst barda kullanıcının baş harflerini içeren renkli gradyan avatar dairesi (`#userAvatarCircle`), Ad Soyad ve Çalışma Alanı etiketi (`sessionProjectBadge`) belirir.
+     - Tıklanabilir kullanıcı menüsü (`#userDropdownMenu`) üzerinden profil bilgileri, "+ Yeni Görev / Talep Aç", "Yalnızca Benim Projemi Göster / Tüm Projeler" filtreleri ve "🔒 Güvenli Çıkış" sunulur.
+  4. **Kayıt Sonrası Otomatik Karşılama Görevi & Pano Kişiselleştirmesi**:
+     - Yeni bir müşteri kayıt olduğunda, panolarındaki BACKLOG (Gelen Kutusu) sütununda otomatik olarak kişiselleştirilmiş bir ilk görev oluşturulur: `[Hoş Geldiniz] ${projectName} çalışma alanınız hazır!`.
+     - Pano proje filtresi otomatik olarak kullanıcının yeni çalışma alanına odaklanır.
+  5. **Cloud Firestore Koleksiyon 11 Güvenlik Kuralları (`/hopem_users/{userId}`)**:
+     - Zorunlu uzman alt ajan (`firestore-rules-author`) aracılığıyla `firestore.rules` dosyasına Koleksiyon 11 (`/hopem_users/{userId}`) kuralları, `isValidUser` domain doğrulayıcısı (7-15 anahtar sınırlandırması, DoS/kaynak tükenmesi önleme kuralları) ve `isUserImmutableUnchanged` değişmezlik güvencesi eklendi.
+     - `npx firebase-tools deploy --only firestore:rules --dry-run --project hopem-software-cloud` doğrulaması başarıyla geçti.
+     - `tests/firestore_rules.test.js` simülatörü ve 8 yeni test birimi eklendi.
+  6. **Derleme & %100 Yeşil Test Güvencesi**:
+     - `package.json` build adımı `src/` dizinini de `public/` içerisine kopyalayacak şekilde güncellendi.
+     - `npm run build` ile `public/` ortamı güncellendi.
+     - `npm test` ile 5 test paketinde 98/98 test (%100 yeşil) başarıyla tamamlandı.
+
+
 ### [2026-11-09 09:20] Kurucu Lider Bölümünün Kaldırılması, FitQueen'in Referanslardan Çıkartılması ve "Kayan Referanslar" İfadelerinin "Çalıştığımız Markalar" Olarak Güncellenmesi
 - **Kullanıcı Talebi**: "kurucu lider kısmını silebiliriz / FitQueen Turnike & FitPass bunu silebiliriz referans kısmından / kayan referanslar diye yazma"
 - **Yapılan İyileştirmeler**:
