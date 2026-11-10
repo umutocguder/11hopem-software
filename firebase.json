@@ -7,16 +7,36 @@
       "**/node_modules/**"
     ],
     "redirects": [
-      {
-        "source": "/kurumsal-deneyim.html",
-        "destination": "/referanslar.html",
-        "type": 301
-      },
-      {
-        "source": "/kurumsal-deneyim",
-        "destination": "/referanslar.html",
-        "type": 301
-      }
+      { "source": "/referanslar.html", "destination": "/references.html", "type": 301 },
+      { "source": "/referanslar", "destination": "/references.html", "type": 301 },
+      { "source": "/hizmetler.html", "destination": "/services.html", "type": 301 },
+      { "source": "/hizmetler", "destination": "/services.html", "type": 301 },
+      { "source": "/paketler.html", "destination": "/packages.html", "type": 301 },
+      { "source": "/paketler", "destination": "/packages.html", "type": 301 },
+      { "source": "/yapay-zeka.html", "destination": "/ai.html", "type": 301 },
+      { "source": "/yapay-zeka", "destination": "/ai.html", "type": 301 },
+      { "source": "/hakkimizda.html", "destination": "/about.html", "type": 301 },
+      { "source": "/hakkimizda", "destination": "/about.html", "type": 301 },
+      { "source": "/iletisim.html", "destination": "/contact.html", "type": 301 },
+      { "source": "/iletisim", "destination": "/contact.html", "type": 301 },
+      { "source": "/gorevler.html", "destination": "/tasks.html", "type": 301 },
+      { "source": "/gorevler", "destination": "/tasks.html", "type": 301 },
+      { "source": "/odeme.html", "destination": "/payment.html", "type": 301 },
+      { "source": "/odeme", "destination": "/payment.html", "type": 301 },
+      { "source": "/kurumsal-deneyim.html", "destination": "/references.html", "type": 301 },
+      { "source": "/kurumsal-deneyim", "destination": "/references.html", "type": 301 },
+      { "source": "/experience.html", "destination": "/references.html", "type": 301 },
+      { "source": "/experience", "destination": "/references.html", "type": 301 },
+      { "source": "/legal/cerez-politikasi.html", "destination": "/legal/cookie-policy.html", "type": 301 },
+      { "source": "/legal/cerez-politikasi", "destination": "/legal/cookie-policy.html", "type": 301 },
+      { "source": "/legal/gizlilik-politikasi.html", "destination": "/legal/privacy-policy.html", "type": 301 },
+      { "source": "/legal/gizlilik-politikasi", "destination": "/legal/privacy-policy.html", "type": 301 },
+      { "source": "/legal/kullanim-kosullari.html", "destination": "/legal/terms-of-service.html", "type": 301 },
+      { "source": "/legal/kullanim-kosullari", "destination": "/legal/terms-of-service.html", "type": 301 },
+      { "source": "/legal/kvkk.html", "destination": "/legal/data-protection.html", "type": 301 },
+      { "source": "/legal/kvkk", "destination": "/legal/data-protection.html", "type": 301 },
+      { "source": "/legal/sirket-kunyesi.html", "destination": "/legal/company-info.html", "type": 301 },
+      { "source": "/legal/sirket-kunyesi", "destination": "/legal/company-info.html", "type": 301 }
     ],
     "headers": [
       {

@@ -386,13 +386,13 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
         id: 'err-1',
         message: 'TypeError: Cannot read property undefined of null',
         stack: 'at checkout.js:142:12',
-        url: 'https://11hopem.com/odeme.html',
+        url: 'https://11hopem.com/payment.html',
         timestamp: '2026-10-31T13:00:00.000Z'
       },
       {
         id: 'err-2',
         message: 'NetworkError: Failed to fetch API endpoint /api/v1/orders',
-        url: 'https://11hopem.com/gorevler.html',
+        url: 'https://11hopem.com/tasks.html',
         timestamp: '2026-10-31T13:05:00.000Z'
       }
     ];
@@ -468,9 +468,9 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
 });
 
 describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
-  const pages = ['odeme.html', 'gorevler.html'];
+  const pages = ['payment.html', 'tasks.html'];
 
-  test('odeme.html and gorevler.html exist in root and public directories', () => {
+  test('payment.html and tasks.html exist in root and public directories', () => {
     for (const p of pages) {
       const rootPath = path.resolve(p);
       const publicPath = path.resolve('public', p);
@@ -492,19 +492,21 @@ describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
   test('All site pages must never contain personal name Umut Öçgüder or Umut Bey', () => {
     const allSitePages = [
       'index.html',
-      'odeme.html',
-      'gorevler.html',
-      'referanslar.html',
-      'hakkimizda.html',
-      'hizmetler.html',
-      'paketler.html',
-      'iletisim.html',
-      'yapay-zeka.html',
+      'payment.html',
+      'tasks.html',
+      'references.html',
+      'about.html',
+      'services.html',
+      'packages.html',
+      'contact.html',
+      'ai.html',
       'ops-console.html',
       'status.html',
-      'legal/sirket-kunyesi.html',
-      'legal/gizlilik-politikasi.html',
-      'legal/kullanim-kosullari.html'
+      'legal/company-info.html',
+      'legal/privacy-policy.html',
+      'legal/terms-of-service.html',
+      'legal/data-protection.html',
+      'legal/cookie-policy.html'
     ];
     for (const p of allSitePages) {
       const content = fs.readFileSync(path.resolve(p), 'utf-8');
@@ -513,8 +515,8 @@ describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
     }
   });
 
-  test('gorevler.html contains complete Trello-like registration, login and avatar workspace flow', () => {
-    const content = fs.readFileSync(path.resolve('gorevler.html'), 'utf-8');
+  test('tasks.html contains complete Trello-like registration, login and avatar workspace flow', () => {
+    const content = fs.readFileSync(path.resolve('tasks.html'), 'utf-8');
     assert.ok(content.includes('id="tabBtnLogin"'), 'Must have Login tab button');
     assert.ok(content.includes('id="tabBtnRegister"'), 'Must have Register tab button');
     assert.ok(content.includes('id="registerForm"'), 'Must have client registration form');

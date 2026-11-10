@@ -48,25 +48,38 @@ shared_modals = modal_match.group(1) if modal_match else ""
 # Update navigation links in shared header and drawer to point to individual pages
 def update_nav_links(html):
     replacements = [
-        ('href="#hizmetler"', 'href="/hizmetler.html"'),
-        ('href="#yapay-zeka"', 'href="/yapay-zeka.html"'),
-        ('href="#paketler"', 'href="/paketler.html"'),
-        ('href="#paket-ecom"', 'href="/paketler.html#paket-ecom"'),
-        ('href="#paket-saha"', 'href="/paketler.html#paket-saha"'),
-        ('href="#paket-crm"', 'href="/paketler.html#paket-crm"'),
-        ('href="#paket-mvp"', 'href="/paketler.html#paket-mvp"'),
-        ('href="#hesaplayici"', 'href="/paketler.html#hesaplayici"'),
-        ('href="#guvenceler"', 'href="/paketler.html#guvenceler"'),
-        ('href="#canli-projeler"', 'href="/referanslar.html"'),
-        ('href="#musteri-yorumlari"', 'href="/hakkimizda.html#musteri-yorumlari"'),
-        ('href="#kurucu-deneyimi"', 'href="/referanslar.html"'),
-        ('href="#vakalar"', 'href="/hakkimizda.html#vakalar"'),
-        ('href="#surec"', 'href="/hizmetler.html#surec"'),
-        ('href="#karsilastirma"', 'href="/hakkimizda.html#karsilastirma"'),
-        ('href="#ceo"', 'href="/hakkimizda.html"'),
-        ('href="#kurucu"', 'href="/hakkimizda.html"'),
-        ('href="#sss"', 'href="/iletisim.html#sss"'),
-        ('href="#iletisim"', 'href="/iletisim.html"'),
+        ('href="#hizmetler"', 'href="/services.html"'),
+        ('href="#yapay-zeka"', 'href="/ai.html"'),
+        ('href="#paketler"', 'href="/packages.html"'),
+        ('href="#paket-ecom"', 'href="/packages.html#paket-ecom"'),
+        ('href="#paket-saha"', 'href="/packages.html#paket-saha"'),
+        ('href="#paket-crm"', 'href="/packages.html#paket-crm"'),
+        ('href="#paket-mvp"', 'href="/packages.html#paket-mvp"'),
+        ('href="#hesaplayici"', 'href="/packages.html#hesaplayici"'),
+        ('href="#guvenceler"', 'href="/packages.html#guvenceler"'),
+        ('href="#canli-projeler"', 'href="/references.html"'),
+        ('href="#musteri-yorumlari"', 'href="/about.html#musteri-yorumlari"'),
+        ('href="#kurucu-deneyimi"', 'href="/references.html"'),
+        ('href="#vakalar"', 'href="/about.html#vakalar"'),
+        ('href="#surec"', 'href="/services.html#surec"'),
+        ('href="#karsilastirma"', 'href="/about.html#karsilastirma"'),
+        ('href="#ceo"', 'href="/about.html"'),
+        ('href="#kurucu"', 'href="/about.html"'),
+        ('href="#sss"', 'href="/contact.html#sss"'),
+        ('href="#iletisim"', 'href="/contact.html"'),
+        ('href="/hizmetler.html"', 'href="/services.html"'),
+        ('href="/yapay-zeka.html"', 'href="/ai.html"'),
+        ('href="/paketler.html"', 'href="/packages.html"'),
+        ('href="/referanslar.html"', 'href="/references.html"'),
+        ('href="/hakkimizda.html"', 'href="/about.html"'),
+        ('href="/iletisim.html"', 'href="/contact.html"'),
+        ('href="/gorevler.html"', 'href="/tasks.html"'),
+        ('href="/odeme.html"', 'href="/payment.html"'),
+        ('href="/legal/kvkk.html"', 'href="/legal/data-protection.html"'),
+        ('href="/legal/cerez-politikasi.html"', 'href="/legal/cookie-policy.html"'),
+        ('href="/legal/gizlilik-politikasi.html"', 'href="/legal/privacy-policy.html"'),
+        ('href="/legal/kullanim-kosullari.html"', 'href="/legal/terms-of-service.html"'),
+        ('href="/legal/sirket-kunyesi.html"', 'href="/legal/company-info.html"'),
     ]
     for old, new in replacements:
         html = html.replace(old, new)
@@ -84,7 +97,7 @@ def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, 
       <h1 class="page-hero-title">{page_h1}</h1>
       <p class="page-hero-sub">{page_sub}</p>
       <div class="page-hero-actions">
-        <a href="/iletisim.html" class="btn btn-primary">Proje başlat &amp; teklif al</a>
+        <a href="/contact.html" class="btn btn-primary">Proje başlat &amp; teklif al</a>
         <a href="/" class="btn btn-secondary">← Anasayfa</a>
       </div>
     </div>
@@ -179,9 +192,9 @@ def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, 
         pf.write(doc)
     print(f"Generated {page_filename} ({len(doc)} bytes)")
 
-# 1. referanslar.html
+# 1. references.html
 build_standalone_page(
-    'referanslar.html',
+    'references.html',
     'Canlı Referanslar & Dijital Ürünlerimiz | 11Hopem',
     '11Hopem mühendislik ekibi tarafından geliştirilen, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı web ve SaaS projeleri.',
     'PORTFOLYO & CANLI VİTRİN',
@@ -190,28 +203,28 @@ build_standalone_page(
     f"{sec_marquee}\n{sec_canli_projeler}\n{sec_musteri_yorumlari}\n{sec_danismanlik}"
 )
 
-# 2. kurumsal-deneyim.html (Legacy Redirect to /referanslar.html)
+# 2. experience.html (Redirect to /references.html)
 redirect_doc = '''<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=/referanslar.html">
-  <link rel="canonical" href="https://11hopem.com/referanslar.html">
+  <meta http-equiv="refresh" content="0; url=/references.html">
+  <link rel="canonical" href="https://11hopem.com/references.html">
   <title>Yönlendiriliyorsunuz | 11Hopem Referanslar</title>
-  <script>window.location.replace("/referanslar.html");</script>
+  <script>window.location.replace("/references.html");</script>
 </head>
 <body style="background:#08090b;color:#f3f4f6;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
-  <p>Yönlendiriliyorsunuz... <a href="/referanslar.html" style="color:#00e5ff;">Referanslar sayfamıza gitmek için tıklayın</a>.</p>
+  <p>Yönlendiriliyorsunuz... <a href="/references.html" style="color:#00e5ff;">Referanslar sayfamıza gitmek için tıklayın</a>.</p>
 </body>
 </html>
 '''
-with open('kurumsal-deneyim.html', 'w', encoding='utf-8') as pf:
+with open('experience.html', 'w', encoding='utf-8') as pf:
     pf.write(redirect_doc)
-print("Generated kurumsal-deneyim.html (Redirect to /referanslar.html)")
+print("Generated experience.html (Redirect to /references.html)")
 
-# 3. yapay-zeka.html
+# 3. ai.html
 build_standalone_page(
-    'yapay-zeka.html',
+    'ai.html',
     'Yapay Zekâ (AI) & LLM Entegrasyonu | 11Hopem',
     'RAG tabanlı kurumsal bilgi sistemleri, 7/24 satış ve WhatsApp AI ajanları, otonom iş akışı otomasyonu ve yapay zekâ entegrasyonu.',
     'YAPAY ZEKÂ & LLM ENTEGRASYONU',
@@ -220,9 +233,9 @@ build_standalone_page(
     f"{sec_yapay_zeka}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
-# 4. paketler.html
+# 4. packages.html
 build_standalone_page(
-    'paketler.html',
+    'packages.html',
     'Anahtar Teslim Çözüm Paketleri | 11Hopem',
     'E-Ticaret, Saha Satış B2B, WhatsApp CRM ve Özel MVP için anahtar teslim, sabit fiyatlı ve şeffaf çözüm paketleri.',
     'ANAHTAR TESLİM DİJİTAL PAKETLER',
@@ -231,9 +244,9 @@ build_standalone_page(
     f"{sec_paketler}\n{sec_hesaplayici}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
-# 5. hizmetler.html
+# 5. services.html
 build_standalone_page(
-    'hizmetler.html',
+    'services.html',
     'Hizmetlerimiz & Kurumsal Mühendislik | 11Hopem',
     'Mobil iOS/Android geliştirme, FinTech güvenli ödeme, E-Ticaret web platformları, IoT donanım telemetrisi ve mimari danışmanlık.',
     'MÜHENDİSLİK UZMANLIKLARI',
@@ -242,9 +255,9 @@ build_standalone_page(
     f"{sec_hizmetler}\n{sec_surec}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
-# 6. hakkimizda.html
+# 6. about.html
 build_standalone_page(
-    'hakkimizda.html',
+    'about.html',
     'Hakkımızda & Şirket Kültürü | 11Hopem',
     '11Hopem mühendislik vizyonu, şeffaf çalışma prensipleri, geleneksel ajanslar vs. 11Hopem mimarisi ve saha vaka analizleri.',
     'ŞİRKET KÜLTÜRÜ & MÜHENDİSLİK VİZYONU',
@@ -253,9 +266,9 @@ build_standalone_page(
     f"{sec_musteri_yorumlari}\n{sec_karsilastirma}\n{sec_vakalar}\n{sec_guvenceler}\n{sec_danismanlik}"
 )
 
-# 7. iletisim.html
+# 7. contact.html
 build_standalone_page(
-    'iletisim.html',
+    'contact.html',
     'İletişim & Proje Teklifi Al | 11Hopem',
     'Projeniz için 11Hopem ile doğrudan iletişime geçin. 24 saat içinde mimari değerlendirme ve sabit kapsamlı teklif alın.',
     'PROJE DEĞERLENDİRME & İLETİŞİM',
@@ -264,4 +277,4 @@ build_standalone_page(
     f"{sec_iletisim}\n{sec_hesaplayici}\n{sec_sss}"
 )
 
-print("All standalone pages built successfully!")
+print("All standalone pages built successfully in English!")

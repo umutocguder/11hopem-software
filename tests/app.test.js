@@ -17,7 +17,7 @@ test('Verify legal documents presence', () => {
   const legalDir = path.join(__dirname, '..', 'legal');
   assert.ok(fs.existsSync(legalDir), 'Legal directory must exist');
 
-  const requiredDocs = ['cerez-politikasi.html', 'gizlilik-politikasi.html', 'kvkk.html', 'kullanim-kosullari.html', 'sirket-kunyesi.html'];
+  const requiredDocs = ['cookie-policy.html', 'privacy-policy.html', 'data-protection.html', 'terms-of-service.html', 'company-info.html'];
   for (const doc of requiredDocs) {
     const docPath = path.join(legalDir, doc);
     assert.ok(fs.existsSync(docPath), `Document ${doc} must exist`);
@@ -82,10 +82,10 @@ test('Verify Google SERP Logo assets, WebManifest and Sitelinks structured data'
   assert.ok(html.includes('"url": "https://11hopem.com/logo.png"') || html.includes('"logo":'), 'Logo URL must be present');
   assert.ok(html.includes('"@type": "WebSite"'), 'WebSite schema must exist for Google sitelinks');
   assert.ok(html.includes('"@type": "SiteNavigationElement"'), 'SiteNavigationElement schema must exist for Google sitelinks');
-  assert.ok(html.includes('https://11hopem.com/referanslar.html'), 'Sitelinks must include referanslar');
-  assert.ok(html.includes('https://11hopem.com/hizmetler.html'), 'Sitelinks must include hizmetler');
-  assert.ok(html.includes('https://11hopem.com/paketler.html'), 'Sitelinks must include paketler');
-  assert.ok(html.includes('https://11hopem.com/yapay-zeka.html'), 'Sitelinks must include yapay-zeka');
+  assert.ok(html.includes('https://11hopem.com/references.html'), 'Sitelinks must include references');
+  assert.ok(html.includes('https://11hopem.com/services.html'), 'Sitelinks must include services');
+  assert.ok(html.includes('https://11hopem.com/packages.html'), 'Sitelinks must include packages');
+  assert.ok(html.includes('https://11hopem.com/ai.html'), 'Sitelinks must include ai');
 
   // 4. HTML Head Favicon Declarations
   assert.ok(html.includes('rel="icon" href="/favicon.ico" sizes="48x48"'), 'favicon.ico 48x48 must be declared in head');
@@ -94,7 +94,7 @@ test('Verify Google SERP Logo assets, WebManifest and Sitelinks structured data'
   assert.ok(html.includes('rel="manifest" href="/site.webmanifest"'), 'site.webmanifest must be declared in head');
 
   // 5. Standalone subpages BreadcrumbList schema
-  const standalonePages = ['referanslar.html', 'hizmetler.html', 'paketler.html', 'yapay-zeka.html', 'hakkimizda.html', 'iletisim.html'];
+  const standalonePages = ['references.html', 'services.html', 'packages.html', 'ai.html', 'about.html', 'contact.html'];
   for (const page of standalonePages) {
     const pageContent = fs.readFileSync(path.join(rootDir, page), 'utf-8');
     assert.ok(pageContent.includes('BreadcrumbList'), `${page} must contain BreadcrumbList schema for sitelinks snippet`);
@@ -342,12 +342,12 @@ test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded 
 
 test('Verify dedicated standalone pages exist and have valid structure, with redirect for legacy page', () => {
   const pages = [
-    'referanslar.html',
-    'yapay-zeka.html',
-    'paketler.html',
-    'hizmetler.html',
-    'hakkimizda.html',
-    'iletisim.html'
+    'references.html',
+    'ai.html',
+    'packages.html',
+    'services.html',
+    'about.html',
+    'contact.html'
   ];
   for (const page of pages) {
     const pagePath = path.join(__dirname, '..', page);
@@ -361,11 +361,11 @@ test('Verify dedicated standalone pages exist and have valid structure, with red
     assert.ok(content.includes('id="themeToggleBtn"'), `${page} must include theme switcher`);
   }
 
-  // Verify kurumsal-deneyim.html safely redirects to /referanslar.html
-  const legacyPagePath = path.join(__dirname, '..', 'kurumsal-deneyim.html');
-  assert.ok(fs.existsSync(legacyPagePath), 'Legacy kurumsal-deneyim.html must exist as redirect file');
+  // Verify experience.html safely redirects to /references.html
+  const legacyPagePath = path.join(__dirname, '..', 'experience.html');
+  assert.ok(fs.existsSync(legacyPagePath), 'Legacy experience.html must exist as redirect file');
   const legacyContent = fs.readFileSync(legacyPagePath, 'utf-8');
-  assert.ok(legacyContent.includes('referanslar.html'), 'Legacy page must redirect to referanslar.html');
+  assert.ok(legacyContent.includes('references.html'), 'Legacy page must redirect to references.html');
 });
 
 test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client Testimonials & Live Status Pill', () => {
