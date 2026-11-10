@@ -2,6 +2,32 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-11-11 02:45] Logo Tasarımının Site Kurumsal Kimliği ve Renk Paleti ile %100 Uyumlu Hale Getirilmesi
+- **Kullanıcı Talebi**: "Logomuzu siteye daha uyumlu yap. Ancak şu anki sade konsepti koru renkleri değiştirebilirsin."
+- **Tasarım ve Renk Analizi**:
+  - Önceki logoda sitenin sıcak editoryal / İrsaliye Koçanı ve İsviçre-Bauhaus mühendislik kimliğiyle uyuşmayan soğuk siber camgöbeği/mavi (`#00F0FF`, `#22D3EE`) ve neon mor/indigo (`#6366F1`) tonları mevcuttu. Sitenin navbarında `11` ibaresi imza damga kırmızısıyla (`--stamp`: `#B2201C` / `#E2564F`) yazılırken yanındaki amblemin neon mavi olması görsel bir kopukluk yaratıyordu.
+  - Kullanıcının "şu anki sade konsepti koru, renkleri değiştirebilirsin" direktifi doğrultusunda, geometrik olarak mükemmel olan "11" ikiz sütunları ve bunları "H" harfine bağlayan minimalist köprü formu eksiksiz muhafaza edildi.
+- **Yapılan İyileştirmeler**:
+  1. **Kurumsal Renk ve Işık Paleti Dönüşümü (`favicon.svg`, `assets/images/logo.svg`, `assets/logo.svg`, `assets/images/logos/11hopem.svg`)**:
+     - **Taşıyıcı Gövde (Squircle)**: Soğuk lacivert yerine hem açık fildişi kağıt (`#F4EFE0`) hem de koyu karbon (`#15161A`) zemin üzerinde kusursuz kontrast veren derin Obsidyen Karbon (`#1A1B22` -> `#101116` -> `#07080A`) gradyanına geçirildi.
+     - **Hassas Çerçeve (Rim)**: Sol üst köşede imza damga kırmızısı ışıltısı (`#FF6B64` / `#E2564F`), sağ alt köşede ise sıcak taş rengi saç teli çizgi (`#ECE6D6`) ile tamamlanan mikro eğim çerçevesi uygulandı.
+     - **İkiz Sütunlar ("11") ve Köprü ("H")**:
+       - 1. Sütun (Sol 1): Canlı damga kırmızısı gradyanı (`#FF6B64` -> `#E2564F` -> `#B2201C`).
+       - 2. Sütun (Sağ 1): Boyutsal derinlik katan tamamlayıcı vermilyon kırmızısı (`#FF827A` -> `#EE5A53` -> `#BE2420`).
+       - Bağlantı Köprüsü: İki sütunu pürüzsüzce "H" formuna kenetleyen yatay kırmızı akış gradyanı (`#E2564F` -> `#EE5A53`).
+       - Ortam Işıltısı (Core Glow): Arka planda amblemi öne çıkaran zarif kırmızı çekirdek aurası (`#E2564F`, %20 opaklık).
+  2. **Yatay Logo & Tipografi Uyumu (`assets/images/logo.svg`)**:
+     - "11" damga kırmızısı gradyanına, "Hopem" ise yüksek kontrastlı saf kurumsal beyaza (`#F8FAFC`) bağlandı. Yazı tipi `'Archivo', sans-serif` sistem fontuna ve -0.8px sıkı harf aralığına oturtuldu.
+  3. **Altbilgi (Footer) & Çekmece (Drawer) Uyumlaştırması**:
+     - `index.html` ve alt sayfalardaki footer logosu, sayfanın açık/koyu tema durumunu dinamik takip eden `.logo-wrapper` yapısına (`<b>11</b>` kırmızı, `Hopem` temaya göre dinamik koyu/açık mürekkep) kavuşturuldu; açık temada beyaz yazının soluk kalması riski tamamen ortadan kaldırıldı.
+     - Mobil navigasyon çekmecesindeki logo görseli, 27x27 kare alana tam oturan `/favicon.svg` amblemi ile güncellendi.
+  4. **Google SERP & Çoklu Çözünürlük Üretimi**:
+     - Yeni logodan 48x48, 96x96, 144x144, 192x192, 512x512 PNG'ler, 180x180 `apple-touch-icon.png`, `logo.png` ve çok boyutlu `favicon.ico` PIL Lanczos filtresiyle kayıpsız yeniden üretildi.
+  5. **Doğrulama**:
+     - Puppeteer ile hem açık hem koyu temada ekran görüntüleri alınarak navbar ve footer entegrasyonu görsel olarak doğrulandı.
+     - `npm test` ile 100/100 test (%100 yeşil) başarıyla tamamlandı.
+
+
 ### [2026-11-11 02:30] Google SERP Logosu, Sitelinks (Kısa Yollar) & Schema.org Yapılandırılmış Veri Optimizasyonu
 - **Kullanıcı Talebi**: "googleye yazınca googlede 11 hopemin kısa yolları ve logosu gözükmüyor. Bunları yapsana."
 - **Kök Neden Analizi**:
