@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>İletişim ve teklif formları vasıtasıyla paylaştığınız Ad, Soyad, E-posta, Telefon, Şirket adı ve proje açıklaması bilgileri, tarafınıza yazılım hizmeti ve teklif sunulması amacıyla işlenir.</p>
           <h4>Haklarınız</h4>
           <p>KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltme, silinmesini talep etme haklarına sahipsiniz. Taleplerinizi <strong>umutocgdr@gmail.com</strong> adresine iletebilirsiniz.</p>
-          <p><a href="/legal/kvkk.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Metni Ayrı Sayfada Aç</a></p>
+          <p><a href="/legal/data-protection.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Metni Ayrı Sayfada Aç</a></p>
         `
       },
       privacy: {
@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>11Hopem, 11hopem.com kullanıcılarının ve iş ortaklarının gizliliğine mutlak saygı duyar. Verileriniz endüstri standardı 256-bit SSL/TLS şifreleme ile güvence altına alınır.</p>
           <h4>Proje ve Fikri Mülkiyet Gizliliği</h4>
           <p>Müşterilerimizle imzaladığımız Gizlilik Sözleşmesi (NDA) çerçevesinde; kaynak kodlar, iş mantığı, API anahtarları ve stratejik veriler %100 gizlilik prensibiyle izole sunucularda saklanır.</p>
-          <p><a href="/legal/gizlilik-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Metni Ayrı Sayfada Aç</a></p>
+          <p><a href="/legal/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Metni Ayrı Sayfada Aç</a></p>
         `
       },
       cookie: {
@@ -282,7 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>11hopem.com web sitemizde; sitenin düzgün çalışması için zorunlu teknik çerezler ve kullanıcı deneyimini iyileştirmeye yönelik anonim analitik çerezler kullanılmaktadır.</p>
           <h4>Çerez Yönetimi</h4>
           <p>Tarayıcınızın ayarlarından veya aşağıdaki çerez tercih bildiriminden dilediğiniz zaman çerez ayarlarınızı değiştirebilirsiniz.</p>
-          <p><a href="/legal/cerez-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Metni Ayrı Sayfada Aç</a></p>
+          <p><a href="/legal/cookie-policy.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Metni Ayrı Sayfada Aç</a></p>
         `
       },
       terms: {
@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>11hopem.com web sitesini ziyaret eden tüm kullanıcılar sitenin telif hakları, kullanım kuralları ve güvenlik standartlarına uymayı kabul eder.</p>
           <h4>Fikri Mülkiyet</h4>
           <p>Sitede yer alan tüm tasarımlar, logo, marka ismi ve teknik içerikler 11Hopem'e aittir.</p>
-          <p><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Metni Ayrı Sayfada Aç</a></p>
+          <p><a href="/legal/terms-of-service.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Metni Ayrı Sayfada Aç</a></p>
         `
       },
       kunye: {
@@ -305,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p><strong>Resmi Web Sitesi:</strong> https://11hopem.com</p>
           <p><strong>E-posta:</strong> umutocgdr@gmail.com</p>
           <p><strong>Telefon:</strong> +90 (507) 490 26 05</p>
-          <p><a href="/legal/sirket-kunyesi.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Künye Sayfasını Aç</a></p>
+          <p><a href="/legal/company-info.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Tam Künye Sayfasını Aç</a></p>
         `
       }
     },
@@ -319,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>Data provided via quotation forms (Name, Email, Phone, Company, Project Details) is processed solely to assess engineering feasibility and deliver software development proposals.</p>
           <h4>Your Rights</h4>
           <p>You retain full rights to query, correct, or request deletion of your records anytime. Direct requests to <strong>umutocgdr@gmail.com</strong>.</p>
-          <p><a href="/legal/kvkk.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Document in New Page</a></p>
+          <p><a href="/legal/data-protection.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Document in New Page</a></p>
         `
       },
       privacy: {
@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>11Hopem strictly protects client and partner privacy. All web traffic is encrypted with industry-standard 256-bit SSL/TLS protocols.</p>
           <h4>Source Code & Intellectual Property Confidentiality</h4>
           <p>Under our Non-Disclosure Agreement (NDA), client source code, business architectures, and API secrets are stored with 100% confidentiality on isolated environments.</p>
-          <p><a href="/legal/gizlilik-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Document in New Page</a></p>
+          <p><a href="/legal/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Document in New Page</a></p>
         `
       },
       cookie: {
@@ -339,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>11hopem.com uses necessary technical cookies for site operation and anonymous analytical cookies to continuously improve system responsiveness.</p>
           <h4>Cookie Preferences</h4>
           <p>You can modify your cookie settings anytime through your web browser preferences.</p>
-          <p><a href="/legal/cerez-politikasi.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Document in New Page</a></p>
+          <p><a href="/legal/cookie-policy.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Document in New Page</a></p>
         `
       },
       terms: {
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>All visitors to 11hopem.com agree to comply with our copyright terms, ethical guidelines, and system security standards.</p>
           <h4>Intellectual Property</h4>
           <p>All designs, code architectures, logo assets, and technical documentation are proprietary to 11Hopem.</p>
-          <p><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Document in New Page</a></p>
+          <p><a href="/legal/terms-of-service.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Document in New Page</a></p>
         `
       },
       kunye: {
@@ -362,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p><strong>Official Website:</strong> https://11hopem.com</p>
           <p><strong>Email:</strong> umutocgdr@gmail.com</p>
           <p><strong>Phone:</strong> +90 (507) 490 26 05</p>
-          <p><a href="/legal/sirket-kunyesi.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Imprint Page</a></p>
+          <p><a href="/legal/company-info.html" target="_blank" rel="noopener noreferrer" style="color:var(--stamp); text-decoration:underline;">Open Full Imprint Page</a></p>
         `
       }
     }

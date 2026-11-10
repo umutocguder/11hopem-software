@@ -19,20 +19,28 @@
 
 ```text
 11hopem-software/
-├── index.html             <-- 11hopem.com Ana Kurumsal Web Sitesi
+├── index.html             <-- 11hopem.com Main Corporate Portal
+├── references.html        <-- Live References & Projects Showcase
+├── services.html          <-- Engineering & Architecture Services
+├── packages.html          <-- Turnkey Solution Packages
+├── ai.html                <-- Artificial Intelligence & LLM Integration
+├── about.html             <-- About & Engineering Vision
+├── contact.html           <-- Contact & Project Estimator
+├── tasks.html             <-- Client Kanban & Task Portal
+├── payment.html           <-- Secure Checkout & Payment Gateway
 ├── assets/
-│   ├── css/style.css      <-- Modern Cyberpunk/Navy tasarım sistemi & responsive stiller
-│   ├── js/main.js         <-- Form yönetimi, modal dialoglar, çerez onay çubuğu
+│   ├── css/style.css      <-- Modern editorial / Swiss-tech design system
+│   ├── js/main.js         <-- Form management, modals, telemetry, cookie consent
 │   └── images/
-│       ├── logo.svg       <-- Vektörel kurumsal logo
-│       ├── logo.jpg       <-- AI üretimi yüksek çözünürlüklü marka amblemi
-│       └── favicon.svg    <-- Tarayıcı simgesi
-├── legal/                 <-- Yasal Mevzuat ve Hukuki Belgeler (Tam Metinler)
-│   ├── kvkk.html          <-- 6698 Sayılı KVKK Aydınlatma Metni
-│   ├── gizlilik-politikasi.html <-- Gizlilik ve Güvenlik Politikası
-│   ├── cerez-politikasi.html    <-- Çerez (Cookie) Politikası
-│   ├── kullanim-kosullari.html  <-- Hizmet ve Kullanım Koşulları
-│   └── sirket-kunyesi.html      <-- Şirket Künyesi ve Yasal Bilgiler
+│       ├── logo.svg       <-- Vector corporate logo
+│       ├── logo.png       <-- High-res 512x512 Google SERP brand logo
+│       └── favicon.svg    <-- Browser icon
+├── legal/                 <-- Legal Compliance & Privacy Documentation
+│   ├── data-protection.html   <-- KVKK & GDPR Data Protection Notice
+│   ├── privacy-policy.html    <-- Privacy Policy
+│   ├── cookie-policy.html     <-- Cookie Policy
+│   ├── terms-of-service.html  <-- Terms of Service
+│   └── company-info.html      <-- Corporate Imprint & Legal Information
 ├── robots.txt             <-- SEO ve Arama Motoru İndeksleme Kuralları
 ├── sitemap.xml            <-- 11hopem.com Site Haritası
 ├── package.json           <-- Web ve mobil çalıştırma komutları

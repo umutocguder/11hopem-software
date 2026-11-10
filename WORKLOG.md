@@ -2,6 +2,36 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-11-11 02:40] Sitenin Tüm Sayfa Uzantıları ve Rotalarının %100 İngilizceye Dönüştürülmesi & Kesin İngilizce Kuralı
+- **Kullanıcı Talebi**: "sitenin uzantıları türkçe bunları tamamen ingilizce yap. Sana ne dedim ben kodda asla ve asla türke olmayacak demedim mi beynimize yaz bu kuralı md mizze de"
+- **Yapılan İyileştirmeler**:
+  1. **Kesin Kuralın Beyne ve MD Dokümanlarına İşlenmesi**:
+     - `AGENTS.md` (Madde 4) ve `/Users/umut/ai-context/kurallar/koddaki-turkce-yasagi.md` (Madde 4 & 5) güncellendi: Sitedeki tüm dosya isimleri, alt sayfalar, route ve slug uzantıları (`references.html`, `services.html`, `packages.html`, `ai.html`, `about.html`, `contact.html`, `tasks.html`, `payment.html`, `legal/*`) İSTİSNASIZ %100 İNGİLİZCE olacaktır. Kodda, dosya sisteminde veya URL'lerde asla Türkçe sayfa/uzantı bulunamaz kuralı kalıcı olarak mühürlendi.
+  2. **Tüm Sayfa Dosyalarının İngilizceye Taşınması**:
+     - `referanslar.html` -> `references.html`
+     - `hizmetler.html` -> `services.html`
+     - `paketler.html` -> `packages.html`
+     - `yapay-zeka.html` -> `ai.html`
+     - `hakkimizda.html` -> `about.html`
+     - `iletisim.html` -> `contact.html`
+     - `gorevler.html` -> `tasks.html`
+     - `odeme.html` -> `payment.html`
+     - `kurumsal-deneyim.html` -> `experience.html` (ve `/references.html` yönlendirmesi)
+     - `legal/cerez-politikasi.html` -> `legal/cookie-policy.html`
+     - `legal/gizlilik-politikasi.html` -> `legal/privacy-policy.html`
+     - `legal/kullanim-kosullari.html` -> `legal/terms-of-service.html`
+     - `legal/kvkk.html` -> `legal/data-protection.html`
+     - `legal/sirket-kunyesi.html` -> `legal/company-info.html`
+     - Eski Türkçe dosyaların tamamı kök dizinden ve `public/` dizininden silindi.
+  3. **Navigasyon, Scriptler ve Şema Güncellemeleri**:
+     - `index.html`, `tasks.html`, `payment.html`, `assets/js/main.js`, `scripts/build_multipage_site.py` içindeki tüm bağlantılar, canonical URL'ler, BreadcrumbList ve Schema.org SiteNavigationElement verileri İngilizce URL'lerle güncellendi.
+  4. **SEO & 301 Geriye Dönük Uyumluluk (`firebase.json`, `sitemap.xml`)**:
+     - `firebase.json` içerisine önceki tüm Türkçe rotalar için kalıcı 301 yönlendirme kuralları tanımlandı.
+     - `sitemap.xml` 15 aktif sayfa için tamamen İngilizce rotalarla güncellendi.
+  5. **Otomatik Testler & Derleme**:
+     - `tests/app.test.js` ve `tests/portal_and_payment.test.js` yeni İngilizce dosya adlarını denetleyecek şekilde güncellendi.
+     - `npm run build` ve `npm test` çalıştırıldı: 100/100 test (%100 yeşil) başarıyla geçti.
+
 ### [2026-11-11 02:45] Logo Tasarımının Site Kurumsal Kimliği ve Renk Paleti ile %100 Uyumlu Hale Getirilmesi
 - **Kullanıcı Talebi**: "Logomuzu siteye daha uyumlu yap. Ancak şu anki sade konsepti koru renkleri değiştirebilirsin."
 - **Tasarım ve Renk Analizi**:

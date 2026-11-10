@@ -14,6 +14,11 @@ Bu depo, Umut Öçgüder'in şahsi şirketi olan **11Hopem**'e ait tescilli proj
 - Umut Öçgüder yeni bir web sitesi, SaaS platformu veya canlı dijital ürün geliştirdiğinde / yayına aldığında (ya da `ai-context/01-projeler.md` dizinine yeni bir canlı proje eklendiğinde); ilgili projenin adı, açıklaması, canlı bağlantısı (`target="_blank" rel="noopener noreferrer"`), teknoloji etiketi ve kategorisi gecikmeksizin bu sitedeki (`index.html`) `#canli-projeler` vitrinine eklenmelidir.
 - Değişiklik sonrası `npm run build` ile `public/` güncellenmeli, testler (`npm test`) koşturulmalı ve Vercel prod ortamına deploy edilmelidir.
 
+## 4. Kodda, Dosya İsimlerinde ve URL Uzantılarında Kesin Türkçe Yasağı (Strict 100% English Standard)
+- **Sayfa Uzantıları & URL'ler:** Sitedeki tüm dosya isimleri, alt sayfalar, route ve slug uzantıları **İSTİSNASIZ %100 İNGİLİZCE** olacaktır (`references.html`, `services.html`, `packages.html`, `ai.html`, `about.html`, `contact.html`, `tasks.html`, `payment.html`, `legal/privacy-policy.html`, `legal/terms-of-service.html`, `legal/cookie-policy.html`, `legal/data-protection.html`, `legal/company-info.html`).
+- **Kod Dili:** Değişkenler, fonksiyonlar, sınıflar, API endpoint'leri, veritabanı alanları, testler ve kod içi açıklamalar %100 İngilizce olmak zorundadır. Kod katmanında veya dosya adlarında asla Türkçe kelime/karakter bulunamaz.
+- Kullanıcı arayüzünde çok dilli destek sağlansa bile, tüm dosya adları ve adres çubuğu URL uzantıları tamamen İngilizce kalacaktır.
+
 
 ---
 
