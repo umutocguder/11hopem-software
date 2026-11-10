@@ -112,6 +112,10 @@ def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, 
   <meta name="description" content="{meta_desc}">
   <link rel="canonical" href="https://11hopem.com/{page_filename}">
 
+  <!-- Search Engine Crawling & Rich Snippet Directives -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
   <!-- OpenGraph / Social Meta -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://11hopem.com/{page_filename}">
