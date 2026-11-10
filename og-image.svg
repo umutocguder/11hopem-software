@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#08090b" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="cyan-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#08090b" />
+  <rect width="1200" height="630" fill="url(#bg-glow)" />
+  
+  <!-- Outer subtle tech frame -->
+  <rect x="30" y="30" width="1140" height="570" rx="24" fill="none" stroke="url(#border-grad)" stroke-width="1.5" />
+
+  <!-- Logo Emblem (scaled) -->
+  <g transform="translate(100, 190) scale(0.48)">
+    <rect width="512" height="512" rx="112" fill="#101A2E" />
+    <rect x="3" y="3" width="506" height="506" rx="110" fill="none" stroke="#22D3EE" stroke-width="6" stroke-opacity="0.5" />
+    <rect x="172" y="230" width="168" height="52" rx="12" fill="url(#cyan-purple)" />
+    <rect x="99" y="152" width="58" height="22" rx="3" transform="rotate(-45 128 163)" fill="#22D3EE" />
+    <rect x="142" y="128" width="54" height="256" rx="10" fill="#22D3EE" />
+    <rect x="273" y="152" width="58" height="22" rx="3" transform="rotate(-45 302 163)" fill="#6366F1" />
+    <rect x="316" y="128" width="54" height="256" rx="10" fill="#6366F1" />
+  </g>
+
+  <!-- Brand Typography -->
+  <!-- Top domain badge -->
+  <rect x="390" y="185" width="170" height="36" rx="18" fill="rgba(34, 211, 238, 0.1)" stroke="rgba(34, 211, 238, 0.3)" stroke-width="1" />
+  <circle cx="412" cy="203" r="5" fill="#22c55e" />
+  <text x="428" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#22d3ee" letter-spacing="0.5">11hopem.com</text>
+
+  <!-- Brand Name -->
+  <text x="390" y="295" font-family="system-ui, -apple-system, sans-serif" font-size="74" font-weight="800" letter-spacing="-2">
+    <tspan fill="#22d3ee">11</tspan><tspan fill="#f8fafc">Hopem</tspan>
+  </text>
+
+  <!-- Subtitle -->
+  <text x="390" y="350" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="600" fill="#94a3b8" letter-spacing="-0.5">
+    Kurumsal Yazılım, Mobil &amp; Dijital Çözümler
+  </text>
+
+  <!-- Capabilities Pill Tags -->
+  <text x="390" y="410" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="500" fill="#38bdf8">
+    iOS &amp; Android Yerel Mimari  •  FinTech  •  IoT Telemetri  •  Yapay Zekâ (AI)
+  </text>
+
+  <!-- Footer Guarantee -->
+  <text x="100" y="555" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="500" fill="#64748b">
+    ✓ %100 Kod Mülkiyeti  •  ✓ Doğrudan Mimar Kodlaması  •  ✓ Banka Seviyesi Güvenlik &amp; KVKK
+  </text>
+  <text x="1100" y="555" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#94a3b8">
+    Ankara, Türkiye
+  </text>
+</svg>

@@ -1,35 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 64" width="212" height="64" fill="none" role="img" aria-label="11Hopem">
   <defs>
+    <!-- Deep Obsidian Carbon Carrier -->
     <linearGradient id="lk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#101A2E" />
-      <stop offset="100%" stop-color="#05080F" />
+      <stop offset="0%" stop-color="#1A1B22" />
+      <stop offset="60%" stop-color="#101116" />
+      <stop offset="100%" stop-color="#07080A" />
     </linearGradient>
+
+    <!-- Precision Engineered Rim -->
     <linearGradient id="lk-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.45" />
+      <stop offset="0%" stop-color="#FF6B64" stop-opacity="0.85" />
+      <stop offset="35%" stop-color="#E2564F" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ECE6D6" stop-opacity="0.14" />
     </linearGradient>
+
+    <!-- First numeral "1" (Left Pillar): 11Hopem Signature Stamp Red -->
     <linearGradient id="lk-col-a" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#7DE9F7" />
-      <stop offset="100%" stop-color="#22D3EE" />
+      <stop offset="0%" stop-color="#FF6B64" />
+      <stop offset="45%" stop-color="#E2564F" />
+      <stop offset="100%" stop-color="#B2201C" />
     </linearGradient>
+
+    <!-- Second numeral "1" (Right Pillar): Complementary Dimensional Vermilion -->
     <linearGradient id="lk-col-b" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#9BA6FA" />
-      <stop offset="100%" stop-color="#5B61E8" />
+      <stop offset="0%" stop-color="#FF827A" />
+      <stop offset="45%" stop-color="#EE5A53" />
+      <stop offset="100%" stop-color="#BE2420" />
     </linearGradient>
+
+    <!-- Bridge: Unites the twin "1"s into the architectural "H" -->
     <linearGradient id="lk-bridge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" />
-      <stop offset="100%" stop-color="#5B61E8" />
+      <stop offset="0%" stop-color="#E2564F" />
+      <stop offset="100%" stop-color="#EE5A53" />
     </linearGradient>
+
+    <!-- Ambient Core Warmth Glow -->
+    <radialGradient id="lk-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#E2564F" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#E2564F" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Wordmark "11" Stamp Gradient -->
     <linearGradient id="lk-word" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" />
-      <stop offset="100%" stop-color="#7C8BFB" />
+      <stop offset="0%" stop-color="#FF6B64" />
+      <stop offset="100%" stop-color="#E2564F" />
     </linearGradient>
   </defs>
 
   <!-- Emblem: identical geometry to favicon.svg, scaled 512 -> 64 -->
   <g transform="scale(0.125)">
     <rect width="512" height="512" rx="112" fill="url(#lk-bg)" />
+    <rect width="512" height="512" rx="112" fill="url(#lk-glow)" />
     <rect x="3" y="3" width="506" height="506" rx="110" fill="none" stroke="url(#lk-rim)" stroke-width="6" />
 
     <!-- Bridge first, so its caps tuck under the stems -->
@@ -45,8 +66,8 @@
   </g>
 
   <!-- Wordmark -->
-  <text x="78" y="42" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-        font-size="29" font-weight="700" letter-spacing="-0.6">
+  <text x="78" y="42" font-family="'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="29" font-weight="800" letter-spacing="-0.8">
     <tspan fill="url(#lk-word)">11</tspan><tspan fill="#F8FAFC">Hopem</tspan>
   </text>
 </svg>

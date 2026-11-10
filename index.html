@@ -24,45 +24,166 @@
   <meta name="twitter:description" content="Geleceğin dijital çözümlerini yüksek mühendislik ve güvenilirlikle inşa ediyoruz.">
   <meta name="twitter:image" content="https://11hopem.com/og-image.png">
 
-  <!-- Favicons Standard -->
+  <!-- Favicons & App Icons (Googlebot-Image & Web Standard) -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/favicon.svg">
-
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="msapplication-TileColor" content="#08090b">
+  <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+  <meta name="theme-color" content="#08090b">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css?v=1.5.6">
 
-  <!-- Structured Data / JSON-LD -->
+  <!-- Structured Data / JSON-LD (Google Logo, Site Search & Sitelinks Navigation) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "11Hopem",
-    "url": "https://11hopem.com",
-    "logo": "https://11hopem.com/assets/images/logo.svg",
-    "author": {
-      "@type": "Organization",
-      "name": "11Hopem"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Ankara",
-      "addressCountry": "TR"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+90-507-490-2605",
-      "contactType": "customer service",
-      "email": "umutocgdr@gmail.com"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "bestRating": "5.0",
-      "reviewCount": "58"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://11hopem.com/#website",
+        "url": "https://11hopem.com/",
+        "name": "11Hopem",
+        "alternateName": ["11 Hopem", "11hopem.com", "11Hopem Software", "11Hopem Kurumsal Yazılım"],
+        "description": "Kurumsal Yazılım, Mobil & Dijital Çözümler",
+        "inLanguage": "tr",
+        "publisher": {
+          "@id": "https://11hopem.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://11hopem.com/#organization",
+        "name": "11Hopem",
+        "alternateName": ["11 Hopem", "11hopem.com", "11Hopem Software"],
+        "url": "https://11hopem.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://11hopem.com/#logo",
+          "url": "https://11hopem.com/logo.png",
+          "contentUrl": "https://11hopem.com/logo.png",
+          "caption": "11Hopem Logo",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://11hopem.com/logo.png",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+90-507-490-2605",
+          "contactType": "customer service",
+          "email": "info@11hopem.com",
+          "availableLanguage": ["Turkish", "English"]
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ankara",
+          "addressCountry": "TR"
+        },
+        "sameAs": [
+          "https://github.com/umutocguder",
+          "https://linkedin.com/in/umutocguder"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://11hopem.com/#software",
+        "name": "11Hopem",
+        "url": "https://11hopem.com",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "iOS, Android, Web, Cloud",
+        "logo": "https://11hopem.com/logo.png",
+        "author": {
+          "@id": "https://11hopem.com/#organization"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ankara",
+          "addressCountry": "TR"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+90-507-490-2605",
+          "contactType": "customer service",
+          "email": "info@11hopem.com"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "bestRating": "5.0",
+          "reviewCount": "58"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://11hopem.com/#sitelinks",
+        "name": "11Hopem Kısa Yollar ve Ana Gezinti",
+        "itemListElement": [
+          {
+            "@type": "SiteNavigationElement",
+            "position": 1,
+            "name": "Canlı Referanslar",
+            "description": "Aktif çalışan web, mobil ve SaaS müşteri referans projelerimiz",
+            "url": "https://11hopem.com/referanslar.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 2,
+            "name": "Hizmetlerimiz",
+            "description": "Mobil (iOS/Android), FinTech, E-Ticaret ve IoT telemetri yazılım mühendisliği",
+            "url": "https://11hopem.com/hizmetler.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "Çözüm Paketleri",
+            "description": "Butik E-Ticaret, Saha Satış B2B, WhatsApp CRM ve Özel MVP anahtar teslim paketleri",
+            "url": "https://11hopem.com/paketler.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 4,
+            "name": "Yapay Zekâ (AI)",
+            "description": "RAG tabanlı kurumsal bilgi sistemleri ve WhatsApp AI satış ajanları",
+            "url": "https://11hopem.com/yapay-zeka.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 5,
+            "name": "Hakkımızda",
+            "description": "11Hopem kurucu mühendislik vizyonu, vaka analizleri ve ajans karşılaştırması",
+            "url": "https://11hopem.com/hakkimizda.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 6,
+            "name": "İletişim & Teklif",
+            "description": "24 saat içinde mimari değerlendirme ve sabit kapsamlı teklif alın",
+            "url": "https://11hopem.com/iletisim.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 7,
+            "name": "Müşteri Portalı",
+            "description": "Müşterilerimize özel görev, talep ve canlı hata takip paneli",
+            "url": "https://11hopem.com/gorevler.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 8,
+            "name": "Güvenli Ödeme",
+            "description": "Kredi kartı 12 taksit ve FAST/EFT kurumsal tahsilat",
+            "url": "https://11hopem.com/odeme.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -291,8 +412,8 @@
   <aside id="navDrawer" class="nav-drawer" aria-label="Navigasyon Gezgini">
     <div class="drawer-header">
       <div class="drawer-header-left">
-        <img src="/assets/images/logo.svg" alt="11Hopem Logo" class="drawer-logo-img">
-        <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;">11Hopem</span>
+        <img src="/favicon.svg" alt="11Hopem Logo" class="drawer-logo-img" width="27" height="27">
+        <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;"><b style="color:var(--stamp);">11</b>Hopem</span>
       </div>
       <div class="drawer-header-actions">
         <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
@@ -3190,7 +3311,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <img src="/assets/images/logo.svg" alt="11Hopem Logo" style="height: 44px; margin-bottom: 20px;">
+          <a href="/" class="logo-wrapper footer-brand-logo" title="11Hopem" style="margin-bottom: 20px; display: inline-flex; align-items: center; gap: 10px;">
+            <img src="/favicon.svg" alt="" aria-hidden="true" class="logo-img" width="34" height="34" style="width:34px; height:34px;">
+            <span class="logo-word" style="font-size: 1.45rem;"><b>11</b>Hopem</span>
+          </a>
           <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;" data-i18n="footer_desc">Milyonlarca kullanıcının güvendiği bankacılık ve IoT standartlarında, sıfır hata toleranslı yüksek mühendislik çözümleri sunan tescilli yazılım teknoloji şirketi.</p>
         </div>
 
