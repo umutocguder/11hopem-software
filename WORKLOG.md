@@ -2,6 +2,32 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-11-10 17:35] "Umut Öçgüder" Şahıs Adının Sitenin Tüm Metinlerinden Kaldırılması ve Kurumsal Marka Dönüşümü
+- **Kullanıcı Talebi**: "umut öçgüder geçmesin sitenin içinde"
+- **Yapılan İyileştirmeler**:
+  1. **Tüm Web Sayfalarından Şahıs Adının Temizlenmesi**:
+     - `index.html`, `referanslar.html`, `hakkimizda.html`, `hizmetler.html`, `paketler.html`, `iletisim.html`, `yapay-zeka.html` sayfalarındaki meta etiketler (description, keywords), JSON-LD yapılandırılmış verisi (`Organization: 11Hopem`), süreç açıklamaları, danışmanlık afişleri, proje tahmincisi ve garanti kartlarındaki "Umut Öçgüder" ve "Umut Bey" ifadeleri kurumsal ifadelere ("11Hopem Kıdemli Mühendislik Ekibi", "11Hopem Sistem Mimarları", "11Hopem Ekibi") dönüştürüldü.
+     - Portfolyo projesi (Card 24) "11Hopem Mühendislik Vitrini" olarak yeniden adlandırıldı; SVG logo metni (`assets/images/logos/portfolio-umut.svg`) "11HOPEM LABS" olarak güncellendi.
+  2. **Yasal (Legal) Sayfaların Kurumsal Uyarlaması**:
+     - `legal/sirket-kunyesi.html`: "Kurucu: Umut Öçgüder" satırı "Yönetim & Temsil: 11Hopem Mühendislik Heyeti" olarak, Haksız Rekabet Beyanı kurumsal mühendislik ekibi tecrübesi olarak güncellendi.
+     - `legal/gizlilik-politikasi.html`: Üçüncü taraf bağlantılarındaki şahsi referans kaldırılarak kurumsal profillere yönlendirildi.
+     - `legal/kullanim-kosullari.html`: "kurucumuz Umut Öçgüder'in" ifadesi "11Hopem kıdemli mühendislik ekibimizin" olarak güncellendi.
+  3. **Ödeme & Görev Portalı (`odeme.html`, `gorevler.html`, `src/`)**:
+     - `odeme.html` ve `src/paymentService.js`: Havale/EFT/FAST hesap alıcısı "Umut Öçgüder" yerine "11Hopem" olarak güncellendi.
+     - `gorevler.html` ve `src/taskService.js`: Yönetici oturumu `11Hopem Yönetici` (`USR-ADMIN-11HOPEM`, baş harfler `11`), varsayılan atanan `11Hopem Ekibi`, çözüm notu `11Hopem Mühendislik` olarak revize edildi.
+     - `ops-console.html` ve `status.html`: İzlenen proje adı "11Hopem Mühendislik Vitrini" olarak güncellendi.
+     - `src/companyData.js` ve legacy React Native ekranları kurumsal kimlikle eşitlendi.
+  4. **Çok Dilli Sözlük (`assets/js/translations.js`)**:
+     - 6 dildeki (TR, EN, DE, ES, FR, AR) tüm `meta_desc`, `live_subtitle`, `step1_desc`, `eng4_desc`, `consult_desc`, `cb_subtitle`, `proj_portfolio_title`, `proj_portfolio_desc` anahtarları kurumsal marka ifadeleriyle güncellendi.
+  5. **Müşteri Ayrımı & İletişim Güvencesi**:
+     - Gerçek ticari müşteriler olan "Öçgüderler Sigorta" ve "Perihan Öçgüder Gayrimenkul" referansları ve müşteri yorumu "Mustafa Öçgüder" korundu.
+     - Resmi iletişim e-postası `umutocgdr@gmail.com` muhafaza edildi; uydurma `@11hopem.com` adreslerinin bulunmadığı teyit edildi.
+  6. **Kapsamlı Test & Otomasyon**:
+     - `tests/portal_and_payment.test.js` içerisine tüm web sayfalarında (root ve `legal/`) "Umut Öçgüder" ve "Umut Bey" geçmediğini denetleyen otomatik test eklendi.
+     - `npm run build` ile tüm çok sayfalı HTML'ler ve `public/` dizini yeniden üretildi.
+     - `npm test` ile 5 test paketinde 99/99 test (%100 yeşil) başarıyla tamamlandı.
+
+
 ### [2026-11-09 10:05] Trello Benzeri Müşteri Kayıt & Giriş Akışları, Çalışma Alanı Yönetimi ve Firestore Güvenlik Kuralları
 - **Kullanıcı Talebi**: "register login akışlarını oturt trello gibi"
 - **Yapılan İyileştirmeler**:

@@ -9,8 +9,8 @@
 export const COMPANY_PROFILE = {
   companyName: "11Hopem",
   brandName: "11hopem",
-  founder: "Umut Öçgüder",
-  jobTitle: "Kurucu",
+  founder: "11Hopem",
+  jobTitle: "Mühendislik Heyeti",
   headquarters: "Ankara, Türkiye",
   contactEmail: "umutocgdr@gmail.com",
   contactPhone: "+90-507-490-2605",

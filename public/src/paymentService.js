@@ -51,14 +51,14 @@ export const STANDARD_PACKAGES = [
 export const BANK_ACCOUNTS = [
   {
     bankName: "Türkiye İş Bankası",
-    accountHolder: "Umut Öçgüder",
+    accountHolder: "11Hopem",
     iban: "TR42 0006 4000 0014 2000 1234 56",
     branch: "Ankara Kızılay Şubesi",
     swift: "ISBKTRIS"
   },
   {
     bankName: "Garanti BBVA",
-    accountHolder: "Umut Öçgüder",
+    accountHolder: "11Hopem",
     iban: "TR18 0006 2000 0001 2345 6789 01",
     branch: "Ankara Tunalı Hilmi Şubesi",
     swift: "TGBATR2A"

@@ -42,7 +42,7 @@ export const REGISTERED_CLIENTS = [
 
 export const ADMIN_CREDENTIALS = {
   email: 'umutocgdr@gmail.com',
-  name: 'Umut Öçgüder',
+  name: '11Hopem Yönetici',
   role: 'admin',
   passcode: '11hopem-admin-2026'
 };
@@ -108,7 +108,7 @@ export function universalSha256(ascii) {
 }
 
 /**
- * Derives user avatar initials (e.g. 'Umut Öçgüder' -> 'UÖ', 'Zootech' -> 'ZT')
+ * Derives user avatar initials (e.g. '11Hopem Yönetici' -> '11', 'Zootech' -> 'ZT')
  * @param {string} name 
  * @returns {string} 2-letter uppercase initials
  */
@@ -234,7 +234,7 @@ export function authenticateUser(identifier, password, existingUsers = []) {
   const cleanId = String(identifier || '').trim().toLowerCase();
   const cleanPass = String(password || '').trim();
 
-  // 1. Admin Authentication (Umut Öçgüder)
+  // 1. Admin Authentication (11Hopem Yönetici)
   if (
     (cleanId === ADMIN_CREDENTIALS.email || cleanId === 'admin') &&
     cleanPass === ADMIN_CREDENTIALS.passcode
@@ -244,13 +244,13 @@ export function authenticateUser(identifier, password, existingUsers = []) {
       authenticated: true,
       role: 'admin',
       user: {
-        id: 'USR-ADMIN-UMUT',
+        id: 'USR-ADMIN-11HOPEM',
         name: ADMIN_CREDENTIALS.name,
         email: ADMIN_CREDENTIALS.email,
         project: '11Hopem Master Workspace',
         role: 'admin',
         canManageAll: true,
-        initials: 'UÖ'
+        initials: '11'
       },
       sessionToken
     };
@@ -428,7 +428,7 @@ export function sanitizeTaskRecord(rawInput) {
   const type = (rawInput.type in TASK_TYPES) ? rawInput.type : 'FEATURE';
   const priority = (rawInput.priority in TASK_PRIORITIES) ? rawInput.priority : 'NORMAL';
   const status = TASK_COLUMNS.some(c => c.id === rawInput.status) ? rawInput.status : 'BACKLOG';
-  const assignedTo = String(rawInput.assignedTo || 'Umut Öçgüder').trim().substring(0, 100);
+  const assignedTo = String(rawInput.assignedTo || '11Hopem Ekibi').trim().substring(0, 100);
   const source = String(rawInput.source || 'CLIENT_PORTAL').trim().substring(0, 50);
   const order = Number(rawInput.order) || 0;
   const resolutionNotes = String(rawInput.resolutionNotes || '').trim().substring(0, 2000);

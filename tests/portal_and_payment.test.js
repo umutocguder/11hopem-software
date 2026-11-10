@@ -60,7 +60,7 @@ describe('11Hopem Internal Payment System (paymentService.js)', () => {
     assert.strictEqual(BANK_ACCOUNTS.length >= 2, true);
 
     for (const acc of BANK_ACCOUNTS) {
-      assert.strictEqual(acc.accountHolder, 'Umut Öçgüder');
+      assert.strictEqual(acc.accountHolder, '11Hopem');
       assert.ok(acc.iban.startsWith('TR'));
       assert.ok(acc.bankName);
     }
@@ -188,7 +188,7 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
   });
 
   test('getUserInitials extracts 2-letter uppercase initials correctly', () => {
-    assert.strictEqual(getUserInitials('Umut Öçgüder'), 'UÖ');
+    assert.strictEqual(getUserInitials('Ali Veli'), 'AV');
     assert.strictEqual(getUserInitials('Misbetyy Butik'), 'MB');
     assert.strictEqual(getUserInitials('Zootech'), 'ZO');
     assert.strictEqual(getUserInitials(' Ahmet '), 'AH');
@@ -341,7 +341,7 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
     assert.strictEqual(task.title, raw.title);
     assert.strictEqual(task.status, 'BACKLOG');
     assert.strictEqual(task.priority, 'HIGH');
-    assert.strictEqual(task.assignedTo, 'Umut Öçgüder');
+    assert.strictEqual(task.assignedTo, '11Hopem Ekibi');
     assert.ok(task.createdAt);
 
     // Rejects empty title
@@ -484,7 +484,32 @@ describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
       const content = fs.readFileSync(path.resolve(p), 'utf-8');
       assert.ok(content.includes('11Hopem'), `${p} must include 11Hopem brand`);
       assert.ok(!content.includes('@11hopem.com'), `${p} must NOT contain any @11hopem.com fake email`);
+      assert.ok(!content.includes('Umut Öçgüder'), `${p} must NOT contain Umut Öçgüder`);
       assert.ok(content.includes('umutocgdr@gmail.com'), `${p} must contain umutocgdr@gmail.com`);
+    }
+  });
+
+  test('All site pages must never contain personal name Umut Öçgüder or Umut Bey', () => {
+    const allSitePages = [
+      'index.html',
+      'odeme.html',
+      'gorevler.html',
+      'referanslar.html',
+      'hakkimizda.html',
+      'hizmetler.html',
+      'paketler.html',
+      'iletisim.html',
+      'yapay-zeka.html',
+      'ops-console.html',
+      'status.html',
+      'legal/sirket-kunyesi.html',
+      'legal/gizlilik-politikasi.html',
+      'legal/kullanim-kosullari.html'
+    ];
+    for (const p of allSitePages) {
+      const content = fs.readFileSync(path.resolve(p), 'utf-8');
+      assert.ok(!content.includes('Umut Öçgüder'), `${p} must NOT contain 'Umut Öçgüder'`);
+      assert.ok(!content.includes('Umut Bey'), `${p} must NOT contain 'Umut Bey'`);
     }
   });
 

@@ -556,7 +556,7 @@
         <div style="margin-top:20px; border-top:1px dashed var(--rule-strong); padding-top:14px;">
           <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--ink-soft);">HIZLI DEMO GİRİŞ SEÇENEKLERİ:</span>
           <div class="quick-login-grid">
-            <button type="button" class="btn btn-secondary quick-auth-btn" data-id="umutocgdr@gmail.com" data-pass="11hopem-admin-2026" style="padding:6px; font-size:0.75rem;">🔑 Umut (Yönetici)</button>
+            <button type="button" class="btn btn-secondary quick-auth-btn" data-id="umutocgdr@gmail.com" data-pass="11hopem-admin-2026" style="padding:6px; font-size:0.75rem;">🔑 11Hopem Yönetici</button>
             <button type="button" class="btn btn-secondary quick-auth-btn" data-id="misbetyy" data-pass="MB-2026" style="padding:6px; font-size:0.75rem;">🛍️ Misbetyy Butik</button>
             <button type="button" class="btn btn-secondary quick-auth-btn" data-id="zootech" data-pass="ZT-2026" style="padding:6px; font-size:0.75rem;">💊 Zootech B2B</button>
             <button type="button" class="btn btn-secondary quick-auth-btn" data-id="ocguderler" data-pass="OS-2026" style="padding:6px; font-size:0.75rem;">🛡️ Öçgüderler Sigorta</button>
@@ -713,7 +713,7 @@
       <div style="background:var(--paper); border:1px solid var(--rule); padding:14px; margin-bottom:16px; font-size:0.88rem; line-height:1.6; white-space:pre-wrap;" id="detailTaskDesc"></div>
 
       <div class="form-group" id="resolutionNotesGroup">
-        <label for="detailResolutionNotes">Geliştirici &amp; Çözüm Notu (Umut Öçgüder)</label>
+        <label for="detailResolutionNotes">Geliştirici &amp; Çözüm Notu (11Hopem Mühendislik)</label>
         <textarea id="detailResolutionNotes" class="form-control" rows="2" placeholder="Yapılan mühendislik müdahalesi, commit veya test sonucu..."></textarea>
       </div>
 
@@ -854,7 +854,7 @@
           type: 'FEATURE',
           status: 'IN_PROGRESS',
           priority: 'HIGH',
-          assignedTo: 'Umut Öçgüder',
+          assignedTo: '11Hopem Ekibi',
           createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
         },
         {
@@ -867,7 +867,7 @@
           type: 'IMPROVEMENT',
           status: 'TESTING',
           priority: 'NORMAL',
-          assignedTo: 'Umut Öçgüder',
+          assignedTo: '11Hopem Ekibi',
           createdAt: new Date(Date.now() - 86400000 * 4).toISOString()
         },
         {
@@ -880,7 +880,7 @@
           type: 'BUG',
           status: 'DONE',
           priority: 'CRITICAL',
-          assignedTo: 'Umut Öçgüder',
+          assignedTo: '11Hopem Ekibi',
           resolutionNotes: 'Local SQLite offline önbellek devralması aktifleştirildi, firmware testleri geçti.',
           createdAt: new Date(Date.now() - 86400000 * 7).toISOString(),
           completedAt: new Date(Date.now() - 86400000 * 1).toISOString()
@@ -895,7 +895,7 @@
           type: 'FEATURE',
           status: 'BACKLOG',
           priority: 'NORMAL',
-          assignedTo: 'Umut Öçgüder',
+          assignedTo: '11Hopem Ekibi',
           createdAt: new Date(Date.now() - 86400000 * 1).toISOString()
         }
       ];
@@ -1307,7 +1307,7 @@
             // Generate Welcome Card in Backlog
             const welcomeTask = sanitizeTaskRecord({
               title: `[Hoş Geldiniz] ${currentUser.project} çalışma alanınız hazır!`,
-              description: `11Hopem Müşteri Görev Portalı'na hoş geldiniz! Projenizle ilgili her türlü yeni geliştirme, hata bildirimi veya iyileştirme talebini doğrudan bu panodan "+ Yeni Görev / Talep Oluştur" butonuna basarak açabilirsiniz. Talepleriniz Umut Öçgüder tarafından doğrudan incelenecek ve statüsü canlı olarak ilerletilecektir.`,
+              description: `11Hopem Müşteri Görev Portalı'na hoş geldiniz! Projenizle ilgili her türlü yeni geliştirme, hata bildirimi veya iyileştirme talebini doğrudan bu panodan "+ Yeni Görev / Talep Oluştur" butonuna basarak açabilirsiniz. Talepleriniz 11Hopem mühendislik ekibi tarafından doğrudan incelenecek ve statüsü canlı olarak ilerletilecektir.`,
               projectName: currentUser.project,
               clientName: currentUser.name,
               clientEmail: currentUser.email,

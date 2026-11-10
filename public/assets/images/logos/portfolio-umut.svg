@@ -35,6 +35,6 @@
   </g>
 
   <!-- Typography -->
-  <text x="256" y="385" text-anchor="middle" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="32" font-weight="800" letter-spacing="6" fill="#FFFFFF">UMUT ÖÇGÜDER</text>
-  <text x="256" y="415" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="600" letter-spacing="8" fill="#38BDF8">SOFTWARE ARCHITECT &amp; AI</text>
+  <text x="256" y="385" text-anchor="middle" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="30" font-weight="800" letter-spacing="6" fill="#FFFFFF">11HOPEM LABS</text>
+  <text x="256" y="415" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="600" letter-spacing="8" fill="#38BDF8">ENGINEERING &amp; ARCHITECTURE</text>
 </svg>

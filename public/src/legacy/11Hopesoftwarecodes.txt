@@ -31,14 +31,14 @@ const Hakkimizda = ({ navigation }) => (
       HAKKIMIZDA
     </Text>
     <Text style={{padding:5,fontSize:20} }>
-    Merhaba ben 11HOPE SOFTWARE'in sahibi Umut ÖÇGÜDER
+    Merhaba 11HOPE SOFTWARE ekibi
     11Hope 11 Kasım 2019'da kurulan teknoloji hedefli bir şirkettir. (yalan bu staj ödevim kuruluş tarihi bile yalan moruk)
     </Text>
     </ScrollView>
     <View> 
     
 <Text style={ { fontSize:15,padding:-5,textAlign: 'center'}}>
-Created by Umut ÖÇGÜDER
+Created by 11Hopem
 </Text>
 <Text style={{  fontSize:15,textAlign: 'center'}}>
 Design by Ferhat KÜÇÜKŞAKALAK
