@@ -98,14 +98,62 @@ def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, 
   <title>{title}</title>
   <meta name="description" content="{meta_desc}">
   <link rel="canonical" href="https://11hopem.com/{page_filename}">
+
+  <!-- OpenGraph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://11hopem.com/{page_filename}">
+  <meta property="og:site_name" content="11Hopem">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{meta_desc}">
+  <meta property="og:image" content="https://11hopem.com/og-image.png">
+  <meta property="og:locale" content="tr_TR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{meta_desc}">
+  <meta name="twitter:image" content="https://11hopem.com/og-image.png">
+
+  <!-- Favicons & App Icons (Googlebot-Image & Web Standard) -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="msapplication-TileColor" content="#08090b">
+  <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+  <meta name="theme-color" content="#08090b">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css?v={PKG_VERSION}">
-  <meta name="theme-color" content="#08090b">
+
+  <!-- BreadcrumbList Schema for Google Sitelinks & Snippets -->
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Anasayfa",
+        "item": "https://11hopem.com/"
+      }},
+      {{
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{page_badge}",
+        "item": "https://11hopem.com/{page_filename}"
+      }}
+    ]
+  }}
+  </script>
 </head>
 <body>
 

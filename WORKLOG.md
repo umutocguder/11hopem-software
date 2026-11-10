@@ -2,6 +2,39 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-11-11 02:30] Google SERP Logosu, Sitelinks (Kısa Yollar) & Schema.org Yapılandırılmış Veri Optimizasyonu
+- **Kullanıcı Talebi**: "googleye yazınca googlede 11 hopemin kısa yolları ve logosu gözükmüyor. Bunları yapsana."
+- **Kök Neden Analizi**:
+  1. **Google SERP Snippet Logosu (Favicon)**:
+     - Googlebot-Image, arama sonuçlarında site başlığının yanındaki logoyu yalnızca **48px ve katları (48x48, 96x96, 144x144, 192x192, 512x512) kare PNG** veya çok boyutlu `.ico` dosyalarından indeksler.
+     - Sitede daha önce yalnızca SVG ve 16x16/32x32 ico bulunuyordu; 48px katı PNG faviconlar tanımlanmamıştı. Ayrıca `<link rel="apple-touch-icon">` etiketi hatalı biçimde SVG dosyasına işaret ediyordu ve `site.webmanifest` eksikti.
+  2. **Google Bilgi Paneli / Kurumsal Logo (`Organization`)**:
+     - JSON-LD yapılandırılmış verisinde logo yalnızca `SoftwareApplication` tipinde tanımlıydı; Google Knowledge Graph ve arama motorları kurumsal logoyu doğrudan `@type: "Organization"` ve `"logo": "https://11hopem.com/logo.png"` üzerinden çeker.
+  3. **Google Arama Kısa Yolları (Sitelinks / Site Bağlantıları)**:
+     - Google'ın arama snippet'i altında "Canlı Referanslar", "Hizmetlerimiz", "Paketler", "Yapay Zekâ", "Hakkımızda", "İletişim", "Müşteri Portalı" gibi alt kısa yolları çıkarabilmesi için Schema.org `SiteNavigationElement`, `WebSite`, `BreadcrumbList` ve güncel `sitemap.xml` tanımları gerekiyordu.
+- **Yapılan İyileştirmeler**:
+  1. **Google Uyumlu Çok Boyutlu İkon Paketi & Manifest Üretimi**:
+     - `favicon.svg` vektöründen `rsvg-convert` ile Googlebot-Image standardı olan `favicon-48x48.png`, `favicon-96x96.png`, `favicon-144x144.png`, `favicon-192x192.png`, `favicon-512x512.png`, 180x180 `apple-touch-icon.png` ve 512x512 `logo.png` üretildi.
+     - Python Pillow ile 16x16, 32x32, 48x48 ve 64x64 karelerini içeren çoklu katmanlı `favicon.ico` yeniden derlendi.
+     - Web App Manifest dosyaları (`site.webmanifest` ve `manifest.json`) oluşturularak Google Chrome ve arama botlarının yüksek çözünürlüklü logoları doğrudan keşfetmesi sağlandı.
+     - 1200x630 piksel boyutunda yüksek çözünürlüklü kurumsal `og-image.png` ve `og-image.svg` kartı tasarlandı.
+  2. **Google SERP & Knowledge Graph JSON-LD Yapılandırılmış Verisi (`index.html`)**:
+     - `@graph` mimarisi kurularak:
+       - `WebSite`: `@id: https://11hopem.com/#website`, `name: 11Hopem`, `alternateName: ["11 Hopem", "11hopem.com", "11Hopem Software", "11Hopem Kurumsal Yazılım"]`.
+       - `Organization`: `@id: https://11hopem.com/#organization`, `name: 11Hopem`, `logo: https://11hopem.com/logo.png`, `image: https://11hopem.com/logo.png`, kurumsal iletişim ve sosyal profil referansları.
+       - `SoftwareApplication`: Mevcut 5.0 yıldız ve 58 doğrulanmış yorum `AggregateRating` verisi korunarak entegre edildi.
+       - `SiteNavigationElement` (`ItemList`): Google sitelinks motoruna doğrudan 8 ana sayfa rotası (Canlı Referanslar, Hizmetlerimiz, Paketler, Yapay Zekâ, Hakkımızda, İletişim, Müşteri Portalı, Güvenli Ödeme) ad ve açıklamalarıyla sunuldu.
+  3. **Tüm Müstakil Sayfalara Breadcrumbs & İkon Entegrasyonu (`scripts/build_multipage_site.py`)**:
+     - Standalone sayfaların tamamına (`referanslar.html`, `hizmetler.html`, `paketler.html`, `yapay-zeka.html`, `hakkimizda.html`, `iletisim.html`, `gorevler.html`, `odeme.html`) Google BreadcrumbList (Ekmek kırıntısı) yapılandırılmış verisi, 48px katı ikonlar ve `site.webmanifest` bağlantıları eklendi.
+  4. **Arama Motoru Taraması & Site Haritası (`robots.txt`, `sitemap.xml`)**:
+     - `robots.txt` içerisine `User-agent: Googlebot-Image` için tüm favicon ve logo varlıklarına açık izin kuralları tanımlandı.
+     - `sitemap.xml` son güncelleme tarihi (2026-11-11) ile yenilendi; tüm 15 sayfa (`gorevler.html`, `odeme.html`, `ops-console.html` dahil) hiyerarşik önceliklerle eklendi.
+  5. **Derleme & Test Güvencesi**:
+     - `package.json` build komutu yeni tüm ikon ve manifest dosyalarını `public/` altına kopyalayacak şekilde güncellendi.
+     - `tests/app.test.js` süitine Google Logo, WebManifest, Sitelinks ve Breadcrumbs doğrulamalarını denetleyen 5 aşamalı otomatik test eklendi; 100/100 test başarıyla geçti.
+
+---
+
 ### [2026-11-10 17:35] "Umut Öçgüder" Şahıs Adının Sitenin Tüm Metinlerinden Kaldırılması ve Kurumsal Marka Dönüşümü
 - **Kullanıcı Talebi**: "umut öçgüder geçmesin sitenin içinde"
 - **Yapılan İyileştirmeler**:

@@ -1,56 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="11Hopem">
   <defs>
-    <!-- Dark Obsidian Background Gradient -->
-    <linearGradient id="hopem-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E1626" />
-      <stop offset="100%" stop-color="#04060A" />
+    <!-- Deep Obsidian Carbon Carrier -->
+    <linearGradient id="hp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1B22" />
+      <stop offset="60%" stop-color="#101116" />
+      <stop offset="100%" stop-color="#07080A" />
     </linearGradient>
 
-    <!-- Outer Rim Stroke Gradient -->
-    <linearGradient id="hopem-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.6" />
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.4" />
+    <!-- Precision Engineered Rim: Signature Stamp Red to Warm Slate Hairline -->
+    <linearGradient id="hp-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B64" stop-opacity="0.85" />
+      <stop offset="35%" stop-color="#E2564F" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ECE6D6" stop-opacity="0.14" />
     </linearGradient>
 
-    <!-- Left Pillar (First 1) Cyber Cyan Gradient -->
-    <linearGradient id="hopem-p1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" />
-      <stop offset="60%" stop-color="#0284C7" />
-      <stop offset="100%" stop-color="#0369A1" />
+    <!-- First numeral "1" (Left Pillar): 11Hopem Signature Stamp Red -->
+    <linearGradient id="hp-col-a" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B64" />
+      <stop offset="45%" stop-color="#E2564F" />
+      <stop offset="100%" stop-color="#B2201C" />
     </linearGradient>
 
-    <!-- Right Pillar (Second 1) Violet-Indigo Gradient -->
-    <linearGradient id="hopem-p2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#4F46E5" />
-      <stop offset="100%" stop-color="#7C3AED" />
+    <!-- Second numeral "1" (Right Pillar): Complementary Dimensional Vermilion -->
+    <linearGradient id="hp-col-b" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF827A" />
+      <stop offset="45%" stop-color="#EE5A53" />
+      <stop offset="100%" stop-color="#BE2420" />
     </linearGradient>
 
-    <!-- Subtle Ambient Core Glow Filter -->
-    <filter id="hopem-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="18" flood-color="#00F0FF" flood-opacity="0.32" />
-    </filter>
+    <!-- Bridge: Unites the twin "1"s into the architectural "H" -->
+    <linearGradient id="hp-bridge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2564F" />
+      <stop offset="100%" stop-color="#EE5A53" />
+    </linearGradient>
+
+    <!-- Ambient Core Warmth Glow -->
+    <radialGradient id="hp-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#E2564F" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#E2564F" stop-opacity="0" />
+    </radialGradient>
   </defs>
 
-  <!-- Dark Obsidian Squircle Container -->
-  <rect width="512" height="512" rx="124" fill="url(#hopem-bg)" />
-  <rect x="2" y="2" width="508" height="508" rx="122" fill="none" stroke="url(#hopem-border)" stroke-width="3" />
+  <!-- Squircle Carrier -->
+  <rect width="512" height="512" rx="112" fill="url(#hp-bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#hp-glow)" />
+  <rect x="3" y="3" width="506" height="506" rx="110" fill="none" stroke="url(#hp-rim)" stroke-width="6" />
 
-  <!-- Radial Core Energy Aura -->
-  <circle cx="210" cy="256" r="130" fill="#00F0FF" opacity="0.08" filter="blur(36px)" />
-  <circle cx="330" cy="260" r="130" fill="#6366F1" opacity="0.09" filter="blur(36px)" />
+  <!-- Bridge first, so its caps tuck smoothly under the stems -->
+  <rect x="172" y="230" width="168" height="52" rx="12" fill="url(#hp-bridge)" />
 
-  <!-- 11 Pure Parallel Numbers (Aerodynamic 9-deg Velocity Skew, No Connecting '-' Bridge) -->
-  <g transform="translate(256, 256) skewX(-9) translate(-256, -261)" filter="url(#hopem-glow)">
-    <!-- Left Pillar (First '1') -->
-    <path d="M 144 196 L 194 146 L 234 146 L 234 376 L 180 376 L 180 206 L 144 242 Z" fill="url(#hopem-p1)" />
+  <!-- "1" one: flag + stem -->
+  <rect x="99" y="152" width="58" height="22" rx="3" transform="rotate(-45 128 163)" fill="url(#hp-col-a)" />
+  <rect x="142" y="128" width="54" height="256" rx="10" fill="url(#hp-col-a)" />
 
-    <!-- Right Pillar (Second '1') -->
-    <path d="M 278 196 L 328 146 L 368 146 L 368 376 L 314 376 L 314 206 L 278 242 Z" fill="url(#hopem-p2)" />
-
-    <!-- Precision Chamfer Top Glints -->
-    <polygon points="194,146 234,146 234,158 194,158" fill="#FFFFFF" opacity="0.5" />
-    <polygon points="328,146 368,146 368,158 328,158" fill="#FFFFFF" opacity="0.5" />
-  </g>
+  <!-- "1" two: flag + stem -->
+  <rect x="273" y="152" width="58" height="22" rx="3" transform="rotate(-45 302 163)" fill="url(#hp-col-b)" />
+  <rect x="316" y="128" width="54" height="256" rx="10" fill="url(#hp-col-b)" />
 </svg>

@@ -45,6 +45,63 @@ test('Verify brand theme colors and assets', () => {
   assert.ok(favicon.includes('<svg'), 'favicon must be valid SVG');
 });
 
+test('Verify Google SERP Logo assets, WebManifest and Sitelinks structured data', () => {
+  const rootDir = path.join(__dirname, '..');
+
+  // 1. Googlebot multiple-of-48px favicon set & logos
+  const requiredIcons = [
+    'favicon.ico',
+    'favicon.svg',
+    'favicon-48x48.png',
+    'favicon-96x96.png',
+    'favicon-144x144.png',
+    'favicon-192x192.png',
+    'favicon-512x512.png',
+    'apple-touch-icon.png',
+    'logo.png',
+    'og-image.png'
+  ];
+  for (const icon of requiredIcons) {
+    const iconPath = path.join(rootDir, icon);
+    assert.ok(fs.existsSync(iconPath), `Icon asset ${icon} must exist in root`);
+    const publicPath = path.join(rootDir, 'public', icon);
+    assert.ok(fs.existsSync(publicPath), `Icon asset ${icon} must exist in public/`);
+  }
+
+  // 2. Web App Manifest
+  const manifestPath = path.join(rootDir, 'site.webmanifest');
+  assert.ok(fs.existsSync(manifestPath), 'site.webmanifest must exist');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+  assert.strictEqual(manifest.name, '11Hopem Kurumsal Yazılım');
+  assert.ok(manifest.icons && manifest.icons.length >= 4, 'Manifest must have at least 4 icon sizes');
+
+  // 3. Schema.org Logo and Sitelinks structured data in index.html
+  const indexPath = path.join(rootDir, 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+  assert.ok(html.includes('"@type": "Organization"'), 'Organization schema must exist for Google logo');
+  assert.ok(html.includes('"url": "https://11hopem.com/logo.png"') || html.includes('"logo":'), 'Logo URL must be present');
+  assert.ok(html.includes('"@type": "WebSite"'), 'WebSite schema must exist for Google sitelinks');
+  assert.ok(html.includes('"@type": "SiteNavigationElement"'), 'SiteNavigationElement schema must exist for Google sitelinks');
+  assert.ok(html.includes('https://11hopem.com/referanslar.html'), 'Sitelinks must include referanslar');
+  assert.ok(html.includes('https://11hopem.com/hizmetler.html'), 'Sitelinks must include hizmetler');
+  assert.ok(html.includes('https://11hopem.com/paketler.html'), 'Sitelinks must include paketler');
+  assert.ok(html.includes('https://11hopem.com/yapay-zeka.html'), 'Sitelinks must include yapay-zeka');
+
+  // 4. HTML Head Favicon Declarations
+  assert.ok(html.includes('rel="icon" href="/favicon.ico" sizes="48x48"'), 'favicon.ico 48x48 must be declared in head');
+  assert.ok(html.includes('rel="icon" type="image/png" sizes="48x48"'), 'favicon-48x48.png must be declared in head');
+  assert.ok(html.includes('rel="apple-touch-icon" sizes="180x180"'), 'apple-touch-icon 180x180 must be declared in head');
+  assert.ok(html.includes('rel="manifest" href="/site.webmanifest"'), 'site.webmanifest must be declared in head');
+
+  // 5. Standalone subpages BreadcrumbList schema
+  const standalonePages = ['referanslar.html', 'hizmetler.html', 'paketler.html', 'yapay-zeka.html', 'hakkimizda.html', 'iletisim.html'];
+  for (const page of standalonePages) {
+    const pageContent = fs.readFileSync(path.join(rootDir, page), 'utf-8');
+    assert.ok(pageContent.includes('BreadcrumbList'), `${page} must contain BreadcrumbList schema for sitelinks snippet`);
+    assert.ok(pageContent.includes('rel="manifest" href="/site.webmanifest"'), `${page} must declare webmanifest`);
+  }
+});
+
 test('Verify security headers in _headers', () => {
   const headersPath = path.join(__dirname, '..', '_headers');
   const vercelPath = path.join(__dirname, '..', 'vercel.json');
