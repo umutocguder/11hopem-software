@@ -135,10 +135,10 @@ def build_standalone_page(page_filename, title, meta_desc, page_badge, page_h1, 
 build_standalone_page(
     'referanslar.html',
     'Canlı Referanslar & Dijital Ürünlerimiz | 11Hopem',
-    '11Hopem kurucusu Umut Öçgüder tarafından geliştirilen, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı web ve SaaS projeleri.',
+    '11Hopem mühendislik ekibi tarafından geliştirilen, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı web ve SaaS projeleri.',
     'PORTFOLYO & CANLI VİTRİN',
     'Canlı Web &amp; SaaS <span class="gradient-text">Projelerimiz</span>',
-    '11Hopem kurucusu Umut Öçgüder tarafından sıfırdan mimarisi kurulan, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı dijital platformlar ve referanslarımız.',
+    '11Hopem mühendislik ekibi tarafından sıfırdan mimarisi kurulan, modern bulut ve yapay zekâ teknolojileriyle 7/24 kesintisiz hizmet veren canlı dijital platformlar ve referanslarımız.',
     f"{sec_marquee}\n{sec_canli_projeler}\n{sec_musteri_yorumlari}\n{sec_danismanlik}"
 )
 

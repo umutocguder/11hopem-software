@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
         title: 'Şirket Künyesi ve Yasal Bilgiler',
         content: `
           <h4>11Hopem</h4>
-          <p><strong>Kurucu Mimar:</strong> Umut Öçgüder</p>
+          <p><strong>Yönetim &amp; Mimari:</strong> 11Hopem Mühendislik Ekibi</p>
           <p><strong>Faaliyet (NACE 62.01):</strong> Bilgisayar Programlama, Mobil &amp; Web Platformları, FinTech, IoT Sistemleri</p>
           <p><strong>Merkez:</strong> Ankara, Türkiye</p>
           <p><strong>Resmi Web Sitesi:</strong> https://11hopem.com</p>
@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
         title: 'Corporate Imprint & Legal Information',
         content: `
           <h4>11Hopem</h4>
-          <p><strong>Founder &amp; Principal Architect:</strong> Umut Öçgüder</p>
+          <p><strong>Engineering Leadership:</strong> 11Hopem Architecture Team</p>
           <p><strong>Activity (NACE 62.01):</strong> Computer Programming, Mobile &amp; Web Platforms, FinTech, IoT Systems</p>
           <p><strong>Headquarters:</strong> Ankara, Turkey</p>
           <p><strong>Official Website:</strong> https://11hopem.com</p>
@@ -527,11 +527,11 @@ document.addEventListener('DOMContentLoaded', () => {
       let text = '';
       if (currentLang === 'tr') {
         text = encodeURIComponent(
-          `Merhaba Umut Bey / 11Hopem, ${name ? `Ben ${name}. ` : ''}11hopem.com üzerinden yazılım hizmeti ${service ? `(${service}) ` : ''}için iletişime geçmek istiyorum.`
+          `Merhaba 11Hopem, ${name ? `Ben ${name}. ` : ''}11hopem.com üzerinden yazılım hizmeti ${service ? `(${service}) ` : ''}için iletişime geçmek istiyorum.`
         );
       } else {
         text = encodeURIComponent(
-          `Hello Mr. Umut / 11Hopem, ${name ? `I am ${name}. ` : ''}I would like to get in touch regarding software services ${service ? `(${service}) ` : ''}via 11hopem.com.`
+          `Hello 11Hopem Team, ${name ? `I am ${name}. ` : ''}I would like to get in touch regarding software services ${service ? `(${service}) ` : ''}via 11hopem.com.`
         );
       }
       window.open(`https://wa.me/905074902605?text=${text}`, '_blank', 'noopener,noreferrer');
@@ -655,11 +655,11 @@ document.addEventListener('DOMContentLoaded', () => {
       let waText = '';
       if (currentLang === 'tr') {
         waText = encodeURIComponent(
-          `Merhaba Umut Bey / 11Hopem,\nBen ${name} (${phone}).\n11hopem.com üzerinden "Sizi Arayalım" talebi bıraktım.\nİlgilendiğim Çözüm: ${pkgName}.${note ? `\nNot: ${note}` : ''}`
+          `Merhaba 11Hopem Ekibi,\nBen ${name} (${phone}).\n11hopem.com üzerinden "Sizi Arayalım" talebi bıraktım.\nİlgilendiğim Çözüm: ${pkgName}.${note ? `\nNot: ${note}` : ''}`
         );
       } else {
         waText = encodeURIComponent(
-          `Hello Mr. Umut / 11Hopem,\nI am ${name} (${phone}).\nI requested a callback via 11hopem.com.\nSelected Solution: ${pkgName}.${note ? `\nNote: ${note}` : ''}`
+          `Hello 11Hopem Team,\nI am ${name} (${phone}).\nI requested a callback via 11hopem.com.\nSelected Solution: ${pkgName}.${note ? `\nNote: ${note}` : ''}`
         );
       }
 
@@ -671,8 +671,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 style="color: var(--ink); margin-bottom: 8px;">${currentLang === 'tr' ? 'Talebiniz Alındı!' : 'Request Received!'}</h3>
             <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
               ${currentLang === 'tr'
-                ? `Sayın <strong>${safeName}</strong>, numaranız (<strong>${safePhone}</strong>) kurucumuz Umut Öçgüder'e iletildi. 15 dakika içinde aranacaksınız.`
-                : `Dear <strong>${safeName}</strong>, your callback request (<strong>${safePhone}</strong>) has been routed to our founder Umut Öçgüder. We will call you shortly.`}
+                ? `Sayın <strong>${safeName}</strong>, numaranız (<strong>${safePhone}</strong>) 11Hopem mühendislik ekibimize iletildi. 15 dakika içinde aranacaksınız.`
+                : `Dear <strong>${safeName}</strong>, your callback request (<strong>${safePhone}</strong>) has been routed to 11Hopem engineering team. We will call you shortly.`}
             </p>
             <a href="https://wa.me/905074902605?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
               ${currentLang === 'tr' ? 'WhatsApp ile Hemen Konuş' : 'Continue on WhatsApp'}
@@ -808,7 +808,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (specList) {
         const checkSvg = '<svg class="icon icon-check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
         const items = [
-          'Bizzat Kurucu Mimar Umut Öçgüder liderliğinde kodlama',
+          '11Hopem Kıdemli Sistem Mimarları liderliğinde kodlama',
           '%100 Kaynak kod ve fikri mülkiyet teslimi (Vendor lock-in yok)',
           'Seçilen Modüller: ' + (Array.from(selectedModules).map(m => moduleNames[m]).join(', ') || 'Temel Altyapı'),
           '30 gün kesintisiz canlı sonrası hata garantisi'

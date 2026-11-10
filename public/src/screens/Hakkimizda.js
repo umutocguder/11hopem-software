@@ -7,13 +7,12 @@ const Hakkimizda = ({ navigation }) => (
     <ScrollView style={{ flex: 1 }}>
       <Text style={styles.HakkimizdaBaslik}>HAKKIMIZDA</Text>
       <Text style={{ padding: 5, fontSize: 20 }}>
-        Merhaba, ben 11 HOPE SOFTWARE'in kurucusu Umut ÖÇGÜDER.
-        11 Hope, teknoloji odaklı çözümler ve yenilikçi yazılımlar geliştiren bir teknoloji şirketidir.
+        11 Hope Software; teknoloji odaklı çözümler ve yenilikçi kurumsal yazılımlar geliştiren bir mühendislik şirketidir.
       </Text>
     </ScrollView>
     <View>
       <Text style={{ fontSize: 15, padding: -5, textAlign: 'center' }}>
-        Created by Umut ÖÇGÜDER
+        Created by 11Hopem
       </Text>
       <Text style={{ fontSize: 15, textAlign: 'center' }}>
         Design by Ferhat KÜÇÜKŞAKALAK

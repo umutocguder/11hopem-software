@@ -38,7 +38,7 @@ describe('11Hopem - Autonomous Backup & Integrity System (Rule 17)', () => {
     const data = restoreCompanyFromBackup();
 
     assert.ok(data.profile, 'Restored data must have profile');
-    assert.strictEqual(data.profile.founder, 'Umut Öçgüder');
+    assert.strictEqual(data.profile.founder, '11Hopem');
     assert.ok(Array.isArray(data.services), 'Services must be an array');
     assert.ok(data.services.length >= 4, 'Must contain at least 4 core services');
     assert.ok(Array.isArray(data.products), 'Ecosystem products must be an array');

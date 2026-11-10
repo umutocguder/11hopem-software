@@ -147,7 +147,7 @@ content = content.replace('    </div>\n  </section>\n\n  <!-- ==================
 cta_kurucu = '''      <!-- Kurumsal Deneyim Dedicated Page CTA Banner -->
       <div style="margin-top: 36px; text-align: center;">
         <a href="/kurumsal-deneyim.html" class="btn btn-secondary" style="font-weight: 700; padding: 12px 28px;">
-          <span>🏛️</span> Umut Öçgüder'in Katkıda Bulunduğu Tüm 9 Kurumsal Sistemi İncele →
+          <span>🏛️</span> 11Hopem Ekibinin Katkıda Bulunduğu Tüm 9 Kurumsal Sistemi İncele →
         </a>
       </div>
     </div>
