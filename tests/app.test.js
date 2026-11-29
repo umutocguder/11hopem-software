@@ -336,7 +336,9 @@ test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded 
   assert.ok(!html.includes('iscep.svg'), 'index.html must not contain iscep.svg');
   assert.ok(!html.includes('homewhiz.svg'), 'index.html must not contain homewhiz.svg');
   assert.ok(!html.includes('csib-doa.svg'), 'index.html must not contain csib-doa.svg');
-  assert.ok(!html.includes('id="kurucu-deneyimi"'), 'index.html must not contain legacy corporate projects section');
+  assert.ok(!html.includes('kgm-aus.svg'), 'index.html must not contain kgm-aus.svg');
+  assert.ok(!html.includes('abb-ddks.svg'), 'index.html must not contain abb-ddks.svg');
+  assert.ok(!html.includes('kurucu-deneyimi'), 'index.html must not contain legacy corporate projects anchor');
   assert.ok(!html.includes('id="kurucu"'), 'index.html must not contain kurucu leadership section');
 });
 
