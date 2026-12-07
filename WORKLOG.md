@@ -2,6 +2,40 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-07 14:15] Kapsamlı Site Geneli UI/UX Denetimi & Güvenlik Sıkılaştırması (Security Hardening + Full Visual QA)
+- **Kullanıcı Talebi**: "tüm siteyi gez. UI eksiklerini hallet. Güvenlik açıklarını kapa"
+- **Kapatılan Güvenlik Açıkları**:
+  1. **Tarayıcı Çökmesi & Kripto Sıkılaştırması (`src/paymentService.js`, `src/taskService.js`)**:
+     - `src/paymentService.js` içindeki `node:crypto` importu tarayıcıda CORS/modül hatası verip `payment.html` sayfasındaki tüm etkileşimi çökertiyordu; bağımsız `universalSha256` ve CSPRNG (`crypto.getRandomValues`) ile değiştirildi.
+     - Firestore REST isteklerinde tarayıcı CORS preflight hatasına neden olan özel `X-11Hopem-Client` başlıkları kaldırıldı ve `persistPaymentToFirestore` ucuna API key parametresi eklendi.
+     - `validateCardExpiry` ve `validateCardCvv` doğrulayıcıları eklendi; ödeme sonrası hassas kart alanları DOM'dan anında temizleniyor.
+  2. **DOM XSS Korumaları (`tasks.html`, `ops-console.html`, `status.html`, `assets/js/main.js`)**:
+     - `tasks.html` Kanban kart render katmanında kaçışsız `innerHTML` kullanımı `escapeHtml()` ve allowlist (`ALLOWED_PRIORITIES`, `ALLOWED_TYPES`) ile kapatıldı.
+     - `tasks.html` içindeki açık yönetici şifresi (`data-pass="11hopem-admin-2026"`) genel HTML'den tamamen kaldırıldı.
+     - `ops-console.html` / `status.html` canlı log akışındaki (`addLogEntry`) kaçışsız `innerHTML` ve inline `onclick` kaldırılıp `escapeHtml()` + `safeExternalUrl()` + güvenli event delegation'a geçirildi.
+  3. **Production HTTP Güvenlik Başlıkları (`firebase.json`, `_headers`)**:
+     - Firebase Hosting yalnızca `firebase.json` başlıklarını sunduğu için eksik olan `Content-Security-Policy` (Cloudflare Web Analytics beacon dahil), `Strict-Transport-Security`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` başlıkları prod yapılandırmasına eklendi.
+  4. **Firestore Güvenlik Kuralları (`firestore.rules`)**:
+     - `/hopem_payments` ve `/hopem_mail_queue` okumaları `isAdmin()` ile sınırlandırıldı, silme `false` olarak kilitlendi.
+     - `/hopem_users` üzerinde `create` aşamasında `request.resource.data.role == 'client'` ve `isUserImmutableUnchanged()` içinde `role` değiştirilemezliği zorunlu kılınarak yetki yükseltme (privilege escalation) kapatıldı.
+     - `isValidLogEntry` içindeki `metadata`/`context` şema doğrulaması hem `map` hem de sınırlı JSON `string` (<= 2000 karakter) kabul edecek şekilde düzeltilerek canlı `TelemetryLogger` yazımlarındaki `403 PERMISSION_DENIED` hataları sıfırlandı.
+  5. **Gizlilik & Sahte İletişim Temizliği (`index.html`, `assets/js/main.js`)**:
+     - `index.html` JSON-LD içindeki sahte `info@11hopem.com` e-postaları gerçek `umutocgdr@gmail.com` ile değiştirildi.
+     - Onaysız üçüncü taraf IP takibi yapan `freeipapi.com` çağrısı kaldırıldı (KVKK uyumu + katı CSP uyumu).
+- **Giderilen UI/UX ve İşlevsel Eksikler**:
+  1. **Çerez Onay Çubuğu & Paylaşımlı Modallar (`assets/js/main.js`, `scripts/build_multipage_site.py`, `assets/css/style.css`, `assets/js/translations.js`)**:
+     - `cookieAcceptBtn`/`cookieDeclineBtn` ID uyuşmazlığı giderilerek çerez çubuğunun kapatılabilmesi sağlandı; çerez çubuğu çerçevesi ve 6 dildeki eski camgöbeği (`#06b6d4`) link renkleri kurumsal kırmızıya (`var(--stamp)`) çevrildi.
+     - `build_multipage_site.py` regex hatası düzeltilerek `#callbackModal`, `#legalModal` ve `#cookieBanner` tüm 6 müstakil alt sayfaya (`references.html`, `services.html`, `packages.html`, `ai.html`, `about.html`, `contact.html`) aktarıldı.
+     - Dil değişiminde alt sayfa SEO başlıklarının ezilmesi, `[data-legal-trigger]` dinleyicilerinin kopması, Callback modalı gönderim sonrası formun yok olması ve `packages.html` üzerinden proje tahmincisi CTA'sının çalışmaması hataları giderildi.
+  2. **Mobil Navigasyon, Ödeme ve Görev Portalı (`payment.html`, `tasks.html`)**:
+     - Mobil hamburger çekmecesi (`#navDrawer`) ve açık tema uyumlu footer logosu eklendi.
+     - `payment.html` ödeme yöntemi radyo düğmeleri düzenlendi, Havale/EFT seçiminde gizli kart alanlarındaki `required` kısıtı dinamik kaldırılarak form gönderimi düzeltildi ve `#callbackModal` eklendi.
+  3. **5 Yasal Sayfanın Tam Tasarım Yenilemesi (`legal/*.html`)**:
+     - Tüm yasal sayfalar eski koyu neon şablondan çıkarılıp 11Hopem editoryal sistemine, koyu/açık tema desteğine, üst çubuğa, responsive tablolara ve SEO meta etiketlerine kavuşturuldu.
+  4. **Ops Konsolu (`ops-console.html`, `status.html`)**:
+     - `"1111Hopem Hub"` yazım hatası düzeltildi, kart metrik taşması (`minmax(0, 1fr)`) ve mobil yapışkan başlık yüksekliği giderildi.
+- **Doğrulama**: `npm test` (108/108 test %100 yeşil), 15 sayfanın tamamında headless Chrome masaüstü/mobil görsel ve konsol/ağ denetimi sıfır hata ile doğrulandı; Firebase Hosting ve Firestore Rules canlıya alındı.
+
 ### [2026-12-07 14:12] Davetiye Tabanlı Müşteri Portalı, Otomatik Board Açma, Şifre Mail Kuyruğu, Firestore CRUD Senkronu ve Kapsamlı Loglama
 - **Kullanıcı Talebi**: "Kayıt ol olmasın. Ben bir maili ekleyeyim projeye. O projeye ait board açılsın. O mail sahibine şifre gitsin gibi bir düzen istiyorum. BE düzgün çalışsın. TEstler yazılsın her adımı için. Ve iyice loglanabilsin."
 - **Yapılan İyileştirmeler**:

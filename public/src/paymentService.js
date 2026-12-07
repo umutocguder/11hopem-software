@@ -270,14 +270,13 @@ export async function persistPaymentToFirestore(paymentRecord) {
   const cleanFields = scrubSensitiveData(sanitized);
   const firestoreFields = toFirestoreFields(cleanFields);
 
-  const endpoint = `${FIREBASE_ECOSYSTEM_CONFIG.firestoreBaseUrl}/hopem_payments?documentId=${encodeURIComponent(sanitized.id)}`;
+  const endpoint = `${FIREBASE_ECOSYSTEM_CONFIG.firestoreBaseUrl}/hopem_payments?documentId=${encodeURIComponent(sanitized.id)}&key=${encodeURIComponent(FIREBASE_ECOSYSTEM_CONFIG.apiKey)}`;
 
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'X-11Hopem-Client': 'web-payment-v1'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({ fields: firestoreFields })
     });

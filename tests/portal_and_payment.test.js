@@ -14,6 +14,8 @@ import {
   STANDARD_PACKAGES,
   BANK_ACCOUNTS,
   validateCardLuhn,
+  validateCardExpiry,
+  validateCardCvv,
   detectCardBrand,
   calculateInstallments,
   generateReceiptHash,
@@ -724,5 +726,64 @@ describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
     assert.ok(content.includes('dispatchInviteEmail'), 'Must import and use dispatchInviteEmail');
     assert.ok(content.includes('fetchAllPortalDataFromFirestore'), 'Must import and use fetchAllPortalDataFromFirestore');
     assert.ok(content.includes('logPortalEvent'), 'Must import and use logPortalEvent');
+  });
+
+  test('Security & UI regression: browser-safe paymentService, CORS-clean Firestore REST, XSS escaping, hardened headers, and shared modals', () => {
+    // 1. paymentService must be browser-safe (no node:crypto) and CORS-clean (no X-11Hopem-Client)
+    const paySvc = fs.readFileSync(path.resolve('src/paymentService.js'), 'utf-8');
+    assert.ok(!paySvc.includes('node:crypto'), 'paymentService.js must not import node:crypto');
+    assert.ok(!paySvc.includes('X-11Hopem-Client'), 'paymentService.js must not send custom CORS-breaking headers to Firestore');
+    assert.strictEqual(validateCardExpiry('12/29'), true);
+    assert.strictEqual(validateCardExpiry('01/20'), false);
+    assert.strictEqual(validateCardExpiry('13/29'), false);
+    assert.strictEqual(validateCardCvv('123'), true);
+    assert.strictEqual(validateCardCvv('1234'), true);
+    assert.strictEqual(validateCardCvv('12'), false);
+
+    // 2. taskService must not send custom CORS-breaking headers to Firestore REST
+    const taskSvc = fs.readFileSync(path.resolve('src/taskService.js'), 'utf-8');
+    assert.ok(!taskSvc.includes('X-11Hopem-Client'), 'taskService.js must not send custom CORS-breaking headers to Firestore');
+
+    // 3. tasks.html must escape dynamic Kanban fields, never expose admin passcode, and include mobile drawer
+    const tasksHtml = fs.readFileSync(path.resolve('tasks.html'), 'utf-8');
+    assert.ok(tasksHtml.includes('function escapeHtml'), 'tasks.html must define escapeHtml for DOM XSS defense');
+    assert.ok(!tasksHtml.includes('11hopem-admin-2026'), 'tasks.html must never expose admin passcode in public HTML');
+    assert.ok(tasksHtml.includes('id="navDrawer"'), 'tasks.html must include mobile navigation drawer');
+
+    // 4. payment.html must include mobile drawer, callback modal, and dynamic required toggle
+    const paymentHtml = fs.readFileSync(path.resolve('payment.html'), 'utf-8');
+    assert.ok(paymentHtml.includes('id="navDrawer"'), 'payment.html must include mobile navigation drawer');
+    assert.ok(paymentHtml.includes('id="callbackModal"'), 'payment.html must include callback modal');
+    assert.ok(paymentHtml.includes('syncPaymentMethodFields'), 'payment.html must dynamically toggle required fields by payment method');
+
+    // 5. index.html must not contain fake @11hopem.com email
+    const indexHtml = fs.readFileSync(path.resolve('index.html'), 'utf-8');
+    assert.ok(!indexHtml.includes('@11hopem.com'), 'index.html must not contain fake @11hopem.com emails');
+
+    // 6. firebase.json must enforce full security headers
+    const firebaseCfg = JSON.parse(fs.readFileSync(path.resolve('firebase.json'), 'utf-8'));
+    const headerKeys = firebaseCfg.hosting.headers[0].headers.map(h => h.key);
+    for (const requiredHeader of [
+      'Strict-Transport-Security',
+      'Content-Security-Policy',
+      'X-Content-Type-Options',
+      'X-Frame-Options',
+      'Referrer-Policy',
+      'Permissions-Policy',
+      'Cross-Origin-Opener-Policy'
+    ]) {
+      assert.ok(headerKeys.includes(requiredHeader), `firebase.json must set ${requiredHeader}`);
+    }
+
+    // 7. Standalone pages must include shared modals (callbackModal & legalModal)
+    for (const page of ['references.html', 'services.html', 'packages.html', 'ai.html', 'about.html', 'contact.html']) {
+      const pageHtml = fs.readFileSync(path.resolve(page), 'utf-8');
+      assert.ok(pageHtml.includes('id="callbackModal"'), `${page} must include callbackModal`);
+      assert.ok(pageHtml.includes('id="legalModal"'), `${page} must include legalModal`);
+    }
+
+    // 8. ops-console.html must not contain the 1111Hopem typo
+    const opsHtml = fs.readFileSync(path.resolve('ops-console.html'), 'utf-8');
+    assert.ok(!opsHtml.includes('1111Hopem'), 'ops-console.html must not contain 1111Hopem typo');
   });
 });
