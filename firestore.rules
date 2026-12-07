@@ -235,7 +235,9 @@ service cloud.firestore {
                'policyType', 'premium', 'status', 'notes', 'isUserCreated',
                'createdAt', 'updatedAt', 'daysRemaining', 'urgencyTier',
                'hasInstallment', 'installmentCount', 'paymentDay', 'monthlyAmount',
-               'totalInstallmentAmount', 'remainingInstallmentAmount', 'installments'
+               'totalInstallmentAmount', 'remainingInstallmentAmount', 'installments',
+               'leadSource', 'acquisitionChannel', 'registrationMethod', 'paymentStatus',
+               'paymentMethod', 'selectedCompany', 'orderRef', 'utmSource'
              ]) &&
              (!('id' in data) || (data.id is string && data.id.size() > 0 && data.id.size() <= 100)) &&
              (!('fullName' in data) || (data.fullName is string && data.fullName.size() <= 200)) &&
@@ -268,7 +270,15 @@ service cloud.firestore {
              (!('monthlyAmount' in data) || ((data.monthlyAmount is int || data.monthlyAmount is float) && data.monthlyAmount >= 0 && data.monthlyAmount <= 1000000000)) &&
              (!('totalInstallmentAmount' in data) || ((data.totalInstallmentAmount is int || data.totalInstallmentAmount is float) && data.totalInstallmentAmount >= 0 && data.totalInstallmentAmount <= 1000000000)) &&
              (!('remainingInstallmentAmount' in data) || ((data.remainingInstallmentAmount is int || data.remainingInstallmentAmount is float) && data.remainingInstallmentAmount >= 0 && data.remainingInstallmentAmount <= 1000000000)) &&
-             (!('installments' in data) || (data.installments is list && data.installments.size() <= 36));
+             (!('installments' in data) || (data.installments is list && data.installments.size() <= 36)) &&
+             (!('leadSource' in data) || (data.leadSource is string && data.leadSource.size() <= 100)) &&
+             (!('acquisitionChannel' in data) || (data.acquisitionChannel is string && data.acquisitionChannel.size() <= 200)) &&
+             (!('registrationMethod' in data) || (data.registrationMethod is string && data.registrationMethod.size() <= 100)) &&
+             (!('paymentStatus' in data) || (data.paymentStatus is string && data.paymentStatus.size() <= 100)) &&
+             (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 100)) &&
+             (!('selectedCompany' in data) || (data.selectedCompany is string && data.selectedCompany.size() <= 200)) &&
+             (!('orderRef' in data) || (data.orderRef is string && data.orderRef.size() <= 100)) &&
+             (!('utmSource' in data) || (data.utmSource is string && data.utmSource.size() <= 100));
     }
 
     // Protects immutable policy fields during update
@@ -289,6 +299,8 @@ service cloud.firestore {
                'createdAt', 'updatedAt', 'daysRemaining', 'urgencyTier',
                'hasInstallment', 'installmentCount', 'paymentDay', 'monthlyAmount',
                'totalInstallmentAmount', 'remainingInstallmentAmount', 'installments',
+               'leadSource', 'acquisitionChannel', 'registrationMethod', 'paymentStatus',
+               'paymentMethod', 'selectedCompany', 'orderRef', 'utmSource',
                'deletedAt'
              ]) &&
              (!('id' in data) || (data.id is string && data.id.size() > 0 && data.id.size() <= 100)) &&
@@ -323,6 +335,14 @@ service cloud.firestore {
              (!('totalInstallmentAmount' in data) || ((data.totalInstallmentAmount is int || data.totalInstallmentAmount is float) && data.totalInstallmentAmount >= 0 && data.totalInstallmentAmount <= 1000000000)) &&
              (!('remainingInstallmentAmount' in data) || ((data.remainingInstallmentAmount is int || data.remainingInstallmentAmount is float) && data.remainingInstallmentAmount >= 0 && data.remainingInstallmentAmount <= 1000000000)) &&
              (!('installments' in data) || (data.installments is list && data.installments.size() <= 36)) &&
+             (!('leadSource' in data) || (data.leadSource is string && data.leadSource.size() <= 100)) &&
+             (!('acquisitionChannel' in data) || (data.acquisitionChannel is string && data.acquisitionChannel.size() <= 200)) &&
+             (!('registrationMethod' in data) || (data.registrationMethod is string && data.registrationMethod.size() <= 100)) &&
+             (!('paymentStatus' in data) || (data.paymentStatus is string && data.paymentStatus.size() <= 100)) &&
+             (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 100)) &&
+             (!('selectedCompany' in data) || (data.selectedCompany is string && data.selectedCompany.size() <= 200)) &&
+             (!('orderRef' in data) || (data.orderRef is string && data.orderRef.size() <= 100)) &&
+             (!('utmSource' in data) || (data.utmSource is string && data.utmSource.size() <= 100)) &&
              (!('deletedAt' in data) || (data.deletedAt is string && data.deletedAt.size() <= 50) || data.deletedAt is timestamp);
     }
 

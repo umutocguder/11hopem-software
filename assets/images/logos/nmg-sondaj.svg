@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="nmg_sondaj_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#nmg_sondaj_grad)"/>
+  <text x="256" y="290" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="115" font-weight="800" fill="#ffffff" letter-spacing="-4">NMG</text>
+</svg>
