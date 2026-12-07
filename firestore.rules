@@ -443,7 +443,7 @@ service cloud.firestore {
              (!('order' in data) || (data.order is int || data.order is float)) &&
              (!('resolutionNotes' in data) || (data.resolutionNotes is string && data.resolutionNotes.size() <= 3000)) &&
              (!('errorPayload' in data) || (data.errorPayload is string && data.errorPayload.size() <= 5000) || (data.errorPayload is map && data.errorPayload.keys().size() <= 30)) &&
-             (!('completedAt' in data) || (data.completedAt is string && data.completedAt.size() <= 50) || data.completedAt is timestamp) &&
+             (!('completedAt' in data) || data.completedAt == null || (data.completedAt is string && data.completedAt.size() <= 50) || data.completedAt is timestamp) &&
              (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp);
     }
 
@@ -456,10 +456,11 @@ service cloud.firestore {
     // Domain Validator: strictly validates 11Hopem Portal client and workspace users
     function isValidUser(data) {
       return data.keys().size() >= 7 &&
-             data.keys().size() <= 15 &&
+             data.keys().size() <= 18 &&
              data.keys().hasOnly([
                'id', 'fullName', 'email', 'passwordHash', 'salt', 'companyOrProject',
-               'phone', 'role', 'createdAt', 'updatedAt', 'lastLoginAt'
+               'phone', 'role', 'boardId', 'invitedBy', 'mustChangePassword',
+               'createdAt', 'updatedAt', 'lastLoginAt'
              ]) &&
              ('id' in data) && (data.id is string && data.id.size() >= 1 && data.id.size() <= 100) &&
              ('fullName' in data) && (data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 150) &&
@@ -467,9 +468,12 @@ service cloud.firestore {
              ('passwordHash' in data) && (data.passwordHash is string && data.passwordHash.size() >= 1 && data.passwordHash.size() <= 128) &&
              ('salt' in data) && (data.salt is string && data.salt.size() >= 1 && data.salt.size() <= 64) &&
              ('companyOrProject' in data) && (data.companyOrProject is string && data.companyOrProject.size() >= 1 && data.companyOrProject.size() <= 150) &&
-             ('role' in data) && (data.role is string && data.role.size() >= 1 && data.role.size() <= 20) &&
+             ('role' in data) && (data.role is string && data.role in ['client', 'admin']) &&
              ('createdAt' in data) && ((data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
              (!('phone' in data) || (data.phone is string && data.phone.size() <= 50)) &&
+             (!('boardId' in data) || (data.boardId is string && data.boardId.size() <= 100)) &&
+             (!('invitedBy' in data) || (data.invitedBy is string && data.invitedBy.size() <= 100)) &&
+             (!('mustChangePassword' in data) || data.mustChangePassword is bool) &&
              (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp) &&
              (!('lastLoginAt' in data) || (data.lastLoginAt is string && data.lastLoginAt.size() <= 50) || data.lastLoginAt is timestamp);
     }
@@ -478,6 +482,52 @@ service cloud.firestore {
     function isUserImmutableUnchanged() {
       return (!('id' in request.resource.data) || !('id' in resource.data) || request.resource.data.id == resource.data.id) &&
              (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    // Domain Validator: strictly validates 11Hopem project boards
+    function isValidBoard(data) {
+      return data.keys().size() >= 5 &&
+             data.keys().size() <= 12 &&
+             data.keys().hasOnly([
+               'id', 'projectName', 'slug', 'ownerEmail', 'ownerName',
+               'status', 'invitedBy', 'createdAt', 'updatedAt'
+             ]) &&
+             ('id' in data) && (data.id is string && data.id.size() >= 1 && data.id.size() <= 100) &&
+             ('projectName' in data) && (data.projectName is string && data.projectName.size() >= 2 && data.projectName.size() <= 150) &&
+             ('ownerEmail' in data) && (data.ownerEmail is string && data.ownerEmail.size() >= 3 && data.ownerEmail.size() <= 100) &&
+             ('status' in data) && (data.status is string && data.status in ['ACTIVE', 'ARCHIVED']) &&
+             ('createdAt' in data) && ((data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
+             (!('slug' in data) || (data.slug is string && data.slug.size() <= 150)) &&
+             (!('ownerName' in data) || (data.ownerName is string && data.ownerName.size() <= 150)) &&
+             (!('invitedBy' in data) || (data.invitedBy is string && data.invitedBy.size() <= 100)) &&
+             (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50) || data.updatedAt is timestamp);
+    }
+
+    // Protects immutable board fields during update
+    function isBoardImmutableUnchanged() {
+      return (!('id' in request.resource.data) || !('id' in resource.data) || request.resource.data.id == resource.data.id) &&
+             (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    // Domain Validator: strictly validates invite email dispatch queue
+    function isValidMailQueue(data) {
+      return data.keys().size() >= 5 &&
+             data.keys().size() <= 15 &&
+             data.keys().hasOnly([
+               'id', 'to', 'subject', 'html', 'text', 'projectName',
+               'boardId', 'status', 'provider', 'createdAt', 'sentAt'
+             ]) &&
+             ('id' in data) && (data.id is string && data.id.size() >= 1 && data.id.size() <= 100) &&
+             ('to' in data) && (data.to is string && data.to.size() >= 3 && data.to.size() <= 100) &&
+             ('subject' in data) && (data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200) &&
+             ('status' in data) && (data.status is string && data.status in ['QUEUED', 'SENT', 'MANUAL_FALLBACK', 'FAILED']) &&
+             ('createdAt' in data) && ((data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 50) || data.createdAt is timestamp) &&
+             (!('html' in data) || (data.html is string && data.html.size() <= 5000)) &&
+             (!('text' in data) || (data.text is string && data.text.size() <= 5000)) &&
+             (!('projectName' in data) || (data.projectName is string && data.projectName.size() <= 150)) &&
+             (!('boardId' in data) || (data.boardId is string && data.boardId.size() <= 100)) &&
+             (!('provider' in data) || (data.provider is string && data.provider.size() <= 50)) &&
+             (!('sentAt' in data) || data.sentAt == null || (data.sentAt is string && data.sentAt.size() <= 50) || data.sentAt is timestamp);
     }
 
     // ===============================================================
@@ -550,12 +600,13 @@ service cloud.firestore {
 
     // 9. Hopem Payments: Secure payment records, package checkouts, and digital receipt tracking
     match /hopem_payments/{paymentId} {
-      allow read: if true;
+      allow read: if isAdmin();
       allow create: if isValidPayment(request.resource.data);
       allow update: if isAdmin() && isValidPayment(request.resource.data) && isPaymentImmutableUnchanged();
       allow delete: if false;
     }
 
+    // 10. Hopem Tasks: Kanban task board and client bug tracker
     // 10. Hopem Tasks: Kanban task board and client bug tracker
     match /hopem_tasks/{taskId} {
       allow read: if true;
@@ -564,12 +615,28 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // 11. Hopem Users: Registered client and workspace accounts for 11Hopem Portal
+    // 11. Hopem Users: Invited client and workspace accounts for 11Hopem Portal
     match /hopem_users/{userId} {
       allow read: if true;
       allow create: if isValidUser(request.resource.data);
       allow update: if isValidUser(request.resource.data) && isUserImmutableUnchanged();
       allow delete: if isAdmin();
+    }
+
+    // 12. Hopem Boards: Project-specific Kanban boards opened by Admin
+    match /hopem_boards/{boardId} {
+      allow read: if true;
+      allow create: if isValidBoard(request.resource.data);
+      allow update: if isValidBoard(request.resource.data) && isBoardImmutableUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // 13. Hopem Mail Queue: Credential delivery queue & audit trail
+    match /hopem_mail_queue/{mailId} {
+      allow read: if isAdmin();
+      allow create: if isValidMailQueue(request.resource.data);
+      allow update: if isAdmin();
+      allow delete: if false;
     }
 
     // ===============================================================

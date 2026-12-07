@@ -1319,9 +1319,9 @@ ul, ol { list-style: none; }
   background: none; border: none; cursor: pointer;
 }
 .modal-close-btn:hover, .callback-close-btn:hover { color: var(--stamp); }
-.cookie-banner { background: var(--paper); border-top: 2px solid var(--ink); box-shadow: none; }
-.cookie-content { font-size: var(--fs-xs); color: var(--ink-soft); line-height: 1.55; }
-.cookie-actions { display: flex; gap: var(--space-2); }
+.cookie-banner { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r-xs); box-shadow: var(--shadow-pop); }
+.cookie-content { font-size: var(--fs-xs); color: var(--ink-soft); line-height: 1.55; margin-bottom: var(--space-3); }
+.cookie-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 
 /* ==========================================================================
    Footer — the pad's back cover

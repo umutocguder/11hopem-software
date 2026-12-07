@@ -85,27 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'tr';
   }
 
-  function detectGeoLocationAsync() {
-    if (localStorage.getItem('11hopem_lang')) return;
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('lang')) return;
-
-    fetch('https://freeipapi.com/api/json')
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.countryCode) {
-          const isTurkey = data.countryCode.toUpperCase() === 'TR';
-          const geoLang = isTurkey ? 'tr' : 'en';
-          if (geoLang !== currentLang && !localStorage.getItem('11hopem_lang')) {
-            setLanguage(geoLang, false);
-          }
-        }
-      })
-      .catch(() => {
-        // Fallback silently
-      });
-  }
-
+  // Initialize Language (Privacy-First: Browser preferences & local timezone, no third-party IP tracking)
   function setLanguage(lang, saveToStorage = true) {
     if (!window.I18N_TRANSLATIONS || !window.I18N_TRANSLATIONS[lang]) return;
     currentLang = lang;
@@ -118,11 +98,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.lang = lang;
     document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
 
-    // 2. Update Page Title and Meta Description
+    // 2. Update Page Title and Meta Description ONLY on homepage so subpages preserve their own SEO metadata
     const dict = window.I18N_TRANSLATIONS[lang];
-    if (dict.meta_title) document.title = dict.meta_title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && dict.meta_desc) metaDesc.setAttribute('content', dict.meta_desc);
+    const pathname = window.location.pathname || '/';
+    const isHomePage = pathname === '/' || pathname.endsWith('/index.html');
+    if (isHomePage) {
+      if (dict.meta_title) document.title = dict.meta_title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && dict.meta_desc) metaDesc.setAttribute('content', dict.meta_desc);
+    }
 
     // 3. Update Elements with data-i18n
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -159,7 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Language
   const initialLang = detectPreferredLanguage();
   setLanguage(initialLang, false);
-  detectGeoLocationAsync();
 
   // Attach language switcher listeners
   document.querySelectorAll('.lang-btn, .lang-pill-btn').forEach(btn => {
@@ -385,12 +368,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  document.querySelectorAll('[data-legal-trigger]').forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
+  // Delegated click handler so language switches never detach legal modal triggers
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest ? e.target.closest('[data-legal-trigger]') : null;
+    if (trigger && modalOverlay) {
       e.preventDefault();
       const type = trigger.getAttribute('data-legal-trigger');
       openLegalModal(type);
-    });
+    }
   });
 
   if (modalClose) modalClose.addEventListener('click', closeLegalModal);
@@ -411,8 +396,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. Cookie Consent Banner
   // ========================================================================
   const cookieBanner = document.getElementById('cookieBanner');
-  const cookieAccept = document.getElementById('cookieAccept');
-  const cookieDecline = document.getElementById('cookieDecline');
+  const cookieAccept = document.getElementById('cookieAcceptBtn') || document.getElementById('cookieAccept');
+  const cookieDecline = document.getElementById('cookieDeclineBtn') || document.getElementById('cookieDecline');
 
   if (cookieBanner) {
     const cookieConsent = localStorage.getItem('11hopem_cookie_consent');
@@ -453,6 +438,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const sendWhatsAppBtn = document.getElementById('sendWhatsAppBtn');
 
   if (contactForm) {
+    // Restore prefilled scope from estimator when navigated from another page (e.g. packages.html -> contact.html)
+    try {
+      const prefillRaw = sessionStorage.getItem('11hopem_estimator_prefill');
+      if (prefillRaw) {
+        const prefill = JSON.parse(prefillRaw);
+        const formMsgEl = document.getElementById('formMessage');
+        const formSvcEl = document.getElementById('formService');
+        if (formMsgEl && prefill.msg) formMsgEl.value = String(prefill.msg).slice(0, 1000);
+        if (formSvcEl && prefill.service) formSvcEl.value = String(prefill.service);
+        sessionStorage.removeItem('11hopem_estimator_prefill');
+      }
+    } catch {}
+
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
@@ -591,6 +589,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openCallbackModal(selectedPackage = '') {
     if (!callbackModal) return;
+    // Restore callback form if a previous submission showed the confirmation panel
+    const prevConfirmation = callbackModal.querySelector('#cbSuccessPanel');
+    if (prevConfirmation) prevConfirmation.remove();
+    if (callbackForm) callbackForm.style.display = '';
     if (selectedPackage && callbackPackageSelect) {
       callbackPackageSelect.value = selectedPackage;
     }
@@ -665,25 +667,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const modalBody = callbackModal.querySelector('.modal-body');
       if (modalBody) {
-        modalBody.innerHTML = `
-          <div style="text-align: center; padding: 24px 0;">
-            
-            <h3 style="color: var(--ink); margin-bottom: 8px;">${currentLang === 'tr' ? 'Talebiniz Alındı!' : 'Request Received!'}</h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
-              ${currentLang === 'tr'
-                ? `Sayın <strong>${safeName}</strong>, numaranız (<strong>${safePhone}</strong>) 11Hopem mühendislik ekibimize iletildi. 15 dakika içinde aranacaksınız.`
-                : `Dear <strong>${safeName}</strong>, your callback request (<strong>${safePhone}</strong>) has been routed to 11Hopem engineering team. We will call you shortly.`}
-            </p>
-            <a href="https://wa.me/905074902605?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
-              ${currentLang === 'tr' ? 'WhatsApp ile Hemen Konuş' : 'Continue on WhatsApp'}
-            </a>
-            <div style="margin-top: 14px;">
-              <button type="button" class="btn btn-secondary" id="cbDoneBtn" style="padding: 8px 20px; font-size: 0.85rem;">
-                ${currentLang === 'tr' ? 'Kapat' : 'Close'}
-              </button>
-            </div>
+        callbackForm.style.display = 'none';
+        callbackForm.reset();
+        const existingPanel = modalBody.querySelector('#cbSuccessPanel');
+        if (existingPanel) existingPanel.remove();
+
+        const panel = document.createElement('div');
+        panel.id = 'cbSuccessPanel';
+        panel.style.cssText = 'text-align: center; padding: 24px 0;';
+        panel.innerHTML = `
+          <h3 style="color: var(--ink); margin-bottom: 8px;">${currentLang === 'tr' ? 'Talebiniz Alındı!' : 'Request Received!'}</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
+            ${currentLang === 'tr'
+              ? `Sayın <strong>${safeName}</strong>, numaranız (<strong>${safePhone}</strong>) 11Hopem mühendislik ekibimize iletildi. 15 dakika içinde aranacaksınız.`
+              : `Dear <strong>${safeName}</strong>, your callback request (<strong>${safePhone}</strong>) has been routed to 11Hopem engineering team. We will call you shortly.`}
+          </p>
+          <a href="https://wa.me/905074902605?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
+            ${currentLang === 'tr' ? 'WhatsApp ile Hemen Konuş' : 'Continue on WhatsApp'}
+          </a>
+          <div style="margin-top: 14px;">
+            <button type="button" class="btn btn-secondary" id="cbDoneBtn" style="padding: 8px 20px; font-size: 0.85rem;">
+              ${currentLang === 'tr' ? 'Kapat' : 'Close'}
+            </button>
           </div>
         `;
+        modalBody.appendChild(panel);
         const doneBtn = document.getElementById('cbDoneBtn');
         if (doneBtn) doneBtn.addEventListener('click', closeCallbackModal);
       }
@@ -807,10 +815,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const specList = document.getElementById('estimatorSpecList');
       if (specList) {
         const checkSvg = '<svg class="icon icon-check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
+        const safeModules = Array.from(selectedModules)
+          .map(m => moduleNames[m])
+          .filter(Boolean)
+          .map(escapeHTML)
+          .join(', ') || 'Temel Altyapı';
         const items = [
           '11Hopem Kıdemli Sistem Mimarları liderliğinde kodlama',
           '%100 Kaynak kod ve fikri mülkiyet teslimi (Vendor lock-in yok)',
-          'Seçilen Modüller: ' + (Array.from(selectedModules).map(m => moduleNames[m]).join(', ') || 'Temel Altyapı'),
+          'Seçilen Modüller: ' + safeModules,
           '30 gün kesintisiz canlı sonrası hata garantisi'
         ];
         specList.innerHTML = items.map(t => '<li class="estimator-spec-item">' + checkSvg + '<span>' + t + '</span></li>').join('');
@@ -860,19 +873,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ctaBtn) {
       ctaBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        const msg = '[Simülatör Teklifi]: ' + typeNames[selectedType] + ' (' + modeNames[selectedMode] + ') talep ediyorum. Seçilen modüller: ' + Array.from(selectedModules).map(m => moduleNames[m]).join(', ') + '.';
-        const formMsg = document.getElementById('formMessage');
-        const formSvc = document.getElementById('formService');
-        if (formMsg) formMsg.value = msg;
-        if (formSvc) {
-          if (selectedType === 'mobile') formSvc.value = 'mobile';
-          else if (selectedType === 'ai') formSvc.value = 'ai';
-          else if (selectedType === 'ecom') formSvc.value = 'web';
-          else if (selectedType === 'iot') formSvc.value = 'iot';
-        }
+        const modText = Array.from(selectedModules).map(m => moduleNames[m]).filter(Boolean).join(', ') || 'Temel Altyapı';
+        const msg = '[Simülatör Teklifi]: ' + typeNames[selectedType] + ' (' + modeNames[selectedMode] + ') talep ediyorum. Seçilen modüller: ' + modText + '.';
+        let mappedService = '';
+        if (selectedType === 'mobile') mappedService = 'mobile';
+        else if (selectedType === 'ai') mappedService = 'ai';
+        else if (selectedType === 'ecom') mappedService = 'web';
+        else if (selectedType === 'iot') mappedService = 'iot';
+
         const contactSec = document.getElementById('iletisim');
         if (contactSec) {
+          const formMsg = document.getElementById('formMessage');
+          const formSvc = document.getElementById('formService');
+          if (formMsg) formMsg.value = msg;
+          if (formSvc && mappedService) formSvc.value = mappedService;
           contactSec.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          try {
+            sessionStorage.setItem('11hopem_estimator_prefill', JSON.stringify({ msg, service: mappedService }));
+          } catch {}
+          window.location.href = '/contact.html#iletisim';
         }
       });
     }

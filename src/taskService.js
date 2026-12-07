@@ -7,7 +7,41 @@
  */
 
 import { FIREBASE_ECOSYSTEM_CONFIG } from './telemetry/firebaseConfig.js';
-import { toFirestoreFields, scrubSensitiveData } from './telemetry/logger.js';
+import { TelemetryLogger, toFirestoreFields, fromFirestoreFields, scrubSensitiveData } from './telemetry/logger.js';
+
+export const portalLogger = new TelemetryLogger({
+  appName: '11hopem-task-portal',
+  appVersion: '2.0.0',
+  localKey: '11hopem_portal_telemetry_logs',
+  maxLocalLogs: 200,
+  autoCapture: false
+});
+
+/**
+ * Logs a structured portal audit or workflow event via TelemetryLogger.
+ * @param {'INFO'|'WARN'|'ERROR'|'SECURITY'|'TELEMETRY'} level
+ * @param {string} eventName
+ * @param {object} [details={}]
+ * @returns {object|null}
+ */
+export function logPortalEvent(level, eventName, details = {}) {
+  const normalized = String(level || 'INFO').toUpperCase();
+  const payload = { eventName, ...details };
+  if (normalized === 'SECURITY') return portalLogger.security(eventName, payload);
+  if (normalized === 'ERROR') return portalLogger.error(eventName, payload);
+  if (normalized === 'WARN') return portalLogger.warn(eventName, payload);
+  if (normalized === 'TELEMETRY') return portalLogger.telemetry(eventName, payload);
+  return portalLogger.info(eventName, payload);
+}
+
+/**
+ * Returns recent portal audit/telemetry logs.
+ * @param {number} [limit=50]
+ * @returns {Array<object>}
+ */
+export function getPortalAuditLogs(limit = 50) {
+  return portalLogger.getRecentLogs(limit);
+}
 
 export const TASK_COLUMNS = [
   { id: 'BACKLOG', title: 'Gelen Kutusu & Talepler', icon: '📥', color: 'var(--stamp-soft)' },
@@ -123,36 +157,111 @@ export function getUserInitials(name) {
 }
 
 /**
- * Hashes password using salted SHA-256.
- * @param {string} password 
- * @param {string|null} [salt] 
+ * Generates cryptographically strong random hex string using Web Crypto API when available.
+ * @param {number} byteCount
+ * @returns {string}
+ */
+function generateSecureRandomHex(byteCount = 16) {
+  if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+    const bytes = new Uint8Array(byteCount);
+    globalThis.crypto.getRandomValues(bytes);
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let out = '';
+  while (out.length < byteCount * 2) {
+    out += Math.random().toString(16).slice(2);
+  }
+  return out.slice(0, byteCount * 2);
+}
+
+/**
+ * Hashes password using salted SHA-256 with CSPRNG salt.
+ * @param {string} password
+ * @param {string|null} [salt]
  * @returns {{salt: string, hash: string}}
  */
 export function hashPassword(password, salt = null) {
-  const effectiveSalt = salt || (Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10));
+  const effectiveSalt = salt || generateSecureRandomHex(16);
   const hash = universalSha256(`${password}:${effectiveSalt}`);
   return { salt: effectiveSalt, hash };
 }
 
 /**
- * Registers a new client / workspace user account (Trello-like self-service registration).
- * @param {object} payload 
+ * Generates a readable high-entropy temporary password for invited clients.
+ * Format: 11H-XXXX-XXXX
+ * @returns {string}
+ */
+export function generateTemporaryPassword() {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const pick = (len) => {
+    let out = '';
+    if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+      const bytes = new Uint8Array(len);
+      globalThis.crypto.getRandomValues(bytes);
+      for (let i = 0; i < len; i++) {
+        out += alphabet[bytes[i] % alphabet.length];
+      }
+      return out;
+    }
+    for (let i = 0; i < len; i++) {
+      out += alphabet[Math.floor(Math.random() * alphabet.length)];
+    }
+    return out;
+  };
+  return `11H-${pick(4)}-${pick(4)}`;
+}
+
+/**
+ * Normalizes a project name into a clean board slug.
+ * @param {string} projectName
+ * @returns {string}
+ */
+export function createBoardSlug(projectName) {
+  const trMap = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'c', Ğ: 'g', İ: 'i', Ö: 'o', Ş: 's', Ü: 'u' };
+  return String(projectName || '')
+    .replace(/[çğıöşüÇĞİÖŞÜ]/g, ch => trMap[ch] || ch)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .substring(0, 80) || `board-${Date.now()}`;
+}
+
+/**
+ * Public self-registration is disabled.
+ * Kept only as an explicit guard so legacy callers fail closed.
+ */
+export function registerUser() {
+  logPortalEvent('SECURITY', 'PUBLIC_REGISTER_BLOCKED', { reason: 'Self-registration is disabled' });
+  throw new Error('Herkese açık kayıt kapalıdır. Yalnızca yönetici tarafından projeye davet edilebilirsiniz.');
+}
+
+/**
+ * Invites a client email to a project, opens/reuses the project's Kanban board,
+ * generates a temporary password, hashes it, and prepares the credential email payload.
+ * @param {object} payload
  * @param {string} payload.fullName
  * @param {string} payload.email
- * @param {string} payload.password
- * @param {string} payload.companyOrProject
+ * @param {string} payload.projectName
  * @param {string} [payload.phone]
+ * @param {string} [payload.password]
  * @param {Array<object>} [existingUsers=[]]
- * @returns {{success: boolean, userRecord: object, user: object, sessionToken: string}}
+ * @param {Array<object>} [existingBoards=[]]
+ * @param {string} [invitedBy=ADMIN_CREDENTIALS.email]
+ * @returns {object}
  */
-export function registerUser(payload, existingUsers = []) {
+export function inviteClientToProject(
+  payload,
+  existingUsers = [],
+  existingBoards = [],
+  invitedBy = ADMIN_CREDENTIALS.email
+) {
   if (!payload || typeof payload !== 'object') {
-    throw new Error('Kayıt bilgileri eksik veya geçersiz.');
+    throw new Error('Davet bilgileri eksik veya geçersiz.');
   }
 
   const fullName = String(payload.fullName || '').trim();
   if (fullName.length < 2 || fullName.length > 150) {
-    throw new Error('Ad Soyad en az 2, en fazla 150 karakter olmalıdır.');
+    throw new Error('Müşteri / Yetkili adı en az 2 karakter olmalıdır.');
   }
 
   const email = String(payload.email || '').trim().toLowerCase();
@@ -161,49 +270,121 @@ export function registerUser(payload, existingUsers = []) {
     throw new Error('Geçerli bir e-posta adresi giriniz.');
   }
 
-  const password = String(payload.password || '').trim();
-  if (password.length < 6) {
-    throw new Error('Şifre en az 6 karakterden oluşmalıdır.');
+  const projectName = String(payload.projectName || payload.companyOrProject || '').trim();
+  if (projectName.length < 2 || projectName.length > 150) {
+    throw new Error('Proje / Board adı en az 2 karakter olmalıdır.');
   }
 
-  const companyOrProject = String(payload.companyOrProject || payload.projectName || '').trim();
-  if (companyOrProject.length < 2 || companyOrProject.length > 150) {
-    throw new Error('Şirket veya proje adı en az 2 karakter olmalıdır.');
-  }
-
-  const phone = String(payload.phone || '').trim().substring(0, 50);
-
-  // Check email uniqueness
   if (email === ADMIN_CREDENTIALS.email.toLowerCase()) {
     throw new Error('Bu e-posta adresi yönetici hesabı için ayrılmıştır.');
   }
 
   const existsInClients = REGISTERED_CLIENTS.some(c => c.email.toLowerCase() === email);
-  const existsInDynamic = Array.isArray(existingUsers) && existingUsers.some(u => (u.email || '').toLowerCase() === email);
-
-  if (existsInClients || existsInDynamic) {
-    throw new Error('Bu e-posta adresiyle zaten kayıtlı bir hesap bulunmaktadır.');
+  const existsInUsers = Array.isArray(existingUsers) && existingUsers.some(u => (u.email || '').toLowerCase() === email);
+  if (existsInClients || existsInUsers) {
+    throw new Error('Bu e-posta adresiyle zaten davet edilmiş bir kullanıcı bulunmaktadır.');
   }
 
-  const { salt, hash } = hashPassword(password);
+  const temporaryPassword = String(payload.password || '').trim() || generateTemporaryPassword();
+  if (temporaryPassword.length < 6) {
+    throw new Error('Şifre en az 6 karakterden oluşmalıdır.');
+  }
+
+  const phone = String(payload.phone || '').trim().substring(0, 50);
   const now = new Date().toISOString();
-  const id = `USR-11H-${Date.now()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+  const slug = createBoardSlug(projectName);
+
+  // Reuse existing board if project already has one; otherwise open a new board
+  const matchedBoard = Array.isArray(existingBoards)
+    ? existingBoards.find(b => (b.projectName || '').toLowerCase() === projectName.toLowerCase() || b.slug === slug)
+    : null;
+
+  const isNewBoard = !matchedBoard;
+  const boardRecord = matchedBoard || {
+    id: `BRD-11H-${Date.now()}-${generateSecureRandomHex(2).toUpperCase()}`,
+    projectName,
+    slug,
+    ownerEmail: email,
+    ownerName: fullName,
+    status: 'ACTIVE',
+    invitedBy,
+    createdAt: now,
+    updatedAt: now
+  };
+
+  const { salt, hash } = hashPassword(temporaryPassword);
+  const userId = `USR-11H-${Date.now()}-${generateSecureRandomHex(3).toUpperCase()}`;
 
   const userRecord = {
-    id,
+    id: userId,
     fullName,
     email,
     passwordHash: hash,
     salt,
-    companyOrProject,
+    companyOrProject: projectName,
     phone,
     role: 'client',
+    boardId: boardRecord.id,
+    invitedBy,
+    mustChangePassword: true,
     createdAt: now,
     updatedAt: now,
-    lastLoginAt: now
+    lastLoginAt: ''
   };
 
-  const sessionToken = universalSha256(`SESSION|${userRecord.id}|${Date.now()}`);
+  const welcomeTask = isNewBoard
+    ? sanitizeTaskRecord({
+        title: `[Pano Açıldı] ${projectName} Hata & Talep Panosu`,
+        description: `Sayın ${fullName}, "${projectName}" projeniz için özel görev ve hata takip panonuz 11Hopem yöneticisi tarafından açılmıştır. Karşılaştığınız her türlü hatayı veya geliştirme talebini "+ Yeni Görev / Talep Oluştur" butonundan iletebilirsiniz.`,
+        projectName,
+        clientName: fullName,
+        clientEmail: email,
+        type: 'FEATURE',
+        priority: 'NORMAL',
+        status: 'BACKLOG',
+        source: 'ADMIN_INVITE'
+      })
+    : null;
+
+  const portalUrl = 'https://11hopem.com/tasks.html';
+  const mailText = [
+    `Merhaba ${fullName},`,
+    '',
+    `11Hopem Müşteri Görev & Hata Portalı üzerinde "${projectName}" projeniz için özel çalışma panonuz (board) açılmıştır.`,
+    '',
+    `Giriş Adresi: ${portalUrl}`,
+    `E-Posta: ${email}`,
+    `Geçici Şifreniz: ${temporaryPassword}`,
+    '',
+    'Bu bilgilerle giriş yaparak projenizdeki hata ve eksikleri doğrudan bize iletebilir, kartların ilerleyişini canlı olarak takip edebilirsiniz.',
+    '',
+    'Saygılarımızla,',
+    '11Hopem Mühendislik Ekibi'
+  ].join('\n');
+
+  const mailHtml = `<p>Merhaba <strong>${fullName}</strong>,</p><p>11Hopem Müşteri Görev &amp; Hata Portalı üzerinde <strong>${projectName}</strong> projeniz için özel çalışma panonuz açılmıştır.</p><ul><li><strong>Portal:</strong> <a href="${portalUrl}">${portalUrl}</a></li><li><strong>E-Posta:</strong> ${email}</li><li><strong>Şifre:</strong> <code>${temporaryPassword}</code></li></ul><p>Giriş yaparak projenizdeki hata ve eksikleri doğrudan bize iletebilirsiniz.</p><p>Saygılarımızla,<br>11Hopem Mühendislik Ekibi</p>`;
+
+  const mailPayload = {
+    id: `MAIL-11H-${Date.now()}-${generateSecureRandomHex(2).toUpperCase()}`,
+    to: email,
+    subject: `11Hopem | ${projectName} Proje Panonuz ve Giriş Şifreniz`,
+    text: mailText,
+    html: mailHtml,
+    projectName,
+    boardId: boardRecord.id,
+    status: 'QUEUED',
+    provider: 'firestore-mail-queue',
+    createdAt: now
+  };
+
+  logPortalEvent('SECURITY', 'CLIENT_INVITED_TO_BOARD', {
+    userId: userRecord.id,
+    email,
+    projectName,
+    boardId: boardRecord.id,
+    isNewBoard,
+    invitedBy
+  });
 
   return {
     success: true,
@@ -213,13 +394,17 @@ export function registerUser(payload, existingUsers = []) {
       name: userRecord.fullName,
       email: userRecord.email,
       project: userRecord.companyOrProject,
+      boardId: boardRecord.id,
       phone: userRecord.phone,
       role: 'client',
       canManageAll: false,
-      initials: getUserInitials(userRecord.fullName),
-      createdAt: userRecord.createdAt
+      initials: getUserInitials(userRecord.fullName)
     },
-    sessionToken
+    boardRecord,
+    isNewBoard,
+    welcomeTask,
+    temporaryPassword,
+    mailPayload
   };
 }
 
@@ -239,7 +424,8 @@ export function authenticateUser(identifier, password, existingUsers = []) {
     (cleanId === ADMIN_CREDENTIALS.email || cleanId === 'admin') &&
     cleanPass === ADMIN_CREDENTIALS.passcode
   ) {
-    const sessionToken = universalSha256(`ADMIN|${cleanId}|${Date.now()}`);
+    const sessionToken = universalSha256(`ADMIN|${cleanId}|${Date.now()}|${generateSecureRandomHex(8)}`);
+    logPortalEvent('SECURITY', 'AUTH_LOGIN_SUCCESS', { role: 'admin', identifier: cleanId });
     return {
       authenticated: true,
       role: 'admin',
@@ -263,7 +449,12 @@ export function authenticateUser(identifier, password, existingUsers = []) {
   );
 
   if (clientMatch) {
-    const sessionToken = universalSha256(`CLIENT|${clientMatch.id}|${Date.now()}`);
+    const sessionToken = universalSha256(`CLIENT|${clientMatch.id}|${Date.now()}|${generateSecureRandomHex(8)}`);
+    logPortalEvent('SECURITY', 'AUTH_LOGIN_SUCCESS', {
+      role: 'client',
+      clientId: clientMatch.id,
+      project: clientMatch.project
+    });
     return {
       authenticated: true,
       role: 'client',
@@ -281,7 +472,7 @@ export function authenticateUser(identifier, password, existingUsers = []) {
     };
   }
 
-  // 3. Registered Client Accounts (Database / Dynamic User Store)
+  // 3. Invited Client Accounts (Cloud Firestore / Local User Store)
   if (Array.isArray(existingUsers) && existingUsers.length > 0) {
     const matchedUser = existingUsers.find(u =>
       (u.email && u.email.toLowerCase() === cleanId) ||
@@ -291,7 +482,12 @@ export function authenticateUser(identifier, password, existingUsers = []) {
     if (matchedUser) {
       const computedHash = universalSha256(`${cleanPass}:${matchedUser.salt}`);
       if (computedHash === matchedUser.passwordHash) {
-        const sessionToken = universalSha256(`SESSION|${matchedUser.id}|${Date.now()}`);
+        const sessionToken = universalSha256(`SESSION|${matchedUser.id}|${Date.now()}|${generateSecureRandomHex(8)}`);
+        logPortalEvent('SECURITY', 'AUTH_LOGIN_SUCCESS', {
+          role: matchedUser.role || 'client',
+          userId: matchedUser.id,
+          project: matchedUser.companyOrProject
+        });
         return {
           authenticated: true,
           role: matchedUser.role || 'client',
@@ -300,6 +496,7 @@ export function authenticateUser(identifier, password, existingUsers = []) {
             name: matchedUser.fullName,
             email: matchedUser.email,
             project: matchedUser.companyOrProject,
+            boardId: matchedUser.boardId || '',
             phone: matchedUser.phone || '',
             role: matchedUser.role || 'client',
             canManageAll: matchedUser.role === 'admin',
@@ -308,6 +505,7 @@ export function authenticateUser(identifier, password, existingUsers = []) {
           sessionToken
         };
       } else {
+        logPortalEvent('SECURITY', 'AUTH_LOGIN_FAILED', { identifier: cleanId, reason: 'INVALID_PASSWORD' });
         return {
           authenticated: false,
           role: null,
@@ -319,43 +517,136 @@ export function authenticateUser(identifier, password, existingUsers = []) {
     }
   }
 
-  // 4. Dynamic client fallback (for backward-compatible demo testing)
-  if (cleanId.includes('@') && cleanPass.length >= 4) {
-    const sessionToken = universalSha256(`DYNAMIC|${cleanId}|${Date.now()}`);
-    const demoName = cleanId.split('@')[0];
-    return {
-      authenticated: true,
-      role: 'client',
-      user: {
-        id: `USR-DEMO-${Date.now()}`,
-        name: demoName,
-        email: cleanId,
-        clientId: 'custom-client',
-        project: `${demoName.toUpperCase()} Projesi`,
-        role: 'client',
-        canManageAll: false,
-        initials: getUserInitials(demoName)
-      },
-      sessionToken
-    };
-  }
-
+  logPortalEvent('SECURITY', 'AUTH_LOGIN_FAILED', { identifier: cleanId, reason: 'USER_NOT_INVITED' });
   return {
     authenticated: false,
     role: null,
     user: null,
     sessionToken: null,
-    error: 'Kullanıcı bulunamadı veya şifre hatalı.'
+    error: 'Hesap bulunamadı. Yalnızca yönetici tarafından projeye davet edilen e-postalar giriş yapabilir.'
   };
 }
 
 /**
- * Persists a registered user record to Cloud Firestore /hopem_users.
+ * Upserts a document in Cloud Firestore via REST API PATCH.
+ * PATCH creates the document if missing and updates it if it already exists.
+ * @param {string} collection
+ * @param {string} docId
+ * @param {object} dataObj
+ * @returns {Promise<{success: boolean, status?: number, id: string, offlineFallback?: boolean, error?: string}>}
+ */
+export async function upsertFirestoreDocument(collection, docId, dataObj) {
+  if (!collection || !docId) {
+    return { success: false, id: docId || '', error: 'Collection and docId are required' };
+  }
+
+  const firestoreFields = toFirestoreFields(dataObj);
+  const endpoint = `${FIREBASE_ECOSYSTEM_CONFIG.firestoreBaseUrl}/${collection}/${encodeURIComponent(docId)}?key=${encodeURIComponent(FIREBASE_ECOSYSTEM_CONFIG.apiKey)}`;
+
+  if (typeof fetch === 'undefined') {
+    return { success: true, id: docId, offlineFallback: true };
+  }
+
+  try {
+    const res = await fetch(endpoint, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-11Hopem-Client': 'web-portal-v2'
+      },
+      body: JSON.stringify({ fields: firestoreFields })
+    });
+
+    if (!res.ok) {
+      const txt = await res.text();
+      logPortalEvent('WARN', 'FIRESTORE_UPSERT_WARN', { collection, docId, status: res.status, detail: txt.substring(0, 200) });
+      return { success: false, status: res.status, id: docId, error: txt };
+    }
+
+    logPortalEvent('TELEMETRY', 'FIRESTORE_UPSERT_OK', { collection, docId });
+    return { success: true, status: res.status, id: docId };
+  } catch (err) {
+    logPortalEvent('ERROR', 'FIRESTORE_UPSERT_NETWORK_ERROR', { collection, docId, error: err?.message || 'Network error' });
+    return { success: true, id: docId, offlineFallback: true, error: err?.message };
+  }
+}
+
+/**
+ * Fetches all documents from a Cloud Firestore collection via REST API GET.
+ * @param {string} collection
+ * @param {number} [pageSize=100]
+ * @returns {Promise<{success: boolean, items: Array<object>, error?: string}>}
+ */
+export async function fetchCollectionFromFirestore(collection, pageSize = 100) {
+  if (typeof fetch === 'undefined') {
+    return { success: false, items: [], error: 'fetch unavailable' };
+  }
+
+  const endpoint = `${FIREBASE_ECOSYSTEM_CONFIG.firestoreBaseUrl}/${collection}?pageSize=${pageSize}&key=${encodeURIComponent(FIREBASE_ECOSYSTEM_CONFIG.apiKey)}`;
+  try {
+    const res = await fetch(endpoint, {
+      method: 'GET',
+      headers: { 'X-11Hopem-Client': 'web-portal-v2' }
+    });
+
+    if (!res.ok) {
+      const txt = await res.text();
+      logPortalEvent('WARN', 'FIRESTORE_FETCH_WARN', { collection, status: res.status, detail: txt.substring(0, 200) });
+      return { success: false, items: [], error: txt };
+    }
+
+    const data = await res.json();
+    const docs = Array.isArray(data.documents) ? data.documents : [];
+    const items = docs.map(doc => {
+      const parsed = fromFirestoreFields(doc.fields || {});
+      if (!parsed.id && doc.name) {
+        parsed.id = doc.name.split('/').pop();
+      }
+      return parsed;
+    });
+
+    logPortalEvent('TELEMETRY', 'FIRESTORE_FETCH_OK', { collection, count: items.length });
+    return { success: true, items };
+  } catch (err) {
+    logPortalEvent('ERROR', 'FIRESTORE_FETCH_ERROR', { collection, error: err?.message || 'Network error' });
+    return { success: false, items: [], error: err?.message };
+  }
+}
+
+/**
+ * Fetches tasks, invited users, and project boards from Cloud Firestore in parallel.
+ * @returns {Promise<{tasks: Array<object>, users: Array<object>, boards: Array<object>, synced: boolean}>}
+ */
+export async function fetchAllPortalDataFromFirestore() {
+  const [tasksRes, usersRes, boardsRes] = await Promise.all([
+    fetchCollectionFromFirestore('hopem_tasks', 200),
+    fetchCollectionFromFirestore('hopem_users', 200),
+    fetchCollectionFromFirestore('hopem_boards', 100)
+  ]);
+
+  const synced = tasksRes.success || usersRes.success || boardsRes.success;
+  logPortalEvent('INFO', 'BACKEND_SYNC_COMPLETED', {
+    synced,
+    tasksCount: tasksRes.items.length,
+    usersCount: usersRes.items.length,
+    boardsCount: boardsRes.items.length
+  });
+
+  return {
+    tasks: tasksRes.items,
+    users: usersRes.items,
+    boards: boardsRes.items,
+    synced
+  };
+}
+
+/**
+ * Persists an invited user record to Cloud Firestore /hopem_users.
  * @param {object} userRecord 
- * @returns {Promise<{success: boolean, id: string, user: object}>}
+ * @returns {Promise<{success: boolean, id: string, user: object, offlineFallback?: boolean}>}
  */
 export async function persistUserToFirestore(userRecord) {
-  if (!userRecord || !userRecord.id) return { success: false };
+  if (!userRecord || !userRecord.id) return { success: false, id: '', user: null };
 
   const sanitized = {
     id: userRecord.id,
@@ -366,43 +657,135 @@ export async function persistUserToFirestore(userRecord) {
     companyOrProject: userRecord.companyOrProject || userRecord.project || '',
     phone: userRecord.phone || '',
     role: userRecord.role || 'client',
+    boardId: userRecord.boardId || '',
+    invitedBy: userRecord.invitedBy || ADMIN_CREDENTIALS.email,
+    mustChangePassword: Boolean(userRecord.mustChangePassword),
     createdAt: userRecord.createdAt || new Date().toISOString(),
     updatedAt: userRecord.updatedAt || new Date().toISOString(),
-    lastLoginAt: userRecord.lastLoginAt || new Date().toISOString()
+    lastLoginAt: userRecord.lastLoginAt || ''
   };
 
-  const firestoreFields = toFirestoreFields(sanitized);
-  const endpoint = `${FIREBASE_ECOSYSTEM_CONFIG.firestoreBaseUrl}/hopem_users?documentId=${encodeURIComponent(sanitized.id)}`;
+  const result = await upsertFirestoreDocument('hopem_users', sanitized.id, sanitized);
+  return {
+    success: result.success,
+    id: sanitized.id,
+    user: sanitized,
+    offlineFallback: result.offlineFallback
+  };
+}
 
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-11Hopem-Client': 'web-user-auth-v1'
-      },
-      body: JSON.stringify({ fields: firestoreFields })
-    });
+/**
+ * Persists a project board record to Cloud Firestore /hopem_boards.
+ * @param {object} boardRecord
+ * @returns {Promise<{success: boolean, id: string, board: object, offlineFallback?: boolean}>}
+ */
+export async function persistBoardToFirestore(boardRecord) {
+  if (!boardRecord || !boardRecord.id) return { success: false, id: '', board: null };
 
-    if (!res.ok) {
-      const txt = await res.text();
-      console.warn(`[11Hopem Users] Firestore response ${res.status}: ${txt}`);
-    }
+  const sanitized = {
+    id: boardRecord.id,
+    projectName: String(boardRecord.projectName || '').trim().substring(0, 150),
+    slug: String(boardRecord.slug || createBoardSlug(boardRecord.projectName)).substring(0, 150),
+    ownerEmail: String(boardRecord.ownerEmail || '').trim().toLowerCase().substring(0, 100),
+    ownerName: String(boardRecord.ownerName || '').trim().substring(0, 150),
+    status: boardRecord.status === 'ARCHIVED' ? 'ARCHIVED' : 'ACTIVE',
+    invitedBy: String(boardRecord.invitedBy || ADMIN_CREDENTIALS.email).substring(0, 100),
+    createdAt: boardRecord.createdAt || new Date().toISOString(),
+    updatedAt: boardRecord.updatedAt || new Date().toISOString()
+  };
 
-    return {
-      success: true,
-      id: sanitized.id,
-      user: sanitized
-    };
-  } catch (err) {
-    console.error('[11Hopem Users] Network error while persisting user:', err);
-    return {
-      success: true,
-      id: sanitized.id,
-      user: sanitized,
-      offlineFallback: true
-    };
+  const result = await upsertFirestoreDocument('hopem_boards', sanitized.id, sanitized);
+  return {
+    success: result.success,
+    id: sanitized.id,
+    board: sanitized,
+    offlineFallback: result.offlineFallback
+  };
+}
+
+/**
+ * Builds a mailto: fallback URL so the admin can send credentials directly if needed.
+ * @param {object} mailPayload
+ * @returns {string}
+ */
+export function buildInviteMailtoUrl(mailPayload) {
+  const to = encodeURIComponent(mailPayload?.to || '');
+  const subject = encodeURIComponent(mailPayload?.subject || '11Hopem Proje Panonuz');
+  const body = encodeURIComponent(mailPayload?.text || '');
+  return `mailto:${to}?subject=${subject}&body=${body}`;
+}
+
+/**
+ * Queues the invite email in Cloud Firestore /hopem_mail_queue and optionally dispatches
+ * via a configured HTTP email relay endpoint.
+ * @param {object} mailPayload
+ * @param {string} [emailEndpoint='']
+ * @returns {Promise<{success: boolean, status: 'SENT'|'QUEUED'|'MANUAL_FALLBACK', mailId: string, mailtoUrl: string}>}
+ */
+export async function dispatchInviteEmail(mailPayload, emailEndpoint = '') {
+  if (!mailPayload || !mailPayload.to) {
+    throw new Error('E-posta gönderimi için alıcı adresi gereklidir.');
   }
+
+  const mailId = mailPayload.id || `MAIL-11H-${Date.now()}`;
+  const mailtoUrl = buildInviteMailtoUrl(mailPayload);
+  let deliveryStatus = 'QUEUED';
+  let provider = mailPayload.provider || 'firestore-mail-queue';
+
+  if (emailEndpoint && typeof fetch !== 'undefined') {
+    try {
+      const res = await fetch(emailEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          to: mailPayload.to,
+          subject: mailPayload.subject,
+          text: mailPayload.text,
+          html: mailPayload.html,
+          projectName: mailPayload.projectName,
+          boardId: mailPayload.boardId
+        })
+      });
+      if (res.ok) {
+        deliveryStatus = 'SENT';
+        provider = 'http-email-relay';
+      } else {
+        deliveryStatus = 'MANUAL_FALLBACK';
+      }
+    } catch {
+      deliveryStatus = 'MANUAL_FALLBACK';
+    }
+  }
+
+  const queueRecord = {
+    id: mailId,
+    to: mailPayload.to,
+    subject: mailPayload.subject,
+    html: mailPayload.html || '',
+    text: mailPayload.text || '',
+    projectName: mailPayload.projectName || '',
+    boardId: mailPayload.boardId || '',
+    status: deliveryStatus,
+    provider,
+    createdAt: mailPayload.createdAt || new Date().toISOString(),
+    sentAt: deliveryStatus === 'SENT' ? new Date().toISOString() : null
+  };
+
+  await upsertFirestoreDocument('hopem_mail_queue', mailId, queueRecord);
+  logPortalEvent('INFO', 'INVITE_EMAIL_DISPATCHED', {
+    mailId,
+    to: mailPayload.to,
+    projectName: mailPayload.projectName,
+    status: deliveryStatus,
+    provider
+  });
+
+  return {
+    success: true,
+    status: deliveryStatus,
+    mailId,
+    mailtoUrl
+  };
 }
 
 /**
@@ -450,52 +833,36 @@ export function sanitizeTaskRecord(rawInput) {
     order,
     resolutionNotes,
     errorPayload,
+    completedAt: rawInput.completedAt ?? null,
     createdAt: rawInput.createdAt || timestamp,
     updatedAt: timestamp
   };
 }
 
 /**
- * Creates or updates a task in Cloud Firestore.
+ * Creates or updates a task in Cloud Firestore via PATCH upsert.
  * @param {object} taskRecord 
- * @returns {Promise<{success: boolean, id: string, task: object}>}
+ * @returns {Promise<{success: boolean, id: string, task: object, offlineFallback?: boolean}>}
  */
 export async function persistTaskToFirestore(taskRecord) {
   const sanitized = sanitizeTaskRecord(taskRecord);
   const cleanFields = scrubSensitiveData(sanitized);
-  const firestoreFields = toFirestoreFields(cleanFields);
+  const result = await upsertFirestoreDocument('hopem_tasks', sanitized.id, cleanFields);
 
-  const endpoint = `${FIREBASE_ECOSYSTEM_CONFIG.firestoreBaseUrl}/hopem_tasks?documentId=${encodeURIComponent(sanitized.id)}`;
+  logPortalEvent('INFO', 'TASK_PERSISTED', {
+    taskId: sanitized.id,
+    projectName: sanitized.projectName,
+    status: sanitized.status,
+    type: sanitized.type,
+    firestoreSuccess: result.success
+  });
 
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-11Hopem-Client': 'web-task-board-v1'
-      },
-      body: JSON.stringify({ fields: firestoreFields })
-    });
-
-    if (!res.ok) {
-      const txt = await res.text();
-      console.warn(`[11Hopem Tasks] Firestore response ${res.status}: ${txt}`);
-    }
-
-    return {
-      success: true,
-      id: sanitized.id,
-      task: sanitized
-    };
-  } catch (err) {
-    console.error('[11Hopem Tasks] Network error while persisting task:', err);
-    return {
-      success: true,
-      id: sanitized.id,
-      task: sanitized,
-      offlineFallback: true
-    };
-  }
+  return {
+    success: result.success,
+    id: sanitized.id,
+    task: sanitized,
+    offlineFallback: result.offlineFallback
+  };
 }
 
 /**
@@ -508,6 +875,7 @@ export async function persistTaskToFirestore(taskRecord) {
 export function transitionTaskStatus(task, targetStatus, notes = '') {
   const statusOrder = ['BACKLOG', 'IN_PROGRESS', 'TESTING', 'DONE'];
   const currentIndex = statusOrder.indexOf(task.status);
+  const prevStatus = task.status;
   
   let newStatus = task.status;
   if (targetStatus === 'next' && currentIndex < statusOrder.length - 1) {
@@ -529,6 +897,16 @@ export function transitionTaskStatus(task, targetStatus, notes = '') {
     updated.completedAt = new Date().toISOString();
   } else if (newStatus !== 'DONE' && updated.completedAt) {
     updated.completedAt = null;
+  }
+
+  if (newStatus !== prevStatus || notes) {
+    logPortalEvent('INFO', 'TASK_STATUS_TRANSITION', {
+      taskId: task.id,
+      projectName: task.projectName,
+      from: prevStatus,
+      to: newStatus,
+      hasNotes: Boolean(notes)
+    });
   }
 
   return updated;

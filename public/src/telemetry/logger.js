@@ -92,6 +92,45 @@ export function toFirestoreFields(obj) {
   return fields;
 }
 
+/**
+ * Converts Cloud Firestore REST API field map back into a plain JS object.
+ * @param {object} fields Firestore REST fields map
+ * @returns {object} Plain JS object
+ */
+export function fromFirestoreFields(fields) {
+  const obj = {};
+  if (!fields || typeof fields !== 'object') return obj;
+
+  for (const [key, val] of Object.entries(fields)) {
+    if (!val || typeof val !== 'object') continue;
+    if ('nullValue' in val) {
+      obj[key] = null;
+    } else if ('booleanValue' in val) {
+      obj[key] = Boolean(val.booleanValue);
+    } else if ('integerValue' in val) {
+      obj[key] = Number(val.integerValue);
+    } else if ('doubleValue' in val) {
+      obj[key] = Number(val.doubleValue);
+    } else if ('timestampValue' in val) {
+      obj[key] = String(val.timestampValue);
+    } else if ('stringValue' in val) {
+      obj[key] = String(val.stringValue);
+    } else if ('mapValue' in val && val.mapValue?.fields) {
+      obj[key] = fromFirestoreFields(val.mapValue.fields);
+    } else if ('arrayValue' in val && Array.isArray(val.arrayValue?.values)) {
+      obj[key] = val.arrayValue.values.map((item) => {
+        if ('stringValue' in item) return item.stringValue;
+        if ('integerValue' in item) return Number(item.integerValue);
+        if ('doubleValue' in item) return Number(item.doubleValue);
+        if ('booleanValue' in item) return Boolean(item.booleanValue);
+        if ('mapValue' in item && item.mapValue?.fields) return fromFirestoreFields(item.mapValue.fields);
+        return null;
+      });
+    }
+  }
+  return obj;
+}
+
 export class TelemetryLogger {
   constructor(config = {}) {
     this.appName = config.appName || '11hopem-software';

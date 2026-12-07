@@ -6,9 +6,18 @@
  * Licensed under 11Hopem Proprietary License.
  */
 
-import crypto from 'node:crypto';
 import { FIREBASE_ECOSYSTEM_CONFIG } from './telemetry/firebaseConfig.js';
 import { toFirestoreFields, scrubSensitiveData } from './telemetry/logger.js';
+import { universalSha256 } from './taskService.js';
+
+function secureRandomCode(length = 5) {
+  if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+    const bytes = new Uint8Array(length);
+    globalThis.crypto.getRandomValues(bytes);
+    return Array.from(bytes, b => (b % 36).toString(36)).join('').toUpperCase();
+  }
+  return Math.random().toString(36).substring(2, 2 + length).toUpperCase();
+}
 
 export const STANDARD_PACKAGES = [
   {
@@ -129,8 +138,36 @@ export function calculateInstallments(amountTRY) {
 }
 
 /**
+ * Validates credit card expiration date in MM/YY format and ensures it is not expired.
+ * @param {string} expiry
+ * @returns {boolean}
+ */
+export function validateCardExpiry(expiry) {
+  if (!expiry || typeof expiry !== 'string') return false;
+  const match = expiry.trim().match(/^(\d{2})\/(\d{2})$/);
+  if (!match) return false;
+  const month = parseInt(match[1], 10);
+  const year = 2000 + parseInt(match[2], 10);
+  if (month < 1 || month > 12) return false;
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth() + 1;
+  return year > currentYear || (year === currentYear && month >= currentMonth);
+}
+
+/**
+ * Validates card security code (CVV/CVC) format (3 or 4 digits).
+ * @param {string} cvv
+ * @returns {boolean}
+ */
+export function validateCardCvv(cvv) {
+  return /^\d{3,4}$/.test(String(cvv || '').trim());
+}
+
+/**
  * Generates an authentic cryptographic receipt hash (SHA-256).
- * @param {object} paymentData 
+ * Runs seamlessly in both Node.js and Web Browsers without Node built-in dependencies.
+ * @param {object} paymentData
  * @returns {string} SHA-256 hexadecimal hash
  */
 export function generateReceiptHash(paymentData) {
@@ -142,7 +179,7 @@ export function generateReceiptHash(paymentData) {
     paymentData.timestamp || new Date().toISOString()
   ].join('|');
 
-  return crypto.createHash('sha256').update(payload).digest('hex');
+  return universalSha256(payload);
 }
 
 /**
@@ -188,7 +225,7 @@ export function sanitizePaymentRecord(rawInput) {
     }
   }
 
-  const id = rawInput.id || `PAY-11H-${Date.now()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+  const id = rawInput.id || `PAY-11H-${Date.now()}-${secureRandomCode(5)}`;
   const transactionRef = rawInput.transactionRef || `TRX-${Date.now()}`;
   const timestamp = rawInput.timestamp || new Date().toISOString();
 

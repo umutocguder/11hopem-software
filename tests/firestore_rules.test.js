@@ -1531,5 +1531,23 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.match(rulesBody, /allow update:\s*if isValidUser\(request\.resource\.data\) && isUserImmutableUnchanged\(\);/, 'Update must enforce isValidUser and isUserImmutableUnchanged');
     assert.match(rulesBody, /allow delete:\s*if isAdmin\(\);/, 'Delete must be restricted to isAdmin');
   });
+
+  test('Hopem Boards and Mail Queue rules enforce domain validation in firestore.rules', () => {
+    const content = fs.readFileSync(rulesPath, 'utf8');
+
+    const boardMatch = content.match(/match \/hopem_boards\/\{boardId\}\s*\{([\s\S]*?)\}/);
+    assert.ok(boardMatch, 'Must define match /hopem_boards/{boardId}');
+    assert.match(boardMatch[1], /allow read:\s*if true;/);
+    assert.match(boardMatch[1], /allow create:\s*if isValidBoard\(request\.resource\.data\);/);
+    assert.match(boardMatch[1], /allow update:\s*if isValidBoard\(request\.resource\.data\) && isBoardImmutableUnchanged\(\);/);
+    assert.match(boardMatch[1], /allow delete:\s*if isAdmin\(\);/);
+
+    const mailMatch = content.match(/match \/hopem_mail_queue\/\{mailId\}\s*\{([\s\S]*?)\}/);
+    assert.ok(mailMatch, 'Must define match /hopem_mail_queue/{mailId}');
+    assert.match(mailMatch[1], /allow read:\s*if isAdmin\(\);/);
+    assert.match(mailMatch[1], /allow create:\s*if isValidMailQueue\(request\.resource\.data\);/);
+    assert.match(mailMatch[1], /allow update:\s*if isAdmin\(\);/);
+    assert.match(mailMatch[1], /allow delete:\s*if false;/);
+  });
 });
 

@@ -2,6 +2,29 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-07 14:12] Davetiye Tabanlı Müşteri Portalı, Otomatik Board Açma, Şifre Mail Kuyruğu, Firestore CRUD Senkronu ve Kapsamlı Loglama
+- **Kullanıcı Talebi**: "Kayıt ol olmasın. Ben bir maili ekleyeyim projeye. O projeye ait board açılsın. O mail sahibine şifre gitsin gibi bir düzen istiyorum. BE düzgün çalışsın. TEstler yazılsın her adımı için. Ve iyice loglanabilsin."
+- **Yapılan İyileştirmeler**:
+  1. **Herkese Açık Kayıt ("Kayıt Ol") Kaldırıldı (`tasks.html`, `src/taskService.js`)**:
+     - `tasks.html` üzerinden `tabBtnRegister`, `registerForm`, `openRegisterModalBtn` ve `bannerRegisterBtn` tamamen kaldırıldı.
+     - `registerUser()` fonksiyonu fail-closed korumaya alındı; `authenticateUser()` içindeki davetsiz demo e-posta fallback'i kaldırıldı. Yalnızca yönetici, tanımlı partner müşteriler ve yönetici tarafından projeye davet edilmiş kullanıcılar giriş yapabilir.
+  2. **Yönetici Davetiye & Proje Board Açma Akışı (`inviteClientToProject`)**:
+     - Yönetici oturumunda (`role === 'admin'`) açılan **"✉️ Projeye Müşteri Ekle & Board Aç"** modalı üzerinden proje adı, müşteri adı ve e-posta girildiğinde:
+       - Projeye ait board (`BRD-11H-...`) yoksa yeni board açılır ve `BACKLOG` sütununa karşılama kartı oluşturulur; varsa mevcut board kullanılır.
+       - `generateTemporaryPassword()` ile yüksek entropili `11H-XXXX-XXXX` geçici şifre üretilir, tuzlu SHA-256 ile hashlenerek `/hopem_users` koleksiyonuna yazılır.
+       - `dispatchInviteEmail()` ile şifre ve portal bilgileri `/hopem_mail_queue` koleksiyonuna kaydedilir (HTTP relay endpoint varsa `SENT`, yoksa `QUEUED` + yönetici için tek tıkla kopyala & `mailto:` gönderim butonları).
+  3. **Gerçek Cloud Firestore Backend CRUD Senkronizasyonu (`src/taskService.js`, `src/telemetry/logger.js`, `firestore.rules`)**:
+     - `src/telemetry/logger.js` içine `fromFirestoreFields()` eklendi.
+     - `upsertFirestoreDocument()` ile tüm kayıt ve güncellemeler `POST` yerine Firestore REST **`PATCH`** upsert üzerinden yapılmaya başlandı (kart ilerletme, çözüm notu ekleme ve board güncellemeleri artık 409 çakışması vermeden Firestore'a yazılıyor).
+     - `fetchAllPortalDataFromFirestore()` ile portal açılışında `/hopem_tasks`, `/hopem_users` ve `/hopem_boards` koleksiyonları paralel çekilip senkronize ediliyor (`#backendSyncBadge`).
+     - `firestore.rules` dosyasına `/hopem_boards/{boardId}` (`isValidBoard`, `isBoardImmutableUnchanged`) ve `/hopem_mail_queue/{mailId}` (`isValidMailQueue`) kuralları eklendi; `isValidTask` içine `completedAt == null` geri alma desteği ve `isValidUser` içine `boardId`, `invitedBy`, `mustChangePassword` alanları eklendi.
+  4. **Kapsamlı Denetim & Telemetri Loglaması (`portalLogger`, `logPortalEvent`, `getPortalAuditLogs`)**:
+     - Portal açılışı, backend senkronizasyonu, başarılı/başarısız girişler, engellenen kayıt denemeleri, müşteri davetleri, board açılışları, mail kuyruğu ve kart statü geçişleri `TelemetryLogger` üzerinden hassas veriler maskelenerek (`***REDACTED***`) loglanıyor.
+     - Yönetici araç çubuğuna **"📋 Sistem Logları"** modalı (canlı görüntüleme + JSON dışa aktarma) eklendi.
+  5. **Testler & Doğrulama**:
+     - `tests/portal_and_payment.test.js` ve `tests/firestore_rules.test.js` genişletilerek tüm adımlar test edildi: **107/107 test (%100 yeşil)** geçti.
+
+
 ### [2026-11-11 02:40] Sitenin Tüm Sayfa Uzantıları ve Rotalarının %100 İngilizceye Dönüştürülmesi & Kesin İngilizce Kuralı
 - **Kullanıcı Talebi**: "sitenin uzantıları türkçe bunları tamamen ingilizce yap. Sana ne dedim ben kodda asla ve asla türke olmayacak demedim mi beynimize yaz bu kuralı md mizze de"
 - **Yapılan İyileştirmeler**:

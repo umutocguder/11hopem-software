@@ -41,8 +41,8 @@ shared_drawer = drawer_match.group(1) if drawer_match else ""
 footer_match = re.search(r'(<!-- =*[\s\n]*Footer[\s\S]*?</footer>)', index_html)
 shared_footer = footer_match.group(1) if footer_match else ""
 
-# Extract Callback Modal and Legal Modal
-modal_match = re.search(r'(<!-- =*[\s\n]*Callback Request Modal[\s\S]*?<!-- =*[\s\n]*Core JavaScript Files)', index_html)
+# Extract Legal Modal, Cookie Banner, and Callback Modal
+modal_match = re.search(r'(<!-- =*[\s\n]*Legal Documents Modal Overlay[\s\S]*?)(?=<!--\s*(?:Main Scripts|Core JavaScript Files))', index_html)
 shared_modals = modal_match.group(1) if modal_match else ""
 
 # Update navigation links in shared header and drawer to point to individual pages
