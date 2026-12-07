@@ -500,6 +500,7 @@ export function authenticateUser(identifier, password, existingUsers = []) {
             phone: matchedUser.phone || '',
             role: matchedUser.role || 'client',
             canManageAll: matchedUser.role === 'admin',
+            mustChangePassword: Boolean(matchedUser.mustChangePassword),
             initials: getUserInitials(matchedUser.fullName)
           },
           sessionToken
@@ -524,6 +525,143 @@ export function authenticateUser(identifier, password, existingUsers = []) {
     user: null,
     sessionToken: null,
     error: 'Hesap bulunamadı. Yalnızca yönetici tarafından projeye davet edilen e-postalar giriş yapabilir.'
+  };
+}
+
+/**
+ * Allows an authenticated client to set their own personal password
+ * (mandatory after first login with an invite password or one-time reset password).
+ * @param {object} userRecord
+ * @param {string} newPassword
+ * @returns {{success: boolean, userRecord: object}}
+ */
+export function setClientPassword(userRecord, newPassword) {
+  if (!userRecord || !userRecord.id) {
+    throw new Error('Kullanıcı kaydı bulunamadı.');
+  }
+
+  const cleanPass = String(newPassword || '').trim();
+  if (cleanPass.length < 6 || cleanPass.length > 128) {
+    throw new Error('Yeni şifre en az 6, en fazla 128 karakter olmalıdır.');
+  }
+
+  if (userRecord.salt && userRecord.passwordHash) {
+    const sameAsCurrent = universalSha256(`${cleanPass}:${userRecord.salt}`) === userRecord.passwordHash;
+    if (sameAsCurrent) {
+      throw new Error('Yeni şifreniz geçici veya mevcut şifrenizle aynı olamaz.');
+    }
+  }
+
+  const { salt, hash } = hashPassword(cleanPass);
+  const now = new Date().toISOString();
+
+  const updatedRecord = {
+    ...userRecord,
+    passwordHash: hash,
+    salt,
+    mustChangePassword: false,
+    updatedAt: now,
+    lastLoginAt: now
+  };
+
+  logPortalEvent('SECURITY', 'CLIENT_PASSWORD_UPDATED', {
+    userId: updatedRecord.id,
+    email: updatedRecord.email,
+    project: updatedRecord.companyOrProject
+  });
+
+  return {
+    success: true,
+    userRecord: updatedRecord
+  };
+}
+
+/**
+ * Generates a single-use (tek kullanımlık) password for a registered/invited client
+ * who forgot their password, marks mustChangePassword=true, and prepares the email payload.
+ * @param {string} email
+ * @param {Array<object>} [existingUsers=[]]
+ * @returns {{success: boolean, userRecord: object, oneTimePassword: string, mailPayload: object}}
+ */
+export function requestOneTimePasswordReset(email, existingUsers = []) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!cleanEmail || !emailRegex.test(cleanEmail) || cleanEmail.length > 100) {
+    throw new Error('Geçerli bir e-posta adresi giriniz.');
+  }
+
+  if (cleanEmail === ADMIN_CREDENTIALS.email.toLowerCase()) {
+    logPortalEvent('SECURITY', 'OTP_RESET_BLOCKED_ADMIN', { email: cleanEmail });
+    throw new Error('Yönetici şifresi portal üzerinden sıfırlanamaz.');
+  }
+
+  const matchedUser = Array.isArray(existingUsers)
+    ? existingUsers.find(u => u.email && u.email.toLowerCase() === cleanEmail)
+    : null;
+
+  if (!matchedUser) {
+    logPortalEvent('SECURITY', 'OTP_RESET_USER_NOT_FOUND', { email: cleanEmail });
+    throw new Error('Bu e-posta adresiyle kayıtlı davetli bir hesap bulunamadı.');
+  }
+
+  const oneTimePassword = generateTemporaryPassword();
+  const { salt, hash } = hashPassword(oneTimePassword);
+  const now = new Date().toISOString();
+
+  const updatedRecord = {
+    ...matchedUser,
+    passwordHash: hash,
+    salt,
+    mustChangePassword: true,
+    updatedAt: now
+  };
+
+  const portalUrl = 'https://11hopem.com/tasks.html';
+  const projectName = matchedUser.companyOrProject || '11Hopem Projesi';
+  const fullName = matchedUser.fullName || 'Değerli Müşterimiz';
+
+  const mailText = [
+    `Merhaba ${fullName},`,
+    '',
+    `11Hopem Müşteri Görev Portalı (${projectName}) hesabınız için tek kullanımlık şifre sıfırlama talebiniz alınmıştır.`,
+    '',
+    `Portal Adresi: ${portalUrl}`,
+    `E-Posta: ${cleanEmail}`,
+    `Tek Kullanımlık Şifreniz: ${oneTimePassword}`,
+    '',
+    'Bu şifre ile giriş yaptıktan hemen sonra güvenlik gereği kendi yeni şifrenizi belirlemeniz istenecektir.',
+    '',
+    'Saygılarımızla,',
+    '11Hopem Mühendislik Ekibi'
+  ].join('\n');
+
+  const mailHtml = `<p>Merhaba <strong>${fullName}</strong>,</p><p>11Hopem Müşteri Görev Portalı (<strong>${projectName}</strong>) hesabınız için tek kullanımlık yeni şifreniz oluşturuldu:</p><ul><li><strong>Portal:</strong> <a href="${portalUrl}">${portalUrl}</a></li><li><strong>E-Posta:</strong> ${cleanEmail}</li><li><strong>Tek Kullanımlık Şifre:</strong> <code>${oneTimePassword}</code></li></ul><p>Giriş yaptıktan sonra kendi kalıcı şifrenizi belirlemeniz istenecektir.</p><p>Saygılarımızla,<br>11Hopem Mühendislik Ekibi</p>`;
+
+  const mailPayload = {
+    id: `MAIL-OTP-${Date.now()}-${generateSecureRandomHex(2).toUpperCase()}`,
+    to: cleanEmail,
+    subject: `11Hopem | ${projectName} Tek Kullanımlık Giriş Şifreniz`,
+    text: mailText,
+    html: mailHtml,
+    projectName,
+    boardId: matchedUser.boardId || '',
+    status: 'QUEUED',
+    provider: 'firestore-mail-queue',
+    createdAt: now
+  };
+
+  logPortalEvent('SECURITY', 'ONE_TIME_PASSWORD_RESET_ISSUED', {
+    userId: updatedRecord.id,
+    email: cleanEmail,
+    projectName,
+    mailId: mailPayload.id
+  });
+
+  return {
+    success: true,
+    userRecord: updatedRecord,
+    oneTimePassword,
+    mailPayload
   };
 }
 

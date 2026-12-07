@@ -33,6 +33,8 @@ import {
   registerUser,
   inviteClientToProject,
   authenticateUser,
+  setClientPassword,
+  requestOneTimePasswordReset,
   sanitizeTaskRecord,
   transitionTaskStatus,
   convertErrorsToTasks,
@@ -705,6 +707,90 @@ describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
     }
   });
 
+  test('setClientPassword lets invited client set personal password on first login and clears mustChangePassword', () => {
+    const invite = inviteClientToProject({
+      fullName: 'Emre Demir',
+      email: 'emre@demir.com',
+      projectName: 'Demir Portal'
+    });
+
+    // First login reports mustChangePassword: true
+    const firstAuth = authenticateUser('emre@demir.com', invite.temporaryPassword, [invite.userRecord]);
+    assert.strictEqual(firstAuth.authenticated, true);
+    assert.strictEqual(firstAuth.user.mustChangePassword, true);
+
+    // Rejects same password as temporary password
+    assert.throws(
+      () => setClientPassword(invite.userRecord, invite.temporaryPassword),
+      /Yeni şifreniz geçici veya mevcut şifrenizle aynı olamaz/
+    );
+
+    // Rejects short password (< 6)
+    assert.throws(
+      () => setClientPassword(invite.userRecord, '123'),
+      /Yeni şifre en az 6/
+    );
+
+    // Sets new permanent password
+    const updated = setClientPassword(invite.userRecord, 'EmreKaliciSifre2026!');
+    assert.strictEqual(updated.success, true);
+    assert.strictEqual(updated.userRecord.mustChangePassword, false);
+    assert.notStrictEqual(updated.userRecord.salt, invite.userRecord.salt);
+
+    // Old temporary password no longer works
+    const oldPassAuth = authenticateUser('emre@demir.com', invite.temporaryPassword, [updated.userRecord]);
+    assert.strictEqual(oldPassAuth.authenticated, false);
+
+    // New password logs in with mustChangePassword: false
+    const newPassAuth = authenticateUser('emre@demir.com', 'EmreKaliciSifre2026!', [updated.userRecord]);
+    assert.strictEqual(newPassAuth.authenticated, true);
+    assert.strictEqual(newPassAuth.user.mustChangePassword, false);
+  });
+
+  test('requestOneTimePasswordReset issues single-use password to registered email and enforces password change on login', () => {
+    const invite = inviteClientToProject({
+      fullName: 'Zeynep Kaya',
+      email: 'zeynep@kaya.com',
+      projectName: 'Kaya CRM'
+    });
+    const activeUser = setClientPassword(invite.userRecord, 'ZeynepOzel2026').userRecord;
+    assert.strictEqual(activeUser.mustChangePassword, false);
+
+    // Rejects unknown email & admin email
+    assert.throws(
+      () => requestOneTimePasswordReset('yok@firma.com', [activeUser]),
+      /kayıtlı davetli bir hesap bulunamadı/
+    );
+    assert.throws(
+      () => requestOneTimePasswordReset('umutocgdr@gmail.com', [activeUser]),
+      /Yönetici şifresi portal üzerinden sıfırlanamaz/
+    );
+
+    // Issues one-time password
+    const resetRes = requestOneTimePasswordReset('zeynep@kaya.com', [activeUser]);
+    assert.strictEqual(resetRes.success, true);
+    assert.match(resetRes.oneTimePassword, /^11H-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
+    assert.strictEqual(resetRes.userRecord.mustChangePassword, true);
+    assert.strictEqual(resetRes.mailPayload.to, 'zeynep@kaya.com');
+    assert.ok(resetRes.mailPayload.text.includes(resetRes.oneTimePassword));
+    assert.ok(resetRes.mailPayload.html.includes(resetRes.oneTimePassword));
+
+    // Old password is invalidated immediately
+    const oldAuth = authenticateUser('zeynep@kaya.com', 'ZeynepOzel2026', [resetRes.userRecord]);
+    assert.strictEqual(oldAuth.authenticated, false);
+
+    // One-time password logs in and forces mustChangePassword: true
+    const otpAuth = authenticateUser('zeynep@kaya.com', resetRes.oneTimePassword, [resetRes.userRecord]);
+    assert.strictEqual(otpAuth.authenticated, true);
+    assert.strictEqual(otpAuth.user.mustChangePassword, true);
+
+    // Setting new password clears mustChangePassword and invalidates one-time password
+    const finalRecord = setClientPassword(resetRes.userRecord, 'YeniKalici2026!').userRecord;
+    assert.strictEqual(finalRecord.mustChangePassword, false);
+    assert.strictEqual(authenticateUser('zeynep@kaya.com', resetRes.oneTimePassword, [finalRecord]).authenticated, false);
+    assert.strictEqual(authenticateUser('zeynep@kaya.com', 'YeniKalici2026!', [finalRecord]).authenticated, true);
+  });
+
   test('tasks.html enforces invite-only login (no public registration) and provides admin invite, board opening, and audit logs', () => {
     const content = fs.readFileSync(path.resolve('tasks.html'), 'utf-8');
     assert.ok(!content.includes('id="tabBtnRegister"'), 'Public Register tab must be removed');
@@ -726,6 +812,12 @@ describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
     assert.ok(content.includes('dispatchInviteEmail'), 'Must import and use dispatchInviteEmail');
     assert.ok(content.includes('fetchAllPortalDataFromFirestore'), 'Must import and use fetchAllPortalDataFromFirestore');
     assert.ok(content.includes('logPortalEvent'), 'Must import and use logPortalEvent');
+    assert.ok(content.includes('id="changePasswordModal"'), 'Must have first-login password change modal');
+    assert.ok(content.includes('id="changePasswordForm"'), 'Must have password change form');
+    assert.ok(content.includes('id="paneForgotPassword"'), 'Must have forgot password pane');
+    assert.ok(content.includes('id="forgotPasswordForm"'), 'Must have forgot password form');
+    assert.ok(content.includes('setClientPassword'), 'Must import and use setClientPassword');
+    assert.ok(content.includes('requestOneTimePasswordReset'), 'Must import and use requestOneTimePasswordReset');
   });
 
   test('Security & UI regression: browser-safe paymentService, CORS-clean Firestore REST, XSS escaping, hardened headers, and shared modals', () => {

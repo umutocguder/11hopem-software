@@ -2,6 +2,22 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-07 14:31] İlk Girişte Müşteri Şifre Belirleme & Tek Kullanımlık Şifre Sıfırlama Akışı
+- **Kullanıcı Talebi**: "ilk girdikten sonra müşteri kendi şifresini belirlesin. şifreyi unuttuğunda kayıtlı mailine yeni şifre gönderilsin tek kullanımlık"
+- **Yapılan İyileştirmeler**:
+  1. **İlk Girişte Zorunlu Kalıcı Şifre Belirleme (`setClientPassword`, `#changePasswordModal`)**:
+     - Yönetici tarafından davet edilen veya tek kullanımlık şifre sıfırlama kodu alan müşteri ilk kez giriş yaptığında (`mustChangePassword === true`), doğrudan **"🔐 İlk Giriş — Şifrenizi Belirleyin"** modalı açılır.
+     - Yeni şifrenin en az 6 karakter olması ve geçici/mevcut şifreyle aynı olmaması doğrulanır; yeni tuzlu SHA-256 hash üretilir, `mustChangePassword: false` yapılır ve `/hopem_users` koleksiyonuna `PATCH` ile kaydedilir.
+     - Kullanıcı profil menüsüne (davetli müşteriler için) **"🔐 Şifre Değiştir"** seçeneği eklendi.
+  2. **Tek Kullanımlık Şifre Sıfırlama (`requestOneTimePasswordReset`, `#paneForgotPassword`)**:
+     - Giriş modalına **"❓ Şifremi Unuttum (Tek Kullanımlık Şifre Gönder)"** akışı eklendi.
+     - Kayıtlı müşteri e-postası için `11H-XXXX-XXXX` formatında tek kullanımlık şifre üretilir, `mustChangePassword: true` işaretlenir, önceki şifre anında geçersiz kılınır ve `/hopem_mail_queue` üzerinden gönderim kuyruğuna alınır.
+     - Tek kullanımlık şifreyle giriş yapıldığında sistem müşteriden hemen yeni kalıcı şifresini belirlemesini ister; kalıcı şifre kaydedildiği anda tek kullanımlık şifre de geçersiz olur.
+  3. **Loglama & Testler**:
+     - `CLIENT_PASSWORD_UPDATED`, `ONE_TIME_PASSWORD_RESET_ISSUED`, `OTP_RESET_BLOCKED_ADMIN` ve `OTP_RESET_USER_NOT_FOUND` güvenlik logları `portalLogger` ile kaydedildi.
+     - `tests/portal_and_payment.test.js` içine her iki akışın uçtan uca testleri eklendi; `npm test` ile **110/110 test (%100 yeşil)** geçti.
+
+
 ### [2026-12-07 14:15] Kapsamlı Site Geneli UI/UX Denetimi & Güvenlik Sıkılaştırması (Security Hardening + Full Visual QA)
 - **Kullanıcı Talebi**: "tüm siteyi gez. UI eksiklerini hallet. Güvenlik açıklarını kapa"
 - **Kapatılan Güvenlik Açıkları**:
