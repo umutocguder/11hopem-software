@@ -1520,16 +1520,27 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.strictEqual(FirestoreRulesSimulator.isUserImmutableUnchanged(original, tamperedCreated), false);
   });
 
-  test('Hopem Users rules enforce read, create, update, and delete access in firestore.rules', () => {
+  test('Hopem Users, Payments, and Tasks rules enforce least-privilege access in firestore.rules', () => {
     const content = fs.readFileSync(rulesPath, 'utf8');
+
     const userMatch = content.match(/match \/hopem_users\/\{userId\}\s*\{([\s\S]*?)\}/);
     assert.ok(userMatch, 'Must define match /hopem_users/{userId}');
-    const rulesBody = userMatch[1];
+    const userRulesBody = userMatch[1];
 
-    assert.match(rulesBody, /allow read:\s*if true;/, 'Read must be allowed for public client portal');
-    assert.match(rulesBody, /allow create:\s*if isValidUser\(request\.resource\.data\);/, 'Create must enforce isValidUser');
-    assert.match(rulesBody, /allow update:\s*if isValidUser\(request\.resource\.data\) && isUserImmutableUnchanged\(\);/, 'Update must enforce isValidUser and isUserImmutableUnchanged');
-    assert.match(rulesBody, /allow delete:\s*if isAdmin\(\);/, 'Delete must be restricted to isAdmin');
+    assert.match(userRulesBody, /allow read:\s*if isAdmin\(\);/, 'User records (emails, hashes, salts) must be restricted to admins');
+    assert.match(userRulesBody, /allow create:\s*if isValidUser\(request\.resource\.data\) && request\.resource\.data\.role == 'client';/, 'Create must enforce isValidUser and prevent self-assigned admin role');
+    assert.match(userRulesBody, /allow update:\s*if isAdmin\(\) && isValidUser\(request\.resource\.data\) && isUserImmutableUnchanged\(\);/, 'Update must be restricted to admins with schema and immutability checks');
+    assert.match(userRulesBody, /allow delete:\s*if isAdmin\(\);/, 'Delete must be restricted to isAdmin');
+
+    const paymentMatch = content.match(/match \/hopem_payments\/\{paymentId\}\s*\{([\s\S]*?)\}/);
+    assert.ok(paymentMatch, 'Must define match /hopem_payments/{paymentId}');
+    assert.match(paymentMatch[1], /allow read:\s*if isAdmin\(\);/, 'Payment records must be restricted to admins');
+    assert.match(paymentMatch[1], /allow delete:\s*if false;/, 'Payment records must never be deletable');
+
+    const taskMatch = content.match(/match \/hopem_tasks\/\{taskId\}\s*\{([\s\S]*?)\}/);
+    assert.ok(taskMatch, 'Must define match /hopem_tasks/{taskId}');
+    assert.match(taskMatch[1], /allow read:\s*if isAdmin\(\);/, 'Task records must be restricted to admins');
+    assert.match(taskMatch[1], /allow update:\s*if isAdmin\(\)/, 'Task updates must be restricted to admins');
   });
 
   test('Hopem Boards and Mail Queue rules enforce domain validation in firestore.rules', () => {
