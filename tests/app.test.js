@@ -195,6 +195,28 @@ test('Verify Multi-Language (TR/EN/DE/ES/FR/AR) dictionary parity and structure'
       assert.ok(dict[lang][key] !== undefined, `Key '${key}' exists in TR but missing in ${lang.toUpperCase()} dictionary`);
     }
   }
+
+  // Assert EN dictionary has no leaked Turkish characters outside proper brand/client nouns
+  const allowedProperNouns = ['Öçgüderler', 'Öçgüder', 'Yüzdeyüz', 'Kargokapımda', 'Arışahin', 'Bahadır', 'Savaş', 'Nilgün', 'Arpacı', 'Türkiye', 'İstanbul', 'Düğün'];
+  for (const [k, val] of Object.entries(dict.en)) {
+    let cleaned = String(val);
+    for (const pn of allowedProperNouns) cleaned = cleaned.split(pn).join('');
+    assert.ok(!/[çğıöşüÇĞİÖŞÜ]/.test(cleaned), `EN key '${k}' contains untranslated Turkish character: ${val}`);
+  }
+  assert.strictEqual(dict.en.marquee_tag, 'OUR TRUSTED PARTNERS');
+  assert.strictEqual(dict.en.pkg_tag, 'SOLUTION PACKAGES');
+
+  // Assert every data-i18n key used in index.html exists in TR and EN
+  const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf-8');
+  const usedKeys = new Set([...indexHtml.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)].map(m => m[1]));
+  for (const key of usedKeys) {
+    assert.ok(dict.tr[key] !== undefined, `index.html data-i18n key '${key}' missing in TR`);
+    assert.ok(dict.en[key] !== undefined, `index.html data-i18n key '${key}' missing in EN`);
+  }
+
+  // Assert main.js dispatches 11hopem:langchange for dynamic widgets
+  const mainJs = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'main.js'), 'utf-8');
+  assert.ok(mainJs.includes('11hopem:langchange'), 'main.js must dispatch 11hopem:langchange');
 });
 
 test('Verify Multi-Language HTML markup, language switchers, and script execution', () => {

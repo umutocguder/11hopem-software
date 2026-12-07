@@ -2,6 +2,19 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-07 14:56] Kapsamlı TR / EN Yerelleştirme (Localization) Denetimi ve Eksiklerin Giderilmesi
+- **Kullanıcı Talebi**: "bu sitede tr eng de problemler var komple kontrol et localizationu"
+- **Tespit Edilen Problemler**:
+  1. `assets/js/translations.js` içinde `en`, `de`, `es`, `fr`, `ar` sözlüklerinde `marquee_tag` ("GÜÇLÜ İŞ ORTAKLARIMIZ") ve `pkg_tag` ("ÇÖZÜM PAKETLERİ") Türkçe bırakılmıştı; ayrıca `pkg1_f4` içinde `İyzico` Türkçe karakteriyle kalmıştı.
+  2. `index.html` ve bu sayfadan türetilen alt sayfalarda (`services.html`, `packages.html`, `ai.html`, `about.html`, `contact.html`, `references.html`) ~140+ görünür arayüz metninde (Hero iş emri/butonlar, Trust bar, Yapay Zekâ etiketleri, Proje Tahmincisi seçenek/açıklamaları, Garanti kartları, Vaka analizleri, Karşılaştırma tablosu, SSS filtreleri, İletişim etiketleri, Footer linkleri) `data-i18n` etiketi eksikti.
+  3. `assets/js/main.js` içindeki Proje Tahmincisi (`recalculate()` ve CTA mesajı) dil değişiminde güncellenmiyor ve sabit Türkçe metinler basıyordu.
+- **Yapılan İyileştirmeler**:
+  1. `assets/js/translations.js` içine 148 yeni çeviri anahtarı eklenerek 6 dilde (587 anahtar) %100 parite sağlandı; `marquee_tag`, `pkg_tag` ve `pkg1_f4` düzeltildi.
+  2. `assets/js/main.js` içinde `setLanguage()` fonksiyonu `11hopem:langchange` olayı yayınlayacak şekilde güncellendi; Proje Tahmincisi aktif dile göre dinamik olarak güncelleniyor.
+  3. `index.html` üzerindeki tüm eksik `data-i18n` nitelikleri tamamlandı ve `npm run build` ile tüm alt sayfalar (`public/` dahil) yeniden üretildi.
+  4. `tests/app.test.js` içine EN sözlüğünde Türkçe karakter sızıntısı olmamasını ve HTML'deki tüm `data-i18n` anahtarlarının TR/EN sözlüklerinde bulunmasını zorunlu kılan testler eklendi; **110/110 test %100 yeşil** geçti.
+
+
 ### [2026-12-07 14:31] İlk Girişte Müşteri Şifre Belirleme & Tek Kullanımlık Şifre Sıfırlama Akışı
 - **Kullanıcı Talebi**: "ilk girdikten sonra müşteri kendi şifresini belirlesin. şifreyi unuttuğunda kayıtlı mailine yeni şifre gönderilsin tek kullanımlık"
 - **Yapılan İyileştirmeler**:

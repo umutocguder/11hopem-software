@@ -138,6 +138,9 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.setAttribute('aria-pressed', 'false');
       }
     });
+
+    // 6. Notify dynamic widgets (e.g. Project Estimator)
+    window.dispatchEvent(new CustomEvent('11hopem:langchange', { detail: { lang, dict } }));
   }
 
   // Initialize Language
@@ -749,30 +752,46 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedModules = new Set(['pos', 'ai']);
     let selectedMode = 'mvp';
 
-    const typeNames = {
-      mobile: 'Mobil Uygulama (iOS & Android)',
-      ecom: 'E-Ticaret & Satış Vitrini',
-      saas: 'Kurumsal SaaS & Web Portalı',
-      ai: 'Yapay Zekâ (RAG & Ajan)',
-      iot: 'IoT & Donanım Telemetrisi'
-    };
+    function getEstDict() {
+      return (window.I18N_TRANSLATIONS && window.I18N_TRANSLATIONS[currentLang]) || (window.I18N_TRANSLATIONS && window.I18N_TRANSLATIONS.tr) || {};
+    }
 
-    const moduleNames = {
-      pos: 'Sanal POS & Ödeme',
-      ai: 'AI RAG Asistan',
-      wa: 'WhatsApp/SMS Motoru',
-      i18n: 'Çoklu Dil & Para Birimi',
-      sec: 'Biyometrik / KYC Güvenlik',
-      gps: 'Canlı Telemetri / GPS'
-    };
-
-    const modeNames = {
-      mvp: 'Hızlı MVP (3-4 Hafta)',
-      full: 'Tam Kapsamlı Ürün (6-8 Hafta)',
-      retainer: 'Sürekli Mimar Sprinti'
-    };
+    function getLocalizedMaps() {
+      const d = getEstDict();
+      const isTr = currentLang === 'tr';
+      return {
+        typeNames: {
+          mobile: d.est_type_mobile || (isTr ? 'Mobil Uygulama (iOS & Android)' : 'Mobile App (iOS & Android)'),
+          ecom: isTr ? 'E-Ticaret & Satış Vitrini' : 'E-Commerce & Sales Storefront',
+          saas: d.est_type_saas || (isTr ? 'Kurumsal SaaS & Web Portalı' : 'Enterprise SaaS & Web Portal'),
+          ai: d.est_type_ai || (isTr ? 'Yapay Zekâ (RAG & Ajan)' : 'Artificial Intelligence (RAG & Agent)'),
+          iot: d.est_type_iot || (isTr ? 'IoT & Donanım Telemetrisi' : 'IoT & Hardware Telemetry')
+        },
+        moduleNames: {
+          pos: d.est_mod_pos || (isTr ? 'Sanal POS & Ödeme' : 'Virtual POS & Payments'),
+          ai: d.est_mod_ai || (isTr ? 'AI Akıllı Asistan' : 'AI Smart Assistant'),
+          wa: d.est_mod_wa || (isTr ? 'WhatsApp/SMS Motoru' : 'WhatsApp/SMS Engine'),
+          i18n: d.est_mod_i18n || (isTr ? 'Çoklu Dil & Para Birimi' : 'Multi-Language & Currency'),
+          sec: d.est_mod_sec || (isTr ? 'Biyometri / KYC Doğrulama' : 'Biometrics / KYC Verification'),
+          gps: d.est_mod_gps || (isTr ? 'Canlı Telemetri / GPS' : 'Live Telemetry / GPS')
+        },
+        modeNames: {
+          mvp: d.est_mode_mvp || (isTr ? 'Hızlı MVP (3-4 Hafta)' : 'Rapid Live MVP (3-4 Weeks)'),
+          full: d.est_mode_full || (isTr ? 'Tam Ölçekli Ürün (6-8 Hafta)' : 'Full-Scale Product (6-8 Weeks)'),
+          retainer: d.est_mode_retainer || (isTr ? 'Sürekli Mimar Sprinti' : 'Dedicated Architect Sprint')
+        },
+        weeksUnit: d.est_weeks_unit || (isTr ? 'Hafta' : 'Weeks'),
+        monthlySprint: d.est_monthly_sprint || (isTr ? 'Aylık Sprint' : 'Monthly Sprint'),
+        baseInfra: d.est_base_infra || (isTr ? 'Temel Altyapı' : 'Core Infrastructure'),
+        spec1: d.est_spec_1 || (isTr ? '11Hopem Kıdemli Sistem Mimarları liderliğinde kodlama' : 'Direct coding led by 11Hopem Senior System Architects'),
+        spec2: d.est_spec_2 || (isTr ? '%100 Kaynak kod ve fikri mülkiyet teslimi (Vendor lock-in yok)' : '100% Source code & IP ownership (Zero vendor lock-in)'),
+        spec3Prefix: d.est_spec_3_prefix || (isTr ? 'Seçilen Modüller:' : 'Selected Modules:'),
+        spec4: d.est_spec_4 || (isTr ? '30 gün kesintisiz canlı sonrası hata garantisi' : '30-day uninterrupted post-launch bug warranty')
+      };
+    }
 
     function recalculate() {
+      const maps = getLocalizedMaps();
       // Calculate weeks
       let baseWeeksMin = 3;
       let baseWeeksMax = 4;
@@ -805,9 +824,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const timelineEl = document.getElementById('estimatorTimelineOutput');
       if (timelineEl) {
         if (selectedMode === 'retainer') {
-          timelineEl.textContent = 'Aylık Sprint';
+          timelineEl.textContent = maps.monthlySprint;
         } else {
-          timelineEl.textContent = baseWeeksMin + ' - ' + baseWeeksMax + ' Hafta';
+          timelineEl.textContent = baseWeeksMin + ' - ' + baseWeeksMax + ' ' + maps.weeksUnit;
         }
       }
 
@@ -816,19 +835,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (specList) {
         const checkSvg = '<svg class="icon icon-check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
         const safeModules = Array.from(selectedModules)
-          .map(m => moduleNames[m])
+          .map(m => maps.moduleNames[m])
           .filter(Boolean)
           .map(escapeHTML)
-          .join(', ') || 'Temel Altyapı';
+          .join(', ') || maps.baseInfra;
         const items = [
-          '11Hopem Kıdemli Sistem Mimarları liderliğinde kodlama',
-          '%100 Kaynak kod ve fikri mülkiyet teslimi (Vendor lock-in yok)',
-          'Seçilen Modüller: ' + safeModules,
-          '30 gün kesintisiz canlı sonrası hata garantisi'
+          maps.spec1,
+          maps.spec2,
+          maps.spec3Prefix + ' ' + safeModules,
+          maps.spec4
         ];
         specList.innerHTML = items.map(t => '<li class="estimator-spec-item">' + checkSvg + '<span>' + t + '</span></li>').join('');
       }
     }
+
+    window.addEventListener('11hopem:langchange', recalculate);
 
     // Bind Type Buttons
     estimator.querySelectorAll('.estimator-type-btn').forEach(btn => {
@@ -873,8 +894,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ctaBtn) {
       ctaBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        const modText = Array.from(selectedModules).map(m => moduleNames[m]).filter(Boolean).join(', ') || 'Temel Altyapı';
-        const msg = '[Simülatör Teklifi]: ' + typeNames[selectedType] + ' (' + modeNames[selectedMode] + ') talep ediyorum. Seçilen modüller: ' + modText + '.';
+        const maps = getLocalizedMaps();
+        const modText = Array.from(selectedModules).map(m => maps.moduleNames[m]).filter(Boolean).join(', ') || maps.baseInfra;
+        const msg = currentLang === 'tr'
+          ? '[Simülatör Teklifi]: ' + maps.typeNames[selectedType] + ' (' + maps.modeNames[selectedMode] + ') talep ediyorum. Seçilen modüller: ' + modText + '.'
+          : '[Architecture Estimate]: Requesting ' + maps.typeNames[selectedType] + ' (' + maps.modeNames[selectedMode] + '). Selected modules: ' + modText + '.';
         let mappedService = '';
         if (selectedType === 'mobile') mappedService = 'mobile';
         else if (selectedType === 'ai') mappedService = 'ai';
