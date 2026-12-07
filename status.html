@@ -520,19 +520,22 @@
     /* Metrics Mini Grid inside Card */
     .card-metrics-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 18px;
       background: rgba(3, 7, 18, 0.5);
       border: 1px solid rgba(255, 255, 255, 0.04);
       padding: 12px;
       border-radius: 10px;
+      overflow: hidden;
     }
 
     .card-metric-cell {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .card-metric-title {
@@ -752,12 +755,20 @@
     }
 
     @media (max-width: 768px) {
+      .header {
+        position: relative;
+        padding: 12px 0;
+      }
+      .header-actions {
+        gap: 8px;
+      }
       .projects-grid {
         grid-template-columns: 1fr;
       }
       .hero-banner {
         flex-direction: column;
         align-items: flex-start;
+        padding: 20px;
       }
       .controls-bar {
         flex-direction: column;
@@ -765,6 +776,7 @@
       }
       .search-box {
         width: 100%;
+        min-width: 0;
       }
     }
   </style>
@@ -964,7 +976,7 @@
     const PROJECTS_DATABASE = [
   {
     "id": "11hopem-software",
-    "name": "1111Hopem Hub",
+    "name": "11Hopem Hub",
     "category": "saas",
     "categoryName": "SaaS & Ana Portal",
     "desc": "11Hopem merkezi yazılım platformu, müşteri vitrini ve telemetri köprüsü.",
@@ -1518,16 +1530,20 @@
           <div class="card-footer">
             <div class="latency-pill">
               <span>⚡</span>
-              <span id="latency-${p.id}">${p.latency || '28ms'}</span>
+              <span data-latency-id="${escapeHtml(p.id)}">${escapeHtml(p.latency || '28ms')}</span>
             </div>
 
             <div class="card-actions">
-              <button type="button" class="inspect-btn" onclick="openDetails('${p.id}')">Detay / Log</button>
-              ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="action-icon-link" title="Canlı Dağıtım">🔗</a>` : ''}
-              ${p.repo ? `<a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="action-icon-link" title="GitHub Repo">🐙</a>` : ''}
+              <button type="button" class="inspect-btn" data-project-id="${escapeHtml(p.id)}">Detay / Log</button>
+              ${safeExternalUrl(p.liveUrl) ? `<a href="${escapeHtml(safeExternalUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer" class="action-icon-link" title="Canlı Dağıtım">🔗</a>` : ''}
+              ${safeExternalUrl(p.repo) ? `<a href="${escapeHtml(safeExternalUrl(p.repo))}" target="_blank" rel="noopener noreferrer" class="action-icon-link" title="GitHub Repo">🐙</a>` : ''}
             </div>
           </div>
         `;
+        const inspectBtn = card.querySelector('.inspect-btn');
+        if (inspectBtn) {
+          inspectBtn.addEventListener('click', () => openDetails(p.id));
+        }
         grid.appendChild(card);
       });
     }
@@ -1599,9 +1615,9 @@
           </div>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:10px;">
-          ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Canlı Uygulamaya Git ↗</a>` : ''}
-          ${p.repo ? `<a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Deposu ↗</a>` : ''}
+        <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+          ${safeExternalUrl(p.liveUrl) ? `<a href="${escapeHtml(safeExternalUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Canlı Uygulamaya Git ↗</a>` : ''}
+          ${safeExternalUrl(p.repo) ? `<a href="${escapeHtml(safeExternalUrl(p.repo))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Deposu ↗</a>` : ''}
         </div>
       `;
 
@@ -1619,7 +1635,11 @@
       }
     };
 
-    // Telemetry Log Feed
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Telemetry Log Feed (HTML-escaped to prevent DOM XSS)
     function addLogEntry(tag, app, msg) {
       if (streamPaused) return;
       const body = document.getElementById('consoleBody');
@@ -1629,10 +1649,10 @@
       const div = document.createElement('div');
       div.className = 'log-entry';
       div.innerHTML = `
-        <span class="log-ts">[${timeStr}]</span>
-        <span class="log-tag">[${tag}]</span>
-        <span class="log-app">${app}:</span>
-        <span class="log-msg">${msg}</span>
+        <span class="log-ts">[${escapeHtml(timeStr)}]</span>
+        <span class="log-tag">[${escapeHtml(tag)}]</span>
+        <span class="log-app">${escapeHtml(app)}:</span>
+        <span class="log-msg">${escapeHtml(msg)}</span>
       `;
 
       body.appendChild(div);
@@ -1671,7 +1691,7 @@
 
       // Random jitter latency for a project
       const randomProject = PROJECTS_DATABASE[Math.floor(Math.random() * PROJECTS_DATABASE.length)];
-      const el = document.getElementById('latency-' + randomProject.id);
+      const el = document.querySelector(`[data-latency-id="${CSS.escape(randomProject.id)}"]`);
       if (el) {
         const jitter = Math.floor(Math.random() * 20) + 18;
         el.textContent = jitter + 'ms';
@@ -1693,7 +1713,7 @@
 
     function PROJECT_DATABASE_HEALTH_CHECK() {
       PROJECTS_DATABASE.forEach(p => {
-        const el = document.getElementById('latency-' + p.id);
+        const el = document.querySelector(`[data-latency-id="${CSS.escape(p.id)}"]`);
         if (el) {
           const jitter = Math.floor(Math.random() * 15) + 20;
           el.textContent = jitter + 'ms';
@@ -1728,6 +1748,16 @@
 
     function stopAutoRefresh() {
       if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+    }
+
+    function safeExternalUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return '';
+      try {
+        const parsed = new URL(rawUrl);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch {
+        return '';
+      }
     }
 
     function escapeHtml(str) {

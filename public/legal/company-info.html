@@ -1,131 +1,122 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Şirket Künyesi | 11Hopem</title>
   <meta name="description" content="11Hopem resmi künyesi, kurumsal ve tescil bilgileri.">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="canonical" href="https://11hopem.com/legal/company-info.html">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.5.6">
   <style>
-    .legal-container {
-      max-width: 900px;
-      margin: 120px auto 60px;
-      padding: 40px;
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(16px);
-      color: #e2e8f0;
-      line-height: 1.8;
-    }
-    .legal-container h1 {
-      font-size: 2.2rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-      background: linear-gradient(135deg, #ffffff 30%, #06b6d4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .info-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 24px 0;
-    }
-    .info-table th, .info-table td {
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 14px 18px;
-      text-align: left;
-    }
-    .info-table th {
-      width: 35%;
-      background: rgba(6, 182, 212, 0.12);
-      color: #38bdf8;
-      font-weight: 600;
-    }
-    .info-table td {
-      background: rgba(15, 23, 42, 0.45);
-      color: #f1f5f9;
-    }
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #06b6d4;
-      text-decoration: none;
-      font-weight: 600;
-      margin-bottom: 20px;
-      transition: color 0.2s;
-    }
-    .back-btn:hover {
-      color: #38bdf8;
-    }
+    .legal-shell { max-width: 920px; margin: 40px auto 72px; padding: 0 20px; }
+    .legal-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 2px solid var(--rule-strong); margin-bottom: 32px; flex-wrap: wrap; }
+    .legal-topbar-right { display: flex; align-items: center; gap: 12px; }
+    .legal-doc { background: var(--paper-2); border: 1px solid var(--rule-strong); padding: 40px; color: var(--ink); line-height: 1.75; }
+    .legal-doc h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink); margin: 0 0 12px; line-height: 1.2; }
+    .legal-doc .update-badge { display: inline-block; font-family: var(--font-mono, monospace); font-size: 0.78rem; color: var(--stamp); border: 1px solid var(--stamp); background: var(--stamp-soft); padding: 4px 10px; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .legal-doc p, .legal-doc li { color: var(--ink-soft); font-size: 0.98rem; }
+    .legal-doc a { color: var(--stamp); text-decoration: underline; }
+    .legal-table-wrap { width: 100%; overflow-x: auto; margin: 24px 0; }
+    .info-table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    .info-table th, .info-table td { border: 1px solid var(--rule-strong); padding: 14px 16px; text-align: left; vertical-align: top; }
+    .info-table th { width: 34%; background: var(--paper); color: var(--ink); font-weight: 700; font-family: var(--font-mono, monospace); font-size: 0.85rem; }
+    .info-table td { background: var(--paper-2); color: var(--ink-soft); font-size: 0.94rem; }
+    .legal-nav-footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--rule-strong); display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; }
+    @media (max-width: 640px) { .legal-doc { padding: 24px 18px; } .legal-shell { margin: 20px auto 48px; } }
   </style>
 </head>
-<body class="bg-navy text-slate">
-  <div class="legal-container">
-    <a href="/" class="back-btn">← Ana Sayfaya Dön (11hopem.com)</a>
-    
-    <h1>ŞİRKET KÜNYESİ VE YASAL BİLGİLER</h1>
-    <p>6102 sayılı Türk Ticaret Kanunu ve ilgili elektronik ticaret mevzuatı gereğince şirketimize ait kurumsal bilgiler aşağıda sunulmuştur:</p>
+<body>
+  <div class="legal-shell">
+    <header class="legal-topbar">
+      <a href="/" class="logo-wrapper" title="11Hopem">
+        <img src="/favicon.svg" alt="" aria-hidden="true" class="logo-img" width="32" height="32">
+        <span class="logo-word"><b>11</b>Hopem</span>
+      </a>
+      <div class="legal-topbar-right">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"></button>
+        <a href="/" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;">← Ana Sayfaya Dön</a>
+      </div>
+    </header>
 
-    <table class="info-table">
-      <tbody>
-        <tr>
-          <th>Ticaret Unvanı</th>
-          <td><strong>11Hopem</strong></td>
-        </tr>
-        <tr>
-          <th>Şirket Türü</th>
-          <td>Limited Şirket (LTD. ŞTİ.)</td>
-        </tr>
-        <tr>
-          <th>Yönetim &amp; Temsil</th>
-          <td><strong>11Hopem Mühendislik Heyeti</strong></td>
-        </tr>
-        <tr>
-          <th>Faaliyet Konusu (NACE 62.01)</th>
-          <td>Bilgisayar Programlama Faaliyetleri, Mobil ve Web Tabanlı Yazılım Çözümleri, FinTech Mimarileri, IoT Donanım Sistemleri ve Mimari Danışmanlık</td>
-        </tr>
-        <tr>
-          <th>Kayıtlı Şirket Merkezi</th>
-          <td>Ankara, Türkiye</td>
-        </tr>
-        <tr>
-          <th>Resmi Alan Adı</th>
-          <td><a href="https://11hopem.com" style="color:#06b6d4;">https://11hopem.com</a></td>
-        </tr>
-        <tr>
-          <th>İletişim E-Posta</th>
-          <td><a href="mailto:umutocgdr@gmail.com" style="color:#06b6d4;">umutocgdr@gmail.com</a></td>
-        </tr>
-        <tr>
-          <th>KVKK Başvuru &amp; Tebligat</th>
-          <td><a href="mailto:umutocgdr@gmail.com" style="color:#06b6d4;">umutocgdr@gmail.com</a></td>
-        </tr>
-        <tr>
-          <th>Telefon / WhatsApp</th>
-          <td><a href="tel:+905074902605" style="color:#06b6d4;">+90 (507) 490 26 05</a></td>
-        </tr>
-        <tr>
-          <th>Vergi Dairesi &amp; No</th>
-          <td>Başkent V.D. / [Tescil Sürecinde / Resmi Beyan Doğrultusunda]</td>
-        </tr>
-        <tr>
-          <th>Ticaret Sicil No &amp; MERSİS</th>
-          <td>Ankara Ticaret Sicili / [Tescil Sürecinde / Resmi Beyan Doğrultusunda]</td>
-        </tr>
-        <tr>
-          <th>Haksız Rekabet Beyanı</th>
-          <td>Sitede sunulan kurumsal mühendislik deneyimleri, 6102 sayılı TTK md. 54-63 uyarınca mühendislik ekibimizin geçmiş kurumsal istihdam ve danışmanlık tecrübesini dürüstlük kuralı çerçevesinde yansıtmakta olup; ilgili üçüncü kişi marka ve kurumların tescilli hakları saklıdır.</td>
-        </tr>
-        <tr>
-          <th>Telif Hakkı</th>
-          <td>© 2026 11Hopem. Tüm hakları saklıdır.</td>
-        </tr>
-      </tbody>
-    </table>
+    <main class="legal-doc">
+      <h1>ŞİRKET KÜNYESİ VE YASAL BİLGİLER</h1>
+      <span class="update-badge">Resmi Kurumsal Künye · 2026</span>
+      <p>6102 sayılı Türk Ticaret Kanunu ve ilgili elektronik ticaret mevzuatı gereğince şirketimize ait kurumsal bilgiler aşağıda sunulmuştur:</p>
+
+      <div class="legal-table-wrap">
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th>Ticaret Unvanı</th>
+              <td><strong>11Hopem</strong></td>
+            </tr>
+            <tr>
+              <th>Şirket Türü</th>
+              <td>Limited Şirket (LTD. ŞTİ.)</td>
+            </tr>
+            <tr>
+              <th>Yönetim &amp; Temsil</th>
+              <td><strong>11Hopem Mühendislik Heyeti</strong></td>
+            </tr>
+            <tr>
+              <th>Faaliyet Konusu (NACE 62.01)</th>
+              <td>Bilgisayar Programlama Faaliyetleri, Mobil ve Web Tabanlı Yazılım Çözümleri, FinTech Mimarileri, IoT Donanım Sistemleri ve Mimari Danışmanlık</td>
+            </tr>
+            <tr>
+              <th>Kayıtlı Şirket Merkezi</th>
+              <td>Ankara, Türkiye</td>
+            </tr>
+            <tr>
+              <th>Resmi Alan Adı</th>
+              <td><a href="https://11hopem.com">https://11hopem.com</a></td>
+            </tr>
+            <tr>
+              <th>İletişim E-Posta</th>
+              <td><a href="mailto:umutocgdr@gmail.com">umutocgdr@gmail.com</a></td>
+            </tr>
+            <tr>
+              <th>KVKK Başvuru &amp; Tebligat</th>
+              <td><a href="mailto:umutocgdr@gmail.com">umutocgdr@gmail.com</a></td>
+            </tr>
+            <tr>
+              <th>Telefon / WhatsApp</th>
+              <td><a href="tel:+905074902605">+90 (507) 490 26 05</a></td>
+            </tr>
+            <tr>
+              <th>Vergi Dairesi &amp; No</th>
+              <td>Başkent V.D. / [Tescil Sürecinde / Resmi Beyan Doğrultusunda]</td>
+            </tr>
+            <tr>
+              <th>Ticaret Sicil No &amp; MERSİS</th>
+              <td>Ankara Ticaret Sicili / [Tescil Sürecinde / Resmi Beyan Doğrultusunda]</td>
+            </tr>
+            <tr>
+              <th>Haksız Rekabet Beyanı</th>
+              <td>Sitede sunulan kurumsal mühendislik deneyimleri, 6102 sayılı TTK md. 54-63 uyarınca mühendislik ekibimizin geçmiş kurumsal istihdam ve danışmanlık tecrübesini dürüstlük kuralı çerçevesinde yansıtmakta olup; ilgili üçüncü kişi marka ve kurumların tescilli hakları saklıdır.</td>
+            </tr>
+            <tr>
+              <th>Telif Hakkı</th>
+              <td>© 2026 11Hopem. Tüm hakları saklıdır.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="legal-nav-footer" aria-label="Yasal dokümanlar">
+        <a href="/legal/data-protection.html">KVKK Aydınlatma Metni</a>
+        <a href="/legal/privacy-policy.html">Gizlilik Politikası</a>
+        <a href="/legal/cookie-policy.html">Çerez Politikası</a>
+        <a href="/legal/terms-of-service.html">Kullanım Koşulları</a>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </main>
   </div>
+  <script src="/assets/js/main.js?v=1.5.6"></script>
 </body>
 </html>

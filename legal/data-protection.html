@@ -1,150 +1,121 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KVKK Aydınlatma Metni | 11Hopem</title>
   <meta name="description" content="11Hopem 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) Kapsamında Genel Aydınlatma Metni.">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="canonical" href="https://11hopem.com/legal/data-protection.html">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.5.6">
   <style>
-    .legal-container {
-      max-width: 900px;
-      margin: 120px auto 60px;
-      padding: 40px;
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(16px);
-      color: #e2e8f0;
-      line-height: 1.8;
-    }
-    .legal-container h1 {
-      font-size: 2.2rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-      background: linear-gradient(135deg, #ffffff 30%, #06b6d4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .legal-container .update-badge {
-      display: inline-block;
-      font-size: 0.85rem;
-      color: #06b6d4;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      padding: 4px 12px;
-      border-radius: 9999px;
-      margin-bottom: 24px;
-    }
-    .legal-container h2 {
-      font-size: 1.4rem;
-      color: #38bdf8;
-      margin-top: 32px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 8px;
-    }
-    .legal-container p, .legal-container li {
-      color: #94a3b8;
-      font-size: 1rem;
-    }
-    .legal-container ul {
-      padding-left: 24px;
-      margin-bottom: 16px;
-    }
-    .legal-container li {
-      margin-bottom: 8px;
-    }
-    .company-box {
-      background: rgba(15, 23, 42, 0.6);
-      border-left: 4px solid #06b6d4;
-      padding: 16px 20px;
-      border-radius: 8px;
-      margin: 20px 0;
-    }
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #06b6d4;
-      text-decoration: none;
-      font-weight: 600;
-      margin-bottom: 20px;
-      transition: color 0.2s;
-    }
-    .back-btn:hover {
-      color: #38bdf8;
-    }
+    .legal-shell { max-width: 920px; margin: 40px auto 72px; padding: 0 20px; }
+    .legal-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 2px solid var(--rule-strong); margin-bottom: 32px; flex-wrap: wrap; }
+    .legal-topbar-right { display: flex; align-items: center; gap: 12px; }
+    .legal-doc { background: var(--paper-2); border: 1px solid var(--rule-strong); padding: 40px; color: var(--ink); line-height: 1.78; }
+    .legal-doc h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink); margin: 0 0 12px; line-height: 1.2; }
+    .legal-doc .update-badge { display: inline-block; font-family: var(--font-mono, monospace); font-size: 0.78rem; color: var(--stamp); border: 1px solid var(--stamp); background: var(--stamp-soft); padding: 4px 10px; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .legal-doc h2 { font-size: 1.28rem; color: var(--ink); margin: 32px 0 12px; border-bottom: 1px solid var(--rule-strong); padding-bottom: 8px; }
+    .legal-doc p, .legal-doc li { color: var(--ink-soft); font-size: 0.98rem; }
+    .legal-doc ul { padding-left: 22px; margin-bottom: 16px; }
+    .legal-doc li { margin-bottom: 8px; }
+    .legal-doc a { color: var(--stamp); text-decoration: underline; }
+    .company-box { background: var(--paper); border: 1px solid var(--rule-strong); border-left: 4px solid var(--stamp); padding: 16px 20px; margin: 20px 0; font-size: 0.94rem; color: var(--ink); }
+    .legal-nav-footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--rule-strong); display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; }
+    @media (max-width: 640px) { .legal-doc { padding: 24px 18px; } .legal-shell { margin: 20px auto 48px; } }
   </style>
 </head>
-<body class="bg-navy text-slate">
-  <div class="legal-container">
-    <a href="/" class="back-btn">← Ana Sayfaya Dön (11hopem.com)</a>
-    
-    <h1>6698 SAYILI KVKK KAPSAMINDA AYDINLATMA METNİ</h1>
-    <span class="update-badge">Son Güncelleme: Eylül 2026 | Sürüm 1.0</span>
+<body>
+  <div class="legal-shell">
+    <header class="legal-topbar">
+      <a href="/" class="logo-wrapper" title="11Hopem">
+        <img src="/favicon.svg" alt="" aria-hidden="true" class="logo-img" width="32" height="32">
+        <span class="logo-word"><b>11</b>Hopem</span>
+      </a>
+      <div class="legal-topbar-right">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"></button>
+        <a href="/" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;">← Ana Sayfaya Dön</a>
+      </div>
+    </header>
 
-    <div class="company-box">
-      <strong>Veri Sorumlusu:</strong> 11Hopem<br>
-      <strong>Web Sitesi:</strong> https://11hopem.com<br>
-      <strong>İletişim E-Posta:</strong> umutocgdr@gmail.com<br>
-      <strong>Adres:</strong> Ankara, Türkiye
-    </div>
+    <main class="legal-doc">
+      <h1>6698 SAYILI KVKK KAPSAMINDA AYDINLATMA METNİ</h1>
+      <span class="update-badge">Son Güncelleme: Aralık 2026 · Sürüm 1.1</span>
 
-    <p>
-      <strong>11Hopem</strong> (“<strong>Şirket</strong>” veya “<strong>11 Hopem</strong>”) olarak; müşterilerimiz, iş ortaklarımız, web sitesi ziyaretçilerimiz ve çalışan adaylarımız dahil tüm gerçek kişilerin kişisel verilerinin Türkiye Cumhuriyeti Anayasası, uluslararası insan hakları sözleşmeleri ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) başta olmak üzere ilgili mevzuata uygun olarak işlenmesine ve korunmasına azami özen göstermekteyiz.
-    </p>
+      <div class="company-box">
+        <strong>Veri Sorumlusu:</strong> 11Hopem<br>
+        <strong>Web Sitesi:</strong> https://11hopem.com<br>
+        <strong>İletişim E-Posta:</strong> <a href="mailto:umutocgdr@gmail.com">umutocgdr@gmail.com</a><br>
+        <strong>Adres:</strong> Ankara, Türkiye
+      </div>
 
-    <h2>1. Kişisel Verilerin Elde Edilme Yöntemleri ve Hukuki Sebepleri</h2>
-    <p>
-      Kişisel verileriniz; <strong>11hopem.com</strong> internet sitemizdeki iletişim ve teklif formları, e-posta yazışmaları, telefon görüşmeleri, sözleşmeler, iş ortaklığı başvuruları ve dijital çerezler vasıtasıyla elektronik ve fiziki ortamlarda toplanmaktadır.
-    </p>
-    <p>Bu veriler KVKK’nın 5. ve 6. maddelerinde belirtilen aşağıdaki hukuki sebeplere dayanılarak işlenmektedir:</p>
-    <ul>
-      <li>Bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması,</li>
-      <li>Veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması,</li>
-      <li>İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun meşru menfaatleri için veri işlenmesinin zorunlu olması,</li>
-      <li>Gereken hallerde açık rızanızın temin edilmesi.</li>
-    </ul>
+      <p>
+        <strong>11Hopem</strong> (“<strong>Şirket</strong>” veya “<strong>11 Hopem</strong>”) olarak; müşterilerimiz, iş ortaklarımız, web sitesi ziyaretçilerimiz ve çalışan adaylarımız dahil tüm gerçek kişilerin kişisel verilerinin Türkiye Cumhuriyeti Anayasası, uluslararası insan hakları sözleşmeleri ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) başta olmak üzere ilgili mevzuata uygun olarak işlenmesine ve korunmasına azami özen göstermekteyiz.
+      </p>
 
-    <h2>2. İşlenen Kişisel Veri Kategorileri ve Amaçları</h2>
-    <p>Tarafımızca toplanan veriler niteliğine göre aşağıdaki kategorilerde yer almaktadır:</p>
-    <ul>
-      <li><strong>Kimlik ve İletişim Bilgileri:</strong> Ad, soyad, kurumsal e-posta adresi, telefon numarası, temsil edilen şirket/kurum adı. (İletişim taleplerinin yanıtlanması, teklif ve proje süreçlerinin yönetilmesi).</li>
-      <li><strong>Müşteri İşlem ve Proje Bilgileri:</strong> Talep edilen yazılım hizmeti detayları, proje gereksinimleri, bütçe aralığı ve sözleşmesel yazışmalar.</li>
-      <li><strong>İşlem Güvenliği ve Teknik Veriler:</strong> IP adresi, internet sitesi giriş-çıkış logları, erişim zaman damgaları, tarayıcı bilgisi. (5651 sayılı Kanun uyarınca siber güvenlik ve yasal log tutma yükümlülükleri).</li>
-    </ul>
+      <h2>1. Kişisel Verilerin Elde Edilme Yöntemleri ve Hukuki Sebepleri</h2>
+      <p>
+        Kişisel verileriniz; <strong>11hopem.com</strong> internet sitemizdeki iletişim ve teklif formları, e-posta yazışmaları, telefon görüşmeleri, sözleşmeler, iş ortaklığı başvuruları ve dijital çerezler vasıtasıyla elektronik ve fiziki ortamlarda toplanmaktadır.
+      </p>
+      <p>Bu veriler KVKK’nın 5. ve 6. maddelerinde belirtilen aşağıdaki hukuki sebeplere dayanılarak işlenmektedir:</p>
+      <ul>
+        <li>Bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması,</li>
+        <li>Veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması,</li>
+        <li>İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun meşru menfaatleri için veri işlenmesinin zorunlu olması,</li>
+        <li>Gereken hallerde açık rızanızın temin edilmesi.</li>
+      </ul>
 
-    <h2>3. Kişisel Verilerin Aktarımı</h2>
-    <p>
-      Toplanan kişisel verileriniz; kanunen yetkili kamu kurum ve kuruluşlarına, adli makamlara, bilişim altyapısı sağlayıcılarımıza (güvenli bulut sunucu, veri tabanı ve e-posta sunucusu sağlayıcıları) ve açık rızanız yahut mevzuatın izin verdiği hallerde iş ortaklarımıza KVKK’nın 8. ve 9. maddelerine tam uyumlu olarak aktarılabilir. Verileriniz kesinlikle ticari amaçla üçüncü kişilere satılmaz.
-    </p>
+      <h2>2. İşlenen Kişisel Veri Kategorileri ve Amaçları</h2>
+      <p>Tarafımızca toplanan veriler niteliğine göre aşağıdaki kategorilerde yer almaktadır:</p>
+      <ul>
+        <li><strong>Kimlik ve İletişim Bilgileri:</strong> Ad, soyad, kurumsal e-posta adresi, telefon numarası, temsil edilen şirket/kurum adı. (İletişim taleplerinin yanıtlanması, teklif ve proje süreçlerinin yönetilmesi).</li>
+        <li><strong>Müşteri İşlem ve Proje Bilgileri:</strong> Talep edilen yazılım hizmeti detayları, proje gereksinimleri, bütçe aralığı ve sözleşmesel yazışmalar.</li>
+        <li><strong>İşlem Güvenliği ve Teknik Veriler:</strong> IP adresi, internet sitesi giriş-çıkış logları, erişim zaman damgaları, tarayıcı bilgisi. (5651 sayılı Kanun uyarınca siber güvenlik ve yasal log tutma yükümlülükleri).</li>
+      </ul>
 
-    <h2>4. Veri Güvenliği Tedbirleri</h2>
-    <p>
-      11Hopem, ISO 27001 ve modern siber güvenlik standartları uyarınca; 256-bit SSL/TLS şifreleme, güvenlik duvarları, iki faktörlü kimlik doğrulama, yetki matrisleri ve düzenli güvenlik denetimleri ile kişisel verilerin hukuka aykırı erişilmesini veya kaybolmasını önlemek için gerekli tüm idari ve teknik tedbirleri alır.
-    </p>
+      <h2>3. Kişisel Verilerin Aktarımı</h2>
+      <p>
+        Toplanan kişisel verileriniz; kanunen yetkili kamu kurum ve kuruluşlarına, adli makamlara, bilişim altyapısı sağlayıcılarımıza (güvenli bulut sunucu, veri tabanı ve e-posta sunucusu sağlayıcıları) ve açık rızanız yahut mevzuatın izin verdiği hallerde iş ortaklarımıza KVKK’nın 8. ve 9. maddelerine tam uyumlu olarak aktarılabilir. Verileriniz kesinlikle ticari amaçla üçüncü kişilere satılmaz.
+      </p>
 
-    <h2>5. İlgili Kişi Olarak KVKK Madde 11 Kapsamındaki Haklarınız</h2>
-    <p>KVKK'nın 11. maddesi uyarınca veri sahipleri aşağıdaki haklara sahiptir:</p>
-    <ul>
-      <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme,</li>
-      <li>Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme,</li>
-      <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
-      <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
-      <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme,</li>
-      <li>KVKK 7. maddesi uyarınca silinmesini veya yok edilmesini isteme,</li>
-      <li>Düzeltme, silme ve yok edilme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
-      <li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme,</li>
-      <li>Kanuna aykırı işleme sebebiyle zarara uğramanız halinde zararın giderilmesini talep etme.</li>
-    </ul>
+      <h2>4. Veri Güvenliği Tedbirleri</h2>
+      <p>
+        11Hopem, ISO 27001 ve modern siber güvenlik standartları uyarınca; 256-bit SSL/TLS şifreleme, güvenlik duvarları, iki faktörlü kimlik doğrulama, yetki matrisleri ve düzenli güvenlik denetimleri ile kişisel verilerin hukuka aykırı erişilmesini veya kaybolmasını önlemek için gerekli tüm idari ve teknik tedbirleri alır.
+      </p>
 
-    <h2>6. Başvuru Yöntemi</h2>
-    <p>
-      Yukarıda belirtilen haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak kimliğinizi tevsik edici belgeler ile birlikte <strong>umutocgdr@gmail.com</strong> e-posta adresimize güvenli elektronik imza ile veya şirket merkezimize yazılı dilekçe ile iletebilirsiniz. Talebiniz en geç 30 (otuz) gün içerisinde ücretsiz olarak sonuçlandırılacaktır.
-    </p>
+      <h2>5. İlgili Kişi Olarak KVKK Madde 11 Kapsamındaki Haklarınız</h2>
+      <p>KVKK'nın 11. maddesi uyarınca veri sahipleri aşağıdaki haklara sahiptir:</p>
+      <ul>
+        <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme,</li>
+        <li>Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme,</li>
+        <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+        <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
+        <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme,</li>
+        <li>KVKK 7. maddesi uyarınca silinmesini veya yok edilmesini isteme,</li>
+        <li>Düzeltme, silme ve yok edilme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
+        <li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme,</li>
+        <li>Kanuna aykırı işleme sebebiyle zarara uğramanız halinde zararın giderilmesini talep etme.</li>
+      </ul>
+
+      <h2>6. Başvuru Yöntemi</h2>
+      <p>
+        Yukarıda belirtilen haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak kimliğinizi tevsik edici belgeler ile birlikte <a href="mailto:umutocgdr@gmail.com">umutocgdr@gmail.com</a> e-posta adresimize güvenli elektronik imza ile veya şirket merkezimize yazılı dilekçe ile iletebilirsiniz. Talebiniz en geç 30 (otuz) gün içerisinde ücretsiz olarak sonuçlandırılacaktır.
+      </p>
+
+      <nav class="legal-nav-footer" aria-label="Yasal dokümanlar">
+        <a href="/legal/privacy-policy.html">Gizlilik Politikası</a>
+        <a href="/legal/cookie-policy.html">Çerez Politikası</a>
+        <a href="/legal/terms-of-service.html">Kullanım Koşulları</a>
+        <a href="/legal/company-info.html">Şirket Künyesi</a>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </main>
   </div>
+  <script src="/assets/js/main.js?v=1.5.6"></script>
 </body>
 </html>

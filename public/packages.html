@@ -835,7 +835,90 @@
     </div>
   </section>
 
+<!-- ========================================================================
+       Legal Documents Modal Overlay
+       ======================================================================== -->
+  <div id="legalModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle" data-i18n="modal_title_default">Yasal Metin</h3>
+        <button class="modal-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body">
+        <!-- Content injected dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button id="modalDismiss" class="btn btn-secondary" style="padding: 8px 18px; font-size: 0.85rem;" data-i18n="modal_close">Kapat</button>
+      </div>
+    </div>
+  </div>
 
+  <!-- ========================================================================
+       Cookie Consent Banner (KVKK / GDPR Compliant)
+       ======================================================================== -->
+  <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Çerez Onayı">
+    <div class="cookie-content" data-i18n="cookie_text">
+      <strong>Çerez Tercihleri:</strong> 11hopem.com olarak sitemizin güvenliğini sağlamak ve kullanıcı deneyimini iyileştirmek için zorunlu ve analitik çerezler kullanmaktayız. Detaylı bilgi için 
+      <a href="#" data-legal-trigger="cookie" style="color: var(--stamp); text-decoration: underline;">Çerez Politikamızı</a> inceleyebilirsiniz.
+    </div>
+    <div class="cookie-actions">
+      <button id="cookieDeclineBtn" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="cookie_decline">Yalnızca Zorunlu</button>
+      <button id="cookieAcceptBtn" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="cookie_accept">Tümünü Kabul Et</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Callback Request Modal (Sizi Arayalım)
+       ======================================================================== -->
+  <div id="callbackModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="callbackTitle">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <span class="callback-badge" data-i18n="cb_badge">15 Dakika İçinde Doğrudan Teknik Mühendis Araması</span>
+          <h3 id="callbackTitle" data-i18n="cb_title">Sizi Arayalım — Hızlı Teknik Görüşme</h3>
+        </div>
+        <button class="modal-close-btn callback-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;" data-i18n="cb_subtitle">Numaranızı bırakın; 11Hopem mühendislik ekibimiz 15 dakika içinde projenizin teknik fizibilitesi ve bütçesi için sizi doğrudan arasın.</p>
+        <form id="callbackForm" style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <input type="text" id="cbName" required class="form-input" data-i18n-placeholder="cb_name_placeholder" placeholder="Adınız ve Soyadınız">
+          </div>
+          <div>
+            <input type="tel" id="cbPhone" required class="form-input" data-i18n-placeholder="cb_phone_placeholder" placeholder="Telefon Numaranız (05XX XXX XX XX)">
+          </div>
+          <div>
+            <select id="cbPackage" class="form-input">
+              <option value="" disabled selected data-i18n="cb_interest_placeholder">İlgilendiğiniz Çözüm veya Paket...</option>
+              <option value="ecom" data-i18n="cb_opt_ecom">Butik E-Ticaret &amp; Dinamik Vitrin</option>
+              <option value="b2b" data-i18n="cb_opt_b2b">Kurumsal Saha Satış &amp; B2B Sipariş</option>
+              <option value="crm" data-i18n="cb_opt_crm">WhatsApp CRM &amp; Müşteri Takip</option>
+              <option value="mvp" data-i18n="cb_opt_mvp">Özel SaaS &amp; Yapay Zekâ MVP</option>
+              <option value="ai" data-i18n="cb_opt_ai">Yapay Zekâ (AI) &amp; LLM Entegrasyonu</option>
+              <option value="mobile" data-i18n="cb_opt_mobile">Mobil Uygulama (iOS &amp; Android)</option>
+              <option value="other" data-i18n="cb_opt_other">Diğer / Danışmanlık</option>
+            </select>
+          </div>
+          <div>
+            <textarea id="cbNote" rows="2" class="form-input" data-i18n-placeholder="cb_note_placeholder" placeholder="Projeniz hakkında kısa not (isteğe bağlı)..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;" data-i18n="cb_submit_btn">Hemen Aranma Talebi Gönder</button>
+        </form>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center;">
+          <span style="font-size: 0.8rem; color: var(--text-dim);" data-i18n="cb_whatsapp_alt">Veya beklemeden WhatsApp ile hemen yazın:</span>
+          <div style="margin-top: 8px;">
+            <a href="https://wa.me/905074902605?text=Merhaba,%2011hopem.com%20üzerinden%20projem%20için%20hızlı%20teknik%20görüşme%20yapmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding: 8px 16px; font-size: 0.85rem; width: 100%; justify-content: center;">
+              WhatsApp: +90 (507) 490 26 05
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
 
 <!-- ========================================================================
        Footer

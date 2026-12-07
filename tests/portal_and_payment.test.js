@@ -26,13 +26,27 @@ import {
   universalSha256,
   getUserInitials,
   hashPassword,
+  generateTemporaryPassword,
+  createBoardSlug,
   registerUser,
+  inviteClientToProject,
   authenticateUser,
   sanitizeTaskRecord,
   transitionTaskStatus,
   convertErrorsToTasks,
   importTrelloBoard,
-  purgeTrelloIntegration
+  purgeTrelloIntegration,
+  upsertFirestoreDocument,
+  fetchCollectionFromFirestore,
+  persistTaskToFirestore,
+  persistUserToFirestore,
+  persistBoardToFirestore,
+  buildInviteMailtoUrl,
+  dispatchInviteEmail,
+  fetchAllPortalDataFromFirestore,
+  portalLogger,
+  logPortalEvent,
+  getPortalAuditLogs
 } from '../src/taskService.js';
 
 describe('11Hopem Internal Payment System (paymentService.js)', () => {
@@ -208,77 +222,117 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
     assert.strictEqual(explicit.hash, universalSha256('secret123:fixed_salt_456'));
   });
 
-  test('registerUser creates valid client record and session token', () => {
-    const payload = {
+  test('registerUser is permanently disabled for public self-registration', () => {
+    assert.throws(
+      () => registerUser({ fullName: 'Bora Aksoy', email: 'bora@aksoylojistik.com', password: 'password123', companyOrProject: 'Aksoy' }),
+      /Herkese açık kayıt kapalıdır/
+    );
+  });
+
+  test('generateTemporaryPassword and createBoardSlug produce valid tokens and slugs', () => {
+    const tempPass = generateTemporaryPassword();
+    assert.match(tempPass, /^11H-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
+    assert.strictEqual(createBoardSlug('Öçgüderler Sigorta Çözümleri'), 'ocguderler-sigorta-cozumleri');
+  });
+
+  test('inviteClientToProject creates board, hashes temporary password, creates welcome task, and prepares email', () => {
+    const result = inviteClientToProject({
       fullName: 'Bora Aksoy',
       email: 'bora@aksoylojistik.com',
-      password: 'guvenliSifre2026',
-      companyOrProject: 'Aksoy Lojistik ERP',
+      projectName: 'Aksoy Lojistik ERP',
       phone: '+90 532 987 6543'
-    };
+    });
 
-    const result = registerUser(payload);
     assert.strictEqual(result.success, true);
+    assert.strictEqual(result.isNewBoard, true);
+    assert.ok(result.boardRecord.id.startsWith('BRD-11H-'));
+    assert.strictEqual(result.boardRecord.projectName, 'Aksoy Lojistik ERP');
+    assert.strictEqual(result.boardRecord.ownerEmail, 'bora@aksoylojistik.com');
+    assert.strictEqual(result.boardRecord.status, 'ACTIVE');
+
     assert.ok(result.userRecord.id.startsWith('USR-11H-'));
     assert.strictEqual(result.userRecord.fullName, 'Bora Aksoy');
     assert.strictEqual(result.userRecord.email, 'bora@aksoylojistik.com');
     assert.strictEqual(result.userRecord.companyOrProject, 'Aksoy Lojistik ERP');
+    assert.strictEqual(result.userRecord.boardId, result.boardRecord.id);
     assert.strictEqual(result.userRecord.role, 'client');
-    assert.ok(result.userRecord.passwordHash);
-    assert.ok(result.userRecord.salt);
+    assert.strictEqual(result.userRecord.mustChangePassword, true);
+    assert.ok(result.temporaryPassword.startsWith('11H-'));
+    assert.strictEqual(
+      universalSha256(`${result.temporaryPassword}:${result.userRecord.salt}`),
+      result.userRecord.passwordHash
+    );
     assert.strictEqual(result.user.initials, 'BA');
-    assert.ok(result.sessionToken);
+
+    assert.ok(result.welcomeTask);
+    assert.strictEqual(result.welcomeTask.status, 'BACKLOG');
+    assert.strictEqual(result.welcomeTask.projectName, 'Aksoy Lojistik ERP');
+
+    assert.ok(result.mailPayload.id.startsWith('MAIL-11H-'));
+    assert.strictEqual(result.mailPayload.to, 'bora@aksoylojistik.com');
+    assert.ok(result.mailPayload.text.includes(result.temporaryPassword));
+    assert.ok(result.mailPayload.html.includes(result.temporaryPassword));
   });
 
-  test('registerUser validates inputs and rejects invalid or duplicate registrations', () => {
-    // Missing payload
-    assert.throws(() => registerUser(null), /Kayıt bilgileri eksik veya geçersiz/);
+  test('inviteClientToProject reuses existing project board when inviting second user to same project', () => {
+    const first = inviteClientToProject({
+      fullName: 'Bora Aksoy',
+      email: 'bora@aksoylojistik.com',
+      projectName: 'Aksoy Lojistik ERP'
+    });
 
-    // Short full name
-    assert.throws(
-      () => registerUser({ fullName: 'A', email: 'test@firma.com', password: 'password123', companyOrProject: 'Proje' }),
-      /Ad Soyad en az 2, en fazla 150 karakter olmalıdır/
+    const second = inviteClientToProject(
+      {
+        fullName: 'Selin Kaya',
+        email: 'selin@aksoylojistik.com',
+        projectName: 'Aksoy Lojistik ERP'
+      },
+      [first.userRecord],
+      [first.boardRecord]
     );
 
-    // Invalid email
+    assert.strictEqual(second.isNewBoard, false);
+    assert.strictEqual(second.boardRecord.id, first.boardRecord.id);
+    assert.strictEqual(second.welcomeTask, null);
+    assert.strictEqual(second.userRecord.boardId, first.boardRecord.id);
+  });
+
+  test('inviteClientToProject validates inputs and rejects invalid or duplicate invitations', () => {
+    assert.throws(() => inviteClientToProject(null), /Davet bilgileri eksik veya geçersiz/);
+
     assert.throws(
-      () => registerUser({ fullName: 'Ali Veli', email: 'invalid-email', password: 'password123', companyOrProject: 'Proje' }),
+      () => inviteClientToProject({ fullName: 'A', email: 'test@firma.com', projectName: 'Proje' }),
+      /Müşteri \/ Yetkili adı en az 2 karakter olmalıdır/
+    );
+
+    assert.throws(
+      () => inviteClientToProject({ fullName: 'Ali Veli', email: 'invalid-email', projectName: 'Proje' }),
       /Geçerli bir e-posta adresi giriniz/
     );
 
-    // Short password (<6 chars)
     assert.throws(
-      () => registerUser({ fullName: 'Ali Veli', email: 'ali@veli.com', password: '123', companyOrProject: 'Proje' }),
-      /Şifre en az 6 karakterden oluşmalıdır/
+      () => inviteClientToProject({ fullName: 'Ali Veli', email: 'ali@veli.com', projectName: '' }),
+      /Proje \/ Board adı en az 2 karakter olmalıdır/
     );
 
-    // Short company/project (<2 chars)
     assert.throws(
-      () => registerUser({ fullName: 'Ali Veli', email: 'ali@veli.com', password: 'password123', companyOrProject: '' }),
-      /Şirket veya proje adı en az 2 karakter olmalıdır/
-    );
-
-    // Reserved admin email
-    assert.throws(
-      () => registerUser({ fullName: 'Umut Taklit', email: 'umutocgdr@gmail.com', password: 'password123', companyOrProject: 'Hopem' }),
+      () => inviteClientToProject({ fullName: 'Taklit', email: 'umutocgdr@gmail.com', projectName: 'Hopem' }),
       /Bu e-posta adresi yönetici hesabı için ayrılmıştır/
     );
 
-    // Duplicate email in partner clients
     assert.throws(
-      () => registerUser({ fullName: 'Zootech Klon', email: 'bilgi@zootech.com.tr', password: 'password123', companyOrProject: 'Zootech' }),
-      /Bu e-posta adresiyle zaten kayıtlı bir hesap bulunmaktadır/
+      () => inviteClientToProject({ fullName: 'Zootech Klon', email: 'bilgi@zootech.com.tr', projectName: 'Zootech' }),
+      /Bu e-posta adresiyle zaten davet edilmiş bir kullanıcı bulunmaktadır/
     );
 
-    // Duplicate email in existing dynamic users
     const existing = [{ id: 'USR-EXISTING', email: 'mevcut@musteri.com', fullName: 'Mevcut' }];
     assert.throws(
-      () => registerUser({ fullName: 'Yeni Kisi', email: 'mevcut@musteri.com', password: 'password123', companyOrProject: 'Yeni Proje' }, existing),
-      /Bu e-posta adresiyle zaten kayıtlı bir hesap bulunmaktadır/
+      () => inviteClientToProject({ fullName: 'Yeni Kisi', email: 'mevcut@musteri.com', projectName: 'Yeni Proje' }, existing),
+      /Bu e-posta adresiyle zaten davet edilmiş bir kullanıcı bulunmaktadır/
     );
   });
 
-  test('authenticateUser handles admin, known clients, and dynamic clients', () => {
+  test('authenticateUser handles admin, known clients, and invited clients while rejecting uninvited emails', () => {
     // 1. Admin login
     const adminAuth = authenticateUser('umutocgdr@gmail.com', '11hopem-admin-2026');
     assert.strictEqual(adminAuth.authenticated, true);
@@ -292,32 +346,32 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
     assert.strictEqual(clientAuth.role, 'client');
     assert.strictEqual(clientAuth.user.project, 'Zootech B2B Saha Satış');
 
-    // 3. Dynamic registered user authentication
-    const regResult = registerUser({
+    // 3. Invited client authentication with generated temporary password
+    const inviteRes = inviteClientToProject({
       fullName: 'Cemre Deniz',
       email: 'cemre@deniztasarim.com',
-      password: 'tasarimSifre2026',
-      companyOrProject: 'Deniz Tasarım Stüdyosu'
+      projectName: 'Deniz Tasarım Stüdyosu'
     });
-    const existingUsers = [regResult.userRecord];
+    const existingUsers = [inviteRes.userRecord];
 
-    // Correct password
-    const userAuthSuccess = authenticateUser('cemre@deniztasarim.com', 'tasarimSifre2026', existingUsers);
+    const userAuthSuccess = authenticateUser('cemre@deniztasarim.com', inviteRes.temporaryPassword, existingUsers);
     assert.strictEqual(userAuthSuccess.authenticated, true);
     assert.strictEqual(userAuthSuccess.role, 'client');
     assert.strictEqual(userAuthSuccess.user.name, 'Cemre Deniz');
     assert.strictEqual(userAuthSuccess.user.project, 'Deniz Tasarım Stüdyosu');
+    assert.strictEqual(userAuthSuccess.user.boardId, inviteRes.boardRecord.id);
     assert.strictEqual(userAuthSuccess.user.initials, 'CD');
 
-    // Wrong password for registered user
+    // Wrong password for invited user
     const userAuthWrongPass = authenticateUser('cemre@deniztasarim.com', 'yanlisSifre', existingUsers);
     assert.strictEqual(userAuthWrongPass.authenticated, false);
     assert.strictEqual(userAuthWrongPass.error, 'Girilen şifre hatalı.');
 
-    // 4. Dynamic client fallback with valid email
-    const dynamicAuth = authenticateUser('musteri@firma.com', 'musteri1234');
-    assert.strictEqual(dynamicAuth.authenticated, true);
-    assert.strictEqual(dynamicAuth.role, 'client');
+    // 4. Uninvited arbitrary email MUST be rejected (no public demo fallback)
+    const uninvitedAuth = authenticateUser('davetsiz@firma.com', 'rastgele1234', existingUsers);
+    assert.strictEqual(uninvitedAuth.authenticated, false);
+    assert.strictEqual(uninvitedAuth.role, null);
+    assert.ok(uninvitedAuth.error.includes('davet edilen'));
 
     // 5. Invalid credentials
     const invalidAuth = authenticateUser('not-a-client', '12');
@@ -465,6 +519,140 @@ describe('11Hopem Client Task & Kanban System (taskService.js)', () => {
     assert.ok(result.timestamp);
     assert.ok(result.message.includes('Trello entegrasyonu ve tüm harici tahtalar tamamen sonlandırıldı'));
   });
+
+  test('Firestore REST CRUD (PATCH upsert, GET collection fetch, and full backend sync) works end-to-end', async () => {
+    const originalFetch = globalThis.fetch;
+    const calls = [];
+
+    globalThis.fetch = async (url, options = {}) => {
+      calls.push({ url: String(url), method: options.method || 'GET', body: options.body || null });
+
+      if (options.method === 'PATCH') {
+        return { ok: true, status: 200, json: async () => ({}), text: async () => '{}' };
+      }
+
+      // GET collection responses
+      if (String(url).includes('/hopem_tasks')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            documents: [{
+              name: 'projects/hopem-software-cloud/databases/(default)/documents/hopem_tasks/TSK-MOCK-1',
+              fields: {
+                id: { stringValue: 'TSK-MOCK-1' },
+                title: { stringValue: 'Ödeme butonu hatası' },
+                status: { stringValue: 'BACKLOG' },
+                projectName: { stringValue: 'Aksoy ERP' },
+                createdAt: { stringValue: '2026-12-07T10:00:00.000Z' }
+              }
+            }]
+          })
+        };
+      }
+
+      if (String(url).includes('/hopem_boards')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            documents: [{
+              name: 'projects/hopem-software-cloud/databases/(default)/documents/hopem_boards/BRD-MOCK-1',
+              fields: {
+                id: { stringValue: 'BRD-MOCK-1' },
+                projectName: { stringValue: 'Aksoy ERP' },
+                ownerEmail: { stringValue: 'bora@aksoylojistik.com' },
+                status: { stringValue: 'ACTIVE' }
+              }
+            }]
+          })
+        };
+      }
+
+      return { ok: true, status: 200, json: async () => ({ documents: [] }) };
+    };
+
+    try {
+      const invite = inviteClientToProject({
+        fullName: 'Bora Aksoy',
+        email: 'bora@aksoylojistik.com',
+        projectName: 'Aksoy ERP'
+      });
+
+      const boardPersist = await persistBoardToFirestore(invite.boardRecord);
+      assert.strictEqual(boardPersist.success, true);
+
+      const userPersist = await persistUserToFirestore(invite.userRecord);
+      assert.strictEqual(userPersist.success, true);
+
+      const taskPersist = await persistTaskToFirestore(invite.welcomeTask);
+      assert.strictEqual(taskPersist.success, true);
+
+      const patchCalls = calls.filter(c => c.method === 'PATCH');
+      assert.ok(patchCalls.some(c => c.url.includes('/hopem_boards/')), 'Must PATCH hopem_boards');
+      assert.ok(patchCalls.some(c => c.url.includes('/hopem_users/')), 'Must PATCH hopem_users');
+      assert.ok(patchCalls.some(c => c.url.includes('/hopem_tasks/')), 'Must PATCH hopem_tasks');
+
+      const syncRes = await fetchAllPortalDataFromFirestore();
+      assert.strictEqual(syncRes.synced, true);
+      assert.strictEqual(syncRes.tasks.length, 1);
+      assert.strictEqual(syncRes.tasks[0].id, 'TSK-MOCK-1');
+      assert.strictEqual(syncRes.boards.length, 1);
+      assert.strictEqual(syncRes.boards[0].projectName, 'Aksoy ERP');
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test('dispatchInviteEmail queues to Firestore and handles HTTP relay + mailto fallback', async () => {
+    const originalFetch = globalThis.fetch;
+    const calls = [];
+
+    globalThis.fetch = async (url, options = {}) => {
+      calls.push({ url: String(url), method: options.method || 'GET', body: options.body || null });
+      return { ok: true, status: 200, json: async () => ({}), text: async () => '{}' };
+    };
+
+    try {
+      const invite = inviteClientToProject({
+        fullName: 'Deniz Aras',
+        email: 'deniz@aras.com',
+        projectName: 'Aras SaaS'
+      });
+
+      // 1. Without relay endpoint -> QUEUED in /hopem_mail_queue
+      const queuedRes = await dispatchInviteEmail(invite.mailPayload);
+      assert.strictEqual(queuedRes.success, true);
+      assert.strictEqual(queuedRes.status, 'QUEUED');
+      assert.ok(queuedRes.mailtoUrl.startsWith('mailto:deniz%40aras.com?subject='));
+      assert.ok(calls.some(c => c.method === 'PATCH' && c.url.includes('/hopem_mail_queue/')));
+
+      // 2. With HTTP relay endpoint -> SENT
+      const sentRes = await dispatchInviteEmail(invite.mailPayload, 'https://relay.example.com/send');
+      assert.strictEqual(sentRes.success, true);
+      assert.strictEqual(sentRes.status, 'SENT');
+      assert.ok(calls.some(c => c.method === 'POST' && c.url === 'https://relay.example.com/send'));
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test('logPortalEvent and getPortalAuditLogs record workflow steps and scrub sensitive data', () => {
+    portalLogger.clearLogs();
+    logPortalEvent('SECURITY', 'TEST_AUDIT_EVENT', {
+      email: 'client@firma.com',
+      password: 'should-be-redacted-password',
+      projectName: 'Test Board'
+    });
+
+    const logs = getPortalAuditLogs(10);
+    assert.ok(logs.length >= 1);
+    const latest = logs[logs.length - 1];
+    assert.strictEqual(latest.level, 'SECURITY');
+    assert.strictEqual(latest.message, 'TEST_AUDIT_EVENT');
+    assert.strictEqual(latest.context.password, '***REDACTED***');
+    assert.strictEqual(latest.context.projectName, 'Test Board');
+  });
 });
 
 describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
@@ -515,16 +703,26 @@ describe('11Hopem Portal & Payment Web Pages and Public Directory', () => {
     }
   });
 
-  test('tasks.html contains complete Trello-like registration, login and avatar workspace flow', () => {
+  test('tasks.html enforces invite-only login (no public registration) and provides admin invite, board opening, and audit logs', () => {
     const content = fs.readFileSync(path.resolve('tasks.html'), 'utf-8');
-    assert.ok(content.includes('id="tabBtnLogin"'), 'Must have Login tab button');
-    assert.ok(content.includes('id="tabBtnRegister"'), 'Must have Register tab button');
-    assert.ok(content.includes('id="registerForm"'), 'Must have client registration form');
+    assert.ok(!content.includes('id="tabBtnRegister"'), 'Public Register tab must be removed');
+    assert.ok(!content.includes('id="registerForm"'), 'Public Register form must be removed');
+    assert.ok(!content.includes('id="openRegisterModalBtn"'), 'Public Register button must be removed');
+    assert.ok(!content.includes('id="bannerRegisterBtn"'), 'Public Register banner button must be removed');
+
     assert.ok(content.includes('id="loginForm"'), 'Must have login form');
+    assert.ok(content.includes('id="inviteClientModal"'), 'Must have admin invite modal');
+    assert.ok(content.includes('id="inviteClientForm"'), 'Must have admin invite form');
+    assert.ok(content.includes('id="btnOpenInviteModal"'), 'Must have admin invite trigger button');
+    assert.ok(content.includes('id="auditLogsModal"'), 'Must have audit logs modal');
+    assert.ok(content.includes('id="btnOpenAuditLogs"'), 'Must have audit logs trigger button');
+    assert.ok(content.includes('id="backendSyncBadge"'), 'Must have backend sync indicator');
     assert.ok(content.includes('id="userAvatarCircle"'), 'Must have user initials avatar circle');
     assert.ok(content.includes('id="userDropdownMenu"'), 'Must have user profile dropdown menu');
     assert.ok(content.includes('id="guestWelcomeBanner"'), 'Must have guest onboarding banner');
-    assert.ok(content.includes('registerUser'), 'Must import or use registerUser');
-    assert.ok(content.includes('persistUserToFirestore'), 'Must import or use persistUserToFirestore');
+    assert.ok(content.includes('inviteClientToProject'), 'Must import and use inviteClientToProject');
+    assert.ok(content.includes('dispatchInviteEmail'), 'Must import and use dispatchInviteEmail');
+    assert.ok(content.includes('fetchAllPortalDataFromFirestore'), 'Must import and use fetchAllPortalDataFromFirestore');
+    assert.ok(content.includes('logPortalEvent'), 'Must import and use logPortalEvent');
   });
 });

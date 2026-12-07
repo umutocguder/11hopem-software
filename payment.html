@@ -187,7 +187,35 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #38bdf8;
+      color: #e6c875;
+    }
+    .payment-method-group {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .payment-method-option {
+      flex: 1 1 200px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      font-weight: 500;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .payment-method-option:has(input:checked) {
+      border-color: var(--stamp);
+      background: var(--stamp-soft);
+    }
+    .payment-method-option input {
+      accent-color: var(--stamp);
+      flex-shrink: 0;
     }
     .bank-box {
       border: 1px dashed var(--rule-strong);
@@ -264,9 +292,51 @@
           <svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg>
         </button>
         <a href="/contact.html" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">İletişim</a>
+        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Off-Canvas Mobile Navigation Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="navDrawer" class="nav-drawer" aria-label="Navigasyon Gezgini">
+    <div class="drawer-header">
+      <div class="drawer-header-left">
+        <img src="/favicon.svg" alt="11Hopem Logo" class="drawer-logo-img" width="27" height="27">
+        <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;"><b style="color:var(--stamp);">11</b>Hopem</span>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Kapat">
+          <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> <span>Kapat</span>
+        </button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section-group">
+        <div class="drawer-group-title">Müşteri Portalı</div>
+        <ul class="drawer-links-list">
+          <li class="drawer-link-item"><a href="/payment.html"><div class="drawer-item-content"><span class="drawer-item-title">Güvenli Ödeme &amp; Tahsilat</span><span class="drawer-item-desc">3D Secure kart ödemesi ve FAST/Havale</span></div></a></li>
+          <li class="drawer-link-item"><a href="/tasks.html"><div class="drawer-item-content"><span class="drawer-item-title">Görev &amp; Hata Portalı</span><span class="drawer-item-desc">Kanban talep ve canlı ilerleme takibi</span></div></a></li>
+          <li class="drawer-link-item"><a href="/ops-console.html"><div class="drawer-item-content"><span class="drawer-item-title">Sistem Stabilite Konsolu</span><span class="drawer-item-desc">Canlı DevOps ve servis sağlığı</span></div></a></li>
+        </ul>
+      </div>
+      <div class="drawer-section-group">
+        <div class="drawer-group-title">Kurumsal Sayfalar</div>
+        <ul class="drawer-links-list">
+          <li class="drawer-link-item"><a href="/"><div class="drawer-item-content"><span class="drawer-item-title">Anasayfa</span><span class="drawer-item-desc">11Hopem kurumsal vitrin</span></div></a></li>
+          <li class="drawer-link-item"><a href="/services.html"><div class="drawer-item-content"><span class="drawer-item-title">Hizmetler</span><span class="drawer-item-desc">Mobil, FinTech, IoT &amp; Web mimarileri</span></div></a></li>
+          <li class="drawer-link-item"><a href="/packages.html"><div class="drawer-item-content"><span class="drawer-item-title">Çözüm Paketleri</span><span class="drawer-item-desc">Sabit kapsamlı anahtar teslim paketler</span></div></a></li>
+          <li class="drawer-link-item"><a href="/ai.html"><div class="drawer-item-content"><span class="drawer-item-title">Yapay Zekâ &amp; LLM</span><span class="drawer-item-desc">RAG bilgi sistemleri ve otonom ajanlar</span></div></a></li>
+          <li class="drawer-link-item"><a href="/references.html"><div class="drawer-item-content"><span class="drawer-item-title">Referanslar</span><span class="drawer-item-desc">Canlı projeler ve saha vitrini</span></div></a></li>
+          <li class="drawer-link-item"><a href="/about.html"><div class="drawer-item-content"><span class="drawer-item-title">Hakkımızda</span><span class="drawer-item-desc">Mühendislik vizyonu ve vaka analizleri</span></div></a></li>
+          <li class="drawer-link-item"><a href="/contact.html"><div class="drawer-item-content"><span class="drawer-item-title">İletişim &amp; Teklif Al</span><span class="drawer-item-desc">24 saat içinde mimari değerlendirme</span></div></a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
 
   <!-- Page Hero -->
   <section class="page-hero">
@@ -370,14 +440,14 @@
           <div>
             <div class="form-group">
               <label>Ödeme Yöntemi</label>
-              <div style="display:flex; gap:12px; margin-bottom:16px;">
-                <label style="cursor:pointer; display:flex; align-items:center; gap:6px; font-weight:400;">
+              <div class="payment-method-group">
+                <label class="payment-method-option">
                   <input type="radio" name="paymentMethod" value="card" checked id="payMethodCard">
-                  <strong>Kredi / Banka Kartı</strong> (3D Secure)
+                  <span><strong>Kredi / Banka Kartı</strong> <small style="opacity:0.75;">(3D Secure)</small></span>
                 </label>
-                <label style="cursor:pointer; display:flex; align-items:center; gap:6px; font-weight:400;">
+                <label class="payment-method-option">
                   <input type="radio" name="paymentMethod" value="bank" id="payMethodBank">
-                  <strong>FAST / Havale / EFT</strong>
+                  <span><strong>FAST / Havale / EFT</strong></span>
                 </label>
               </div>
             </div>
@@ -522,12 +592,49 @@
     </div>
   </div>
 
+  <!-- Callback Request Modal (Sizi Arayalım) -->
+  <div id="callbackModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="callbackTitle">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <span class="callback-badge" data-i18n="cb_badge">15 Dakika İçinde Doğrudan Teknik Mühendis Araması</span>
+          <h3 id="callbackTitle" data-i18n="cb_title">Sizi Arayalım — Hızlı Teknik Görüşme</h3>
+        </div>
+        <button class="modal-close-btn callback-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;" data-i18n="cb_subtitle">Numaranızı bırakın; 11Hopem mühendislik ekibimiz 15 dakika içinde projenizin teknik fizibilitesi ve bütçesi için sizi doğrudan arasın.</p>
+        <form id="callbackForm" style="display: flex; flex-direction: column; gap: 14px;">
+          <div><input type="text" id="cbName" required class="form-input" data-i18n-placeholder="cb_name_placeholder" placeholder="Adınız ve Soyadınız"></div>
+          <div><input type="tel" id="cbPhone" required class="form-input" data-i18n-placeholder="cb_phone_placeholder" placeholder="Telefon Numaranız (05XX XXX XX XX)"></div>
+          <div>
+            <select id="cbPackage" class="form-input">
+              <option value="" disabled selected data-i18n="cb_interest_placeholder">İlgilendiğiniz Çözüm veya Paket...</option>
+              <option value="ecom" data-i18n="cb_opt_ecom">Butik E-Ticaret &amp; Dinamik Vitrin</option>
+              <option value="b2b" data-i18n="cb_opt_b2b">Kurumsal Saha Satış &amp; B2B Sipariş</option>
+              <option value="crm" data-i18n="cb_opt_crm">WhatsApp CRM &amp; Müşteri Takip</option>
+              <option value="mvp" data-i18n="cb_opt_mvp">Özel SaaS &amp; Yapay Zekâ MVP</option>
+              <option value="ai" data-i18n="cb_opt_ai">Yapay Zekâ (AI) &amp; LLM Entegrasyonu</option>
+              <option value="mobile" data-i18n="cb_opt_mobile">Mobil Uygulama (iOS &amp; Android)</option>
+              <option value="other" data-i18n="cb_opt_other">Diğer / Danışmanlık</option>
+            </select>
+          </div>
+          <div><textarea id="cbNote" rows="2" class="form-input" data-i18n-placeholder="cb_note_placeholder" placeholder="Projeniz hakkında kısa not (isteğe bağlı)..."></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;" data-i18n="cb_submit_btn">Hemen Aranma Talebi Gönder</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <img src="/assets/images/logo.svg" alt="11Hopem Logo" style="height: 44px; margin-bottom: 20px;">
+          <a href="/" class="logo-wrapper footer-brand-logo" title="11Hopem" style="margin-bottom: 20px; display: inline-flex; align-items: center; gap: 10px;">
+            <img src="/favicon.svg" alt="" aria-hidden="true" class="logo-img" width="34" height="34" style="width:34px; height:34px;">
+            <span class="logo-word" style="font-size: 1.45rem;"><b>11</b>Hopem</span>
+          </a>
           <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;">
             Milyonlarca kullanıcının güvendiği bankacılık ve IoT standartlarında, sıfır hata toleranslı yüksek mühendislik çözümleri sunan teknoloji şirketi.
           </p>
@@ -570,7 +677,9 @@
   <script type="module">
     import { 
       STANDARD_PACKAGES, 
-      validateCardLuhn, 
+      validateCardLuhn,
+      validateCardExpiry,
+      validateCardCvv,
       detectCardBrand, 
       calculateInstallments, 
       sanitizePaymentRecord,
@@ -659,15 +768,21 @@
         });
       });
 
-      // Payment method switch
-      payMethodCard.addEventListener('change', () => {
-        cardPaymentBlock.style.display = 'block';
-        bankTransferBlock.style.display = 'none';
-      });
-      payMethodBank.addEventListener('change', () => {
-        cardPaymentBlock.style.display = 'none';
-        bankTransferBlock.style.display = 'block';
-      });
+      const cardCvvInput = document.getElementById('cardCvvInput');
+      const cardRequiredFields = [cardHolderInput, cardNumberInput, cardExpiryInput, cardCvvInput];
+
+      // Payment method switch (dynamically toggle required on card fields so Bank Transfer can submit cleanly)
+      function syncPaymentMethodFields(isCardMode) {
+        cardPaymentBlock.style.display = isCardMode ? 'block' : 'none';
+        bankTransferBlock.style.display = isCardMode ? 'none' : 'block';
+        cardRequiredFields.forEach(el => {
+          if (el) el.required = isCardMode;
+        });
+      }
+
+      payMethodCard.addEventListener('change', () => syncPaymentMethodFields(true));
+      payMethodBank.addEventListener('change', () => syncPaymentMethodFields(false));
+      syncPaymentMethodFields(payMethodCard.checked);
 
       // Copy IBAN
       document.querySelectorAll('.copy-iban-btn').forEach(btn => {
@@ -723,6 +838,14 @@
             alert('Geçersiz kart numarası. Lütfen kontrol ediniz.');
             return;
           }
+          if (!validateCardExpiry(cardExpiryInput.value)) {
+            alert('Geçersiz veya süresi dolmuş son kullanma tarihi (AA/YY).');
+            return;
+          }
+          if (!validateCardCvv(cardCvvInput.value)) {
+            alert('Geçersiz güvenlik kodu (CVV 3 veya 4 haneli olmalıdır).');
+            return;
+          }
         }
 
         const submitBtn = isCard ? document.getElementById('btnSubmitPayment') : document.getElementById('btnSubmitBankNotice');
@@ -762,6 +885,10 @@
           document.getElementById('receiptSha').textContent = record.receiptToken;
 
           receiptModal.style.display = 'block';
+          // Security: Wipe sensitive card fields from DOM memory immediately after submission
+          if (cardNumberInput) cardNumberInput.value = '';
+          if (cardCvvInput) cardCvvInput.value = '';
+          if (previewNumber) previewNumber.textContent = '•••• •••• •••• ••••';
         } catch (err) {
           alert('Ödeme kaydedilirken bir hata oluştu: ' + err.message);
         } finally {
@@ -772,6 +899,16 @@
 
       closeReceiptBtn.addEventListener('click', () => {
         receiptModal.style.display = 'none';
+      });
+
+      receiptModal.addEventListener('click', (e) => {
+        if (e.target === receiptModal) receiptModal.style.display = 'none';
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && receiptModal.style.display === 'block') {
+          receiptModal.style.display = 'none';
+        }
       });
     });
   </script>
