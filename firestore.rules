@@ -220,8 +220,8 @@ service cloud.firestore {
              (!('userAgent' in data) || (data.userAgent is string && data.userAgent.size() <= 1000)) &&
              (!('platform' in data) || (data.platform is string && data.platform.size() <= 50)) &&
              (!('tag' in data) || (data.tag is string && data.tag.size() <= 100)) &&
-             (!('metadata' in data) || (data.metadata is map && data.metadata.keys().size() <= 30)) &&
-             (!('context' in data) || (data.context is map && data.context.keys().size() <= 30));
+             (!('metadata' in data) || (data.metadata is map && data.metadata.keys().size() <= 30) || (data.metadata is string && data.metadata.size() <= 2000)) &&
+             (!('context' in data) || (data.context is map && data.context.keys().size() <= 30) || (data.context is string && data.context.size() <= 2000));
     }
 
     // Domain Validator: strictly validates Öçgüder Sigorta policy records
@@ -478,10 +478,11 @@ service cloud.firestore {
              (!('lastLoginAt' in data) || (data.lastLoginAt is string && data.lastLoginAt.size() <= 50) || data.lastLoginAt is timestamp);
     }
 
-    // Protects immutable user fields during update
+    // Protects immutable user fields (including role to prevent privilege escalation) during update
     function isUserImmutableUnchanged() {
       return (!('id' in request.resource.data) || !('id' in resource.data) || request.resource.data.id == resource.data.id) &&
-             (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+             (!('createdAt' in request.resource.data) || !('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt) &&
+             (!('role' in request.resource.data) || !('role' in resource.data) || request.resource.data.role == resource.data.role);
     }
 
     // Domain Validator: strictly validates 11Hopem project boards
@@ -607,7 +608,6 @@ service cloud.firestore {
     }
 
     // 10. Hopem Tasks: Kanban task board and client bug tracker
-    // 10. Hopem Tasks: Kanban task board and client bug tracker
     match /hopem_tasks/{taskId} {
       allow read: if true;
       allow create: if isValidTask(request.resource.data);
@@ -618,7 +618,7 @@ service cloud.firestore {
     // 11. Hopem Users: Invited client and workspace accounts for 11Hopem Portal
     match /hopem_users/{userId} {
       allow read: if true;
-      allow create: if isValidUser(request.resource.data);
+      allow create: if isValidUser(request.resource.data) && request.resource.data.role == 'client';
       allow update: if isValidUser(request.resource.data) && isUserImmutableUnchanged();
       allow delete: if isAdmin();
     }

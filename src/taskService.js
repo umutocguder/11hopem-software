@@ -551,8 +551,7 @@ export async function upsertFirestoreDocument(collection, docId, dataObj) {
     const res = await fetch(endpoint, {
       method: 'PATCH',
       headers: {
-        'Content-Type': 'application/json',
-        'X-11Hopem-Client': 'web-portal-v2'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({ fields: firestoreFields })
     });
@@ -585,8 +584,7 @@ export async function fetchCollectionFromFirestore(collection, pageSize = 100) {
   const endpoint = `${FIREBASE_ECOSYSTEM_CONFIG.firestoreBaseUrl}/${collection}?pageSize=${pageSize}&key=${encodeURIComponent(FIREBASE_ECOSYSTEM_CONFIG.apiKey)}`;
   try {
     const res = await fetch(endpoint, {
-      method: 'GET',
-      headers: { 'X-11Hopem-Client': 'web-portal-v2' }
+      method: 'GET'
     });
 
     if (!res.ok) {
