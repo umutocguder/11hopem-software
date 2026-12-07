@@ -152,10 +152,10 @@ test('Verify live SaaS & web projects showcase', () => {
   assert.ok(html.includes('missbetyy.com') || html.includes('misbetyy-butik'), 'Misbetyy Butik reference must exist');
   assert.ok(html.includes('osman-savas.11hopem.com'), 'Osman Savas reference must exist');
   assert.ok(html.includes('sigorta-takip.11hopem.com'), 'Sigorta Takip reference must exist');
-  assert.ok(html.includes('interview-master-ai'), 'Interview Master AI reference must exist');
-  assert.ok(html.includes('11hopem.com'), 'Muselum AI reference must exist');
-  assert.ok(html.includes('11hopem.com'), 'Custom Rugs reference must exist');
-  assert.ok(html.includes('11hopem.com'), 'Portfolio reference must exist');
+  assert.ok(html.includes('sondaj.11hopem.com'), 'NMG Sondaj reference must exist');
+  assert.ok(html.includes('finans.11hopem.com'), '11Hopem Finansor reference must exist');
+  assert.ok(html.includes('marketing.11hopem.com'), 'Marketing Academy reference must exist');
+  assert.ok(html.includes('temavip.11hopem.com'), 'TemaVIP reference must exist');
   assert.ok(html.includes('ydyspor.com') || html.includes('yuzdeyuz-spor-merkezi'), 'Yüzdeyüz Spor reference must exist');
   assert.ok(!html.includes('gym.11hopem.com'), 'FitQueen reference must not exist');
   assert.ok(html.includes('elif-arisahin.11hopem.com'), 'Elif Arışahin reference must exist');
@@ -166,7 +166,7 @@ test('Verify live SaaS & web projects showcase', () => {
   assert.ok(html.includes('/assets/images/logos/yuzdeyuz.svg'), 'Yüzdeyüz logo must be referenced');
   assert.ok(!html.includes('/assets/images/logos/fitqueen.svg'), 'FitQueen logo must not be referenced in index.html');
   assert.ok(html.includes('/assets/images/logos/elif-arisahin.svg'), 'Elif Arışahin logo must be referenced');
-  assert.ok(html.includes('/assets/images/logos/zootech.svg'), 'Zootech logo must be referenced');
+  assert.ok(html.includes('/assets/images/logos/nmg-sondaj.svg'), 'NMG Sondaj logo must be referenced');
   assert.ok(html.includes('/assets/images/logos/perihan-ocguder.svg'), 'Perihan Öçgüder logo must be referenced');
 });
 
@@ -255,12 +255,12 @@ test('Verify infinite scrolling marquee with Zootech & Misbetyy Butik, and Solut
   assert.ok(html.includes('marquee-track'), 'Marquee track must exist for continuous CSS scroll');
   assert.ok(html.includes('pause-on-hover'), 'Marquee must support pause on hover');
 
-  // 2. Prominent inclusion of Zootech and Misbetyy Butik
-  assert.ok(html.includes('Zootech Veteriner'), 'Zootech must be featured in sliding marquee');
-  assert.ok(html.includes('marquee_zootech_tag'), 'Zootech tag must exist in marquee');
+  // 2. Prominent inclusion of Misbetyy Butik and live sites in marquee
+  assert.ok(html.includes('NMG Sondaj'), 'NMG Sondaj must be featured in sliding marquee');
+  assert.ok(html.includes('marquee_sondaj_tag'), 'NMG Sondaj tag must exist in marquee');
   assert.ok(html.includes('Misbetyy Butik'), 'Misbetyy Butik must be featured in sliding marquee');
   assert.ok(html.includes('marquee_misbetyy_tag'), 'Misbetyy Butik tag must exist in marquee');
-  assert.ok(html.includes('marquee-highlight'), 'Zootech & Misbetyy must have highlighted marquee styling');
+  assert.ok(html.includes('marquee-highlight'), 'Highlighted marquee styling must exist');
 
   // 3. Turnkey Solution Packages
   assert.ok(html.includes('id="paketler"'), 'Turnkey packages section must exist');
@@ -330,7 +330,7 @@ test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded 
   assert.ok(html.includes('ref-domain-pill'), 'Reference cards must contain ref-domain-pill');
   assert.ok(html.includes('https://ydyspor.com') && html.includes('ydyspor.com'), 'Yüzdeyüz Spor live domain pill must exist');
   assert.ok(html.includes('https://missbetyy.com') && html.includes('missbetyy.com'), 'Misbetyy live domain pill must exist');
-  assert.ok(html.includes('badge_b2b_solution'), 'Zootech custom B2B pill must exist');
+  assert.ok(html.includes('https://sondaj.11hopem.com') && html.includes('sondaj.11hopem.com'), 'NMG Sondaj live domain pill must exist');
 
   // 5. Clean 11Hopem Portfolio (Zero Corporate Past Mentions)
   assert.ok(!html.includes('iscep.svg'), 'index.html must not contain iscep.svg');
@@ -438,8 +438,14 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
     'bahadir-duran.svg',
     '11aicreate.svg',
     '11ai-academy.svg',
-    'vet-market.svg',
-    'nilgun-arpaci.svg'
+    'nilgun-arpaci.svg',
+    'nmg-sondaj.svg',
+    'finans-asistani.svg',
+    'marketing-academy.svg',
+    'copcatan-ai.svg',
+    'venture-lab.svg',
+    'friendzone.svg',
+    'moon-sweepers.svg'
   ];
   for (const logo of newLogos) {
     const logoPath = path.join(__dirname, '..', 'assets', 'images', 'logos', logo);
