@@ -2,6 +2,23 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-11 00:18] Kapsamlı Görsel (Puppeteer) İnceleme, CSS Düzenlemeleri ve Son EN/TR Çeviri Eksiklerinin Giderilmesi
+- **Kullanıcı Talebi**: "detaycıda incele gez sitede. Site bok gibi bir durumda düzeltmelerini yap"
+- **Görsel İnceleme ile Tespit Edilen ve Düzeltilen Sorunlar**:
+  1. **`.testimonial-author` & `.testimonial-meta` CSS Düzen Hatası (`assets/css/style.css`)**:
+     - `.testimonial-meta` sınıfının yatay `display: flex` kuralı yüzünden müşteri adı, unvan ve domain linki yan yana sıkışıyordu; `.testimonial-author` yatay flex + üst çizgi, `.testimonial-meta` dikey sütun ve `.testimonial-avatar` ortalanmış baş harf rozeti olacak şekilde düzeltildi.
+  2. **`.estimator-step-num` Satır Kırılması (`assets/css/style.css`)**:
+     - `ADIM 02` / `STEP 02` etiketi iki satıra kırılıyordu; `white-space: nowrap; flex-shrink: 0;` ile tek satıra sabitlendi.
+  3. **`.live-project-card` Hizalaması (`assets/css/style.css`)**:
+     - Kartların alt aksiyon butonlarının aynı hizada durması için `display: flex; flex-direction: column; justify-content: space-between;` uygulandı.
+  4. **Üst Duyuru Bandı Taşması & Kalan EN Çevirileri (`index.html`, `assets/js/translations.js`)**:
+     - Duyuru bandı metni sığacak şekilde kısaltıldı (`...` kesilmesi giderildi).
+     - Hero *İş Emri* (`hero_doc_label`), iş emri süreleri (`4–6 hafta` / `4–6 weeks`), servis etiketleri (`Telemetri`, `Performans`, `Otomasyon`, `AI Destekli`), tahminci adım ve seçenek metinleri (`ADIM 01..03`, `Mobil Uygulama`, `E-Ticaret Vitrini`, `Yapay Zekâ & RAG`, `IoT & Telemetri`, `WhatsApp & SMS Bildirim`, `FaceID...`) ve footer linkleri (`IoT & MQTT Telemetri`, `Web & Bulut Mimarileri`) eksiksiz yerelleştirildi.
+- **Doğrulama**:
+  - Puppeteer ile masaüstü ve mobil görünümler görsel olarak doğrulandı.
+  - `npm run build` ve `npm test` çalıştırılarak **110/110 test %100 yeşil** geçti.
+
+
 ### [2026-12-11 00:10] UI/DOM Yapı Hatalarının Giderilmesi & Uydurma Metrik/Yorumların Temizlenmesi
 - **Kullanıcı Talebi**: "sitede bir çok ui ve mantık hatası var ayrıca çok fazla uydurma bilgi var düzenle burayı"
 - **Tespit Edilen UI & Mantık Hataları**:
