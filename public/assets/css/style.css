@@ -1149,12 +1149,44 @@ ul, ol { list-style: none; }
   gap: var(--space-4);
 }
 
-.ref-project-card, .case-card, .testimonial-card, .live-project-card { padding: var(--space-6); }
+.ref-project-card, .case-card, .testimonial-card, .live-project-card {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 
-.ref-project-top, .case-header, .testimonial-meta {
-  display: flex; align-items: flex-start; gap: var(--space-3);
+.ref-project-top, .case-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3);
   padding-bottom: var(--space-3); margin-bottom: var(--space-3);
   border-bottom: 1px solid var(--rule);
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.testimonial-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.testimonial-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: var(--form);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .ref-project-header-left { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
@@ -1348,8 +1380,8 @@ ul, ol { list-style: none; }
 .estimator-wrapper { padding: var(--space-8); }
 .estimator-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
 .estimator-step { padding: var(--space-5); margin-bottom: var(--space-4); }
-.estimator-step-header { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-4); }
-.estimator-step-num { font-size: var(--fs-figure); }
+.estimator-step-header { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-4); flex-wrap: wrap; }
+.estimator-step-num { font-size: var(--fs-figure); white-space: nowrap; flex-shrink: 0; margin-bottom: 0; }
 .estimator-opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-2); }
 .estimator-opt-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: var(--space-3); }
 .estimator-opt-name { font-family: var(--display); font-size: var(--fs-xs); font-weight: 700; text-transform: none; letter-spacing: -0.012em; }
