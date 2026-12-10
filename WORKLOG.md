@@ -2,6 +2,28 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-11 00:50] Ultra-Minimal Dark Studio & Bento Grid Tam Tasarım ve İçerik Yenilemesi
+- **Kullanıcı Talebi**: "ya komple tasarımı ve içeriği farklı istiyorum ben." (Tercih: Ultra-Minimal Koyu Stüdyo & Bento Grid, Az ve Öz 6 net blok, portalların işlevini koruyup temayı uyarlama).
+- **Yapılan Köklü Değişiklikler**:
+  1. **Yeni Tasarım Sistemi (`assets/css/style.css` v2.0.0)**:
+     - `#09090B` koyu stüdyo zemin, `#111114` Bento kart yüzeyleri, `1px solid rgba(255,255,255,0.08)` ince çizgi çerçeveler, `#6366F1` indigo & `#10B981` canlı durum vurguları, `Inter` + `JetBrains Mono` tipografi (varsayılan `data-theme="dark"`, Light tema geçişi korunarak).
+  2. **6 Net Bloklu Sadeleşmiş Anasayfa (`index.html`)**:
+     - Gereksiz kalabalık bölümler (duyuru bandı, kayan logo bandı, hesaplayıcı, karşılaştırma tablosu, uzun SSS) anasayfadan kaldırılarak yerine 6 odaklı blok kuruldu:
+       1. `#hero`: Başlık, aksiyonlar ve 3'lü Hero Bento (28+ Canlı Sistem, Davetiyeli Görev Panosu, Entegre Ödeme).
+       2. `#canli-projeler`: Seçili 8 canlı ürün Bento Grid vitrini + `/references.html` tam arşiv bağlantısı.
+       3. `#hizmetler`: 4 Bento hizmet kartı (Özel SaaS & Web, B2B & E-Ticaret, Yapay Zekâ & Otomasyon, Mobil & Donanım/IoT).
+       4. `#yapay-zeka`: Davetiye tabanlı Müşteri Görev Portalı (`/tasks.html`) ve Canlı Sistem İzleme (`/ops-console.html`) vurgusu.
+       5. `#surec`: 4 adımlı net mühendislik sprint akışı + `/packages.html` bağlantısı.
+       6. `#iletisim`: Doğrudan iletişim kanalları + KVKK onaylı hızlı proje özeti formu.
+  3. **Alt Sayfalar ve Portallar (`scripts/build_multipage_site.py`, `tasks.html`, `payment.html`, `assets/js/translations.js`)**:
+     - `references.html`, `services.html`, `packages.html`, `ai.html`, `about.html`, `contact.html` yeni Dark Studio Bento temasıyla yeniden üretildi.
+     - `tasks.html` ve `payment.html` tüm mevcut işlevleri (davetiye bazlı giriş, şifre belirleme/sıfırlama, Kanban, sistem logları, ödeme) korunarak yeni Bento kart ve koyu stüdyo tokenlarına uyarlandı.
+     - `translations.js` 6 dilde (`tr`, `en`, `de`, `es`, `fr`, `ar`) yeni arayüz anahtarlarıyla eşitlendi; `tests/app.test.js` yeni mimariye göre güncellendi.
+- **Doğrulama**:
+  - `npm run build` ve `npm test`: **109/109 test %100 geçti**.
+  - Headless Chrome (Puppeteer): `index.html`, `references.html`, `tasks.html`, `payment.html` masaüstü (`1280x800`) ve mobil (`390x844`) görünümlerinde `overflow=false` ve `errors=0`.
+
+
 ### [2026-12-11 00:40] UI-Review, UI-A11y (WCAG 2.2 AA), UX-Audit ve Web Design Guidelines Denetimi & Düzeltmeleri
 - **Kullanıcı Talebi**: "biz güzel site yapmak için repolar kurmadık mı onlara kontrol ettir siteyi."
 - **Uygulanan Standartlar**: `ui-review`, `ui-a11y`, `ux-audit`, `web-design-guidelines` + `.impeccable` kontrol listeleri ve Headless Chrome (Puppeteer) masaüstü (`1280x800`) & mobil (`390x844`) doğrulaması.
