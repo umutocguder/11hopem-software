@@ -2,6 +2,20 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-11 01:12] Dark Studio Bento İçerik Zenginleştirme (Paketler, Kapsam Simülatörü, Güvenceler, SSS & Scroll Fix)
+- **Kullanıcı Talebi**: "ya çok silmişsin sanki"
+- **Yapılan Eklemeler ve İyileştirmeler**:
+  1. **Zenginleştirilmiş Dark Studio Bento Bölümleri (`index.html`, `assets/css/style.css`)**:
+     - Kayan logo bandı (`#kayan-referanslar`), 12 canlı projeli kategori filtreli vitrin (`#canli-projeler` + `.portfolio-tabs`), 4 çözüm paketi (`#paketler`), interaktif 3 adımlı proje kapsam simülatörü (`#hesaplayici`), 5 mühendislik güvencesi (`#guvenceler`), teknoloji yığını etiketleri ve aranabilir/filtreli SSS (`#sss`) yeni koyu stüdyo Bento stiliyle geri eklendi.
+  2. **Scroll Listener Null Guard (`assets/js/main.js`)**:
+     - `document.querySelector('.header, .navbar')` ile `navbar` seçicisi desteklendi ve `null` kontrolü eklendi (`scroll` sırasında oluşan `classList` hatası giderildi).
+  3. **Çoklu Sayfa & Çeviri Senkronu (`scripts/build_multipage_site.py`, `assets/js/translations.js`)**:
+     - Alt sayfalar doğrudan `index.html` içindeki güncel bölümlerden üretilecek şekilde güncellendi; 6 dil sözlüğü eşitlendi.
+- **Doğrulama**:
+  - `npm run build` ve `npm test`: **109/109 test %100 geçti**.
+  - Headless Chrome (Puppeteer): İnteraktif kapsam simülatörü (`3 - 4 Weeks`) ve tüm sayfalar `overflow=false`, `errors=0` olarak doğrulandı.
+
+
 ### [2026-12-11 00:50] Ultra-Minimal Dark Studio & Bento Grid Tam Tasarım ve İçerik Yenilemesi
 - **Kullanıcı Talebi**: "ya komple tasarımı ve içeriği farklı istiyorum ben." (Tercih: Ultra-Minimal Koyu Stüdyo & Bento Grid, Az ve Öz 6 net blok, portalların işlevini koruyup temayı uyarlama).
 - **Yapılan Köklü Değişiklikler**:

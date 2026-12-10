@@ -146,8 +146,16 @@
           <a href="/references.html" class="btn btn-secondary" data-i18n="proj_all_btn">Tüm 28+ Projeyi Gör →</a>
         </div>
 
+        <div class="filter-pills portfolio-tabs" role="tablist" aria-label="Proje Kategorileri">
+          <button type="button" class="portfolio-tab-btn active" data-filter="all" data-i18n="tab_all">Tümü (12)</button>
+          <button type="button" class="portfolio-tab-btn" data-filter="commerce" data-i18n="tab_commerce">E-Ticaret &amp; B2B</button>
+          <button type="button" class="portfolio-tab-btn" data-filter="saas" data-i18n="tab_saas">SaaS &amp; CRM</button>
+          <button type="button" class="portfolio-tab-btn" data-filter="ai" data-i18n="tab_ai">Yapay Zekâ</button>
+          <button type="button" class="portfolio-tab-btn" data-filter="corporate" data-i18n="tab_corp">Kurumsal &amp; Web</button>
+        </div>
+
         <div class="bento-grid">
-          <article class="bento-card bento-span-6">
+          <article class="bento-card bento-span-6 live-project-card" data-category="commerce">
             <div>
               <div class="bento-top">
                 <img src="/assets/images/logos/zootech.svg" alt="Zootech Logo" class="bento-logo" loading="lazy">
@@ -162,7 +170,7 @@
             </div>
           </article>
 
-          <article class="bento-card bento-span-6">
+          <article class="bento-card bento-span-6 live-project-card" data-category="commerce">
             <div>
               <div class="bento-top">
                 <img src="/assets/images/logos/misbetyy.svg" alt="Misbetyy Butik Logo" class="bento-logo" loading="lazy">
@@ -177,7 +185,7 @@
             </div>
           </article>
 
-          <article class="bento-card bento-span-4">
+          <article class="bento-card bento-span-4 live-project-card" data-category="saas">
             <div>
               <div class="bento-top">
                 <img src="/assets/images/logos/sigorta-takip.svg" alt="Sigorta Takip CRM Logo" class="bento-logo" loading="lazy">
@@ -192,7 +200,7 @@
             </div>
           </article>
 
-          <article class="bento-card bento-span-4">
+          <article class="bento-card bento-span-4 live-project-card" data-category="ai">
             <div>
               <div class="bento-top">
                 <img src="/assets/images/logos/muselum.svg" alt="Museum AI Logo" class="bento-logo" loading="lazy">
@@ -207,7 +215,7 @@
             </div>
           </article>
 
-          <article class="bento-card bento-span-4">
+          <article class="bento-card bento-span-4 live-project-card" data-category="saas">
             <div>
               <div class="bento-top">
                 <img src="/assets/images/logos/finans-asistani.svg" alt="11Hopem Finansör Logo" class="bento-logo" loading="lazy">
@@ -222,7 +230,7 @@
             </div>
           </article>
 
-          <article class="bento-card bento-span-4">
+          <article class="bento-card bento-span-4 live-project-card" data-category="saas">
             <div>
               <div class="bento-top">
                 <img src="/assets/images/logos/kargokapimda.svg" alt="Kargo Kapımda Logo" class="bento-logo" loading="lazy">
@@ -237,7 +245,7 @@
             </div>
           </article>
 
-          <article class="bento-card bento-span-4">
+          <article class="bento-card bento-span-4 live-project-card" data-category="corporate">
             <div>
               <div class="bento-top">
                 <img src="/assets/images/logos/nmg-sondaj.svg" alt="NMG Sondaj Logo" class="bento-logo" loading="lazy">
@@ -252,7 +260,7 @@
             </div>
           </article>
 
-          <article class="bento-card bento-span-4">
+          <article class="bento-card bento-span-4 live-project-card" data-category="corporate">
             <div>
               <div class="bento-top">
                 <img src="/assets/images/logos/elif-arisahin.svg" alt="Elif Arışahin Hukuk Logo" class="bento-logo" loading="lazy">
@@ -264,6 +272,66 @@
             <div class="bento-footer">
               <span>Performance · A11y</span>
               <a href="https://elif-arisahin.11hopem.com" target="_blank" rel="noopener noreferrer" class="bento-link">elif-arisahin.11hopem.com ↗</a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-3 live-project-card" data-category="corporate">
+            <div>
+              <div class="bento-top">
+                <img src="/assets/images/logos/ocguderler.svg" alt="Öçgüderler Sigorta Logo" class="bento-logo" loading="lazy">
+                <span class="bento-tag">Insurance</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 16px;">Öçgüderler Sigorta</h3>
+              <p class="bento-desc" data-i18n="p_ocguderler_desc">Kurumsal acente vitrini ve hızlı poliçe teklif toplama akışı.</p>
+            </div>
+            <div class="bento-footer">
+              <span>Web</span>
+              <a href="https://sigorta.11hopem.com" target="_blank" rel="noopener noreferrer" class="bento-link">sigorta ↗</a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-3 live-project-card" data-category="commerce">
+            <div>
+              <div class="bento-top">
+                <img src="/assets/images/logos/vet-market.svg" alt="VetMarket Logo" class="bento-logo" loading="lazy">
+                <span class="bento-tag">E-Commerce</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 16px;">VetMarket</h3>
+              <p class="bento-desc" data-i18n="p_vetmarket_desc">Veteriner klinikleri için tedarik ve ürün sipariş altyapısı.</p>
+            </div>
+            <div class="bento-footer">
+              <span>Storefront</span>
+              <a href="/references.html" class="bento-link" data-i18n="p_inspect">Detay →</a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-3 live-project-card" data-category="ai">
+            <div>
+              <div class="bento-top">
+                <img src="/assets/images/logos/11aicreate.svg" alt="11AICreate Logo" class="bento-logo" loading="lazy">
+                <span class="bento-tag bento-tag-live">AI Studio</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 16px;">11AICreate</h3>
+              <p class="bento-desc" data-i18n="p_aicreate_desc">Görsel ve metin üretimi için çok modelli yapay zekâ çalışma alanı.</p>
+            </div>
+            <div class="bento-footer">
+              <span>GenAI</span>
+              <a href="https://create.11hopem.com" target="_blank" rel="noopener noreferrer" class="bento-link">create ↗</a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-3 live-project-card" data-category="corporate">
+            <div>
+              <div class="bento-top">
+                <img src="/assets/images/logos/dorya-dizayn.svg" alt="Dorya Dizayn Logo" class="bento-logo" loading="lazy">
+                <span class="bento-tag">Architecture</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 16px;">Dorya Dizayn</h3>
+              <p class="bento-desc" data-i18n="p_dorya_desc">İç mimarlık ve dekorasyon projeleri için görsel odaklı vitrin.</p>
+            </div>
+            <div class="bento-footer">
+              <span>Showcase</span>
+              <a href="/references.html" class="bento-link" data-i18n="p_inspect">Detay →</a>
             </div>
           </article>
         </div>

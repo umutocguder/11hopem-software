@@ -13,10 +13,15 @@ def extract_section(section_id, html):
     match = re.search(pattern, html)
     return match.group(1) if match else ""
 
+sec_marquee = extract_section('kayan-referanslar', index_html)
 sec_canli_projeler = extract_section('canli-projeler', index_html)
 sec_hizmetler = extract_section('hizmetler', index_html)
+sec_paketler = extract_section('paketler', index_html)
+sec_hesaplayici = extract_section('hesaplayici', index_html)
 sec_yapay_zeka = extract_section('yapay-zeka', index_html)
 sec_surec = extract_section('surec', index_html)
+sec_guvenceler = extract_section('guvenceler', index_html)
+sec_sss = extract_section('sss', index_html)
 sec_iletisim = extract_section('iletisim', index_html)
 
 header_match = re.search(r'(<!-- =*[\s\n]*Header & Navigation Bar[\s\S]*?</header>)', index_html)
@@ -242,7 +247,7 @@ build_standalone_page(
     'ÇÖZÜM PAKETLERİ',
     'Hızlı Canlıya Alma &amp; Paketler',
     'Net kapsam ve şeffaf teslim takvimiyle anahtar teslim yazılım paketleri.',
-    f"{PACKAGES_SECTION}\n{sec_surec}"
+    f"{sec_paketler}\n{sec_hesaplayici}\n{sec_guvenceler}"
 )
 
 build_standalone_page(
@@ -252,7 +257,7 @@ build_standalone_page(
     'MÜHENDİSLİK HİZMETLERİ',
     'Uçtan Uca Ürün Mühendisliği',
     'Tasarımdan arka uç mimarisine, bulut dağıtımından canlı izlemeye kadar tek ekip.',
-    f"{sec_hizmetler}\n{sec_surec}"
+    f"{sec_hizmetler}\n{sec_surec}\n{sec_guvenceler}"
 )
 
 build_standalone_page(
@@ -262,7 +267,7 @@ build_standalone_page(
     'STÜDYO & YAKLAŞIM',
     'Geleneksel Ajans Değil, Ürün Mühendisliği Stüdyosu',
     'Doğrudan mimar seviyesinde kod yazan, şeffaf süreçlerle canlı ürün çıkaran bağımsız ekip.',
-    f"{sec_surec}\n{sec_yapay_zeka}"
+    f"{sec_surec}\n{sec_guvenceler}\n{sec_yapay_zeka}"
 )
 
 build_standalone_page(
@@ -272,7 +277,7 @@ build_standalone_page(
     'İLETİŞİM',
     'Projenizi Birlikte Başlatalım',
     'Kısa not bırakın veya WhatsApp / e-posta üzerinden doğrudan ulaşın.',
-    f"{sec_iletisim}"
+    f"{sec_iletisim}\n{sec_sss}"
 )
 
 print("All standalone pages built successfully in English!")

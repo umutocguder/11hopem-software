@@ -135,81 +135,204 @@
     </div>
   </section>
 
-
-  <section id="paketler" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Anahtar Teslim Paketler</span>
-        <h2 class="section-title">Net kapsam, öngörülebilir teslimat.</h2>
-        <p class="section-sub">İhtiyacınıza göre başlangıç veya tam kapsamlı özel geliştirme paketlerinden birini seçin; ödemeyi doğrudan <a href="/payment.html" style="color:var(--accent-bright);text-decoration:underline;">ödeme portalı</a> üzerinden tamamlayın.</p>
-      </div>
-      <div class="bento-grid">
-        <div class="bento-card bento-span-6">
-          <div>
-            <div class="bento-top"><span class="bento-tag">01 · Butik E-Ticaret</span><span class="bento-tag bento-tag-live">4–6 Hafta</span></div>
-            <h3 class="bento-title" style="margin-top:16px;">Dinamik Vitrin &amp; E-Ticaret</h3>
-            <p class="bento-desc">Mobil öncelikli ürün vitrini, sepet/ödeme akışı, WhatsApp sipariş bildirimi ve yönetim paneli.</p>
-          </div>
-          <div class="bento-footer"><span>Anahtar Teslim</span><a href="/payment.html" class="bento-link">Ödeme &amp; Başlat →</a></div>
-        </div>
-        <div class="bento-card bento-span-6">
-          <div>
-            <div class="bento-top"><span class="bento-tag">02 · Kurumsal B2B</span><span class="bento-tag bento-tag-live">4–8 Hafta</span></div>
-            <h3 class="bento-title" style="margin-top:16px;">Saha Satış &amp; B2B Sipariş</h3>
-            <p class="bento-desc">Bayi fiyat listeleri, cari bakiye takibi, rol bazlı yetkilendirme ve ERP/stok entegrasyonu.</p>
-          </div>
-          <div class="bento-footer"><span>Kurumsal</span><a href="/payment.html" class="bento-link">Ödeme &amp; Başlat →</a></div>
-        </div>
-        <div class="bento-card bento-span-6">
-          <div>
-            <div class="bento-top"><span class="bento-tag">03 · CRM &amp; Otomasyon</span><span class="bento-tag bento-tag-live">3–5 Hafta</span></div>
-            <h3 class="bento-title" style="margin-top:16px;">WhatsApp CRM &amp; Müşteri Takip</h3>
-            <p class="bento-desc">Otomatik yenileme hatırlatmaları, teklif/tahsilat takibi ve müşteri görev portalı entegrasyonu.</p>
-          </div>
-          <div class="bento-footer"><span>Otomasyon</span><a href="/payment.html" class="bento-link">Ödeme &amp; Başlat →</a></div>
-        </div>
-        <div class="bento-card bento-span-6">
-          <div>
-            <div class="bento-top"><span class="bento-tag">04 · Özel SaaS &amp; AI</span><span class="bento-tag bento-tag-live">Özel Sprint</span></div>
-            <h3 class="bento-title" style="margin-top:16px;">Özel SaaS &amp; Yapay Zekâ MVP</h3>
-            <p class="bento-desc">Sıfırdan bulut mimarisi, LLM/RAG bilgi tabanı, mobil uygulama ve gerçek zamanlı telemetri.</p>
-          </div>
-          <div class="bento-footer"><span>Tam Özel</span><a href="/contact.html" class="bento-link">Görüşme Talep Et →</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<section id="surec" class="section">
+<section id="paketler" class="section">
       <div class="container">
         <div class="section-head-row">
           <div class="section-head">
-            <span class="eyebrow" data-i18n="proc_eyebrow">Nasıl Çalışıyoruz</span>
-            <h2 class="section-title" data-i18n="proc_title">Net kapsam, hızlı sprint, sıfır sürpriz.</h2>
+            <span class="eyebrow" data-i18n="pkg_eyebrow">Çözüm Paketleri</span>
+            <h2 class="section-title" data-i18n="pkg_title_new">Net kapsam, şeffaf teslimat.</h2>
+            <p class="section-sub" data-i18n="pkg_sub_new">İhtiyacınıza uygun çözümü seçin; ödeme portalından doğrudan başlatın veya teknik görüşme planlayın.</p>
           </div>
-          <a href="/packages.html" class="btn btn-secondary" data-i18n="proc_pkg_btn">Çözüm Paketlerini Gör →</a>
+          <a href="/payment.html" class="btn btn-accent" data-i18n="pkg_pay_btn">Ödeme Portalına Git →</a>
         </div>
 
-        <div class="process-grid">
-          <div class="process-card">
-            <span class="process-num">01 / KEŞİF</span>
-            <h3 class="bento-title" data-i18n="proc_1_t">Hedef &amp; Kapsam</h3>
-            <p class="bento-desc" data-i18n="proc_1_d">İhtiyacı 15 dakikalık teknik görüşmeyle netleştirip teslim takvimi ve bütçeyi sabitliyoruz.</p>
+        <div class="bento-grid">
+          <div id="paket-ecom" class="bento-card bento-span-6">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">01 · Butik E-Ticaret</span>
+                <span class="bento-tag bento-tag-live" data-i18n="wo_time_ecom">3–4 hafta</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 16px;" data-i18n="cb_opt_ecom">Butik E-Ticaret &amp; Dinamik Vitrin</h3>
+              <p class="bento-desc" data-i18n="pkg_ecom_desc">Mobil öncelikli vitrin, sepet/3D Secure ödeme akışı, WhatsApp sipariş bildirimi ve ürün yönetim paneli.</p>
+            </div>
+            <div class="bento-footer">
+              <span>Next.js · Checkout · SEO</span>
+              <a href="/payment.html" class="bento-link" data-i18n="pkg_start">Paketi Başlat →</a>
+            </div>
           </div>
-          <div class="process-card">
-            <span class="process-num">02 / MİMARİ</span>
-            <h3 class="bento-title" data-i18n="proc_2_t">Arayüz &amp; Altyapı</h3>
-            <p class="bento-desc" data-i18n="proc_2_d">Veritabanı şeması, API sözleşmeleri ve yüksek kontrastlı arayüz prototipini kuruyoruz.</p>
+
+          <div id="paket-saha" class="bento-card bento-span-6">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">02 · Kurumsal B2B</span>
+                <span class="bento-tag bento-tag-live" data-i18n="wo_time_b2b">6–8 hafta</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 16px;" data-i18n="cb_opt_b2b">Kurumsal Saha Satış &amp; B2B Sipariş</h3>
+              <p class="bento-desc" data-i18n="pkg_b2b_desc">Bayi özel fiyat listeleri, cari bakiye takibi, rol bazlı yetkilendirme ve stok/ERP senkronizasyonu.</p>
+            </div>
+            <div class="bento-footer">
+              <span>B2B Portal · ERP Sync</span>
+              <a href="/payment.html" class="bento-link" data-i18n="pkg_start">Paketi Başlat →</a>
+            </div>
           </div>
-          <div class="process-card">
-            <span class="process-num">03 / SPRİNT</span>
-            <h3 class="bento-title" data-i18n="proc_3_t">Kodlama &amp; Portal</h3>
-            <p class="bento-desc" data-i18n="proc_3_d">Her modülü testlerle geliştirip UAT ortamında müşteri portalı üzerinden onayınıza sunuyoruz.</p>
+
+          <div id="paket-crm" class="bento-card bento-span-6">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">03 · CRM &amp; Otomasyon</span>
+                <span class="bento-tag bento-tag-live" data-i18n="wo_time_crm">3–5 hafta</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 16px;" data-i18n="cb_opt_crm">WhatsApp CRM &amp; Müşteri Takip</h3>
+              <p class="bento-desc" data-i18n="pkg_crm_desc">Otomatik yenileme hatırlatmaları, taksit/tahsilat takibi ve davetiyeli müşteri görev portalı entegrasyonu.</p>
+            </div>
+            <div class="bento-footer">
+              <span>Firestore · WhatsApp API</span>
+              <a href="/payment.html" class="bento-link" data-i18n="pkg_start">Paketi Başlat →</a>
+            </div>
           </div>
-          <div class="process-card">
-            <span class="process-num">04 / YAYIN</span>
-            <h3 class="bento-title" data-i18n="proc_4_t">Canlı &amp; İzleme</h3>
-            <p class="bento-desc" data-i18n="proc_4_d">Domain, SSL ve bulut dağıtımını tamamlayıp kaynak kodu ve sistem erişimlerini devrediyoruz.</p>
+
+          <div id="paket-mvp" class="bento-card bento-span-6">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">04 · Özel SaaS &amp; AI</span>
+                <span class="bento-tag bento-tag-live" data-i18n="wo_time_ai">4–6 hafta</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 16px;" data-i18n="cb_opt_mvp">Özel SaaS &amp; Yapay Zekâ MVP</h3>
+              <p class="bento-desc" data-i18n="pkg_mvp_desc">Sıfırdan bulut mimarisi, LLM/RAG bilgi tabanı, mobil uygulama ve gerçek zamanlı hata telemetrisi.</p>
+            </div>
+            <div class="bento-footer">
+              <span>AI · Cloud · Mobile</span>
+              <a href="#hesaplayici" class="bento-link" data-i18n="pkg_estimate">Kapsam Hesapla →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section id="hesaplayici" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="est_eyebrow">Proje Kapsam Simülatörü</span>
+          <h2 class="section-title" data-i18n="est_title">Projenizin tahmini takvimini anında görün.</h2>
+          <p class="section-sub" data-i18n="est_sub">Platform türünü ve ihtiyacınız olan modülleri seçin; tahmini teslim süresi ve teknik kapsam otomatik hesaplansın.</p>
+        </div>
+
+        <div class="estimator-wrapper">
+          <div class="estimator-controls">
+            <div>
+              <div class="estimator-step-head">
+                <span class="estimator-step-num" data-i18n="est_step1_num">ADIM 01</span>
+                <span class="estimator-step-title" data-i18n="est_step1_title">Platform Türü</span>
+              </div>
+              <div class="estimator-options">
+                <button type="button" class="estimator-opt-btn estimator-type-btn active" data-type="saas">
+                  <span class="estimator-opt-name">Web &amp; SaaS Platform</span>
+                  <span class="estimator-opt-sub">Next.js, Auth, Admin Dashboard</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-type-btn" data-type="ecom">
+                  <span class="estimator-opt-name" data-i18n="est_type_ecom">E-Ticaret Vitrini</span>
+                  <span class="estimator-opt-sub" data-i18n="est_type_ecom_desc">Next.js 15, Sanal POS &amp; Sepet</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-type-btn" data-type="mobile">
+                  <span class="estimator-opt-name" data-i18n="est_type_mobile">Mobil Uygulama</span>
+                  <span class="estimator-opt-sub" data-i18n="est_type_mobile_desc">iOS (Swift) &amp; Android (Kotlin)</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-type-btn" data-type="ai">
+                  <span class="estimator-opt-name" data-i18n="est_type_ai">Yapay Zekâ &amp; RAG</span>
+                  <span class="estimator-opt-sub">LLM Ajanlar, Otomasyon</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="estimator-step-head">
+                <span class="estimator-step-num" data-i18n="est_step2_num">ADIM 02</span>
+                <span class="estimator-step-title" data-i18n="est_step2_title">Ek Modüller</span>
+              </div>
+              <div class="estimator-options">
+                <button type="button" class="estimator-opt-btn estimator-mod-btn" data-mod="pos">
+                  <span class="estimator-opt-name">3D Secure Ödeme &amp; Taksit</span>
+                  <span class="estimator-opt-sub">Sanal POS &amp; Fatura Takibi</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mod-btn" data-mod="ai">
+                  <span class="estimator-opt-name">AI Asistan &amp; RAG Arama</span>
+                  <span class="estimator-opt-sub">Doküman &amp; Müşteri Desteği</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mod-btn" data-mod="wa">
+                  <span class="estimator-opt-name" data-i18n="est_mod_wa">WhatsApp &amp; SMS Bildirim</span>
+                  <span class="estimator-opt-sub">Otomatik Sipariş &amp; Hatırlatma</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mod-btn" data-mod="sec">
+                  <span class="estimator-opt-name">Biyometrik &amp; İleri Güvenlik</span>
+                  <span class="estimator-opt-sub" data-i18n="est_mod_sec_desc">FaceID, Audit Log &amp; Şifreleme</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="estimator-step-head">
+                <span class="estimator-step-num" data-i18n="est_step3_num">ADIM 03</span>
+                <span class="estimator-step-title" data-i18n="est_step3_title">Teslim Modu</span>
+              </div>
+              <div class="estimator-options">
+                <button type="button" class="estimator-opt-btn estimator-mode-btn active" data-mode="mvp">
+                  <span class="estimator-opt-name">Hızlı MVP</span>
+                  <span class="estimator-opt-sub">Çekirdek özelliklerle hızlı yayın</span>
+                </button>
+                <button type="button" class="estimator-opt-btn estimator-mode-btn" data-mode="enterprise">
+                  <span class="estimator-opt-name">Tam Ölçekli Kurumsal</span>
+                  <span class="estimator-opt-sub">Yüksek erişilebilirlik &amp; tam entegrasyon</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="estimator-summary">
+            <div class="hero-bento-label" data-i18n="est_out_label">Tahmini Teslim Süresi</div>
+            <div id="estimatorTimelineOutput" class="estimator-timeline-val">4–6 Hafta</div>
+            <div class="hero-bento-label" data-i18n="est_spec_label">Dahil Edilen Teknik Kapsam</div>
+            <ul id="estimatorSpecList" class="estimator-spec-list">
+              <li class="estimator-spec-item"><span>Mimari tasarım &amp; veritabanı şeması</span></li>
+              <li class="estimator-spec-item"><span>Testler &amp; UAT müşteri portalı kurulumu</span></li>
+              <li class="estimator-spec-item"><span>Canlı bulut dağıtımı &amp; SSL</span></li>
+            </ul>
+            <button type="button" id="estimatorCtaBtn" class="btn btn-accent" style="width: 100%;" data-i18n="est_cta">Bu Kapsamla Teklif Al →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+<section id="guvenceler" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="guarantees_tag">Mühendislik Güvenceleri</span>
+          <h2 class="section-title" data-i18n="guarantees_title">Her projede standart koruma.</h2>
+        </div>
+
+        <div class="guarantees-grid">
+          <div class="guarantee-card">
+            <span class="process-num">01</span>
+            <h3 class="bento-title" style="font-size:1rem;">%100 Kod Mülkiyeti</h3>
+            <p class="bento-desc" style="font-size:0.85rem;">Tüm kaynak kodu ve bulut hesapları sözleşme gereği doğrudan firmanıza aittir.</p>
+          </div>
+          <div class="guarantee-card">
+            <span class="process-num">02</span>
+            <h3 class="bento-title" style="font-size:1rem;">Doğrudan Mühendislik</h3>
+            <p class="bento-desc" style="font-size:0.85rem;">Taşeron devri olmadan, ürünü tasarlayan ekip doğrudan geliştirir.</p>
+          </div>
+          <div class="guarantee-card">
+            <span class="process-num">03</span>
+            <h3 class="bento-title" style="font-size:1rem;">Sabit Kapsam</h3>
+            <p class="bento-desc" style="font-size:0.85rem;">Başlangıçta mutabık kalınan takvim ve bütçe sprint boyunca korunur.</p>
+          </div>
+          <div class="guarantee-card">
+            <span class="process-num">04</span>
+            <h3 class="bento-title" style="font-size:1rem;">30 Gün Canlı Destek</h3>
+            <p class="bento-desc" style="font-size:0.85rem;">Yayın sonrası ilk 30 gün hata takibi ve optimizasyon ücretsizdir.</p>
+          </div>
+          <div class="guarantee-card">
+            <span class="process-num">05</span>
+            <h3 class="bento-title" style="font-size:1rem;">Güvenlik &amp; KVKK</h3>
+            <p class="bento-desc" style="font-size:0.85rem;">Veri maskeleme, rol bazlı erişim ve audit log standart olarak kurulur.</p>
           </div>
         </div>
       </div>
