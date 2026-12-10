@@ -149,25 +149,18 @@ test('Verify live SaaS & web projects showcase', () => {
   const html = fs.readFileSync(indexPath, 'utf-8');
 
   assert.ok(html.includes('id="canli-projeler"'), 'canli-projeler section must exist');
-  assert.ok(html.includes('missbetyy.com') || html.includes('misbetyy-butik'), 'Misbetyy Butik reference must exist');
-  assert.ok(html.includes('osman-savas.11hopem.com'), 'Osman Savas reference must exist');
+  assert.ok(html.includes('zootech.com.tr'), 'Zootech reference must exist');
+  assert.ok(html.includes('missbetyy.com'), 'Misbetyy Butik reference must exist');
   assert.ok(html.includes('sigorta-takip.11hopem.com'), 'Sigorta Takip reference must exist');
   assert.ok(html.includes('sondaj.11hopem.com'), 'NMG Sondaj reference must exist');
   assert.ok(html.includes('finans.11hopem.com'), '11Hopem Finansor reference must exist');
-  assert.ok(html.includes('marketing.11hopem.com'), 'Marketing Academy reference must exist');
-  assert.ok(html.includes('temavip.11hopem.com'), 'TemaVIP reference must exist');
-  assert.ok(html.includes('ydyspor.com') || html.includes('yuzdeyuz-spor-merkezi'), 'Yüzdeyüz Spor reference must exist');
-  assert.ok(!html.includes('gym.11hopem.com'), 'FitQueen reference must not exist');
   assert.ok(html.includes('elif-arisahin.11hopem.com'), 'Elif Arışahin reference must exist');
-  assert.ok(html.includes('davetiye.11hopem.com'), 'Dijital Takı reference must exist');
-  assert.ok(html.includes('sigorta.11hopem.com'), 'Öçgüderler Sigorta reference must exist');
-  assert.ok(html.includes('perihan-ocguder.11hopem.com'), 'Perihan Öçgüder reference must exist');
+  assert.ok(!html.includes('gym.11hopem.com'), 'FitQueen reference must not exist');
+  assert.ok(html.includes('/assets/images/logos/zootech.svg'), 'Zootech logo must be referenced');
   assert.ok(html.includes('/assets/images/logos/misbetyy.svg'), 'Misbetyy logo must be referenced');
-  assert.ok(html.includes('/assets/images/logos/yuzdeyuz.svg'), 'Yüzdeyüz logo must be referenced');
   assert.ok(!html.includes('/assets/images/logos/fitqueen.svg'), 'FitQueen logo must not be referenced in index.html');
   assert.ok(html.includes('/assets/images/logos/elif-arisahin.svg'), 'Elif Arışahin logo must be referenced');
   assert.ok(html.includes('/assets/images/logos/nmg-sondaj.svg'), 'NMG Sondaj logo must be referenced');
-  assert.ok(html.includes('/assets/images/logos/perihan-ocguder.svg'), 'Perihan Öçgüder logo must be referenced');
 });
 
 test('Verify Multi-Language (TR/EN/DE/ES/FR/AR) dictionary parity and structure', async () => {
@@ -240,7 +233,7 @@ test('Verify Multi-Language HTML markup, language switchers, and script executio
   const i18nMatches = [...html.matchAll(/data-i18n=["']([^"']+)["']/g)].map(m => m[1]);
   const placeholderMatches = [...html.matchAll(/data-i18n-placeholder=["']([^"']+)["']/g)].map(m => m[1]);
 
-  assert.ok(i18nMatches.length >= 150, `index.html must have at least 150 data-i18n tags (found ${i18nMatches.length})`);
+  assert.ok(i18nMatches.length >= 90, `index.html must have at least 90 data-i18n tags (found ${i18nMatches.length})`);
 
   for (const key of [...i18nMatches, ...placeholderMatches]) {
     assert.ok(dict.tr[key] !== undefined, `HTML data-i18n tag '${key}' missing in TR translations`);
@@ -248,73 +241,29 @@ test('Verify Multi-Language HTML markup, language switchers, and script executio
   }
 });
 
-test('Verify benchmark features: Announcement bar, Dropdown submenus, and Callback modal', () => {
+test('Verify Dark Studio Bento architecture: 6 focused blocks, portals & Callback modal', () => {
   const indexPath = path.join(__dirname, '..', 'index.html');
   const html = fs.readFileSync(indexPath, 'utf-8');
 
-  // 1. Top Announcement Bar
-  assert.ok(html.includes('top-announcement-bar'), 'Top announcement bar must exist');
-  assert.ok(html.includes('announcement-btn'), 'Announcement call-back button must exist');
-
-  // 2. Dropdown Submenus
-  assert.ok(html.includes('has-dropdown'), 'Navigation must include dropdown submenus');
-  assert.ok(html.includes('dropdown-menu'), 'Dropdown menu container must exist');
-  assert.ok(html.includes('nav_solutions'), 'Solution packages nav dropdown must exist');
-  assert.ok(html.includes('nav_portfolio_menu'), 'Portfolio/showcase nav dropdown must exist');
-
-  // 3. Callback Request Modal
+  assert.ok(html.includes('<main id="main-content">'), 'index.html must include <main> landmark');
+  assert.ok(html.includes('class="hero-bento"'), 'Hero Bento strip must exist');
+  assert.ok(html.includes('class="bento-grid"'), 'Bento grid must exist');
+  assert.ok(html.includes('class="process-grid"'), '4-step process grid must exist');
+  assert.ok(html.includes('class="contact-grid"'), 'Contact grid must exist');
   assert.ok(html.includes('id="callbackModal"'), 'Callback modal must exist');
   assert.ok(html.includes('id="callbackForm"'), 'Callback form must exist');
-  assert.ok(html.includes('callback-trigger'), 'Callback triggers must exist across page');
+  assert.ok(html.includes('callback-trigger'), 'Callback triggers must exist');
 });
 
-test('Verify infinite scrolling marquee with Zootech & Misbetyy Butik, and Solution Packages', () => {
+test('Verify AI & Client Portal Infrastructure block and navigation', () => {
   const indexPath = path.join(__dirname, '..', 'index.html');
   const html = fs.readFileSync(indexPath, 'utf-8');
 
-  // 1. Marquee Section
-  assert.ok(html.includes('id="kayan-referanslar"'), 'Kayan referanslar marquee section must exist');
-  assert.ok(html.includes('marquee-track'), 'Marquee track must exist for continuous CSS scroll');
-  assert.ok(html.includes('pause-on-hover'), 'Marquee must support pause on hover');
-
-  // 2. Prominent inclusion of Misbetyy Butik and live sites in marquee
-  assert.ok(html.includes('NMG Sondaj'), 'NMG Sondaj must be featured in sliding marquee');
-  assert.ok(html.includes('marquee_sondaj_tag'), 'NMG Sondaj tag must exist in marquee');
-  assert.ok(html.includes('Misbetyy Butik'), 'Misbetyy Butik must be featured in sliding marquee');
-  assert.ok(html.includes('marquee_misbetyy_tag'), 'Misbetyy Butik tag must exist in marquee');
-  assert.ok(html.includes('marquee-highlight'), 'Highlighted marquee styling must exist');
-
-  // 3. Turnkey Solution Packages
-  assert.ok(html.includes('id="paketler"'), 'Turnkey packages section must exist');
-  assert.ok(html.includes('id="paket-ecom"'), 'Boutique E-commerce package must exist');
-  assert.ok(html.includes('id="paket-saha"'), 'Field sales B2B package must exist');
-  assert.ok(html.includes('id="paket-crm"'), 'WhatsApp CRM package must exist');
-  assert.ok(html.includes('id="paket-mvp"'), 'Custom SaaS/MVP package must exist');
-});
-
-test('Verify AI & LLM integration section, spotlight banner, and navigation', () => {
-  const indexPath = path.join(__dirname, '..', 'index.html');
-  const html = fs.readFileSync(indexPath, 'utf-8');
-
-  // 1. Dedicated AI Section
   assert.ok(html.includes('id="yapay-zeka"'), 'yapay-zeka section must exist');
-  assert.ok(html.includes('ai-grid'), 'AI grid must exist');
-  assert.ok(html.includes('ai_tag'), 'AI tag must exist');
-  assert.ok(html.includes('ai_title'), 'AI title must exist');
-  assert.ok(html.includes('ai-pipeline-card'), 'AI pipeline card must exist');
-  assert.ok(html.includes('ai-metrics-banner'), 'AI metrics banner must exist');
-
-  // 2. Services Spotlight
-  assert.ok(html.includes('service-ai-spotlight'), 'service-ai-spotlight must exist in services');
-
-  // 3. Navigation Dropdown & Footer
   assert.ok(html.includes('href="#yapay-zeka"'), 'Navigation must link to #yapay-zeka');
-  assert.ok(html.includes('nav_sub_ai_title'), 'nav_sub_ai_title translation key must exist');
-  assert.ok(html.includes('footer_link_ai'), 'footer_link_ai translation key must exist');
-
-  // 4. Callback & Contact Option
+  assert.ok(html.includes('href="/tasks.html"'), 'Navigation must link to /tasks.html');
+  assert.ok(html.includes('href="/payment.html"'), 'Navigation must link to /payment.html');
   assert.ok(html.includes('value="ai"'), 'Callback modal must include AI package option');
-  assert.ok(html.includes('form_opt_service_ai'), 'Contact form must include AI service option');
 });
 
 test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded References UI', () => {
@@ -348,11 +297,11 @@ test('Verify Dark/Light theme toggle, Hamburger drawer navigation, and Upgraded 
     assert.ok(html.includes(`data-lang="${lang}"`), `Language button for ${lang} must exist in HTML`);
   }
 
-  // 4. Upgraded Reference Cards & Clickable Domain Pills
-  assert.ok(html.includes('ref-domain-pill'), 'Reference cards must contain ref-domain-pill');
-  assert.ok(html.includes('https://ydyspor.com') && html.includes('ydyspor.com'), 'Yüzdeyüz Spor live domain pill must exist');
-  assert.ok(html.includes('https://missbetyy.com') && html.includes('missbetyy.com'), 'Misbetyy live domain pill must exist');
-  assert.ok(html.includes('https://sondaj.11hopem.com') && html.includes('sondaj.11hopem.com'), 'NMG Sondaj live domain pill must exist');
+  // 4. Live Domain Links in Bento Cards
+  assert.ok(html.includes('class="bento-link"'), 'Bento cards must contain .bento-link');
+  assert.ok(html.includes('https://zootech.com.tr'), 'Zootech live link must exist');
+  assert.ok(html.includes('https://missbetyy.com'), 'Misbetyy live link must exist');
+  assert.ok(html.includes('https://sondaj.11hopem.com'), 'NMG Sondaj live link must exist');
 
   // 5. Clean 11Hopem Portfolio (Zero Corporate Past Mentions)
   assert.ok(!html.includes('iscep.svg'), 'index.html must not contain iscep.svg');
@@ -392,15 +341,11 @@ test('Verify dedicated standalone pages exist and have valid structure, with red
   assert.ok(legacyContent.includes('references.html'), 'Legacy page must redirect to references.html');
 });
 
-test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client Testimonials & Live Status Pill', () => {
+test('Verify Live Status Pill & Zero Fabricated Metrics', () => {
   const indexPath = path.join(__dirname, '..', 'index.html');
   const html = fs.readFileSync(indexPath, 'utf-8');
 
-  // 1. Status mark in the top announcement bar.
-  //    The pulsing dot was removed on 29.10.2026: it animated on every load while
-  //    being wired to nothing, which made it an unbacked liveness claim. The mark
-  //    now links to the console that actually reports status.
-  assert.ok(html.includes('ops-live-pill'), 'Status mark must exist in announcement bar');
+  assert.ok(html.includes('ops-live-pill'), 'Status mark must exist');
   assert.ok(html.includes('ops_status_live'), 'Translation key for ops status must exist');
   assert.ok(
     /<a class="ops-live-pill" href="\/ops-console\.html"/.test(html),
@@ -408,74 +353,7 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
   );
   assert.ok(!html.includes('announcement-pulse'), 'Unwired pulse dot must not return');
 
-  // 2. Interactive Project Estimator & Scope Simulator
-  assert.ok(html.includes('id="hesaplayici"'), '#hesaplayici section must exist');
-  assert.ok(html.includes('estimator-wrapper'), 'estimator-wrapper must exist');
-  assert.ok(html.includes('data-type="mobile"'), 'Mobile type option must exist');
-  assert.ok(html.includes('data-type="ecom"'), 'E-commerce type option must exist');
-  assert.ok(html.includes('data-type="saas"'), 'SaaS type option must exist');
-  assert.ok(html.includes('data-type="ai"'), 'AI type option must exist');
-  assert.ok(html.includes('data-mod="pos"'), 'POS module option must exist');
-  assert.ok(html.includes('data-mod="ai"'), 'AI module option must exist');
-  assert.ok(html.includes('data-mode="mvp"'), 'MVP launch mode option must exist');
-  assert.ok(html.includes('id="estimatorCtaBtn"'), 'Estimator submit CTA button must exist');
-
-  // 3. Engineering Guarantees SLA Strip
-  assert.ok(html.includes('id="guvenceler"'), '#guvenceler section must exist');
-  assert.ok(html.includes('guarantees-grid'), 'guarantees-grid must exist');
-  assert.ok(html.includes('guarantees_tag'), 'guarantees_tag translation key must exist');
-  assert.ok(html.includes('guarantees_title'), 'guarantees_title translation key must exist');
-  assert.ok(html.includes('%100 Kod Mülkiyeti'), 'Guarantee 1 title must exist');
-  assert.ok(html.includes('Doğrudan Baş Mimar Kodlaması'), 'Guarantee 2 title must exist');
-  assert.ok(html.includes('Sabit Kapsam'), 'Guarantee 3 title must exist');
-  assert.ok(html.includes('30 Gün Ücretsiz Canlı Desteği'), 'Guarantee 4 title must exist');
-  assert.ok(html.includes('Banka Seviyesi Güvenlik'), 'Guarantee 5 title must exist');
-
-  // 4. Verified Client Testimonials & Founder Metrics
-  assert.ok(html.includes('id="musteri-yorumlari"'), '#musteri-yorumlari section must exist');
-  assert.ok(html.includes('testimonials-grid'), 'testimonials-grid must exist');
-  assert.ok(html.includes('testimonials_tag'), 'testimonials_tag key must exist');
-  assert.ok(html.includes('testimonials_title'), 'testimonials_title key must exist');
-  assert.ok(html.includes('Misbetyy Butik'), 'Testimonial 1 Misbetyy Butik must exist');
-  assert.ok(html.includes('Zootech Veteriner'), 'Testimonial 2 Zootech Veteriner must exist');
-  assert.ok(html.includes('Next.js &amp; Vercel Vitrin'), 'Testimonial architectural pill must exist');
-
-  // 5. Interactive FAQ Search & Category Filters
-  assert.ok(html.includes('id="faqSearchInput"'), 'FAQ search input must exist');
-  assert.ok(html.includes('faq-pill-btn'), 'FAQ category filter buttons must exist');
-
-  // 6. New Live Projects & SVG logos
-  const newProjectUrls = [
-    'bahadir-duran.11hopem.com',
-    'create.11hopem.com',
-    'akademi.11hopem.com',
-    '11hopem.com',
-    'nilgun-arpaci.11hopem.com'
-  ];
-  for (const url of newProjectUrls) {
-    assert.ok(html.includes(url), `Project URL ${url} must be present in index.html showcase`);
-  }
-
-  const newLogos = [
-    'bahadir-duran.svg',
-    '11aicreate.svg',
-    '11ai-academy.svg',
-    'nilgun-arpaci.svg',
-    'nmg-sondaj.svg',
-    'finans-asistani.svg',
-    'marketing-academy.svg',
-    'copcatan-ai.svg',
-    'venture-lab.svg',
-    'friendzone.svg',
-    'moon-sweepers.svg'
-  ];
-  for (const logo of newLogos) {
-    const logoPath = path.join(__dirname, '..', 'assets', 'images', 'logos', logo);
-    assert.ok(fs.existsSync(logoPath), `Logo file ${logo} must exist in assets/images/logos/`);
-    assert.ok(html.includes(logo), `Logo ${logo} must be referenced in index.html`);
-  }
-
-  // 7. No fabricated AggregateRating or exaggerated vanity metrics
+  // No fabricated AggregateRating or exaggerated vanity metrics
   assert.ok(!html.includes('"reviewCount": "58"'), 'Fabricated reviewCount 58 must not exist');
   assert.ok(!html.includes('>55+<'), 'Fabricated 55+ brands claim must not exist');
   assert.ok(!html.includes('>2M+<'), 'Fabricated 2M+ users claim must not exist');
