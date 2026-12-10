@@ -2,6 +2,24 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-11 00:40] UI-Review, UI-A11y (WCAG 2.2 AA), UX-Audit ve Web Design Guidelines Denetimi & Düzeltmeleri
+- **Kullanıcı Talebi**: "biz güzel site yapmak için repolar kurmadık mı onlara kontrol ettir siteyi."
+- **Uygulanan Standartlar**: `ui-review`, `ui-a11y`, `ux-audit`, `web-design-guidelines` + `.impeccable` kontrol listeleri ve Headless Chrome (Puppeteer) masaüstü (`1280x800`) & mobil (`390x844`) doğrulaması.
+- **Tespit Edilen ve Düzeltilen Bulgular**:
+  1. **`<main>` Landmark Eklendi (`index.html`)**: Ana sayfadaki tüm içerik bölümleri `<main id="main-content">` içine alındı (`tasks.html` ve `payment.html` zaten `<main>` içeriyordu).
+  2. **Etiketsiz Form Alanları Giderildi (`index.html`, `tasks.html`, `payment.html`)**:
+     - `#callbackModal` içindeki `cbName`, `cbPhone`, `cbPackage`, `cbNote` alanlarına açıklayıcı `aria-label` eklendi.
+     - `tasks.html` içindeki `#filterProject` ve `#searchTaskInput` alanlarına `aria-label` eklendi ve dokunma yüksekliği `min-height: 42px` yapıldı.
+  3. **Dokunma Hedefleri İyileştirildi (`assets/css/style.css`)**:
+     - `.theme-toggle-btn`, `.drawer-toggle-btn`, `.mobile-toggle` `40x40px` min alana çıkarıldı; `.drawer-close-btn` ve `.lang-pill-btn` `min-height: 44px` oldu; `.announcement-btn` `min-height: 36px` ile hizalandı.
+  4. **Performans / Lazy Loading (`index.html`)**:
+     - Ekran altı `.marquee-logo-img` ve `.ref-project-logo` görsellerine `loading="lazy"` eklendi (69 görsel).
+- **Doğrulama**:
+  - Light & Dark tema renk çiftleri WCAG 2.2 AA kontrast eşiklerini geçiyor (`4.89:1`–`15.16:1`), `:focus-visible` ve `prefers-reduced-motion` aktif.
+  - Puppeteer ile `index.html`, `tasks.html`, `payment.html` masaüstü & mobil görünümlerinde yatay taşma (`overflow=false`) ve konsol/sayfa hatası (`errors=0`) doğrulandı.
+  - `npm run build` ve `npm test` ile tüm testler geçirildi.
+
+
 ### [2026-12-11 00:18] Kapsamlı Görsel (Puppeteer) İnceleme, CSS Düzenlemeleri ve Son EN/TR Çeviri Eksiklerinin Giderilmesi
 - **Kullanıcı Talebi**: "detaycıda incele gez sitede. Site bok gibi bir durumda düzeltmelerini yap"
 - **Görsel İnceleme ile Tespit Edilen ve Düzeltilen Sorunlar**:

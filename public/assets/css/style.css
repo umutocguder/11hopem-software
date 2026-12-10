@@ -450,6 +450,9 @@ ul, ol { list-style: none; }
 .announcement-wa-link:hover { color: var(--stamp); }
 
 .announcement-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   font-family: var(--form);
   font-size: var(--fs-field);
   font-weight: 700;
@@ -458,7 +461,7 @@ ul, ol { list-style: none; }
   color: var(--stamp);
   background: none;
   border: none;
-  padding: 0;
+  padding: 4px 2px;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -542,7 +545,7 @@ ul, ol { list-style: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px; height: 30px;
+  min-width: 40px; min-height: 40px;
   padding: 0;
   font-family: var(--form);
   font-size: var(--fs-sm);
@@ -1319,9 +1322,9 @@ ul, ol { list-style: none; }
 .drawer-header { border-bottom: 4px double var(--rule-strong); background: var(--paper); }
 .drawer-logo-img { height: 27px; width: 27px; border-radius: var(--r-sm); }
 .drawer-close-btn {
-  display: inline-flex; align-items: center; gap: 6px; font-family: var(--form);
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: var(--form);
   font-size: var(--fs-field); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--ink-faint); background: none; border: none; padding: 6px 8px; cursor: pointer;
+  color: var(--ink-faint); background: none; border: none; padding: 8px 10px; cursor: pointer;
 }
 .drawer-close-btn:hover { color: var(--stamp); background: none; }
 .drawer-group-title { padding: 0 0 var(--space-3); margin-top: var(--space-8); border-bottom: 1px solid var(--rule); }
@@ -1338,7 +1341,7 @@ ul, ol { list-style: none; }
 .lang-pill-btn {
   font-family: var(--form); font-size: var(--fs-field); font-weight: 700; letter-spacing: 0.08em;
   color: var(--ink-faint); background: none; border: 2px solid var(--rule); border-radius: var(--r-xs);
-  padding: 9px 0; cursor: pointer; box-shadow: none;
+  min-height: 44px; padding: 9px 0; cursor: pointer; box-shadow: none;
 }
 .lang-pill-btn:hover { color: var(--ink); border-color: var(--ink); background: none; }
 .lang-pill-btn.active { color: var(--paper); background: var(--ink); border-color: var(--ink); }
