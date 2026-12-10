@@ -2,6 +2,24 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-11 00:10] UI/DOM Yapı Hatalarının Giderilmesi & Uydurma Metrik/Yorumların Temizlenmesi
+- **Kullanıcı Talebi**: "sitede bir çok ui ve mantık hatası var ayrıca çok fazla uydurma bilgi var düzenle burayı"
+- **Tespit Edilen UI & Mantık Hataları**:
+  1. `index.html` (ve ondan üretilen `services.html`, `references.html`, `about.html`):
+     - `#hizmetler` 6. kartta `<div class="service-tags">` kapanış etiketi eksikti.
+     - `#canli-projeler` içinde 17. karttan sonra fazladan `</div>` bulunuyordu ve 22–44 numaralı proje kartlarını `.ref-projects-grid` dışına taşırıyordu.
+     - `#musteri-yorumlari` içinde 4. karttan sonra fazladan `</div>` bulunuyordu ve son yorum kartını `.testimonials-grid` dışına atıyordu; ayrıca `<div class=testimonial-author>` tırnaksızdı.
+     - Vitrin kart sayısı gerçekte `30` iken hero damga ve ledger alanında `24` yazıyordu.
+- **Kaldırılan Uydurma Bilgi & İddialar**:
+  1. Schema.org JSON-LD içindeki sahte `"ratingValue": "5.0", "reviewCount": "58"` `AggregateRating` bloğu kaldırıldı.
+  2. Hero ledger alanındaki doğrulanamayan `55+ marka`, `2M+ aktif kullanıcı`, `%99.99 SLA` ve `Milyonlarca kullanıcı` ifadeleri kaldırılarak yerine doğrulanabilir gerçek mühendislik ilkeleri (`%100 Müşteride Kod Mülkiyeti`, `Sabit Kapsam`, `30 Vitrin Projesi`, `Doğrudan Ekip`) yazıldı.
+  3. `#musteri-yorumlari` ve `#vakalar` içindeki uydurma dönüşüm/kullanıcı metrikleri (`%42+`, `+%45`, `15K+`, `1200+`, `1000+`, `50+`, `%70`, `99+`, `<80ms`) kaldırılarak gerçek teknik mimari vurgularıyla değiştirildi.
+  4. "15 dakika içinde arıyoruz" ve çelişkili "kurucu mühendis" ifadeleri gerçekçi kurumsal ekip standartlarına ("Aynı iş günü dönüş · Kıdemli mühendislik ekibi") çekildi.
+- **Doğrulama**:
+  - Tüm `.html` dosyaları katı HTML tag-denge kontrolünden sıfır hatayla geçti.
+  - `tests/app.test.js` güncellenerek sahte metriklerin geri dönmesini engelleyen kontroller eklendi; `npm test` ile **110/110 test %100 yeşil** geçti.
+
+
 ### [2026-12-07 14:56] Kapsamlı TR / EN Yerelleştirme (Localization) Denetimi ve Eksiklerin Giderilmesi
 - **Kullanıcı Talebi**: "bu sitede tr eng de problemler var komple kontrol et localizationu"
 - **Tespit Edilen Problemler**:

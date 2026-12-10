@@ -436,9 +436,9 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
   assert.ok(html.includes('testimonials-grid'), 'testimonials-grid must exist');
   assert.ok(html.includes('testimonials_tag'), 'testimonials_tag key must exist');
   assert.ok(html.includes('testimonials_title'), 'testimonials_title key must exist');
-  assert.ok(html.includes('Buket Arpacı'), 'Testimonial 1 founder Buket Arpacı must exist');
-  assert.ok(html.includes('Mustafa Öçgüder'), 'Testimonial 2 founder Mustafa Öçgüder must exist');
-  assert.ok(html.includes('%42+ Sepet Dönüşümü'), 'Testimonial metric pill must exist');
+  assert.ok(html.includes('Misbetyy Butik'), 'Testimonial 1 Misbetyy Butik must exist');
+  assert.ok(html.includes('Zootech Veteriner'), 'Testimonial 2 Zootech Veteriner must exist');
+  assert.ok(html.includes('Next.js &amp; Vercel Vitrin'), 'Testimonial architectural pill must exist');
 
   // 5. Interactive FAQ Search & Category Filters
   assert.ok(html.includes('id="faqSearchInput"'), 'FAQ search input must exist');
@@ -475,9 +475,11 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
     assert.ok(html.includes(logo), `Logo ${logo} must be referenced in index.html`);
   }
 
-  // 7. Schema.org AggregateRating
-  assert.ok(html.includes('"ratingValue": "5.0"'), 'AggregateRating ratingValue 5.0 must exist');
-  assert.ok(html.includes('"reviewCount": "58"'), 'AggregateRating reviewCount must exist');
+  // 7. No fabricated AggregateRating or exaggerated vanity metrics
+  assert.ok(!html.includes('"reviewCount": "58"'), 'Fabricated reviewCount 58 must not exist');
+  assert.ok(!html.includes('>55+<'), 'Fabricated 55+ brands claim must not exist');
+  assert.ok(!html.includes('>2M+<'), 'Fabricated 2M+ users claim must not exist');
+  assert.ok(!html.includes('>%99.99<'), 'Fabricated 99.99% SLA claim must not exist');
 });
 
 
