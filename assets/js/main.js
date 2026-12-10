@@ -161,14 +161,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================================================
   // 3. Header Scroll State
   // ========================================================================
-  const header = document.querySelector('.header');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  });
+  const header = document.querySelector('.header, .navbar');
+  if (header) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  }
 
   // ========================================================================
   // 4. Hamburger Navigation Drawer & Mobile Menu
