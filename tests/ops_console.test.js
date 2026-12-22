@@ -25,7 +25,7 @@ test('Verify Ops Console and Status pages exist in root and public', () => {
   assert.ok(fs.existsSync(publicStatus), 'status.html must exist in public directory');
 });
 
-test('Verify Ops Console monitors all 29 ecosystem projects with 100% test coverage', () => {
+test('Verify Ops Console monitors all 28 ecosystem projects with 100% test coverage', () => {
   const consolePath = path.join(__dirname, '..', 'ops-console.html');
   const content = fs.readFileSync(consolePath, 'utf-8');
 
@@ -54,7 +54,6 @@ test('Verify Ops Console monitors all 29 ecosystem projects with 100% test cover
     'task-agent',
     'portfolio-umut-ocguder',
     'temavip',
-    'umutelificokseviyor',
     'google-photos-backup',
     'iphone-bot',
     'teams-bot',

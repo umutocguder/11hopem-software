@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>11Hopem · Sistem Stabilite, Test &amp; DevOps Konsolu</title>
-  <meta name="description" content="11Hopem 29 projeli dijital ekosistem canlı durum, test stabilite, backend performansı ve çökme analitiği izleme konsolu.">
+  <meta name="description" content="11Hopem 28 projeli dijital ekosistem canlı durum, test stabilite, backend performansı ve çökme analitiği izleme konsolu.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -817,7 +817,7 @@
         <div class="hero-banner-text">
           <h2>11Hopem Ekosistem Sağlık ve Stabilite İzleme Paneli</h2>
           <p>
-            Bağımsız 29 projenin gerçek zamanlı otomatik test durumları, backend ve veritabanı düğüm yanıt süreleri,
+            Bağımsız 28 projenin gerçek zamanlı otomatik test durumları, backend ve veritabanı düğüm yanıt süreleri,
             Firebase / Crashlytics çökme oranları, CI/CD pipeline bütünlüğü ve SHA-256 veri yedekleme sağlığı.
           </p>
         </div>
@@ -837,7 +837,7 @@
             <span class="metric-label">İzlenen Proje</span>
             <span class="metric-icon">🌐</span>
           </div>
-          <div class="metric-value" style="color:#38bdf8;" id="totalProjectsVal">29</div>
+          <div class="metric-value" style="color:#38bdf8;" id="totalProjectsVal">28</div>
           <div class="metric-sub">
             <span>● %100 Ekosistem Kapsamı</span>
           </div>
@@ -1343,22 +1343,6 @@
     "latency": "32ms"
   },
   {
-    "id": "umutelificokseviyor",
-    "name": "Umut & Elif Sonsuz Aşk",
-    "category": "service",
-    "categoryName": "Özel Proje",
-    "desc": "Özel aşk defteri, anı kutusu, interaktif müzik ve hatıra galerisi.",
-    "tests": "20/20 Passing (100%)",
-    "runner": "Node.js native test runner",
-    "backend": "Firestore Love Telemetry + Cloud Ledger",
-    "crashFree": "100%",
-    "cicd": "GitHub Actions (Active)",
-    "backup": "Hatıra Defteri SHA-256 Snapshot",
-    "liveUrl": "https://umutelif.11hopem.com",
-    "repo": "https://github.com/umutocguder/umutelificokseviyor",
-    "latency": "27ms"
-  },
-  {
     "id": "google-photos-backup",
     "name": "Google Photos Backup Engine",
     "category": "mobile",
@@ -1454,7 +1438,7 @@
       if (['task-agent', 'google-photos-backup', 'iphone-bot', 'teams-bot', 'jobapplybot', 'git bot'].includes(id)) return 'automation';
       if (['elif-arisahin-hukuk'].includes(id)) return 'legal';
       if (['custom-rugs', 'dorya-dizayn', 'nolte-mimarlik', 'vet-market', 'kargokapimda'].includes(id)) return 'ecommerce';
-      if (['yuzdeyuz-spor-merkezi', 'ocguderler-sigorta', 'perihan-ocguder', 'osman-savas-akademi', 'temavip', 'umutelificokseviyor'].includes(id)) return 'service';
+      if (['yuzdeyuz-spor-merkezi', 'ocguderler-sigorta', 'perihan-ocguder', 'osman-savas-akademi', 'temavip'].includes(id)) return 'service';
       return 'saas';
     }
 
@@ -1778,7 +1762,7 @@
       startAutoRefresh();
 
       // Seed initial telemetry lines
-      addLogEntry('BOOT', '11Hopem-Console', 'Ops Command Center v2.4 initialized. Monitoring 29 projects.');
+      addLogEntry('BOOT', '11Hopem-Console', 'Ops Command Center v2.4 initialized. Monitoring 28 projects.');
       addLogEntry('FIREBASE', 'hopem-software-cloud', 'Connected to Firestore telemetry stream.');
       addLogEntry('DEVOPS', 'GitHub-Actions', '29/29 CI/CD workflows verified and passing.');
 
