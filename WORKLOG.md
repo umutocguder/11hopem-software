@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-23 17:45] Yeni logo: Ara Çizgi
+- Umut 5 numarayı seçti. `logo-options.html` ve diğer fikirler silindi, yerine `brand.html` (noindex) geldi.
+- Renkler: mavi `#1d4ed8`, lacivert `#0b1b3a`, mavi zeminde çizgi `#a9c8ff`, koyu zeminde çizgi `#7eabff`. Dosyalar `assets/images/brand/`; 48 piksel ve altında `icon-small.svg` (kalın çizgi).
+- Favicon seti, `logo.png`, `og-image` ve menüdeki "11" yenilendi. Sitenin kırmızı vurgu rengi değişmedi. Canlıya çıktı; Moon Sweepers kaldırma değişikliği hâlâ canlıda DEĞİL.
+
 ### [2026-12-23 17:25] Logo seçenekleri sayfası
 - `logo-options.html` eklendi (noindex): altı yeni logo seçeneği, hepsi "11 ve aradaki çizgi" fikrinden. Seçim Umut'ta, sitedeki logo henüz değişmedi.
 - Canlıya yalnız bu sayfa ve `assets/images/brand/` çıktı. 036eb9d'deki Moon Sweepers kaldırma değişikliği canlıda DEĞİL, ayrıca yayınlanmalı.

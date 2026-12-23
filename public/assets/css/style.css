@@ -512,7 +512,7 @@ ul, ol { list-style: none; }
   white-space: nowrap;
 }
 
-.logo-word b { font-weight: 800; color: var(--stamp); }
+.logo-word b { font-weight: 800; color: inherit; }
 
 .nav-menu { display: flex; align-items: center; gap: var(--space-1); }
 
