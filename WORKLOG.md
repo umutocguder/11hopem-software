@@ -2,6 +2,14 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-24 02:50] Site baştan yazıldı
+- Umut'un isteği: "taşeron yok" satırı silinsin, site yeni logo, yeni renkler ve videodaki reklamla baştan tasarlansın.
+- Tanıtım sayfaları artık `site/` altındaki TypeScript üreticiden çıkıyor: 6 dilde 42 sayfa, 5 yasal belge, 404 ve site haritası. Eski `index.html` ve diğer kök sayfalar, `main.js`, `translations.js`, `style.css` ve Python betikleri silindi.
+- Kaldırılanlar: tema düğmesi, çerez bildirimi, geri arama penceresi, fiyat hesaplayıcı, müşteri yorumları, duyuru şeridi.
+- `tasks.html` ve `payment.html` yeni görünüme geçti, çalışma mantıkları değişmedi. Künyeden "Limited Şirket" satırı çıktı, çerez metni gerçek duruma göre yazıldı.
+- Açık konu: `payment.html` kart bilgisi istiyor ama hiçbir bankaya bağlı değil, ödemeyi yine de "tamamlandı" gösteriyor. Yayından önce karar gerekiyor.
+- Canlıya ÇIKMADI, `dev` dalında.
+
 ### [2026-12-23 17:45] Yeni logo: Ara Çizgi
 - Umut 5 numarayı seçti. `logo-options.html` ve diğer fikirler silindi, yerine `brand.html` (noindex) geldi.
 - Renkler: mavi `#1d4ed8`, lacivert `#0b1b3a`, mavi zeminde çizgi `#a9c8ff`, koyu zeminde çizgi `#7eabff`. Dosyalar `assets/images/brand/`; 48 piksel ve altında `icon-small.svg` (kalın çizgi).

@@ -16,17 +16,20 @@
 
 ## 🚀 Web Sitesini Çalıştırma
 
-Lokal geliştirme sunucusunu başlatmak için:
-
 ```bash
-npm run dev
-# veya
-npm start
+npm run build      # site/ klasöründen public/ klasörünü üretir
+npm run dev        # public/ klasörünü yerelde açar
+npm test           # önce üretir, sonra testleri çalıştırır
+npm run typecheck
 ```
+
+- Metinler: `site/content/<dil>.ts` (tr, en, de, es, fr, ar)
+- Canlı işler: `site/projects.ts`
+- Tasarım: `assets/css/site.css`, kuralları `DESIGN.md`
 
 Tarayıcınızda `http://localhost:3000` adresini açarak siteyi görüntüleyebilirsiniz.
 
 ---
 
 ## 🔒 Gizlilik ve Dağıtım
-Bu depo tamamen **Private (Gizli)** olarak tutulmakta olup tüm fikri mülkiyet ve telif hakları **11Hopem**'ne aittir.
+Tüm fikri mülkiyet ve telif hakları **11Hopem**'e aittir.
