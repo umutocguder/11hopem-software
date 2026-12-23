@@ -26,7 +26,7 @@ jobs:
       - name: Setup Node.js Environment (LTS 20)
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install Dependencies
         run: npm install || true
@@ -54,7 +54,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Configure Git Author (Rule 2)
         run: |

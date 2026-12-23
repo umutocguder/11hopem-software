@@ -79,10 +79,7 @@ test('Verify Ops Console monitors all 28 ecosystem projects with 100% test cover
   }
 });
 
-test('Verify Ops Console links in index.html navbar and footer', () => {
-  const indexPath = path.join(__dirname, '..', 'index.html');
-  const html = fs.readFileSync(indexPath, 'utf-8');
-
+test('Verify the home page footer links to the Ops Console', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf-8');
   assert.ok(html.includes('href="/ops-console.html"'), 'index.html must link to /ops-console.html');
-  assert.ok(html.includes('nav_ops'), 'index.html navbar must have nav_ops key');
 });

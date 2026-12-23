@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,9 +30,9 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="msapplication-TileColor" content="#08090b">
+  <meta name="msapplication-TileColor" content="#1d4ed8">
   <meta name="msapplication-TileImage" content="/favicon-144x144.png">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#1d4ed8">
 
   <!-- BreadcrumbList Schema for Google Sitelinks & Snippets -->
   <script type="application/ld+json">
@@ -55,11 +55,10 @@
     ]
   }
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Courier+Prime:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/portal.css">
+  <script src="/assets/js/site.js" defer></script>
   <style>
     .payment-pad {
       max-width: 980px;
@@ -78,7 +77,6 @@
       border-bottom: 2px solid var(--rule-strong);
       padding-bottom: 16px;
       margin-bottom: 24px;
-      font-family: var(--font-mono, 'Courier Prime', monospace);
       font-size: 0.88rem;
     }
     .payment-stamp {
@@ -104,7 +102,6 @@
       border: 1px solid var(--rule);
       color: var(--ink-soft);
       padding: 10px 18px;
-      font-family: var(--font-mono, 'Courier Prime', monospace);
       font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -128,7 +125,6 @@
     }
     .form-group label {
       display: block;
-      font-family: var(--font-mono, 'Courier Prime', monospace);
       font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -141,11 +137,9 @@
       background: var(--paper);
       border: 1px solid var(--rule-strong);
       color: var(--ink);
-      font-family: var(--font-mono, 'Courier Prime', monospace);
       font-size: 0.95rem;
       padding: 11px 14px;
       box-sizing: border-box;
-      outline: none;
       transition: border-color 0.2s;
     }
     .form-control:focus {
@@ -157,7 +151,6 @@
       border-radius: 8px;
       color: #fff;
       padding: 24px;
-      font-family: var(--font-mono, 'Courier Prime', monospace);
       position: relative;
       margin-bottom: 24px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.3);
@@ -231,7 +224,6 @@
       margin-bottom: 6px;
     }
     .bank-iban {
-      font-family: var(--font-mono, 'Courier Prime', monospace);
       font-size: 0.95rem;
       color: var(--stamp);
       word-break: break-all;
@@ -243,106 +235,18 @@
       border: 2px solid var(--rule-strong);
       max-width: 600px;
       margin: 40px auto;
-      font-family: var(--font-mono, 'Courier Prime', monospace);
     }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       Header & Navigation Bar
-       ======================================================================== -->
-  <header class="header">
-    <div class="top-announcement-bar">
-      <div class="container announcement-container">
-        <p class="announcement-left">
-          <a class="ops-live-pill" href="/ops-console.html" data-i18n="ops_status_live">Sistem durumu</a>
-          <span class="announcement-text" data-i18n="announcement_text">Her proje doğrudan kurucu mühendis tarafından yazılır — taşeron yok</span>
-        </p>
-        <div class="announcement-right">
-          <a href="tel:+905074902605" class="announcement-wa-link">+90 507 490 26 05</a>
-          <button type="button" class="announcement-btn callback-trigger" data-i18n="announcement_btn">Sizi arayalım</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="header-container">
-      <a href="/" class="logo-wrapper" title="11Hopem">
-        <img src="/favicon.svg" alt="" aria-hidden="true" class="logo-img" width="32" height="32">
-        <span class="logo-word"><b>11</b>Hopem</span>
-      </a>
-
-      <nav aria-label="Ana menü">
-        <ul class="nav-menu">
-          <li class="nav-item"><a href="/services.html" class="nav-link">Hizmetler</a></li>
-          <li class="nav-item"><a href="/packages.html" class="nav-link">Çözümler</a></li>
-          <li class="nav-item"><a href="/references.html" class="nav-link">Referanslar</a></li>
-          <li class="nav-item"><a href="/tasks.html" class="nav-link" style="color:var(--stamp); font-weight:700;">Görev Portalı</a></li>
-          <li class="nav-item"><a href="/payment.html" class="nav-link active" style="font-weight:700;">Ödeme Yap</a></li>
-          <li class="nav-item"><a href="/about.html" class="nav-link">Kurumsal</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <div class="lang-switcher" role="group" aria-label="Dil seçimi">
-          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir">
-          <svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg>
-        </button>
-        <a href="/contact.html" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">İletişim</a>
-        <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn" aria-label="Menüyü aç">
-          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Off-Canvas Mobile Navigation Drawer -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="navDrawer" class="nav-drawer" aria-label="Navigasyon Gezgini">
-    <div class="drawer-header">
-      <div class="drawer-header-left">
-        <img src="/favicon.svg" alt="11Hopem Logo" class="drawer-logo-img" width="27" height="27">
-        <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;"><b style="color:var(--stamp);">11</b>Hopem</span>
-      </div>
-      <div class="drawer-header-actions">
-        <button type="button" class="theme-toggle-btn" aria-label="Koyu / açık tema değiştir" title="Koyu / açık tema değiştir"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.6 12h2.4M19 12h2.4M4.3 19.7L6 18M18 6l1.7-1.7"/></svg></button>
-        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Kapat">
-          <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> <span>Kapat</span>
-        </button>
-      </div>
-    </div>
-    <div class="drawer-body">
-      <div class="drawer-section-group">
-        <div class="drawer-group-title">Müşteri Portalı</div>
-        <ul class="drawer-links-list">
-          <li class="drawer-link-item"><a href="/payment.html"><div class="drawer-item-content"><span class="drawer-item-title">Güvenli Ödeme &amp; Tahsilat</span><span class="drawer-item-desc">3D Secure kart ödemesi ve FAST/Havale</span></div></a></li>
-          <li class="drawer-link-item"><a href="/tasks.html"><div class="drawer-item-content"><span class="drawer-item-title">Görev &amp; Hata Portalı</span><span class="drawer-item-desc">Kanban talep ve canlı ilerleme takibi</span></div></a></li>
-          <li class="drawer-link-item"><a href="/ops-console.html"><div class="drawer-item-content"><span class="drawer-item-title">Sistem Stabilite Konsolu</span><span class="drawer-item-desc">Canlı DevOps ve servis sağlığı</span></div></a></li>
-        </ul>
-      </div>
-      <div class="drawer-section-group">
-        <div class="drawer-group-title">Kurumsal Sayfalar</div>
-        <ul class="drawer-links-list">
-          <li class="drawer-link-item"><a href="/"><div class="drawer-item-content"><span class="drawer-item-title">Anasayfa</span><span class="drawer-item-desc">11Hopem kurumsal vitrin</span></div></a></li>
-          <li class="drawer-link-item"><a href="/services.html"><div class="drawer-item-content"><span class="drawer-item-title">Hizmetler</span><span class="drawer-item-desc">Mobil, FinTech, IoT &amp; Web mimarileri</span></div></a></li>
-          <li class="drawer-link-item"><a href="/packages.html"><div class="drawer-item-content"><span class="drawer-item-title">Çözüm Paketleri</span><span class="drawer-item-desc">Sabit kapsamlı anahtar teslim paketler</span></div></a></li>
-          <li class="drawer-link-item"><a href="/ai.html"><div class="drawer-item-content"><span class="drawer-item-title">Yapay Zekâ &amp; LLM</span><span class="drawer-item-desc">RAG bilgi sistemleri ve otonom ajanlar</span></div></a></li>
-          <li class="drawer-link-item"><a href="/references.html"><div class="drawer-item-content"><span class="drawer-item-title">Referanslar</span><span class="drawer-item-desc">Canlı projeler ve saha vitrini</span></div></a></li>
-          <li class="drawer-link-item"><a href="/about.html"><div class="drawer-item-content"><span class="drawer-item-title">Hakkımızda</span><span class="drawer-item-desc">Mühendislik vizyonu ve vaka analizleri</span></div></a></li>
-          <li class="drawer-link-item"><a href="/contact.html"><div class="drawer-item-content"><span class="drawer-item-title">İletişim &amp; Teklif Al</span><span class="drawer-item-desc">24 saat içinde mimari değerlendirme</span></div></a></li>
-        </ul>
-      </div>
-    </div>
-  </aside>
+  <!--site-header-->
 
   <!-- Page Hero -->
   <section class="page-hero">
-    <div class="container page-hero-inner">
-      <h1 class="page-hero-title">11Hopem <span class="gradient-text">Güvenli Ödeme &amp; Tahsilat</span></h1>
-      <p class="page-hero-sub">Müşterilerimiz için banka seviyesi 256-bit SSL şifrelemeli sanal POS, 3D Secure kart ödemesi ve anında FAST / Havale bildirim altyapısı.</p>
+    <div class="container">
+      <h1>Güvenli Ödeme &amp; Tahsilat</h1>
+      <p>Müşterilerimiz için banka seviyesi 256-bit SSL şifrelemeli sanal POS, 3D Secure kart ödemesi ve anında FAST / Havale bildirim altyapısı.</p>
       <div class="page-hero-actions">
         <a href="/tasks.html" class="btn btn-secondary">← Müşteri Görev Portalı</a>
         <a href="/packages.html" class="btn btn-secondary">Paketleri İncele</a>
@@ -402,10 +306,10 @@
             <!-- Total display box -->
             <div style="background:var(--paper); border:2px solid var(--rule-strong); padding:16px; margin-bottom:20px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-soft);">ÖDENECEK TOPLAM TUTAR:</span>
-                <span id="displayTotalTRY" style="font-family:var(--font-mono); font-size:1.6rem; font-weight:800; color:var(--stamp);">₺24.500</span>
+                <span style=" font-size:0.85rem; color:var(--ink-soft);">ÖDENECEK TOPLAM TUTAR:</span>
+                <span id="displayTotalTRY" style=" font-size:1.6rem; font-weight:800; color:var(--stamp);">₺24.500</span>
               </div>
-              <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-soft); margin-top:4px;">
+              <div style=" font-size:0.75rem; color:var(--ink-soft); margin-top:4px;">
                 KDV Dahil · Resmi Dijital E-Makbuz Anında Düzenlenir
               </div>
             </div>
@@ -481,7 +385,7 @@
               <div class="form-group">
                 <label for="cardNumberInput">Kart Numarası *</label>
                 <input type="text" id="cardNumberInput" class="form-control" placeholder="0000 0000 0000 0000" required maxlength="23" inputmode="numeric">
-                <span id="cardValidationMsg" style="font-size:0.75rem; font-family:var(--font-mono); color:var(--stamp); display:none;">Geçersiz kart numarası</span>
+                <span id="cardValidationMsg" style="font-size:0.75rem;  color:var(--stamp); display:none;">Geçersiz kart numarası</span>
               </div>
 
               <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
@@ -506,7 +410,7 @@
                 </select>
               </div>
 
-              <div style="background:var(--paper); border:1px solid var(--rule); padding:12px; margin-bottom:20px; font-size:0.8rem; font-family:var(--font-mono); color:var(--ink-soft);">
+              <div style="background:var(--paper); border:1px solid var(--rule); padding:12px; margin-bottom:20px; font-size:0.8rem;  color:var(--ink-soft);">
                 🔒 <strong>Güvenlik Taahhüdü:</strong> Kart verileriniz sunucularımızda ASLA saklanmaz. Doğrudan PCI-DSS Level 1 onaylı 256-bit TLS şifrelemeyle banka sanal POS'una aktarılır.
               </div>
 
@@ -517,13 +421,13 @@
 
             <!-- Bank Transfer Block -->
             <div id="bankTransferBlock" style="display:none;">
-              <p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:16px; font-family:var(--font-mono);">
+              <p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:16px; ">
                 Aşağıdaki resmi şirket hesaplarımıza 7/24 FAST veya Havale/EFT yapabilirsiniz. Transfer açıklamasına lütfen otomatik oluşturulan kodu yazınız:
               </p>
 
               <div style="background:var(--stamp-soft); border:1px solid var(--stamp); padding:12px; margin-bottom:18px; text-align:center;">
-                <span style="font-size:0.8rem; font-family:var(--font-mono);">ZORUNLU HAVALE AÇIKLAMA KODU:</span><br>
-                <strong id="refCodeDisplay" style="font-size:1.3rem; font-family:var(--font-mono); color:var(--stamp);">11H-8942</strong>
+                <span style="font-size:0.8rem; ">ZORUNLU HAVALE AÇIKLAMA KODU:</span><br>
+                <strong id="refCodeDisplay" style="font-size:1.3rem;  color:var(--stamp);">11H-8942</strong>
               </div>
 
               <!-- İş Bankası -->
@@ -592,88 +496,8 @@
     </div>
   </div>
 
-  <!-- Callback Request Modal (Sizi Arayalım) -->
-  <div id="callbackModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="callbackTitle">
-    <div class="modal-dialog" style="max-width: 480px;">
-      <div class="modal-header">
-        <div>
-          <span class="callback-badge" data-i18n="cb_badge">15 Dakika İçinde Doğrudan Teknik Mühendis Araması</span>
-          <h3 id="callbackTitle" data-i18n="cb_title">Sizi Arayalım — Hızlı Teknik Görüşme</h3>
-        </div>
-        <button class="modal-close-btn callback-close-btn" aria-label="Kapat">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;" data-i18n="cb_subtitle">Numaranızı bırakın; 11Hopem mühendislik ekibimiz 15 dakika içinde projenizin teknik fizibilitesi ve bütçesi için sizi doğrudan arasın.</p>
-        <form id="callbackForm" style="display: flex; flex-direction: column; gap: 14px;">
-          <div><input type="text" id="cbName" required class="form-input" aria-label="Adınız ve Soyadınız" data-i18n-placeholder="cb_name_placeholder" placeholder="Adınız ve Soyadınız"></div>
-          <div><input type="tel" id="cbPhone" required class="form-input" aria-label="Telefon Numaranız" data-i18n-placeholder="cb_phone_placeholder" placeholder="Telefon Numaranız (05XX XXX XX XX)"></div>
-          <div>
-            <select id="cbPackage" class="form-input" aria-label="İlgilendiğiniz Çözüm veya Paket">
-              <option value="" disabled selected data-i18n="cb_interest_placeholder">İlgilendiğiniz Çözüm veya Paket...</option>
-              <option value="ecom" data-i18n="cb_opt_ecom">Butik E-Ticaret &amp; Dinamik Vitrin</option>
-              <option value="b2b" data-i18n="cb_opt_b2b">Kurumsal Saha Satış &amp; B2B Sipariş</option>
-              <option value="crm" data-i18n="cb_opt_crm">WhatsApp CRM &amp; Müşteri Takip</option>
-              <option value="mvp" data-i18n="cb_opt_mvp">Özel SaaS &amp; Yapay Zekâ MVP</option>
-              <option value="ai" data-i18n="cb_opt_ai">Yapay Zekâ (AI) &amp; LLM Entegrasyonu</option>
-              <option value="mobile" data-i18n="cb_opt_mobile">Mobil Uygulama (iOS &amp; Android)</option>
-              <option value="other" data-i18n="cb_opt_other">Diğer / Danışmanlık</option>
-            </select>
-          </div>
-          <div><textarea id="cbNote" rows="2" class="form-input" aria-label="Projeniz hakkında kısa not" data-i18n-placeholder="cb_note_placeholder" placeholder="Projeniz hakkında kısa not (isteğe bağlı)..."></textarea></div>
-          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;" data-i18n="cb_submit_btn">Hemen Aranma Talebi Gönder</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <a href="/" class="logo-wrapper footer-brand-logo" title="11Hopem" style="margin-bottom: 20px; display: inline-flex; align-items: center; gap: 10px;">
-            <img src="/favicon.svg" alt="" aria-hidden="true" class="logo-img" width="34" height="34" style="width:34px; height:34px;">
-            <span class="logo-word" style="font-size: 1.45rem;"><b>11</b>Hopem</span>
-          </a>
-          <p style="font-size: 0.95rem; line-height: 1.7; max-width: 320px;">
-            Milyonlarca kullanıcının güvendiği bankacılık ve IoT standartlarında, sıfır hata toleranslı yüksek mühendislik çözümleri sunan teknoloji şirketi.
-          </p>
-        </div>
-        <div class="footer-col">
-          <h4>Sistem &amp; Hizmetler</h4>
-          <ul class="footer-links">
-            <li><a href="/payment.html">Güvenli Ödeme Portalı</a></li>
-            <li><a href="/tasks.html">Müşteri Görev &amp; Hata Portalı</a></li>
-            <li><a href="/packages.html">Çözüm Paketleri</a></li>
-            <li><a href="/ops-console.html">Sistem Stabilite &amp; DevOps</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Yasal Bilgiler</h4>
-          <ul class="footer-links">
-            <li><a href="/legal/data-protection.html">KVKK Aydınlatma Metni</a></li>
-            <li><a href="/legal/privacy-policy.html">Gizlilik Politikası</a></li>
-            <li><a href="/legal/company-info.html">Şirket Künyesi</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>İletişim &amp; Merkez</h4>
-          <ul class="footer-links">
-            <li><span>Ankara, Türkiye</span></li>
-            <li><a href="mailto:umutocgdr@gmail.com">umutocgdr@gmail.com</a></li>
-            <li><a href="tel:+905074902605">+90 (507) 490 26 05</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div>© 2026 <strong>11Hopem</strong>. Tüm hakları saklıdır.</div>
-        <div><a href="https://11hopem.com" style="color: var(--stamp);">11hopem.com</a></div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/js/translations.js"></script>
-  <script src="/assets/js/main.js"></script>
+<!-- Footer -->
+  <!--site-footer-->
   <script type="module">
     import { 
       STANDARD_PACKAGES, 

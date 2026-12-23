@@ -61,11 +61,9 @@ follow-up · custom MVP & AI (4–6 weeks).
 99.99% availability target.
 
 **Technical constraints:**
-- Static HTML/CSS/JS, no framework or build step for the app itself. Deployed on Vercel from
-  `public/`, which is produced by `scripts/build_multipage_site.py` + `npm run build` out of a
-  single source `index.html`.
-- All on-page strings that carry `data-i18n` are overwritten at runtime from
-  `assets/js/translations.js`; changing HTML text alone does not change what ships.
+- Static HTML/CSS/JS, no framework. `npm run build` (`site/build.ts`) generates `public/`, the
+  deploy folder, from `site/content/<lang>.ts`, `site/projects.ts` and `site/pages.ts`.
+- Six languages (tr, en, de, es, fr, ar), each with its own static pages. Turkish is at `/`.
 - Firebase (`hopem-software-cloud`) telemetry is a standing project requirement.
 - Code layer is English-only; UI copy is Turkish-first.
 

@@ -4,7 +4,7 @@
     {
       "name": "11hopem-site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4311"],
+      "runtimeArgs": ["-m", "http.server", "4311", "-d", "public"],
       "port": 4311
     }
   ]

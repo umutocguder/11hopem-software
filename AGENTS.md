@@ -6,7 +6,8 @@ Bu depo, Umut Öçgüder'in şahsi şirketi olan **11Hopem**'e ait tescilli proj
 - Tüm geliştirmeler yüksek kalite standartlarında, tip güvenli ve modüler mimaride inşa edilmelidir.
 
 ## 2. Canlı Proje ve Referans Vitrini Güncelleme Kuralı
-- Umut Öçgüder yeni bir web sitesi, SaaS platformu veya canlı dijital ürün geliştirdiğinde / yayına aldığında (ya da `ai-context/01-projeler.md` dizinine yeni bir canlı proje eklendiğinde); ilgili projenin adı, açıklaması, canlı bağlantısı (`target="_blank" rel="noopener noreferrer"`), teknoloji etiketi ve kategorisi gecikmeksizin bu sitedeki (`index.html`) `#canli-projeler` vitrinine eklenmelidir.
+- Umut Öçgüder yeni bir web sitesi, SaaS platformu veya canlı dijital ürün geliştirdiğinde / yayına aldığında (ya da `ai-context/01-projeler.md` dizinine yeni bir canlı proje eklendiğinde); ilgili projenin adı, açıklaması, canlı bağlantısı, teknoloji etiketi ve kategorisi gecikmeksizin `site/projects.ts` listesine altı dilde eklenmelidir.
+- Sayfa metinleri `site/content/<dil>.ts`, sayfa düzeni `site/pages.ts` dosyasındadır. `public/` elle düzenlenmez.
 - Değişiklik sonrası `npm run build` ile `public/` güncellenmeli, testler (`npm test`) koşturulmalı.
 
 ## 3. Kodda, Dosya İsimlerinde ve URL Uzantılarında Kesin Türkçe Yasağı (Strict 100% English Standard)
