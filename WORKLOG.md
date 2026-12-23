@@ -2,6 +2,10 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-23 17:25] Logo seçenekleri sayfası
+- `logo-options.html` eklendi (noindex): altı yeni logo seçeneği, hepsi "11 ve aradaki çizgi" fikrinden. Seçim Umut'ta, sitedeki logo henüz değişmedi.
+- Canlıya yalnız bu sayfa ve `assets/images/brand/` çıktı. 036eb9d'deki Moon Sweepers kaldırma değişikliği canlıda DEĞİL, ayrıca yayınlanmalı.
+
 ### [2026-12-11 01:15] Önceki Tasarıma Tam Geri Dönüş (Rollback to `f0fcc23`)
 - **Kullanıcı Talebi**: "ben yeni tasarımı sevmedim tamamen eskimize dönelim"
 - **Yapılan İşlem**:
