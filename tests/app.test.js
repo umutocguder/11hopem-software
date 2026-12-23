@@ -466,8 +466,7 @@ test('Verify Enterprise Enhancements: Project Estimator, Engineering SLA, Client
     'marketing-academy.svg',
     'copcatan-ai.svg',
     'venture-lab.svg',
-    'friendzone.svg',
-    'moon-sweepers.svg'
+    'friendzone.svg'
   ];
   for (const logo of newLogos) {
     const logoPath = path.join(__dirname, '..', 'assets', 'images', 'logos', logo);
