@@ -1,6 +1,4 @@
 // Created by 11Hopem
-import type { Beats } from './motions.ts';
-
 export const RATE = 48000;
 export const SECONDS = 4.8;
 const LENGTH = Math.round(RATE * SECONDS);
@@ -105,7 +103,7 @@ function loudness(channels: Float64Array[]) {
   return level(heard.filter((power) => level([power]) > gate));
 }
 
-function mix(track: Track, decay: number) {
+export function mix(track: Track, decay: number) {
   const channels = track.dry.map((dry, side) => {
     const room = reverb(track.wet, side * 23, decay);
     let base = 0;
@@ -120,25 +118,4 @@ function mix(track: Track, decay: number) {
     const size = Math.abs(value * gain);
     return size < 0.6 ? value * gain : Math.sign(value) * (0.6 + 0.35 * Math.tanh((size - 0.6) / 0.35));
   }));
-}
-
-export type Kit = {
-  decay: number;
-  key: (s: Track, at: number, index: number) => void;
-  bend: (s: Track, beats: Beats) => void;
-  nudge: (s: Track, at: number, index: number) => void;
-  land: (s: Track, at: number) => void;
-  letter: (s: Track, at: number, index: number) => void;
-  finish: (s: Track, at: number) => void;
-};
-
-export function render(kit: Kit, beats: Beats) {
-  const track = new Track(1109);
-  beats.keys.forEach((at, i) => kit.key(track, at, i));
-  beats.nudges.forEach((at, i) => kit.nudge(track, at, i));
-  kit.bend(track, beats);
-  kit.land(track, beats.land);
-  beats.letters.filter((at) => !beats.keys.includes(at)).sort((a, b) => a - b).forEach((at, i) => kit.letter(track, at, i));
-  kit.finish(track, beats.finish);
-  return mix(track, kit.decay);
 }
