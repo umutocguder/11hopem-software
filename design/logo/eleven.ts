@@ -26,9 +26,22 @@ const GLYPHS: Record<string, [string, number]> = {
   c: ['<path d="M119 -38A56 56 0 0 1 76 -20A56 56 0 0 1 20 -76V-100A56 56 0 0 1 119 -138"/>', 128],
   t: ['<path d="M20 -210V-68a48 48 0 0 0 48 48H104M52 -156H104"/>', 104],
   i: [`${bar(20, -X)}<path d="M20 -190V-218"/>`, W],
+  ı: [bar(20, -X), W],
+  l: [bar(20, -200), W],
+  y: [`<path d="M20 -${X}V-76a56 56 0 0 0 56 56H100"/>${bar(LEG, -X)}<path d="M${LEG} -40V8a36 36 0 0 1 -36 36H30"/>`, WIDE],
+  s: ['<path d="M116 -156H56a34 34 0 0 0 0 68H84a34 34 0 0 1 0 68H20"/>', 136],
+  u: [`<path d="M20 -${X}V-76a56 56 0 0 0 56 56H100"/>${bar(LEG, -X)}`, WIDE],
+  b: [bar(20, -200) + bowl, WIDE],
+  z: ['<path d="M12 -156H124M12 -20H124"/><path stroke="none" fill="#fff" d="M74 -140H124V-132L62 -36H12V-44Z"/>', 136],
+  f: ['<path d="M40 0V-132a48 48 0 0 1 48 -48H112M0 -120H100"/>', 112],
   r: [`${bar(20, -X)}<path d="M52 -156H108"/>`, 108],
   k: [`${bar(20, -200)}<path stroke="none" fill="#fff" d="M52 -104L98 -176H146L94 -92L152 0H102L52 -80Z"/>`, WIDE],
 };
+const dots = (x: number) => `<path d="M${x - 30} -190V-222M${x + 30} -190V-222"/>`;
+const tail = (x: number) => `<path stroke-width="28" d="M${x} 0V38"/>`;
+GLYPHS.ö = [GLYPHS.o[0] + dots(76), WIDE];
+GLYPHS.ü = [GLYPHS.u[0] + dots(76), WIDE];
+GLYPHS.ç = [GLYPHS.c[0] + tail(76), GLYPHS.c[1]];
 const word = (text: string, x: number) => {
   let at = x;
   return [[...text].map((letter) => {
@@ -109,3 +122,15 @@ ${label(1370, 694, 24, 'Kadrodaki ürün 11 ile yazılır', S, 400)}${line('wedd
 ${label(1370, 1086, 24, 'Denenen ürün düz adını kullanır', S, 400)}${label(1370, 1126, 34, 'Kargo Kapımda')}${label(1640, 1126, 22, 'bir 11Hopem ürünü', S, 400)}
 ${label(1370, 1202, 24, 'Müşteri işi kendi markasıdır', S, 400)}${label(1370, 1242, 34, 'Miss Betyy')}${label(1640, 1242, 22, 'yapan: 11Hopem', S, 400)}`;
 writeFileSync(new URL('family.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1340" viewBox="0 0 2200 1340" fill="none" stroke="#fff" stroke-width="${W}">${box(0, 0, 2200, 1340, '#fff')}${family}</svg>\n`);
+
+const NEW_NAMES: Record<string, string> = {
+  '11AICreate': 'kare', '11Wedding': 'wedding', '11AI Academy': 'academy', 'Kargo Kapımda': 'kapımda', 'Sigorta Takip': 'poliçe', 'Social Studio': 'social',
+  '11Hopem Finansör': 'bütçe', 'Growth Academy': 'growth', 'Çöpçatan AI': 'çöpçatan', 'Venture Lab': 'fikir', Friendzone: 'friendzone',
+};
+const cells = [...own.map((item) => [NEW_NAMES[item.name], `Bugünkü adı: ${item.name}`]), ['hopem', 'Ana marka']].map(([name, note], k) => {
+  const x = 40 + (k % 3) * 710;
+  const y = 40 + Math.floor(k / 3) * 290;
+  const [body] = word(name, 170);
+  return `${box(x, y, 690, 270, PAIR.ground, ' rx="16"')}<g transform="translate(${x + 44} ${y + 158}) scale(.35)">${ones(0, HOP)}${body}</g>${label(x + 44, y + 238, 22, note, S, 400)}`;
+}).join('');
+writeFileSync(new URL('names.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1200" viewBox="0 0 2200 1200" fill="none" stroke="#fff" stroke-width="${W}">${box(0, 0, 2200, 1200, '#fff')}${cells}</svg>\n`);
