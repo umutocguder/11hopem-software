@@ -5,8 +5,9 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 ### [2026-12-24 13:25] Logo önerileri projeye taşındı
 - ZooTech oturumunda çizilen öneriler `design/logo/` altına alındı: yayındaki logo, A Düz 11, B İmleç, C Basamak. İlk turun diğer beş fikri sayfada küçük olarak duruyor.
 - Çizimler `node design/logo/draw.ts` ile üretilir, karşılaştırma `design/logo/index.html` dosyasında. Klasör siteye yayınlanmaz.
-- İkinci turda üç yeni fikir eklendi: D Ok, E Katlama, F Rozet.
-- Canlıdaki logo değişmedi. Umut'un seçimi bekleniyor, öneri E (ad en rahat onda okunuyor).
+- İkinci turda D Ok, E Katlama, F Rozet; Umut'un isteğiyle G Çizgisiz ve H İki çift eklendi.
+- Umut önerileri çiğ ve ucuz buldu. `logo-design` skill'i (kaankiziltug, MIT) incelenip `~/.claude/skills/` altına kuruldu ve yöntemiyle üç yeni fikir çizildi: 1 Hop, 2 Saklı 11, 3 Dört sütun (Umut'un iki çift fikrinin işlenmiş hâli).
+- Canlıdaki logo değişmedi. Umut'un seçimi bekleniyor, öneri 3. Marka tescil araştırması yapılmadı.
 
 ### [2026-12-24 11:15] v2.0.0 canlıya çıktı, eksikler kapatıldı
 - Umut'un isteği: yayın öncesi eksikler tespit edilip giderilsin, sonra yayınlansın.
