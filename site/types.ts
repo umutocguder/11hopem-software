@@ -19,6 +19,7 @@ type Four<T> = [T, T, T, T];
 export type Copy = {
   label: string;
   skip: string;
+  playIntro: string;
   menu: string;
   language: string;
   nav: Record<Exclude<Page, 'home'>, string>;

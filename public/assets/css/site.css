@@ -64,9 +64,10 @@ p { text-wrap: pretty; max-width: 62ch; }
 .hero { background: var(--blue); color: #fff; overflow: clip; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 110px); min-height: min(100svh - 76px, 980px); padding-block: 48px 72px; }
 .hero p { margin-block: 28px 36px; max-width: 46ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); color: #e6eeff; }
-.mark { width: 100%; max-height: 68vh; overflow: visible; }
-.mark .one { fill: #fff; }
-.mark .bar { fill: var(--sky); transform-box: fill-box; transform-origin: center; }
+.mark { display: grid; justify-items: center; width: 100%; padding: 0; border: 0; background: none; color: #e6eeff; font: inherit; font-weight: 500; cursor: pointer; }
+.mark img { width: 100%; height: auto; aspect-ratio: 4149 / 2390; object-fit: contain; }
+.mark span { display: inline-flex; align-items: center; gap: .5ch; min-height: 44px; }
+.mark:hover span { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
 
 .head { background: var(--blue); color: #fff; }
 .head .wrap { padding-block: clamp(56px, 9vw, 128px) clamp(48px, 6vw, 88px); }
@@ -188,7 +189,7 @@ p { text-wrap: pretty; max-width: 62ch; }
 
 @media (max-width: 820px) {
   .hero .wrap { grid-template-columns: 1fr; align-content: space-between; padding-block: 28px 40px; gap: 36px; }
-  .mark { order: -1; width: min(46vw, 24vh); }
+  .mark { order: -1; }
   .hero p { margin-block: 20px 28px; }
   .bridge a { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; font-size: 1.35rem; }
   .bridge :is(.from, .line) { grid-column: 1 / -1; }
@@ -207,12 +208,6 @@ p { text-wrap: pretty; max-width: 62ch; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mark .one { animation: rise .55s .15s var(--ease) backwards; }
-  .mark .two { animation-name: fall; animation-delay: .3s; }
-  .mark .bar { animation: join .4s .7s var(--ease) backwards; }
-  @keyframes rise { from { opacity: 0; transform: translateY(60px); } }
-  @keyframes fall { from { opacity: 0; transform: translateY(-60px); } }
-  @keyframes join { from { transform: scaleX(0); } }
   @keyframes reach { from { transform: scaleX(.2); } }
 
   @supports (animation-timeline: view()) {

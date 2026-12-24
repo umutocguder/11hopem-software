@@ -4,6 +4,7 @@ import type { Copy } from '../types.ts';
 export const en: Copy = {
   label: 'English',
   skip: 'Skip to content',
+  playIntro: 'Play with sound',
   menu: 'Menu',
   language: 'Language',
   nav: { work: 'Work', services: 'Services', packages: 'Packages', ai: 'AI', about: 'About', contact: 'Contact' },

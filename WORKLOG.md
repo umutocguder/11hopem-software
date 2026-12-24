@@ -10,6 +10,8 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 - Umut 1 Hop'u seçti ve daha çok bükülmesini, yeni renk ve font denenmesini istedi. `design/logo/bent/` altında yedi deneme, altı renk ve altı font var. Fontlar açık lisanslı (OFL), harfler çizime çevrildi. Öneri: Baston.
 - Canlıdaki logo değişmedi. Umut'un seçimi bekleniyor.
 - **Dördüncü tur (16:10)**: Umut kıvrık h turunu beğenmedi. `design/logo/round-4/` altında 21 yeni çizim var: A on bambaşka fikir, B özgün Hop üzerine on fikir, C büyük H (dört renk, adın H'si logonun kendisi). Öneri: C. Canlıdaki logo değişmedi, seçim bekleniyor.
+- **Beşinci tur (16:30)**: Umut dördüncü turu ve büyük H'yi istemedi; logo ilk Hop, küçük h. Akış: iki çizgi gelir, ikincisi sola bükülüp h olur, 11hopem yazılır, sesi vardır. Çizim ve zamanlar `design/logo/hop.ts`, on animasyon `motions.ts`, on ses `sound.ts` (hazır kayıt yok, hepsi hesapla üretilir). `node design/logo/picker.ts` seçme sayfasını (`picker.html`) yazar.
+- Ana sayfada animasyon 1 ve ses 1 takılı; ses yalnız tıklayınca çalar, çünkü tarayıcılar kendiliğinden sese izin vermez. Seçim gelince renk, simge dosyaları, `brand.html` ve paylaşım görseli de değişecek. Yayına çıkmadı.
 
 ### [2026-12-24 11:15] v2.0.0 canlıya çıktı, eksikler kapatıldı
 - Umut'un isteği: yayın öncesi eksikler tespit edilip giderilsin, sonra yayınlansın.
