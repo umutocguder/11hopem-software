@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödeme ve Tahsilat | 11Hopem</title>
+<meta name="description" content="11Hopem proje ödeme talebi, paket seçimi ve yakında aktif olacak online ödeme kuruluşu entegrasyonu.">
+<meta name="author" content="11Hopem">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="google-site-verification" content="gDRdDHSSNPNIurjTAFlvg4R4-66AzqbBPH0dDWSJ5xc">
+<link rel="canonical" href="https://11hopem.com/payment.html">
+<meta property="og:url" content="https://11hopem.com/payment.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="11Hopem">
+<meta property="og:title" content="Ödeme ve Tahsilat | 11Hopem">
+<meta property="og:description" content="11Hopem proje ödeme talebi, paket seçimi ve yakında aktif olacak online ödeme kuruluşu entegrasyonu.">
+<meta property="og:image" content="https://11hopem.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=1dfd8441">
+
+<script src="/assets/js/site.js?v=484ec630" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/"><img src="/assets/images/brand/logo-on-blue.svg" alt="11Hopem" width="153" height="34"></a>
+<nav class="links" aria-label="Menü"><a href="/references.html">İşler</a><a href="/services.html">Hizmetler</a><a href="/packages.html">Paketler</a><a href="/ai.html">Yapay zekâ</a><a href="/about.html">Hakkımızda</a><a href="/contact.html">İletişim</a></nav>
+<details class="drop languages"><summary aria-label="Dil: Türkçe">TR</summary><div><a href="/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/ar/" lang="ar" hreflang="ar">العربية</a></div></details>
+<details class="drop menu"><summary>Menü</summary><nav aria-label="Menü"><a href="/references.html">İşler</a><a href="/services.html">Hizmetler</a><a href="/packages.html">Paketler</a><a href="/ai.html">Yapay zekâ</a><a href="/about.html">Hakkımızda</a><a href="/contact.html">İletişim</a></nav></details>
+</div>
+</header>
+<main id="main">
+<section class="head"><div class="wrap">
+<h1>Ödeme ve tahsilat</h1>
+<p>Paket seçiminizi ve ödeme planınızı hazırlayın. Online kartlı ödeme sağlayıcısı entegrasyonu tamamlanana kadar fatura ve tahsilat talebinizi doğrudan buradan başlatabilirsiniz.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="pay-grid">
+  <div>
+    <div class="est-group">
+      <span class="est-label">1. Kapsam veya paket seçin</span>
+      <div class="choice-grid" id="payPackageChoices">
+        <button type="button" class="choice-btn active" aria-pressed="true" data-pkg="Butik mağaza" data-weeks="3–4 hafta">
+          <strong>Butik mağaza</strong>
+          <span>3–4 hafta · E-ticaret</span>
+        </button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Saha satış ve sipariş" data-weeks="6–8 hafta">
+          <strong>Saha satış ve sipariş</strong>
+          <span>6–8 hafta · B2B</span>
+        </button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="WhatsApp ile müşteri takibi" data-weeks="3–5 hafta">
+          <strong>WhatsApp müşteri takibi</strong>
+          <span>3–5 hafta · CRM</span>
+        </button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Özel ürün ve yapay zekâ" data-weeks="4–6 hafta">
+          <strong>Özel ürün ve yapay zekâ</strong>
+          <span>4–6 hafta · SaaS / AI</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="est-group">
+      <span class="est-label">2. Ödeme yöntemi ve sağlayıcı</span>
+      <div class="notice-box">
+        <strong>Online kartlı ödeme ve ödeme kuruluşu — Yakında</strong>
+        <p>Lisanslı ödeme kuruluşu (iyzico / PayTR) 3D Secure ve taksitli tahsilat entegrasyonu hazırlanıyor. Ödeme sağlayıcısı ve kurum bilgileri resmi entegrasyon tamamlandığında burada aktif olacaktır.</p>
+      </div>
+    </div>
+
+    <div class="est-group">
+      <span class="est-label">3. Fatura ve tahsilat talebi</span>
+      <form id="payRequestForm" class="portal-form">
+        <label for="payClientName">Ad Soyad / Firma
+          <input id="payClientName" type="text" maxlength="100" required placeholder="Adınız veya firma adınız">
+        </label>
+        <label for="payProjectRef">Proje adı veya açıklama
+          <input id="payProjectRef" type="text" maxlength="120" placeholder="Örn: Başlangıç avansı veya faz 1 teslimi">
+        </label>
+        <label for="payStage">Ödeme türü
+          <select id="payStage">
+            <option value="Proje başlangıç ödemesi">Proje başlangıç ödemesi</option>
+            <option value="Ara teslim / Sprint ödemesi">Ara teslim / Sprint ödemesi</option>
+            <option value="Final teslim ödemesi">Final teslim ödemesi</option>
+            <option value="Aylık bakım ve destek">Aylık bakım ve destek</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="submit" class="button solid">WhatsApp ile ödeme &amp; fatura talep et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <div>
+      <h3>Seçili işlem özeti</h3>
+      <p class="lead" style="font-size: 1rem; margin-top: 8px;">Kapsam ve tutar, yazılı teklifinizdeki şartlara göre kesinleştirilir.</p>
+    </div>
+    <ul class="summary-list">
+      <li><span>Paket: <strong id="paySummaryPkg">Butik mağaza</strong></span></li>
+      <li><span>Ortalama süre: <strong id="paySummaryWeeks">3–4 hafta</strong></span></li>
+      <li><span>Online kart (iyzico / PayTR): <strong>Yakında</strong></span></li>
+      <li><span>Sözleşme &amp; fatura: <strong>Teslim öncesi yazılı onay</strong></span></li>
+    </ul>
+    <a class="button" style="border-color: var(--rule); color: var(--navy);" href="https://wa.me/905074902605?text=Merhaba%2C%2011Hopem%20%C3%B6deme%20ve%20fatura%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp’tan doğrudan sor</a>
+  </div>
+</div>
+</div></section>
+<script src="/assets/js/portal.js?v=9a032e34" defer></script>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="address"><img src="/assets/images/brand/logo-dark.svg" alt="11Hopem" width="153" height="34">
+<a href="tel:+905074902605" dir="ltr">+90 507 490 26 05</a><span>Ankara, Türkiye</span></div>
+<nav aria-label="Sayfalar"><h2>Sayfalar</h2><a href="/references.html">İşler</a><a href="/services.html">Hizmetler</a><a href="/packages.html">Paketler</a><a href="/ai.html">Yapay zekâ</a><a href="/about.html">Hakkımızda</a><a href="/contact.html">İletişim</a></nav>
+<nav aria-label="Portallar"><h2>Portallar</h2><a href="/tasks.html">Müşteri portalı</a><a href="/payment.html">Ödeme</a><a href="/status.html">Sistem durumu</a></nav>
+<nav aria-label="Yasal"><h2>Yasal</h2><a href="/legal/data-protection.html">KVKK</a><a href="/legal/privacy-policy.html">Gizlilik</a><a href="/legal/cookie-policy.html">Çerezler</a><a href="/legal/terms-of-service.html">Kullanım koşulları</a><a href="/legal/company-info.html">Künye</a></nav>
+<p>© 2026 11Hopem</p>
+</div>
+</footer>
+</body>
+</html>
