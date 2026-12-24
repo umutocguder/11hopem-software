@@ -7,7 +7,8 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 - Çizimler `node design/logo/draw.ts` ile üretilir, karşılaştırma `design/logo/index.html` dosyasında. Klasör siteye yayınlanmaz.
 - İkinci turda D Ok, E Katlama, F Rozet; Umut'un isteğiyle G Çizgisiz ve H İki çift eklendi.
 - Umut önerileri çiğ ve ucuz buldu. `logo-design` skill'i (kaankiziltug, MIT) incelenip `~/.claude/skills/` altına kuruldu ve yöntemiyle üç yeni fikir çizildi: 1 Hop, 2 Saklı 11, 3 Dört sütun (Umut'un iki çift fikrinin işlenmiş hâli).
-- Umut 1 Hop'u seçti. Ön araştırma sonucunda uygulanmadı, seçim yenilenecek. Öneri 3. Canlıdaki logo değişmedi.
+- Umut 1 Hop'u seçti ve daha çok bükülmesini, yeni renk ve font denenmesini istedi. `design/logo/bent/` altında yedi deneme, altı renk ve altı font var. Fontlar açık lisanslı (OFL), harfler çizime çevrildi. Öneri: Baston.
+- Canlıdaki logo değişmedi. Umut'un seçimi bekleniyor.
 
 ### [2026-12-24 11:15] v2.0.0 canlıya çıktı, eksikler kapatıldı
 - Umut'un isteği: yayın öncesi eksikler tespit edilip giderilsin, sonra yayınlansın.
