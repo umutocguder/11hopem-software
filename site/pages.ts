@@ -69,7 +69,9 @@ function structuredData(lang: Lang, page: Page) {
 
 const navLinks = (lang: Lang, page?: Page) =>
   each(Object.entries(copies[lang].nav) as [Page, string][], ([key, label]) =>
-    `<a href="${path(lang, key)}"${key === page ? ' aria-current="page"' : ''}>${label}</a>`);
+    `<a href="${path(lang, key)}"${key === page ? ' aria-current="page"' : ''}>${label}</a>`)
+  + `<a href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a>`
+  + `<a href="/payment.html">${PORTAL_LABELS[lang].payment}</a>`;
 
 export function header(lang: Lang, page?: Page) {
   const c = copies[lang];
@@ -226,48 +228,69 @@ const projectList = (lang: Lang, items: Project[]) => `<ul class="projects">${ea
   return `<li>${p.url ? `<a href="${p.url}" ${EXTERNAL}>${body}<em>${copies[lang].work.visit}</em></a>` : `<div>${body}<em>${copies[lang].work.appStore}</em></div>`}</li>`;
 })}</ul>`;
 
-const views: Record<Page, (lang: Lang, c: Copy) => string> = {
-  home: (lang, c) => `<section class="hero"><div class="wrap">
-<div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
-<div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a></div></div>
-${intro(c)}
-</div></section>
-<section class="section bridge"><div class="wrap">
-<h2>${c.bridge.title}</h2><p class="lead">${c.bridge.lead}</p>
-<ul>${each(c.bridge.rows, (r, i) => `<li><a href="${path(lang, 'packages')}#${PACKAGES[i].id}"><span class="from">${r.from}</span><span class="line"></span><strong>${r.to}</strong><span class="time"><bdi dir="ltr">${PACKAGES[i].weeks}</bdi> ${c.packages.weeks}</span></a></li>`)}</ul>
-</div></section>
-<section class="section tint" id="work"><div class="wrap">
-<h2>${c.work.title}</h2><p class="lead">${c.work.lead}</p>
-${gallery(lang, projects.filter((p) => p.shot))}
-<a class="button solid" href="${path(lang, 'work')}">${c.work.all} (${projects.length})</a>
-</div></section>
-<section class="section steps"><div class="wrap">
-<h2>${c.steps.title}</h2>
-<ol>${each(c.steps.items, (s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`)}</ol>
-</div></section>
-${promises(c)}
-${close(c)}`,
+const PORTAL_SECTION_COPY: Record<Lang, {
+  title: string; lead: string;
+  items: [{ title: string; text: string; cta: string; href: string }, { title: string; text: string; cta: string; href: string }, { title: string; text: string; cta: string; href: string }];
+}> = {
+  tr: {
+    title: 'Müşteri araçları ve portallar',
+    lead: 'Görev takibi, ödeme talebi ve canlı proje durumu tek çatı altında.',
+    items: [
+      { title: 'Müşteri görev portalı', text: 'Projenizdeki hata ve talepleri doğrudan açın; geliştirme, test ve yayın aşamalarını canlı izleyin.', cta: 'Portala giriş yap', href: '/tasks.html' },
+      { title: 'Ödeme ve tahsilat', text: 'Paket veya proje aşamanızı seçip fatura talebi oluşturun. Online kartlı ödeme sağlayıcısı yakında.', cta: 'Ödeme sayfası', href: '/payment.html' },
+      { title: 'Sistem durumu', text: 'Yayındaki tüm müşteri işleri ve 11Hopem ürünlerinin şeffaf adres ve yayın listesi.', cta: 'Durumu incele', href: '/status.html' },
+    ],
+  },
+  en: {
+    title: 'Client tools and portals',
+    lead: 'Issue tracking, billing requests and live project status in one place.',
+    items: [
+      { title: 'Client task portal', text: 'Report bugs and requests directly, and follow development, testing and release live.', cta: 'Open portal', href: '/tasks.html' },
+      { title: 'Payment and billing', text: 'Choose your package or milestone and request an invoice. Online card gateway coming soon.', cta: 'Go to payment', href: '/payment.html' },
+      { title: 'System status', text: 'Transparent list of every live client site and 11Hopem product with direct links.', cta: 'View status', href: '/status.html' },
+    ],
+  },
+  de: {
+    title: 'Kundenwerkzeuge und Portale',
+    lead: 'Aufgabenverfolgung, Zahlungsanfragen und Projektstatus an einem Ort.',
+    items: [
+      { title: 'Kundenportal', text: 'Melden Sie Fehler und Wünsche direkt und verfolgen Sie den Stand in Echtzeit.', cta: 'Portal öffnen', href: '/tasks.html' },
+      { title: 'Zahlung und Abrechnung', text: 'Paket wählen und Rechnung anfordern. Online-Kartenzahlung folgt in Kürze.', cta: 'Zur Zahlung', href: '/payment.html' },
+      { title: 'Systemstatus', text: 'Transparente Liste aller veröffentlichten Projekte mit direkten Links.', cta: 'Status ansehen', href: '/status.html' },
+    ],
+  },
+  es: {
+    title: 'Herramientas y portales',
+    lead: 'Seguimiento de tareas, pagos y estado de proyectos en un solo lugar.',
+    items: [
+      { title: 'Portal de clientes', text: 'Registre incidencias y solicitudes directamente y siga cada entrega en vivo.', cta: 'Abrir portal', href: '/tasks.html' },
+      { title: 'Pago y facturación', text: 'Elija paquete o hito y solicite factura. Pasarela de tarjeta próximamente.', cta: 'Ir a pagos', href: '/payment.html' },
+      { title: 'Estado del sistema', text: 'Lista transparente de todos los proyectos publicados con enlaces directos.', cta: 'Ver estado', href: '/status.html' },
+    ],
+  },
+  fr: {
+    title: 'Outils clients et portails',
+    lead: 'Suivi des tâches, paiements et état des projets au même endroit.',
+    items: [
+      { title: 'Portail client', text: 'Signalez vos demandes directement et suivez le développement en temps réel.', cta: 'Ouvrir le portail', href: '/tasks.html' },
+      { title: 'Paiement et facturation', text: 'Choisissez un forfait et demandez une facture. Paiement par carte bientôt disponible.', cta: 'Aller au paiement', href: '/payment.html' },
+      { title: 'État du système', text: 'Liste transparente de tous les projets en ligne avec liens directs.', cta: 'Voir l’état', href: '/status.html' },
+    ],
+  },
+  ar: {
+    title: 'أدوات وبوابات العملاء',
+    lead: 'متابعة المهام وطلبات الدفع وحالة المشاريع في مكان واحد.',
+    items: [
+      { title: 'بوابة المهام للعملاء', text: 'سجّل الأخطاء والطلبات مباشرة وتابع مراحل التطوير والاختبار.', cta: 'دخول البوابة', href: '/tasks.html' },
+      { title: 'الدفع والتحصيل', text: 'اختر الباقة واطلب الفاتورة. بوابة الدفع بالبطاقة قريباً.', cta: 'صفحة الدفع', href: '/payment.html' },
+      { title: 'حالة النظام', text: 'قائمة شفافة بجميع المشاريع المنشورة مع روابطها المباشرة.', cta: 'عرض الحالة', href: '/status.html' },
+    ],
+  },
+};
 
-  work: (lang, c) => `${head(c.work.title, c.work.lead)}
-${each([false, true], (own) => {
-    const group = projects.filter((p) => Boolean(p.own) === own);
-    return `<section class="section${own ? ' tint' : ''}"><div class="wrap"><h2>${own ? c.work.own : c.work.clients}</h2>
-${gallery(lang, group.filter((p) => p.shot))}${projectList(lang, group.filter((p) => !p.shot))}</div></section>`;
-  })}
-${close(c)}`,
-
-  services: (_, c) => `${head(c.services.title, c.services.lead)}
-<section class="section"><div class="wrap"><ul class="rows">${each(c.services.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p><small dir="ltr">${s.tools}</small></li>`)}</ul></div></section>
-${close(c)}`,
-
-  packages: (lang, c) => {
-    const e = ESTIMATOR_COPY[lang];
-    return `${head(c.packages.title, c.packages.lead)}
-<section class="section"><div class="wrap packages">${each(c.packages.items, (p, i) => `<article id="${PACKAGES[i].id}">
-<div><h2>${p.title}</h2><p>${p.text}</p><p class="weeks"><b dir="ltr">${PACKAGES[i].weeks}</b> ${c.packages.weeks}</p></div>
-<div><ul>${each(p.list, (l) => `<li>${l}</li>`)}</ul><a class="button solid" href="${path(lang, 'contact')}?package=${PACKAGES[i].id}">${c.packages.ask}</a></div>
-</article>`)}</div></section>
-<section class="section tint" id="estimator"><div class="wrap">
+const estimatorSection = (lang: Lang, c: Copy) => {
+  const e = ESTIMATOR_COPY[lang];
+  return `<section class="section tint" id="estimator"><div class="wrap">
 <h2>${e.title}</h2><p class="lead">${e.lead}</p>
 <div class="estimator-grid" data-estimator data-weeks-unit="${c.packages.weeks}" data-contact-url="${path(lang, 'contact')}">
   <div>
@@ -300,9 +323,60 @@ ${close(c)}`,
     <a id="estCtaLink" class="button solid" href="${path(lang, 'contact')}?package=custom">${e.cta}</a>
   </div>
 </div>
+</div></section>`;
+};
+
+const views: Record<Page, (lang: Lang, c: Copy) => string> = {
+  home: (lang, c) => {
+    const ps = PORTAL_SECTION_COPY[lang];
+    return `<section class="hero"><div class="wrap">
+<div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
+<div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div>
+${intro(c)}
 </div></section>
-${promises(c)}`;
+<section class="section bridge"><div class="wrap">
+<h2>${c.bridge.title}</h2><p class="lead">${c.bridge.lead}</p>
+<ul>${each(c.bridge.rows, (r, i) => `<li><a href="${path(lang, 'packages')}#${PACKAGES[i].id}"><span class="from">${r.from}</span><span class="line"></span><strong>${r.to}</strong><span class="time"><bdi dir="ltr">${PACKAGES[i].weeks}</bdi> ${c.packages.weeks}</span></a></li>`)}</ul>
+</div></section>
+<section class="section tint" id="work"><div class="wrap">
+<h2>${c.work.title}</h2><p class="lead">${c.work.lead}</p>
+${gallery(lang, projects.filter((p) => p.shot))}
+<a class="button solid" href="${path(lang, 'work')}">${c.work.all} (${projects.length})</a>
+</div></section>
+<section class="section" id="portals"><div class="wrap">
+<h2>${ps.title}</h2><p class="lead">${ps.lead}</p>
+<ul class="rows" style="margin-top: 36px;">${each(ps.items, (item) => `<li><h3>${item.title}</h3><p>${item.text}</p><a class="button solid" href="${item.href}">${item.cta}</a></li>`)}</ul>
+</div></section>
+${estimatorSection(lang, c)}
+<section class="section steps"><div class="wrap">
+<h2>${c.steps.title}</h2>
+<ol>${each(c.steps.items, (s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`)}</ol>
+</div></section>
+${promises(c)}
+<section class="section tint split"><div class="wrap"><h2>${c.about.faqTitle}</h2>
+<div class="faq">${each(c.about.faq, (f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</div></div></section>
+${close(c)}`;
   },
+
+  work: (lang, c) => `${head(c.work.title, c.work.lead)}
+${each([false, true], (own) => {
+    const group = projects.filter((p) => Boolean(p.own) === own);
+    return `<section class="section${own ? ' tint' : ''}"><div class="wrap"><h2>${own ? c.work.own : c.work.clients}</h2>
+${gallery(lang, group.filter((p) => p.shot))}${projectList(lang, group.filter((p) => !p.shot))}</div></section>`;
+  })}
+${close(c)}`,
+
+  services: (_, c) => `${head(c.services.title, c.services.lead)}
+<section class="section"><div class="wrap"><ul class="rows">${each(c.services.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p><small dir="ltr">${s.tools}</small></li>`)}</ul></div></section>
+${close(c)}`,
+
+  packages: (lang, c) => `${head(c.packages.title, c.packages.lead)}
+<section class="section"><div class="wrap packages">${each(c.packages.items, (p, i) => `<article id="${PACKAGES[i].id}">
+<div><h2>${p.title}</h2><p>${p.text}</p><p class="weeks"><b dir="ltr">${PACKAGES[i].weeks}</b> ${c.packages.weeks}</p></div>
+<div><ul>${each(p.list, (l) => `<li>${l}</li>`)}</ul><a class="button solid" href="${path(lang, 'contact')}?package=${PACKAGES[i].id}">${c.packages.ask}</a></div>
+</article>`)}</div></section>
+${estimatorSection(lang, c)}
+${promises(c)}`,
 
   ai: (_, c) => `${head(c.ai.title, c.ai.lead)}
 <section class="section"><div class="wrap"><ul class="rows">${each(c.ai.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p></li>`)}</ul></div></section>
