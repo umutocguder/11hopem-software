@@ -45,7 +45,7 @@ rounded:
 
 The logo is two ones joined by a dash: the client's work on one side, the software on the other, 11Hopem as the line between them. The site repeats that idea and nothing else. The source of the look is the logo and the animated logo ending of the 11Hopem video ad.
 
-Tokens and components live in `assets/css/site.css`. `assets/css/portal.css` adds what only `tasks.html` and `payment.html` need.
+Tokens and components live in `assets/css/site.css`.
 
 ## Colors
 

@@ -36,11 +36,11 @@ export type Copy = {
   about: { title: string; lead: string; faqTitle: string; faq: { q: string; a: string }[] };
   contact: Record<
     | 'title' | 'lead' | 'name' | 'company' | 'need' | 'message' | 'messageHint' | 'other' | 'consent' | 'kvkk'
-    | 'submit' | 'greeting' | 'phone' | 'email' | 'place' | 'placeValue',
+    | 'submit' | 'greeting' | 'phone' | 'place' | 'placeValue',
     string
   >;
   footer: Record<
-    'portal' | 'payment' | 'status' | 'privacy' | 'kvkk' | 'cookies' | 'terms' | 'company' | 'pages' | 'customers' | 'legal',
+    'privacy' | 'kvkk' | 'cookies' | 'terms' | 'company' | 'pages' | 'legal',
     string
   >;
   notFound: Record<'title' | 'lead' | 'back', string>;

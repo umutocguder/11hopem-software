@@ -15,7 +15,7 @@ export const tr: Copy = {
     packages: { title: 'Paketler ve süreler | 11Hopem', desc: 'Butik e-ticaret, saha satış, WhatsApp ile müşteri takibi ve özel ürün geliştirme paketleri. Her paketin içinde ne olduğu ve kaç hafta sürdüğü burada yazılı.' },
     ai: { title: 'Yapay zekâ | 11Hopem', desc: 'WhatsApp’tan sipariş alan asistan, belgelerinizden cevap veren arama ve faturayı okuyup sisteme işleyen akışlar. Yapay zekâyı işinize nasıl bağladığımız.' },
     about: { title: 'Hakkımızda ve sorular | 11Hopem', desc: '11Hopem Ankara’da yazılım geliştirir. Nasıl çalıştığımız, neye söz verdiğimiz ve kod mülkiyeti, gizlilik, garanti hakkında en çok sorulan sorular.' },
-    contact: { title: 'İletişim | 11Hopem', desc: 'Projenizi WhatsApp, telefon ya da e-posta ile anlatın. İlk 30 dakikalık görüşme ücretsizdir ve sonunda kapsamı, süresi belli bir öneri alırsınız.' },
+    contact: { title: 'İletişim | 11Hopem', desc: 'Projenizi WhatsApp ya da telefonla anlatın. İlk 30 dakikalık görüşme ücretsizdir ve sonunda kapsamı, süresi belli bir öneri alırsınız.' },
   },
   hero: {
     title: 'İşinizi yazılıma bağlıyoruz',
@@ -122,8 +122,8 @@ export const tr: Copy = {
     kvkk: 'KVKK aydınlatma metnini',
     submit: 'WhatsApp’ta aç',
     greeting: 'Merhaba, 11hopem.com üzerinden yazıyorum.',
-    phone: 'Telefon ve WhatsApp', email: 'E-posta', place: 'Yer', placeValue: 'Ankara, Türkiye',
+    phone: 'Telefon ve WhatsApp', place: 'Yer', placeValue: 'Ankara, Türkiye',
   },
-  footer: { portal: 'Müşteri portalı', payment: 'Ödeme', status: 'Sistem durumu', privacy: 'Gizlilik', kvkk: 'KVKK', cookies: 'Çerezler', terms: 'Kullanım koşulları', company: 'Künye', pages: 'Sayfalar', customers: 'Müşteriler', legal: 'Yasal' },
+  footer: { privacy: 'Gizlilik', kvkk: 'KVKK', cookies: 'Çerezler', terms: 'Kullanım koşulları', company: 'Künye', pages: 'Sayfalar', legal: 'Yasal' },
   notFound: { title: 'Bu sayfa yok', lead: 'Adres değişmiş ya da yanlış yazılmış olabilir.', back: 'Ana sayfaya dön' },
 };

@@ -15,7 +15,7 @@ export const de: Copy = {
     packages: { title: 'Pakete und Laufzeiten | 11Hopem', desc: 'Pakete für Boutiquen, Außendienst, Kundenbetreuung über WhatsApp und eigene Produkte. Was enthalten ist und wie viele Wochen es dauert.' },
     ai: { title: 'KI | 11Hopem', desc: 'Assistenten, die Bestellungen über WhatsApp annehmen, Suche in Ihren Dokumenten und Abläufe, die Rechnungen lesen. So verbinden wir KI mit Ihrer Arbeit.' },
     about: { title: 'Über uns und Fragen | 11Hopem', desc: '11Hopem entwickelt Software in Ankara. Wie wir arbeiten, was wir zusagen und Antworten auf Fragen zu Code-Rechten, Vertraulichkeit und Garantie.' },
-    contact: { title: 'Kontakt | 11Hopem', desc: 'Beschreiben Sie Ihr Projekt per WhatsApp, Telefon oder E-Mail. Die ersten 30 Minuten sind kostenlos, danach erhalten Sie ein Angebot mit klarem Umfang.' },
+    contact: { title: 'Kontakt | 11Hopem', desc: 'Beschreiben Sie Ihr Projekt per WhatsApp oder Telefon. Die ersten 30 Minuten sind kostenlos, danach erhalten Sie ein Angebot mit klarem Umfang.' },
   },
   hero: {
     title: 'Wir verbinden Ihr Geschäft mit Software',
@@ -122,8 +122,8 @@ export const de: Copy = {
     kvkk: 'Datenschutzhinweise (Türkisch)',
     submit: 'In WhatsApp öffnen',
     greeting: 'Hallo, ich schreibe über 11hopem.com.',
-    phone: 'Telefon und WhatsApp', email: 'E-Mail', place: 'Ort', placeValue: 'Ankara, Türkei',
+    phone: 'Telefon und WhatsApp', place: 'Ort', placeValue: 'Ankara, Türkei',
   },
-  footer: { portal: 'Kundenportal', payment: 'Zahlung', status: 'Systemstatus', privacy: 'Datenschutz', kvkk: 'Datenverarbeitung', cookies: 'Cookies', terms: 'Nutzungsbedingungen', company: 'Impressum', pages: 'Seiten', customers: 'Kunden', legal: 'Rechtliches' },
+  footer: { privacy: 'Datenschutz', kvkk: 'Datenverarbeitung', cookies: 'Cookies', terms: 'Nutzungsbedingungen', company: 'Impressum', pages: 'Seiten', legal: 'Rechtliches' },
   notFound: { title: 'Diese Seite gibt es nicht', lead: 'Die Adresse hat sich geändert oder enthält einen Tippfehler.', back: 'Zur Startseite' },
 };

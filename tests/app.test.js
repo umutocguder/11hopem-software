@@ -21,7 +21,7 @@ const read = (file) => fs.readFileSync(path.join(site, file), 'utf-8');
 const prefix = (lang) => (lang === 'tr' ? '' : `${lang}/`);
 const marketing = LANGS.flatMap((lang) => Object.values(PAGES).map((file) => prefix(lang) + (file || 'index.html')));
 const legal = ['cookie-policy', 'privacy-policy', 'data-protection', 'terms-of-service', 'company-info'].map((name) => `legal/${name}.html`);
-const everyPage = [...marketing, ...legal, '404.html', 'tasks.html', 'payment.html'];
+const everyPage = [...marketing, ...legal, '404.html'];
 
 test('Every page exists in every language with its own language, title and description', () => {
   assert.strictEqual(marketing.length, 42);
@@ -76,6 +76,25 @@ test('New-tab links are protected and removed content stays removed', () => {
   }
 });
 
+test('Published folder holds no keys, personal addresses, bank accounts or unfinished pages', () => {
+  const files = fs.readdirSync(site, { recursive: true }).filter((file) => /\.(html|js|json|css|xml|txt|svg|webmanifest)$/.test(file));
+  assert.ok(files.length > 50);
+  for (const file of files) {
+    const text = read(file);
+    for (const banned of [/AIza[\w-]{20}/, /@gmail\.com/, /\bTR\d{2} ?\d{4}/, /passcode|accessKey/, /type="password"/, /PCI-DSS|ISO 27001/, /Tescil Sürecinde/]) {
+      assert.ok(!banned.test(text), `${file} must not contain ${banned}`);
+    }
+  }
+  const { redirects } = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf-8')).hosting;
+  for (const page of ['tasks.html', 'payment.html', 'status.html', 'ops-console.html', 'src']) {
+    assert.ok(!fs.existsSync(path.join(site, page)), `${page} must not be published`);
+  }
+  for (const page of ['/tasks.html', '/payment.html', '/gorevler', '/odeme', '/status.html', '/ops-console.html']) {
+    const target = redirects.find((r) => r.source === page)?.destination;
+    assert.ok(target && fs.existsSync(path.join(site, target)), `${page} must redirect to a published page`);
+  }
+});
+
 test('Work page shows every live project with a logo or a screenshot in every language', () => {
   for (const lang of LANGS) {
     const html = read(`${prefix(lang)}references.html`);
@@ -127,7 +146,7 @@ test('Contact form asks for consent, traps bots and opens a WhatsApp message', (
 
 test('Sitemap lists every indexable page and robots.txt points to it', () => {
   const sitemap = read('sitemap.xml');
-  for (const file of [...marketing, ...legal, 'tasks.html', 'payment.html', 'ops-console.html']) {
+  for (const file of [...marketing, ...legal]) {
     assert.ok(sitemap.includes(`<loc>https://11hopem.com/${file.replace(/index\.html$/, '')}</loc>`), `sitemap misses ${file}`);
   }
   assert.ok(read('robots.txt').includes('Sitemap: https://11hopem.com/sitemap.xml'));
