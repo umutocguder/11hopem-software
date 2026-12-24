@@ -86,13 +86,74 @@ export function header(lang: Lang, page?: Page) {
 </header>`;
 }
 
+const PORTAL_LABELS: Record<Lang, { head: string; tasks: string; payment: string; status: string }> = {
+  tr: { head: 'Portallar', tasks: 'Müşteri portalı', payment: 'Ödeme', status: 'Sistem durumu' },
+  en: { head: 'Portals', tasks: 'Client portal', payment: 'Payment', status: 'System status' },
+  de: { head: 'Portale', tasks: 'Kundenportal', payment: 'Zahlung', status: 'Systemstatus' },
+  es: { head: 'Portales', tasks: 'Portal de clientes', payment: 'Pago', status: 'Estado del sistema' },
+  fr: { head: 'Portails', tasks: 'Portail client', payment: 'Paiement', status: 'État du système' },
+  ar: { head: 'البوابات', tasks: 'بوابة العملاء', payment: 'الدفع', status: 'حالة النظام' },
+};
+
+const ESTIMATOR_COPY: Record<Lang, {
+  title: string; lead: string; s1: string; s2: string; s3: string; out: string; cta: string;
+  types: [string, string, string, string];
+  mods: [string, string, string, string];
+  modes: [string, string];
+}> = {
+  tr: {
+    title: 'Kapsam ve süre hesaplayıcı', lead: 'İhtiyacınızı seçin, tahmini süreyi anında görün.',
+    s1: '1. Platform türü', s2: '2. Ek özellikler', s3: '3. Teslim hızı', out: 'Tahmini teslim süresi', cta: 'Bu kapsamla iletişime geç',
+    types: ['Web ve SaaS', 'Butik e-ticaret', 'Mobil uygulama', 'Yapay zekâ ve RAG'],
+    mods: ['Ödeme entegrasyonu', 'Yapay zekâ asistanı', 'WhatsApp bildirimi', 'İleri güvenlik ve log'],
+    modes: ['Hızlı ilk sürüm (MVP)', 'Tam ölçekli kurumsal'],
+  },
+  en: {
+    title: 'Scope and timeline estimator', lead: 'Pick what you need and see an estimated delivery window.',
+    s1: '1. Platform type', s2: '2. Extra modules', s3: '3. Delivery mode', out: 'Estimated timeline', cta: 'Continue with this scope',
+    types: ['Web & SaaS', 'Boutique e-commerce', 'Mobile app', 'AI & RAG'],
+    mods: ['Payment integration', 'AI assistant', 'WhatsApp alerts', 'Security & audit logs'],
+    modes: ['Fast first release (MVP)', 'Full-scale production'],
+  },
+  de: {
+    title: 'Umfangs- und Zeitrechner', lead: 'Wählen Sie Ihren Bedarf und sehen Sie die voraussichtliche Dauer.',
+    s1: '1. Plattform', s2: '2. Zusatzmodule', s3: '3. Liefertempo', out: 'Geschätzte Dauer', cta: 'Mit diesem Umfang anfragen',
+    types: ['Web & SaaS', 'Boutique-Onlineshop', 'Mobile App', 'KI & RAG'],
+    mods: ['Zahlungsanbindung', 'KI-Assistent', 'WhatsApp-Benachrichtigung', 'Sicherheit & Protokolle'],
+    modes: ['Schnelle Erstversion (MVP)', 'Vollständiger Ausbau'],
+  },
+  es: {
+    title: 'Calculadora de alcance y plazo', lead: 'Elija lo que necesita y vea una estimación al instante.',
+    s1: '1. Plataforma', s2: '2. Módulos extra', s3: '3. Ritmo de entrega', out: 'Plazo estimado', cta: 'Continuar con este alcance',
+    types: ['Web y SaaS', 'Tienda boutique', 'App móvil', 'IA y RAG'],
+    mods: ['Integración de pagos', 'Asistente IA', 'Avisos por WhatsApp', 'Seguridad y registros'],
+    modes: ['Primera versión rápida (MVP)', 'Escala completa'],
+  },
+  fr: {
+    title: 'Estimateur de périmètre et délai', lead: 'Choisissez vos besoins et voyez le délai estimé.',
+    s1: '1. Plateforme', s2: '2. Modules en plus', s3: '3. Rythme', out: 'Délai estimé', cta: 'Poursuivre avec ce périmètre',
+    types: ['Web et SaaS', 'Boutique en ligne', 'Application mobile', 'IA et RAG'],
+    mods: ['Paiement en ligne', 'Assistant IA', 'Alertes WhatsApp', 'Sécurité et journaux'],
+    modes: ['Première version rapide (MVP)', 'Déploiement complet'],
+  },
+  ar: {
+    title: 'حاسبة النطاق والمدة', lead: 'اختر ما تحتاجه لتعرف المدة التقريبية للتسليم.',
+    s1: '1. نوع المنصة', s2: '2. وحدات إضافية', s3: '3. وتيرة التسليم', out: 'المدة التقريبية', cta: 'المتابعة بهذا النطاق',
+    types: ['ويب وSaaS', 'متجر إلكتروني', 'تطبيق جوال', 'ذكاء اصطناعي'],
+    mods: ['ربط الدفع', 'مساعد ذكي', 'إشعارات واتساب', 'أمان وسجلات'],
+    modes: ['إصدار أول سريع', 'إصدار متكامل'],
+  },
+};
+
 export function footer(lang: Lang, page?: Page) {
   const c = copies[lang];
+  const p = PORTAL_LABELS[lang];
   return `<footer class="foot">
 <div class="wrap">
 <div class="address"><img src="/assets/images/brand/logo-dark.svg" alt="11Hopem" width="153" height="34">
 <a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><span>${c.contact.placeValue}</span></div>
 <nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${navLinks(lang, page)}</nav>
+<nav aria-label="${p.head}"><h2>${p.head}</h2><a href="/tasks.html">${p.tasks}</a><a href="/payment.html">${p.payment}</a><a href="/status.html">${p.status}</a></nav>
 <nav aria-label="${c.footer.legal}"><h2>${c.footer.legal}</h2><a href="/legal/data-protection.html">${c.footer.kvkk}</a><a href="/legal/privacy-policy.html">${c.footer.privacy}</a><a href="/legal/cookie-policy.html">${c.footer.cookies}</a><a href="/legal/terms-of-service.html">${c.footer.terms}</a><a href="/legal/company-info.html">${c.footer.company}</a></nav>
 <p>© 2026 11Hopem</p>
 </div>
@@ -199,12 +260,49 @@ ${close(c)}`,
 <section class="section"><div class="wrap"><ul class="rows">${each(c.services.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p><small dir="ltr">${s.tools}</small></li>`)}</ul></div></section>
 ${close(c)}`,
 
-  packages: (lang, c) => `${head(c.packages.title, c.packages.lead)}
+  packages: (lang, c) => {
+    const e = ESTIMATOR_COPY[lang];
+    return `${head(c.packages.title, c.packages.lead)}
 <section class="section"><div class="wrap packages">${each(c.packages.items, (p, i) => `<article id="${PACKAGES[i].id}">
 <div><h2>${p.title}</h2><p>${p.text}</p><p class="weeks"><b dir="ltr">${PACKAGES[i].weeks}</b> ${c.packages.weeks}</p></div>
 <div><ul>${each(p.list, (l) => `<li>${l}</li>`)}</ul><a class="button solid" href="${path(lang, 'contact')}?package=${PACKAGES[i].id}">${c.packages.ask}</a></div>
 </article>`)}</div></section>
-${promises(c)}`,
+<section class="section tint" id="estimator"><div class="wrap">
+<h2>${e.title}</h2><p class="lead">${e.lead}</p>
+<div class="estimator-grid" data-estimator data-weeks-unit="${c.packages.weeks}" data-contact-url="${path(lang, 'contact')}">
+  <div>
+    <div class="est-group"><span class="est-label">${e.s1}</span>
+      <div class="choice-grid">
+        <button type="button" class="choice-btn active" aria-pressed="true" data-est-type="saas" data-min="4" data-max="6"><strong>${e.types[0]}</strong></button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-est-type="boutique" data-min="3" data-max="4"><strong>${e.types[1]}</strong></button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-est-type="field-sales" data-min="5" data-max="8"><strong>${e.types[2]}</strong></button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-est-type="custom" data-min="4" data-max="6"><strong>${e.types[3]}</strong></button>
+      </div>
+    </div>
+    <div class="est-group"><span class="est-label">${e.s2}</span>
+      <div class="choice-grid">
+        <button type="button" class="choice-btn" aria-pressed="false" data-est-mod="payment" data-add="1"><strong>${e.mods[0]}</strong></button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-est-mod="ai" data-add="1"><strong>${e.mods[1]}</strong></button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-est-mod="whatsapp" data-add="1"><strong>${e.mods[2]}</strong></button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-est-mod="security" data-add="1"><strong>${e.mods[3]}</strong></button>
+      </div>
+    </div>
+    <div class="est-group"><span class="est-label">${e.s3}</span>
+      <div class="choice-grid">
+        <button type="button" class="choice-btn active" aria-pressed="true" data-est-mode="mvp" data-mult="1"><strong>${e.modes[0]}</strong></button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-est-mode="full" data-mult="1.5"><strong>${e.modes[1]}</strong></button>
+      </div>
+    </div>
+  </div>
+  <div class="summary-box">
+    <div><span class="est-label">${e.out}</span><p class="weeks"><b id="estWeeksOut" dir="ltr">4–6</b> ${c.packages.weeks}</p></div>
+    <ul id="estScopeList" class="summary-list"><li><span>${e.types[0]}</span></li><li><span>${e.modes[0]}</span></li></ul>
+    <a id="estCtaLink" class="button solid" href="${path(lang, 'contact')}?package=custom">${e.cta}</a>
+  </div>
+</div>
+</div></section>
+${promises(c)}`;
+  },
 
   ai: (_, c) => `${head(c.ai.title, c.ai.lead)}
 <section class="section"><div class="wrap"><ul class="rows">${each(c.ai.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p></li>`)}</ul></div></section>

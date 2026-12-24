@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import nodePath from 'node:path';
 import { path, renderLegal, renderNotFound, renderPage, SITE } from './pages.ts';
+import { renderPaymentPage, renderStatusPage, renderTasksPage } from './portals.ts';
 import { LANGS, PAGES, type Page } from './types.ts';
 
 const root = nodePath.join(import.meta.dirname, '..');
@@ -25,11 +26,19 @@ const versioned = (file: string) =>
 fs.rmSync(out, { recursive: true, force: true });
 for (const item of COPIED) fs.cpSync(nodePath.join(root, item), nodePath.join(out, item), { recursive: true });
 
-const assets = { css: versioned('assets/css/site.css'), js: versioned('assets/js/site.js') };
+const assets = {
+  css: versioned('assets/css/site.css'),
+  js: versioned('assets/js/site.js'),
+  portalJs: versioned('assets/js/portal.js'),
+};
 const pages = Object.keys(PAGES) as Page[];
 for (const lang of LANGS) {
   for (const page of pages) write(path(lang, page).replace(/\/$/, '/index.html'), renderPage(lang, page, assets));
 }
+
+write('tasks.html', renderTasksPage(assets));
+write('payment.html', renderPaymentPage(assets));
+write('status.html', renderStatusPage(assets));
 
 const legalDir = nodePath.join(import.meta.dirname, 'legal');
 const legal = fs.readdirSync(legalDir);

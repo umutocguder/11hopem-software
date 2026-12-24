@@ -76,20 +76,26 @@ test('New-tab links are protected and removed content stays removed', () => {
   }
 });
 
-test('Published folder holds no keys, personal addresses, bank accounts or unfinished pages', () => {
+test('Published folder holds no keys, personal addresses, fake bank accounts or exposed src', () => {
   const files = fs.readdirSync(site, { recursive: true }).filter((file) => /\.(html|js|json|css|xml|txt|svg|webmanifest)$/.test(file));
   assert.ok(files.length > 50);
   for (const file of files) {
     const text = read(file);
-    for (const banned of [/AIza[\w-]{20}/, /@gmail\.com/, /\bTR\d{2} ?\d{4}/, /passcode|accessKey/, /type="password"/, /PCI-DSS|ISO 27001/, /Tescil Sürecinde/]) {
+    for (const banned of [/AIza[\w-]{20}/, /@gmail\.com/, /\bTR\d{2} ?\d{4}/, /passcode|accessKey/, /PCI-DSS|ISO 27001/, /Tescil Sürecinde/]) {
       assert.ok(!banned.test(text), `${file} must not contain ${banned}`);
     }
   }
   const { redirects } = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf-8')).hosting;
-  for (const page of ['tasks.html', 'payment.html', 'status.html', 'ops-console.html', 'src']) {
+  for (const page of ['ops-console.html', 'src']) {
     assert.ok(!fs.existsSync(path.join(site, page)), `${page} must not be published`);
   }
-  for (const page of ['/tasks.html', '/payment.html', '/gorevler', '/odeme', '/status.html', '/ops-console.html']) {
+  for (const page of ['tasks.html', 'payment.html', 'status.html']) {
+    assert.ok(fs.existsSync(path.join(site, page)), `${page} must be published`);
+  }
+  assert.ok(read('tasks.html').includes('portalLoginForm'), 'tasks.html must use real Firebase Auth login form');
+  assert.ok(read('payment.html').includes('Yakında'), 'payment.html must mark payment provider as coming soon');
+  assert.ok(read('packages.html').includes('id="estimator"'), 'packages.html must include interactive estimator');
+  for (const page of ['/gorevler', '/odeme', '/ops-console.html']) {
     const target = redirects.find((r) => r.source === page)?.destination;
     assert.ok(target && fs.existsSync(path.join(site, target)), `${page} must redirect to a published page`);
   }
