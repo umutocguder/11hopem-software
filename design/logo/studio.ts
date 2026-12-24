@@ -8,7 +8,6 @@ const TAU = 2 * Math.PI;
 const LOUDNESS = -20;
 
 export type Voice = (time: number) => number;
-export const pitch = (note: number) => 440 * 2 ** ((note - 69) / 12);
 
 export class Track {
   readonly dry = [new Float64Array(LENGTH), new Float64Array(LENGTH)];
@@ -54,18 +53,7 @@ export class Track {
   }
 }
 
-export const attack = (time: number, seconds: number) => Math.min(1, time / seconds);
 export const fall = (time: number, rate: number) => Math.exp(-time * rate);
-
-export function sweep(frequency: Voice, shape: (phase: number) => number = Math.sin): Voice {
-  let phase = 0;
-  return (time) => {
-    const step = (TAU * frequency(time)) / RATE / 8;
-    let sum = 0;
-    for (let i = 0; i < 8; i++) sum += shape((phase += step));
-    return sum / 8;
-  };
-}
 
 function reverb(input: Float64Array, spread: number, decay: number) {
   const out = new Float64Array(LENGTH);
@@ -130,7 +118,7 @@ function mix(track: Track, decay: number) {
   const gain = 10 ** ((LOUDNESS - loudness(channels)) / 20);
   return channels.map((channel) => channel.map((value) => {
     const size = Math.abs(value * gain);
-    return size < 0.45 ? value * gain : Math.sign(value) * (0.45 + 0.25 * Math.tanh((size - 0.45) / 0.25));
+    return size < 0.6 ? value * gain : Math.sign(value) * (0.6 + 0.35 * Math.tanh((size - 0.6) / 0.35));
   }));
 }
 
@@ -148,10 +136,9 @@ export type Kit = {
 
 export function render(kit: Kit, beats: Beats) {
   const track = new Track(1109);
-  const nudges = beats.nudges ?? [];
   beats.keys.forEach((at, i) => kit.key(track, at, i));
-  nudges.forEach((at, i) => kit.nudge(track, at, i));
-  if (!(nudges[0] >= beats.bend.from)) kit.bend(track, beats);
+  beats.nudges.forEach((at, i) => kit.nudge(track, at, i));
+  kit.bend(track, beats);
   kit.land(track, beats.land);
   beats.letters.filter((at) => !beats.keys.includes(at)).sort((a, b) => a - b).forEach((at, i) => kit.letter(track, at, i));
   kit.finish(track, beats.finish);
