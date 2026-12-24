@@ -5,16 +5,18 @@ import { MOTIONS } from './motions.ts';
 import { SOUNDS } from './sound.ts';
 
 const here = (file: string) => new URL(file, import.meta.url);
-const script = (file: string) => stripTypeScriptTypes(readFileSync(here(file), 'utf8')).replace(/^import .*$/gm, '').replace(/^export (?=const|function|type)/gm, '');
 const base64 = (file: string) => readFileSync(here(file)).toString('base64');
-const audio = Object.fromEntries(Object.keys(SOUNDS).map((id) => [id, base64(`sounds/${id}.mp3`)]));
-const names = Object.fromEntries(Object.entries(SOUNDS).map(([id, sound]) => [id, sound.name]));
-const COLOURS = { current: 'Bugünkü mavi', ember: 'Siyah, turuncu (önerim)', electric: 'Canlı mavi', coral: 'Lacivert, mercan', forest: 'Yeşil', violet: 'Mor' };
+const module = (name: string) => {
+  const source = readFileSync(here(`${name}.ts`), 'utf8');
+  const names = [...source.matchAll(/^export (?:const|function|class) (\w+)/gm)].map((match) => match[1]);
+  const body = stripTypeScriptTypes(source).replace(/^import (\{.*\}) from '\.\/(\w+)\.ts';$/gm, 'const $1 = $2;').replace(/^export (?=const|function|class)/gm, '');
+  return `const ${name} = (() => {\n${body}\nreturn { ${names.join(', ')} };\n})();`;
+};
 
-const option = (group: string, id: string, title: string, text = '') =>
-  `<label><input type="radio" name="${group}" value="${id}"><span><b>${title}</b>${text && `<small>${text}</small>`}</span></label>`;
+const LIKED = ['four', 'arrow', 'enter', 'jump', 'laser', 'laptop', 'thock'];
 const numbered = (group: string, items: Record<string, { name: string; text: string }>) =>
-  Object.entries(items).map(([id, item], i) => option(group, id, `${i + 1}. ${item.name}`, item.text)).join('');
+  Object.entries(items).map(([id, item], i) =>
+    `<label><input type="radio" name="${group}" value="${id}"><span><b>${i + 1}. ${item.name}</b> <em>${LIKED.includes(id) ? 'seçtiğiniz' : 'yeni'}</em><small>${item.text}</small></span></label>`).join('');
 
 writeFileSync(here('picker.html'), `<!doctype html>
 <html lang="tr">
@@ -22,7 +24,7 @@ writeFileSync(here('picker.html'), `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="11Hopem">
-<title>11Hopem logo: animasyon, ses ve renk seçimi</title>
+<title>11Hopem logo: animasyon ve ses seçimi</title>
 <style>
 @font-face { font-family: Archivo; src: url(data:font/woff2;base64,${base64('../../assets/fonts/archivo-700-latin.woff2')}) format('woff2'); font-weight: 700; }
 * { box-sizing: border-box; }
@@ -43,62 +45,84 @@ legend { padding: 0; }
 label { display: flex; gap: 12px; align-items: baseline; padding: 11px 10px; border-top: 1px solid #e6e7eb; cursor: pointer; }
 label:hover { background: #f4f5f7; }
 label:has(:checked) { background: #14161b; color: #fff; }
-label:has(:focus-visible), button:focus-visible { outline: 3px solid #ff5a1f; outline-offset: 2px; }
-input { accent-color: #ff5a1f; }
+label:has(:focus-visible), button:focus-visible { outline: 3px solid #6d2bff; outline-offset: 2px; }
+input { accent-color: #6d2bff; }
+em { font-size: 13px; font-style: normal; opacity: .8; }
 small { display: block; font-size: 14px; opacity: .8; }
-.colours { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+@media (max-width: 600px) { #play { display: none; } .bar { gap: 2px; margin-top: 8px; } .top { padding: 10px 0 8px; } }
 </style>
 </head>
 <body>
 <main>
-<h1>Animasyonu, sesi ve rengi seçin</h1>
-<p>Bir animasyona dokununca kendi sesiyle oynar. Sonra başka bir sese dokunup ikisini karıştırabilirsiniz.</p>
+<h1>Animasyonu ve sesi seçin</h1>
+<p>Bir animasyona dokununca kendi sesiyle oynar. Sonra başka bir sese dokunun: ses, seçtiğiniz animasyonun vuruşlarına kendini uydurur.</p>
 <div class="top">
 <button id="stage" type="button" aria-label="Yeniden oynat"></button>
-<div class="bar"><p id="choice" aria-live="polite"></p><button id="play" type="button">Yeniden oynat</button></div>
+<div class="bar"><p id="choice" aria-live="polite"></p><button id="play" type="button">Yeniden oynat</button><small id="note">Yeniden oynatmak için görüntüye dokunun. Telefonda ses gelmiyorsa sessiz modu kapatın.</small></div>
 </div>
 <div class="columns">
 <fieldset><legend><h2>Animasyon</h2></legend>${numbered('motion', MOTIONS)}</fieldset>
 <fieldset><legend><h2>Ses</h2></legend>${numbered('sound', SOUNDS)}</fieldset>
 </div>
-<fieldset><legend><h2>Renk</h2></legend><div class="colours">${Object.entries(COLOURS).map(([id, name]) => option('colour', id, name)).join('')}</div></fieldset>
 </main>
 <script>
 {
-${script('hop.ts')}
-${script('motions.ts')}
-const AUDIO = ${JSON.stringify(audio)};
-const SOUND_NAMES = ${JSON.stringify(names)};
-const COLOURS = ${JSON.stringify(COLOURS)};
-const LENGTH = 4.8;
-const chosen = { motion: 'slide', sound: MOTIONS.slide.sound, colour: 'current' };
+${['hop', 'motions', 'studio', 'sound'].map(module).join('\n')}
+const palette = hop.PALETTES.violet.tile;
+const { MOTIONS, STAGE } = motions;
+const { SOUNDS } = sound;
+const LENGTH = studio.SECONDS;
+const HINT = 'Yeniden oynatmak için görüntüye dokunun. Telefonda ses gelmiyorsa sessiz modu kapatın.';
+const chosen = { motion: 'four', sound: MOTIONS.four.sound };
 const element = (id) => document.getElementById(id);
-const player = new Audio();
+let ready = {};
+let speaker;
+let playing;
 let run = 0;
 
 const paint = (time) => {
-  element('stage').innerHTML = '<svg viewBox="' + STAGE.join(' ') + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + MOTIONS[chosen.motion].draw(PALETTES[chosen.colour], time) + '</svg>';
+  element('stage').innerHTML = '<svg viewBox="' + STAGE.join(' ') + '" aria-hidden="true">' + MOTIONS[chosen.motion].draw(palette, time) + '</svg>';
 };
 const show = () => {
   for (const group in chosen) document.querySelector('[name=' + group + '][value=' + chosen[group] + ']').checked = true;
   const place = (items, id) => Object.keys(items).indexOf(id) + 1;
-  element('choice').textContent = 'Seçiminiz: animasyon ' + place(MOTIONS, chosen.motion) + ' (' + MOTIONS[chosen.motion].name + '), ses ' + place(SOUND_NAMES, chosen.sound) + ' (' + SOUND_NAMES[chosen.sound] + '), renk ' + COLOURS[chosen.colour].replace(' (önerim)', '');
+  element('choice').textContent = 'Seçiminiz: animasyon ' + place(MOTIONS, chosen.motion) + ' (' + MOTIONS[chosen.motion].name + '), ses ' + place(SOUNDS, chosen.sound) + ' (' + SOUNDS[chosen.sound].name + ')';
 };
+const buffer = () => {
+  const id = chosen.motion + ' ' + chosen.sound;
+  if (ready.id !== id) {
+    const channels = studio.render(SOUNDS[chosen.sound], MOTIONS[chosen.motion].beats);
+    ready = { id, sound: speaker.createBuffer(2, channels[0].length, studio.RATE) };
+    channels.forEach((channel, side) => ready.sound.copyToChannel(Float32Array.from(channel), side));
+  }
+  return ready.sound;
+};
+const hush = () => { playing?.stop(); playing = undefined; };
 const play = async () => {
   const mine = ++run;
-  player.pause();
-  player.src = 'data:audio/mpeg;base64,' + AUDIO[chosen.sound];
+  hush();
   paint(0);
-  let heard = true;
-  try { await player.play(); } catch { heard = false; }
-  if (mine !== run) return;
-  const start = performance.now();
+  element('note').textContent = 'Ses hazırlanıyor…';
+  try {
+    speaker ??= new AudioContext();
+    await speaker.resume();
+    await new Promise((done) => setTimeout(done, 30));
+    if (mine !== run) return;
+    playing = speaker.createBufferSource();
+    playing.buffer = buffer();
+  } catch {
+    element('note').textContent = 'Ses açılamadı. Sayfayı yenileyip yeniden deneyin.';
+    return paint(LENGTH);
+  }
+  element('note').textContent = HINT;
+  playing.connect(speaker.destination);
+  const start = speaker.currentTime + 0.08;
+  playing.start(start);
   const step = () => {
     if (mine !== run) return;
-    const time = heard ? player.currentTime : (performance.now() - start) / 1000;
-    const over = time >= LENGTH - 0.05 || (heard && player.ended);
-    paint(over ? LENGTH : time);
-    if (!over) requestAnimationFrame(step);
+    const time = speaker.currentTime - start - (speaker.outputLatency || 0);
+    paint(Math.min(LENGTH, Math.max(0, time)));
+    if (time < LENGTH) requestAnimationFrame(step);
   };
   step();
 };
@@ -108,11 +132,12 @@ document.addEventListener('change', (event) => {
   chosen[name] = value;
   if (name === 'motion') chosen.sound = MOTIONS[value].sound;
   show();
-  if (name === 'colour') { run++; player.pause(); paint(LENGTH); } else play();
+  play();
 });
 document.addEventListener('click', (event) => {
   if (event.target.closest('#stage, #play') || (event.target.matches('input:checked') && event.detail)) play();
 });
+element('stage').style.background = palette.ground;
 show();
 paint(LENGTH);
 }
