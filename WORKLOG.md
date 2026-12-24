@@ -2,6 +2,10 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-25 03:10] Onaylanan ürün adları
+- **Karar:** Umut dokuz adı onayladı: 11Takes, 11Doors, 11Renewals, 11Vows, 11Posts, 11Payoffs, 11Prompts, 11Users, 11Replies.
+- Adlar proje klasörlerine ve MD dosyalarına işlendi. Logo, tasarım ve site içeriği bilerek değiştirilmedi; vitrin eski adları gösterir.
+
 ### [2026-12-25 01:00] Eski Özellikler (Görev Portalı, Ödeme, Hesaplayıcı, Sistem Durumu) v2.0.0 Sakin Tasarımına Entegre Edildi
 - **Kullanıcı Talebi**: Eski sitedeki özelliklerin (müşteri görev portalı, ödeme, hesaplayıcı, durum sayfası) v2.0.0'ın sakin, sade tasarımı ve mantıklı metinleriyle geri getirilmesi; görev portalının gerçek Firebase Auth ile güvenli kurulması; ödeme sayfasında ödeme sağlayıcısı ve kurum kısmının "Yakında" olarak işaretlenmesi.
 - **Yapılan Değişiklikler**:
