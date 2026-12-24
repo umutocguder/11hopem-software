@@ -28,6 +28,7 @@ const GLYPHS: Record<string, [string, number]> = {
   i: [`${bar(20, -X)}<path d="M20 -190V-218"/>`, W],
   ı: [bar(20, -X), W],
   l: [bar(20, -200), W],
+  v: ['<path stroke="none" fill="#fff" d="M0 -176H44L76 -58L108 -176H152L98 0H54Z"/>', WIDE],
   y: [`<path d="M20 -${X}V-76a56 56 0 0 0 56 56H100"/>${bar(LEG, -X)}<path d="M${LEG} -40V8a36 36 0 0 1 -36 36H30"/>`, WIDE],
   s: ['<path d="M116 -156H56a34 34 0 0 0 0 68H84a34 34 0 0 1 0 68H20"/>', 136],
   u: [`<path d="M20 -${X}V-76a56 56 0 0 0 56 56H100"/>${bar(LEG, -X)}`, WIDE],
@@ -97,40 +98,27 @@ const SIGNS: [string, string, string][] = [
 ];
 const signs = SIGNS.map(([name, text, icon], k) => {
   const x = 40 + k * 356;
-  return `<g transform="translate(${x} 100) scale(1.1)">${icon}</g><g transform="translate(${x} 480) scale(.1875)">${icon}</g><g transform="translate(${x + 64} 496) scale(.125)">${icon}</g><g transform="translate(${x + 112} 512) scale(.0625)">${icon}</g>
-${label(x, 418, 28, `${k + 1}  ${name}`, PAIR.ground)}${label(x, 452, 21, text, '#5b5470', 400)}`;
+  return `<g transform="translate(${x} 40) scale(1.1)">${icon}</g><g transform="translate(${x} 420) scale(.1875)">${icon}</g><g transform="translate(${x + 64} 436) scale(.125)">${icon}</g><g transform="translate(${x + 112} 452) scale(.0625)">${icon}</g>
+${label(x, 358, 28, `${k + 1}  ${name}`, PAIR.ground)}${label(x, 392, 21, text, '#5b5470', 400)}`;
 }).join('');
+writeFileSync(new URL('signs.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="510" viewBox="0 0 2200 510" fill="none" stroke="#fff" stroke-width="${W}">${box(0, 0, 2200, 510, '#fff')}${signs}</svg>\n`);
 
-const own = projects.filter((item) => item.own);
-if (own.length !== 11) throw new Error(`The squad needs eleven own products, found ${own.length}`);
-const carries = (name: string) => /^11(?!Hopem)/.test(name);
-const squad = [...own].sort((a, b) => Number(carries(b.name)) - Number(carries(a.name)));
-const LINES = [3, 3, 4, 1];
-let turn = 0;
-const pitch = LINES.map((count, row) => Array.from({ length: count }, (_, k) => {
-  const item = squad[turn++];
-  const x = 40 + (1240 / count) * (k + 0.5);
-  const y = 690 + row * 150;
-  return `${box(x - 9, y, 18, 72, carries(item.name) ? '#fff' : S)}<text x="${x}" y="${y + 106}" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="23" font-weight="600" fill="#fff" stroke="none">${item.name}</text>`;
-}).join('')).join('');
-
-const line = (text: string, y: number) => { const [body] = word(text, 170); return `<g transform="translate(1370 ${y}) scale(.3)">${ones(0, HOP)}${body}</g>`; };
-const family = `${label(40, 60, 34, 'Altı 11 işareti', PAIR.ground)}${signs}
-${box(40, 580, 1240, 720, PAIR.ground, ' rx="16"')}${label(76, 636, 32, 'İlk 11: kendi ürünlerimiz')}${label(560, 636, 22, 'Beyaz bugün 11 taşıyor, gümüş aday', S, 400)}${pitch}
-${box(1310, 580, 850, 720, PAIR.ground, ' rx="16"')}${label(1370, 636, 32, 'Üç basamak')}
-${label(1370, 694, 24, 'Kadrodaki ürün 11 ile yazılır', S, 400)}${line('wedding', 786)}${line('akademi', 896)}${line('create', 1006)}
-${label(1370, 1086, 24, 'Denenen ürün düz adını kullanır', S, 400)}${label(1370, 1126, 34, 'Kargo Kapımda')}${label(1640, 1126, 22, 'bir 11Hopem ürünü', S, 400)}
-${label(1370, 1202, 24, 'Müşteri işi kendi markasıdır', S, 400)}${label(1370, 1242, 34, 'Miss Betyy')}${label(1640, 1242, 22, 'yapan: 11Hopem', S, 400)}`;
-writeFileSync(new URL('family.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1340" viewBox="0 0 2200 1340" fill="none" stroke="#fff" stroke-width="${W}">${box(0, 0, 2200, 1340, '#fff')}${family}</svg>\n`);
-
-const NEW_NAMES: Record<string, string> = {
-  '11AICreate': 'kare', '11Wedding': 'wedding', '11AI Academy': 'academy', 'Kargo Kapımda': 'kapımda', 'Sigorta Takip': 'poliçe', 'Social Studio': 'social',
-  '11Hopem Finansör': 'bütçe', 'Growth Academy': 'growth', 'Çöpçatan AI': 'çöpçatan', 'Venture Lab': 'fikir', Friendzone: 'friendzone',
+const NEW_NAMES: Record<string, [string, string]> = {
+  '11AICreate': ['takes', '11 film çekimi'],
+  'Kargo Kapımda': ['doors', '11 kapı: kapında dene'],
+  'Sigorta Takip': ['renewals', '11 poliçe yenilemesi'],
+  '11Wedding': ['vows', '11 evlilik sözü'],
+  'Social Studio': ['posts', '11 paylaşım'],
+  '11Hopem Finansör': ['payoffs', '11 borç kapatma; emeğin karşılığı'],
+  '11AI Academy': ['prompts', '11 yapay zekâ komutu'],
+  'Growth Academy': ['users', 'İlk 11 kullanıcınız'],
+  'Çöpçatan AI': ['replies', '11 cevap'],
 };
-const cells = [...own.map((item) => [NEW_NAMES[item.name], `Bugünkü adı: ${item.name}`]), ['hopem', 'Ana marka']].map(([name, note], k) => {
+const cells = projects.filter((item) => item.own).map((item, k) => {
   const x = 40 + (k % 3) * 710;
-  const y = 40 + Math.floor(k / 3) * 290;
+  const y = 40 + Math.floor(k / 3) * 310;
+  const [name, meaning] = NEW_NAMES[item.name];
   const [body] = word(name, 170);
-  return `${box(x, y, 690, 270, PAIR.ground, ' rx="16"')}<g transform="translate(${x + 44} ${y + 158}) scale(.35)">${ones(0, HOP)}${body}</g>${label(x + 44, y + 238, 22, note, S, 400)}`;
+  return `${box(x, y, 690, 290, PAIR.ground, ' rx="16"')}<g transform="translate(${x + 44} ${y + 152}) scale(.38)">${ones(0, HOP)}${body}</g>${label(x + 44, y + 226, 24, meaning)}${label(x + 44, y + 258, 21, `Bugünkü adı: ${item.name}`, S, 400)}`;
 }).join('');
-writeFileSync(new URL('names.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1200" viewBox="0 0 2200 1200" fill="none" stroke="#fff" stroke-width="${W}">${box(0, 0, 2200, 1200, '#fff')}${cells}</svg>\n`);
+writeFileSync(new URL('names.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="990" viewBox="0 0 2200 990" fill="none" stroke="#fff" stroke-width="${W}">${box(0, 0, 2200, 990, '#fff')}${cells}</svg>\n`);
