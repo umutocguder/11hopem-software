@@ -1,12 +1,12 @@
 # 11Hopem
 
-**11Hopem**, Umut Öçgüder'in kurucusu ve CEO'su olduğu teknoloji ve kurumsal yazılım mühendisliği şirketidir. Şirketin resmi web sitesi ve dijital vitrini [11hopem.com](https://11hopem.com) alan adıdır.
+**11Hopem**, Umut Öçgüder'in kurucusu olduğu teknoloji ve kurumsal yazılım mühendisliği şirketidir. Şirketin resmi web sitesi ve dijital vitrini [11hopem.com](https://11hopem.com) alan adıdır.
 
 ---
 
 ## 🏢 Şirket ve Künye Bilgileri
 - **Ticaret Unvanı:** 11Hopem
-- **Kurucu:** Umut Öçgüder (`umutocgdr@gmail.com`)
+- **Kurucu:** Umut Öçgüder
 - **Resmi Web Sitesi:** [https://11hopem.com](https://11hopem.com)
 - **Telefon:** +90 (507) 490 26 05
 - **Merkez:** Ankara, Türkiye

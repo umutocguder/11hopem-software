@@ -1,6 +1,5 @@
 /**
  * Created by 11Hopem
- * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
  * Licensed under 11Hopem Proprietary License.
@@ -12,7 +11,6 @@ export const COMPANY_PROFILE = {
   founder: "11Hopem",
   jobTitle: "Mühendislik Heyeti",
   headquarters: "Ankara, Türkiye",
-  contactEmail: "umutocgdr@gmail.com",
   contactPhone: "+90-507-490-2605",
   website: "https://11hopem.com",
   canonicalDomain: "11hopem.com",

@@ -13,16 +13,12 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-test('Verify Ops Console and Status pages exist in root and public', () => {
+test('Verify Ops Console and Status pages exist in the project root', () => {
   const rootConsole = path.join(__dirname, '..', 'ops-console.html');
   const rootStatus = path.join(__dirname, '..', 'status.html');
-  const publicConsole = path.join(__dirname, '..', 'public', 'ops-console.html');
-  const publicStatus = path.join(__dirname, '..', 'public', 'status.html');
 
   assert.ok(fs.existsSync(rootConsole), 'ops-console.html must exist in project root');
   assert.ok(fs.existsSync(rootStatus), 'status.html must exist in project root');
-  assert.ok(fs.existsSync(publicConsole), 'ops-console.html must exist in public directory');
-  assert.ok(fs.existsSync(publicStatus), 'status.html must exist in public directory');
 });
 
 test('Verify Ops Console monitors all 28 ecosystem projects with 100% test coverage', () => {
@@ -77,9 +73,4 @@ test('Verify Ops Console monitors all 28 ecosystem projects with 100% test cover
       `Link missing rel="noopener noreferrer": ${link}`
     );
   }
-});
-
-test('Verify the home page footer links to the Ops Console', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf-8');
-  assert.ok(html.includes('href="/ops-console.html"'), 'index.html must link to /ops-console.html');
 });

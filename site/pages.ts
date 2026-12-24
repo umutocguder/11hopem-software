@@ -12,7 +12,6 @@ export const SITE = 'https://11hopem.com';
 export const copies: Record<Lang, Copy> = { tr, en, de, es, fr, ar };
 
 const PHONE = '+90 507 490 26 05';
-const EMAIL = 'umutocgdr@gmail.com';
 const WHATSAPP = 'https://wa.me/905074902605';
 const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
 const PACKAGES = [
@@ -61,7 +60,6 @@ function structuredData(lang: Lang, page: Page) {
         name: '11Hopem',
         url: `${SITE}/`,
         logo: `${SITE}/logo.png`,
-        email: EMAIL,
         telephone: PHONE.replaceAll(' ', ''),
         address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
       },
@@ -94,9 +92,8 @@ export function footer(lang: Lang, page?: Page) {
   return `<footer class="foot">
 <div class="wrap">
 <div class="address"><img src="/assets/images/brand/logo-dark.svg" alt="11Hopem" width="164" height="34">
-<a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><a href="mailto:${EMAIL}">${EMAIL}</a><span>${c.contact.placeValue}</span></div>
+<a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><span>${c.contact.placeValue}</span></div>
 <nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${navLinks(lang, page)}</nav>
-<nav aria-label="${c.footer.customers}"><h2>${c.footer.customers}</h2><a href="/tasks.html">${c.footer.portal}</a><a href="/payment.html">${c.footer.payment}</a><a href="/ops-console.html">${c.footer.status}</a></nav>
 <nav aria-label="${c.footer.legal}"><h2>${c.footer.legal}</h2><a href="/legal/data-protection.html">${c.footer.kvkk}</a><a href="/legal/privacy-policy.html">${c.footer.privacy}</a><a href="/legal/cookie-policy.html">${c.footer.cookies}</a><a href="/legal/terms-of-service.html">${c.footer.terms}</a><a href="/legal/company-info.html">${c.footer.company}</a></nav>
 <p>© 2026 11Hopem</p>
 </div>
@@ -232,7 +229,7 @@ ${close(c)}`,
 <label class="consent"><input type="checkbox" id="formKvkkConsent" required><span>${c.contact.consent.replace('{kvkk}', `<a href="/legal/data-protection.html" ${EXTERNAL}>${c.contact.kvkk}</a>`)}</span></label>
 <button class="button solid">${c.contact.submit}</button>
 </form>
-<dl><div><dt>${c.contact.phone}</dt><dd><a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a></dd></div><div><dt>${c.contact.email}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div><div><dt>${c.contact.place}</dt><dd>${c.contact.placeValue}</dd></div></dl>
+<dl><div><dt>${c.contact.phone}</dt><dd><a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a></dd></div><div><dt>${c.contact.place}</dt><dd>${c.contact.placeValue}</dd></div></dl>
 </div></section>`,
 };
 

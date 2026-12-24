@@ -161,7 +161,7 @@ p { text-wrap: pretty; max-width: 62ch; }
 .close p { margin-top: 18px; font-size: 1.2rem; color: #e6eeff; }
 
 .foot { background: var(--navy); color: #d5e0f7; }
-.foot .wrap { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; padding-block: 72px 36px; }
+.foot .wrap { display: grid; grid-template-columns: 1.6fr repeat(2, 1fr); gap: 40px; padding-block: 72px 36px; }
 .foot div div, .foot nav { display: grid; gap: 4px; align-content: start; justify-items: start; }
 .foot a { padding-block: 7px; text-decoration: none; }
 .foot a:hover { color: #fff; text-decoration: underline; }

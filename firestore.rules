@@ -602,39 +602,39 @@ service cloud.firestore {
     // 9. Hopem Payments: Secure payment records, package checkouts, and digital receipt tracking
     match /hopem_payments/{paymentId} {
       allow read: if isAdmin();
-      allow create: if isValidPayment(request.resource.data);
+      allow create: if isAdmin() && isValidPayment(request.resource.data);
       allow update: if isAdmin() && isValidPayment(request.resource.data) && isPaymentImmutableUnchanged();
       allow delete: if false;
     }
 
     // 10. Hopem Tasks: Kanban task board and client bug tracker
     match /hopem_tasks/{taskId} {
-      allow read: if true;
-      allow create: if isValidTask(request.resource.data);
-      allow update: if isValidTask(request.resource.data) && isTaskImmutableUnchanged();
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidTask(request.resource.data);
+      allow update: if isAdmin() && isValidTask(request.resource.data) && isTaskImmutableUnchanged();
       allow delete: if isAdmin();
     }
 
     // 11. Hopem Users: Invited client and workspace accounts for 11Hopem Portal
     match /hopem_users/{userId} {
-      allow read: if true;
-      allow create: if isValidUser(request.resource.data) && request.resource.data.role == 'client';
-      allow update: if isValidUser(request.resource.data) && isUserImmutableUnchanged();
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidUser(request.resource.data) && request.resource.data.role == 'client';
+      allow update: if isAdmin() && isValidUser(request.resource.data) && isUserImmutableUnchanged();
       allow delete: if isAdmin();
     }
 
     // 12. Hopem Boards: Project-specific Kanban boards opened by Admin
     match /hopem_boards/{boardId} {
-      allow read: if true;
-      allow create: if isValidBoard(request.resource.data);
-      allow update: if isValidBoard(request.resource.data) && isBoardImmutableUnchanged();
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidBoard(request.resource.data);
+      allow update: if isAdmin() && isValidBoard(request.resource.data) && isBoardImmutableUnchanged();
       allow delete: if isAdmin();
     }
 
     // 13. Hopem Mail Queue: Credential delivery queue & audit trail
     match /hopem_mail_queue/{mailId} {
       allow read: if isAdmin();
-      allow create: if isValidMailQueue(request.resource.data);
+      allow create: if isAdmin() && isValidMailQueue(request.resource.data);
       allow update: if isAdmin();
       allow delete: if false;
     }

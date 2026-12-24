@@ -15,7 +15,7 @@ export const es: Copy = {
     packages: { title: 'Paquetes y plazos | 11Hopem', desc: 'Paquetes para boutiques, venta en ruta, seguimiento de clientes por WhatsApp y productos a medida. Qué incluye cada uno y cuántas semanas lleva.' },
     ai: { title: 'IA | 11Hopem', desc: 'Asistentes que toman pedidos por WhatsApp, búsqueda en sus documentos y procesos que leen facturas. Así conectamos la IA con su trabajo diario.' },
     about: { title: 'Nosotros y preguntas | 11Hopem', desc: '11Hopem desarrolla software en Ankara. Cómo trabajamos, qué prometemos y respuestas sobre la propiedad del código, la confidencialidad y la garantía.' },
-    contact: { title: 'Contacto | 11Hopem', desc: 'Cuéntenos su proyecto por WhatsApp, teléfono o correo. Los primeros 30 minutos son gratis y recibe una propuesta con alcance y plazo claros.' },
+    contact: { title: 'Contacto | 11Hopem', desc: 'Cuéntenos su proyecto por WhatsApp o teléfono. Los primeros 30 minutos son gratis y recibe una propuesta con alcance y plazo claros.' },
   },
   hero: {
     title: 'Conectamos su negocio con el software',
@@ -122,8 +122,8 @@ export const es: Copy = {
     kvkk: 'aviso de protección de datos (en turco)',
     submit: 'Abrir en WhatsApp',
     greeting: 'Hola, escribo desde 11hopem.com.',
-    phone: 'Teléfono y WhatsApp', email: 'Correo', place: 'Ubicación', placeValue: 'Ankara, Turquía',
+    phone: 'Teléfono y WhatsApp', place: 'Ubicación', placeValue: 'Ankara, Turquía',
   },
-  footer: { portal: 'Portal de clientes', payment: 'Pago', status: 'Estado del sistema', privacy: 'Privacidad', kvkk: 'Protección de datos', cookies: 'Cookies', terms: 'Condiciones de uso', company: 'Datos de la empresa', pages: 'Páginas', customers: 'Clientes', legal: 'Legal' },
+  footer: { privacy: 'Privacidad', kvkk: 'Protección de datos', cookies: 'Cookies', terms: 'Condiciones de uso', company: 'Datos de la empresa', pages: 'Páginas', legal: 'Legal' },
   notFound: { title: 'Esta página no existe', lead: 'Puede que la dirección haya cambiado o esté mal escrita.', back: 'Volver al inicio' },
 };

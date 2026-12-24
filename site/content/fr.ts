@@ -15,7 +15,7 @@ export const fr: Copy = {
     packages: { title: 'Forfaits et délais | 11Hopem', desc: 'Forfaits pour boutiques, vente terrain, suivi client sur WhatsApp et produits sur mesure. Ce que contient chacun et le nombre de semaines nécessaires.' },
     ai: { title: 'IA | 11Hopem', desc: 'Assistants qui prennent des commandes sur WhatsApp, recherche dans vos documents et lecture de factures. Comment nous relions l’IA à votre travail.' },
     about: { title: 'À propos et questions | 11Hopem', desc: '11Hopem développe des logiciels à Ankara. Notre façon de travailler, nos engagements et des réponses sur le code, la confidentialité et la garantie.' },
-    contact: { title: 'Contact | 11Hopem', desc: 'Décrivez votre projet par WhatsApp, téléphone ou e-mail. Les 30 premières minutes sont gratuites et vous recevez une proposition au périmètre clair.' },
+    contact: { title: 'Contact | 11Hopem', desc: 'Décrivez votre projet par WhatsApp ou téléphone. Les 30 premières minutes sont gratuites et vous recevez une proposition au périmètre clair.' },
   },
   hero: {
     title: 'Nous relions votre activité au logiciel',
@@ -122,8 +122,8 @@ export const fr: Copy = {
     kvkk: 'notice de protection des données (en turc)',
     submit: 'Ouvrir dans WhatsApp',
     greeting: 'Bonjour, je vous écris depuis 11hopem.com.',
-    phone: 'Téléphone et WhatsApp', email: 'E-mail', place: 'Lieu', placeValue: 'Ankara, Turquie',
+    phone: 'Téléphone et WhatsApp', place: 'Lieu', placeValue: 'Ankara, Turquie',
   },
-  footer: { portal: 'Espace client', payment: 'Paiement', status: 'État du système', privacy: 'Confidentialité', kvkk: 'Protection des données', cookies: 'Cookies', terms: 'Conditions d’utilisation', company: 'Mentions légales', pages: 'Pages', customers: 'Clients', legal: 'Informations légales' },
+  footer: { privacy: 'Confidentialité', kvkk: 'Protection des données', cookies: 'Cookies', terms: 'Conditions d’utilisation', company: 'Mentions légales', pages: 'Pages', legal: 'Informations légales' },
   notFound: { title: 'Cette page n’existe pas', lead: 'L’adresse a peut-être changé ou contient une erreur.', back: 'Retour à l’accueil' },
 };

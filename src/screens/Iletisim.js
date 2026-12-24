@@ -7,7 +7,6 @@ const Iletisim = ({ navigation }) => (
     <View style={{ flex: 1.1, justifyContent: 'center', alignItems: 'center' }}>
       <Text style={{ fontSize: 22, fontWeight: 'bold' }}>11Hopem İletişim</Text>
       <Text style={{ fontSize: 18, marginTop: 10 }}>📞 0(507)-490-2605</Text>
-      <Text style={{ fontSize: 16, marginTop: 5 }}>✉️ umutocgdr@gmail.com</Text>
     </View>
     <View style={{ flex: 0.1, alignItems: 'center' }}>
       <TouchableOpacity onPress={() => navigation.navigate('LoginGiris')}>

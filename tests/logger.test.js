@@ -9,8 +9,9 @@ import assert from 'node:assert/strict';
 import { TelemetryLogger, scrubSensitiveData, toFirestoreFields } from '../src/telemetry/logger.js';
 import { FIREBASE_ECOSYSTEM_CONFIG } from '../src/telemetry/firebaseConfig.js';
 
-test('FIREBASE_ECOSYSTEM_CONFIG targets umutocgdr@gmail.com and hopem-software-cloud', () => {
-  assert.equal(FIREBASE_ECOSYSTEM_CONFIG.account, 'umutocgdr@gmail.com');
+test('Telemetry config targets the project and holds no key or personal address', () => {
+  assert.equal(FIREBASE_ECOSYSTEM_CONFIG.apiKey, undefined);
+  assert.equal(FIREBASE_ECOSYSTEM_CONFIG.account, undefined);
   assert.equal(FIREBASE_ECOSYSTEM_CONFIG.projectId, 'hopem-software-cloud');
 });
 

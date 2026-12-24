@@ -64,7 +64,7 @@ follow-up · custom MVP & AI (4–6 weeks).
 - Static HTML/CSS/JS, no framework. `npm run build` (`site/build.ts`) generates `public/`, the
   deploy folder, from `site/content/<lang>.ts`, `site/projects.ts` and `site/pages.ts`.
 - Six languages (tr, en, de, es, fr, ar), each with its own static pages. Turkish is at `/`.
-- Firebase (`hopem-software-cloud`) telemetry is a standing project requirement.
+- Firebase (`hopem-software-cloud`) hosts the site. No Google key is published with it.
 - Code layer is English-only; UI copy is Turkish-first.
 
 **Undecided / not established:** pricing figures are not published on the site; no company
@@ -79,10 +79,10 @@ registration number or VAT identity is claimed as a limited company.
   pixel-identical at 1:1, and the ICO/PNG set derives from the same render.
 - The founder is named **Umut Öçgüder**, identified as *Kurucu* (founder). The "CEO" title was
   removed by the user on 28.10.2026 and must not be reintroduced.
-- Contact e-mail is strictly **umutocgdr@gmail.com**. No `@11hopem.com` e-mail addresses exist
-  or belong to the owner (`info@11hopem.com`, `contact@11hopem.com`, `kvkk@11hopem.com`, `privacy@11hopem.com`
-  were all fabricated placeholders and have been completely removed across the entire repository).
-  Never reintroduce any `@11hopem.com` address.
+- No e-mail address is published: contact is phone and WhatsApp. The owner's personal address stays out of
+  the site and the repo, and no `@11hopem.com` mailbox exists, so none may be written.
+- The site has no login, takes no payment and prints no bank account. A login or payment page may return only
+  with server-side authentication, a real payment provider and verified account details.
 - The "Resmi Domain: 11hopem.com" callout was removed from marketing surfaces at the user's
   request; the domain row inside the legal company-information page remains as registry fact.
 

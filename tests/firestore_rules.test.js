@@ -1527,10 +1527,15 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.ok(userMatch, 'Must define match /hopem_users/{userId}');
     const userRulesBody = userMatch[1];
 
-    assert.match(userRulesBody, /allow create:\s*if isValidUser\(request\.resource\.data\) && request\.resource\.data\.role == 'client';/, 'Create must enforce isValidUser and prevent self-assigned admin role');
-    assert.match(userRulesBody, /allow update:\s*if isValidUser\(request\.resource\.data\) && isUserImmutableUnchanged\(\);/, 'Update must enforce isValidUser and isUserImmutableUnchanged');
+    assert.match(userRulesBody, /allow create:\s*if isAdmin\(\) && isValidUser\(request\.resource\.data\) && request\.resource\.data\.role == 'client';/, 'Create must enforce isValidUser and prevent self-assigned admin role');
+    assert.match(userRulesBody, /allow update:\s*if isAdmin\(\) && isValidUser\(request\.resource\.data\) && isUserImmutableUnchanged\(\);/, 'Update must enforce isValidUser and isUserImmutableUnchanged');
     assert.match(userRulesBody, /allow delete:\s*if isAdmin\(\);/, 'Delete must be restricted to isAdmin');
     assert.match(content, /request\.resource\.data\.role == resource\.data\.role/, 'isUserImmutableUnchanged must block role privilege escalation');
+
+    for (const name of ['payments', 'tasks', 'users', 'boards', 'mail_queue']) {
+      const [, body] = content.match(new RegExp(`match /hopem_${name}/\\{\\w+\\} \\{([^}]*)`));
+      for (const rule of body.match(/allow .*/g)) assert.match(rule, /if (isAdmin\(\)|false)/, `hopem_${name} must be closed to visitors: ${rule}`);
+    }
 
     const paymentMatch = content.match(/match \/hopem_payments\/\{paymentId\}\s*\{([\s\S]*?)\}/);
     assert.ok(paymentMatch, 'Must define match /hopem_payments/{paymentId}');
@@ -1548,15 +1553,15 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
 
     const boardMatch = content.match(/match \/hopem_boards\/\{boardId\}\s*\{([\s\S]*?)\}/);
     assert.ok(boardMatch, 'Must define match /hopem_boards/{boardId}');
-    assert.match(boardMatch[1], /allow read:\s*if true;/);
-    assert.match(boardMatch[1], /allow create:\s*if isValidBoard\(request\.resource\.data\);/);
-    assert.match(boardMatch[1], /allow update:\s*if isValidBoard\(request\.resource\.data\) && isBoardImmutableUnchanged\(\);/);
+    assert.match(boardMatch[1], /allow read:\s*if isAdmin\(\);/);
+    assert.match(boardMatch[1], /allow create:\s*if isAdmin\(\) && isValidBoard\(request\.resource\.data\);/);
+    assert.match(boardMatch[1], /allow update:\s*if isAdmin\(\) && isValidBoard\(request\.resource\.data\) && isBoardImmutableUnchanged\(\);/);
     assert.match(boardMatch[1], /allow delete:\s*if isAdmin\(\);/);
 
     const mailMatch = content.match(/match \/hopem_mail_queue\/\{mailId\}\s*\{([\s\S]*?)\}/);
     assert.ok(mailMatch, 'Must define match /hopem_mail_queue/{mailId}');
     assert.match(mailMatch[1], /allow read:\s*if isAdmin\(\);/);
-    assert.match(mailMatch[1], /allow create:\s*if isValidMailQueue\(request\.resource\.data\);/);
+    assert.match(mailMatch[1], /allow create:\s*if isAdmin\(\) && isValidMailQueue\(request\.resource\.data\);/);
     assert.match(mailMatch[1], /allow update:\s*if isAdmin\(\);/);
     assert.match(mailMatch[1], /allow delete:\s*if false;/);
   });

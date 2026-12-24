@@ -15,7 +15,7 @@ export const en: Copy = {
     packages: { title: 'Packages and timelines | 11Hopem', desc: 'Packages for boutique stores, field sales, WhatsApp customer follow-up and custom products. See what each one includes and how many weeks it takes.' },
     ai: { title: 'AI | 11Hopem', desc: 'Assistants that take orders on WhatsApp, search that answers from your documents and flows that read invoices. How we connect AI to your daily work.' },
     about: { title: 'About and questions | 11Hopem', desc: '11Hopem builds software in Ankara. How we work, what we promise and answers to common questions about code ownership, confidentiality and warranty.' },
-    contact: { title: 'Contact | 11Hopem', desc: 'Tell us about your project on WhatsApp, by phone or by email. The first 30 minutes are free and you get a proposal with a clear scope and timeline.' },
+    contact: { title: 'Contact | 11Hopem', desc: 'Tell us about your project on WhatsApp or by phone. The first 30 minutes are free and you get a proposal with a clear scope and timeline.' },
   },
   hero: {
     title: 'We connect your business to software',
@@ -122,8 +122,8 @@ export const en: Copy = {
     kvkk: 'data protection notice (Turkish)',
     submit: 'Open in WhatsApp',
     greeting: 'Hello, I am writing from 11hopem.com.',
-    phone: 'Phone and WhatsApp', email: 'Email', place: 'Location', placeValue: 'Ankara, Türkiye',
+    phone: 'Phone and WhatsApp', place: 'Location', placeValue: 'Ankara, Türkiye',
   },
-  footer: { portal: 'Client portal', payment: 'Payment', status: 'System status', privacy: 'Privacy', kvkk: 'Data protection', cookies: 'Cookies', terms: 'Terms of use', company: 'Company details', pages: 'Pages', customers: 'Clients', legal: 'Legal' },
+  footer: { privacy: 'Privacy', kvkk: 'Data protection', cookies: 'Cookies', terms: 'Terms of use', company: 'Company details', pages: 'Pages', legal: 'Legal' },
   notFound: { title: 'This page does not exist', lead: 'The address may have changed or been mistyped.', back: 'Back to home' },
 };
