@@ -1,38 +1,52 @@
 // Created by 11Hopem
-import type { Beats } from './motions.ts';
-import { fall, type Kit, type Track } from './studio.ts';
+import { ORDER, type Beats } from './motions.ts';
+import { fall, mix, Track } from './studio.ts';
 
-const MODES = [240, 2900, 4300, 6100];
-const STEPS = 12;
-const GAP = 0.045;
-const RELEASE = 0.85;
-
-type Hit = { weight?: number; pan?: number; gain?: number; body?: number; release?: number };
-function strike(s: Track, at: number, { weight = 1, pan = 0, gain = 1, body = 0.35, release = RELEASE }: Hit = {}) {
-  const drift = 1 + 0.05 * s.noise();
-  const hit = (start: number, level: number, tune: number) => {
-    const modes = MODES.map((f, i) => ({ turn: (2 * Math.PI * f * drift * tune) / weight ** 0.6, rate: (160 * (1 + i * 0.5)) / weight, level: 0.72 ** i }));
-    const snap = s.band(2600, 14000);
-    const puff = s.band(90, 700);
-    s.add(start, 0.3, (t) => level * (body * modes.reduce((sum, m) => sum + m.level * fall(t, m.rate) * Math.sin(m.turn * t), 0) * 0.5
-      + 2.4 * fall(t, 420) * snap(t) + 0.7 * body * weight * fall(t, 70) * puff(t)), { pan, room: 0.06 });
-  };
-  hit(at, gain, 1);
-  if (release) hit(at + GAP * weight, gain * release, 1.35);
-}
-
-function ratchet(beats: Beats, play: (at: number, index: number) => void) {
-  for (let k = 1, t = beats.bend.from; k <= STEPS && t < beats.land; t += 0.002) {
-    if (beats.amount(t) >= (k - 0.9) / STEPS) play(t, k++);
-  }
-}
-
-export const CLICKY: Kit = {
-  decay: 0.3,
-  key: (s, at, i) => strike(s, at, { pan: i % 2 ? 0.2 : -0.2, weight: 1.15 - (i % 3) * 0.06, gain: 1.1 - (i % 2) * 0.12 }),
-  nudge: (s, at, i) => strike(s, at, { pan: 0.35 - i * 0.1, weight: 1 - i * 0.04 }),
-  bend: (s, beats) => ratchet(beats, (at, i) => strike(s, at, { release: 0, body: 0.175, pan: 0.4 - (0.6 * i) / STEPS, weight: 0.85 - (0.25 * i) / STEPS, gain: 0.45 })),
-  land: (s, at) => strike(s, at, { weight: 1.5, gain: 1.15 }),
-  letter: (s, at, i) => strike(s, at, { pan: -0.4 + (i % 6) * 0.16, gain: 0.78 + 0.1 * (i % 3) }),
-  finish: (s, at) => strike(s, at, { weight: 1.9, gain: 1.35, pan: 0.15 }),
+export type Switch = { name: string; text: string; decay: number; modes: number[]; ring: number; body: number; click: number; low: number; bright: number; snap: number; puff: number; up: number; gap: number; room: number };
+export const SOUNDS: Record<string, Switch> = {
+  clicky: { name: 'Tıkırtılı klavye', text: 'İnce ve keskin. Basış ve bırakış ayrı duyulur.', decay: 0.3, modes: [240, 2900, 4300, 6100], ring: 160, body: 0.35, click: 2.4, low: 2600, bright: 14000, snap: 420, puff: 0.7, up: 0.85, gap: 0.045, room: 0.06 },
+  laptop: { name: 'Dizüstü klavye', text: 'Kısa ve kuru. İnce tuşlu dizüstü bilgisayar.', decay: 0.35, modes: [420, 980, 1850, 2700, 3600], ring: 210, body: 0.5, click: 0.9, low: 900, bright: 5200, snap: 330, puff: 1.4, up: 0.4, gap: 0.06, room: 0.08 },
+  thock: { name: 'Tok klavye', text: 'Kalın, dolgun ve yumuşak.', decay: 0.6, modes: [128, 262, 455, 880, 1450], ring: 58, body: 1.5, click: 0.4, low: 900, bright: 3000, snap: 330, puff: 1.4, up: 0.28, gap: 0.085, room: 0.2 },
+  cream: { name: 'Kremsi klavye', text: 'Yuvarlak ve pürüzsüz, yağlanmış tuş gibi.', decay: 0.45, modes: [330, 610, 1120], ring: 95, body: 1.4, click: 0.12, low: 500, bright: 2200, snap: 260, puff: 0.5, up: 0.35, gap: 0.075, room: 0.12 },
+  spring: { name: 'Yaylı klavye', text: 'Eski ofis klavyesi, vuruşun ardından yay çınlar.', decay: 0.55, modes: [190, 1240, 2310, 3680, 5200], ring: 30, body: 0.8, click: 1.7, low: 900, bright: 9000, snap: 330, puff: 1.4, up: 0.5, gap: 0.1, room: 0.16 },
+  metal: { name: 'Metal kasa', text: 'Tuş metal gövdeye vurur, ses uzayarak söner.', decay: 0.65, modes: [540, 1730, 3140, 4870], ring: 42, body: 0.55, click: 0.8, low: 1500, bright: 8000, snap: 300, puff: 1.1, up: 0.3, gap: 0.08, room: 0.2 },
+  wood: { name: 'Ahşap masa', text: 'Klavye ahşap masada, her vuruşta masa da tınlar.', decay: 0.55, modes: [205, 398, 690, 1010], ring: 40, body: 1.7, click: 0.3, low: 700, bright: 2600, snap: 200, puff: 2.2, up: 0.2, gap: 0.09, room: 0.28 },
+  felt: { name: 'Sessiz klavye', text: 'Boğuk ve alçak sesli, gece çalışır gibi.', decay: 0.25, modes: [150, 300], ring: 120, body: 0.7, click: 0.5, low: 150, bright: 500, snap: 90, puff: 2.6, up: 0.22, gap: 0.09, room: 0.05 },
+  space: { name: 'Boşluk çubuğu', text: 'Hep en büyük tuş: ağır iniş, belirgin geri dönüş.', decay: 0.5, modes: [96, 740, 1650], ring: 62, body: 1.2, click: 1.5, low: 1500, bright: 6000, snap: 240, puff: 1.6, up: 0.6, gap: 0.14, room: 0.2 },
+  glass: { name: 'Telefon klavyesi', text: 'Ekran klavyesinde yazmak gibi: kısa, ince ve temiz.', decay: 0.4, modes: [1480, 3900], ring: 300, body: 0.7, click: 0.25, low: 1800, bright: 7000, snap: 500, puff: 0.9, up: 0, gap: 0.05, room: 0.1 },
 };
+
+type Stroke = { at: number; bar: number; power: number; weight: number; up: number };
+const QUIET = 0.3;
+
+export function strokes({ keys, hits, locks }: Beats): Stroke[] {
+  return [
+    ...keys.map((at, bar) => ({ at, bar, power: 0.72 + 0.1 * (bar % 2), weight: 1.06 - (bar % 3) * 0.06, up: QUIET })),
+    ...hits.map(({ at, bar, power }) => ({ at, bar, power: power * 0.9, weight: 0.9 + power * 0.5, up: QUIET })),
+    ...ORDER.flatMap((bars, letter) => {
+      const last = Math.max(...bars.map((bar) => locks[bar]));
+      return bars.map((bar) => {
+        const closing = locks[bar] === last;
+        if (letter === ORDER.length - 1) return { at: locks[bar], bar, power: closing ? 1.35 : 0.95, weight: closing ? 1.8 : 1.3, up: closing ? 1 : 0 };
+        return { at: locks[bar], bar, power: closing ? 1 : 0.62, weight: closing ? 1.25 : 0.88, up: closing ? QUIET : 0 };
+      });
+    }),
+  ].sort((a, b) => a.at - b.at);
+}
+
+export function render(kit: Switch, beats: Beats) {
+  const track = new Track(1109);
+  for (const { at, bar, power, weight, up } of strokes(beats)) {
+    const drift = 1 + 0.04 * track.noise();
+    const hit = (start: number, level: number, tune: number) => {
+      const modes = kit.modes.map((f, i) => ({ turn: (2 * Math.PI * f * drift * tune) / weight ** 0.6, rate: (kit.ring * (1 + i * 0.5)) / weight, level: 0.72 ** i }));
+      const snap = track.band(kit.low, kit.bright);
+      const puff = track.band(90, 700);
+      track.add(start, 0.3, (t) => level * (kit.body * modes.reduce((sum, m) => sum + m.level * fall(t, m.rate) * Math.sin(m.turn * t), 0) * 0.5
+        + kit.click * fall(t, kit.snap) * snap(t) + kit.puff * kit.body * weight * fall(t, 70) * puff(t)), { pan: (bar - 5) * 0.1, room: kit.room });
+    };
+    hit(at, power, 1);
+    if (up && kit.up) hit(at + kit.gap * weight, power * kit.up * up, 1.35);
+  }
+  return mix(track, kit.decay);
+}
