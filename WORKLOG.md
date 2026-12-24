@@ -2,6 +2,14 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-24 11:15] v2.0.0 canlıya çıktı, eksikler kapatıldı
+- Umut'un isteği: yayın öncesi eksikler tespit edilip giderilsin, sonra yayınlansın.
+- Yayından kalktı: müşteri portalı (giriş bilgileri tarayıcı kodundaydı), ödeme sayfası (kart formu bankaya bağlı değildi, IBAN'lar geçersizdi), sistem durumu sayfası (rakamlar rastgele üretiliyordu). Eski adresler 302 ile iletişim sayfasına ya da ana sayfaya gider.
+- `src/` artık yayınlanmıyor. Siteden Google anahtarı ve kişisel e-posta çıktı; iletişim telefon ve WhatsApp.
+- `firestore.rules`: `hopem_*` koleksiyonları ziyaretçiye kapandı. Diğer koleksiyonlar değişmedi.
+- KVKK, gizlilik, çerez, kullanım koşulları ve künye sitenin gerçekte yaptığına göre yeniden yazıldı.
+- Açık konu: vergi ve sicil bilgisi Umut'tan bekleniyor. Portal ancak sunucu tarafında doğrulanan girişle, ödeme ancak gerçek ödeme kuruluşuyla geri gelir. Eski kod 13b7e08'de.
+
 ### [2026-12-24 02:50] Site baştan yazıldı
 - Umut'un isteği: "taşeron yok" satırı silinsin, site yeni logo, yeni renkler ve videodaki reklamla baştan tasarlansın.
 - Tanıtım sayfaları artık `site/` altındaki TypeScript üreticiden çıkıyor: 6 dilde 42 sayfa, 5 yasal belge, 404 ve site haritası. Eski `index.html` ve diğer kök sayfalar, `main.js`, `translations.js`, `style.css` ve Python betikleri silindi.
