@@ -1,5 +1,6 @@
 // Created by 11Hopem
 import { writeFileSync } from 'node:fs';
+import { projects } from '../../site/projects.ts';
 import { PAIR } from './colours.ts';
 
 const W = 40;
@@ -22,6 +23,8 @@ const GLYPHS: Record<string, [string, number]> = {
   a: [left + bar(LEG, -X), WIDE],
   g: [left + `<path d="M${LEG} -${X}V8a36 36 0 0 1 -36 36H30"/>`, WIDE],
   e: [`<path d="M119 -38A56 56 0 0 1 76 -20A56 56 0 0 1 20 -76V-100a56 56 0 0 1 112 0V-68"/><path stroke-width="32" d="M20 -84H${LEG}"/>`, WIDE],
+  c: ['<path d="M119 -38A56 56 0 0 1 76 -20A56 56 0 0 1 20 -76V-100A56 56 0 0 1 119 -138"/>', 128],
+  t: ['<path d="M20 -210V-68a48 48 0 0 0 48 48H104M52 -156H104"/>', 104],
   i: [`${bar(20, -X)}<path d="M20 -190V-218"/>`, W],
   r: [`${bar(20, -X)}<path d="M52 -156H108"/>`, 108],
   k: [`${bar(20, -200)}<path stroke="none" fill="#fff" d="M52 -104L98 -176H146L94 -92L152 0H102L52 -80Z"/>`, WIDE],
@@ -67,3 +70,42 @@ const rows = ROWS.map(([name, text, icon, build], k) => {
 ${label(420, top + 58, 32, name)}${label(420, top + 94, 24, text, PAIR.second, 400)}${words}`;
 }).join('');
 writeFileSync(new URL('eleven.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1290" viewBox="0 0 2200 1290" fill="none" stroke="#fff" stroke-width="${W}"><rect width="2200" height="1290" fill="#fff" stroke="none"/>${rows}</svg>\n`);
+
+const box = (x: number, y: number, w: number, h: number, fill: string, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="none"${more}/>`;
+const shape = (d: string, fill: string) => `<path d="${d}" fill="${fill}" stroke="none"/>`;
+const S = PAIR.second;
+const SIGNS: [string, string, string][] = [
+  ['Zıplayan', 'İkinci 1 havada', hopping],
+  ['Basamak', 'İkinci 1 kısa, yere iner', tile(box(82, 48, 38, 160, '#fff') + box(144, 92, 38, 116, S))],
+  ['Kesik uç', 'Üst köşe eğik kesilir', tile(box(80, 48, 40, 160, '#fff') + shape('M142 48H158L182 72V208H142Z', S))],
+  ['Omuz omuza', 'İkinci 1 birinciye yaslanır', tile(box(78, 48, 38, 160, '#fff') + shape('M122 56L159 48L194 200L157 208Z', S))],
+  ['Büyük ve ince', 'Kalın 1 siz, ince 1 biz', tile(box(72, 48, 64, 160, '#fff') + box(156, 48, 24, 160, S))],
+  ['Öne eğik', 'İki 1 birlikte koşar', tile(shape('M92 48H132L98 208H58Z', '#fff') + shape('M158 48H198L164 208H124Z', S))],
+];
+const signs = SIGNS.map(([name, text, icon], k) => {
+  const x = 40 + k * 356;
+  return `<g transform="translate(${x} 100) scale(1.1)">${icon}</g><g transform="translate(${x} 480) scale(.1875)">${icon}</g><g transform="translate(${x + 64} 496) scale(.125)">${icon}</g><g transform="translate(${x + 112} 512) scale(.0625)">${icon}</g>
+${label(x, 418, 28, `${k + 1}  ${name}`, PAIR.ground)}${label(x, 452, 21, text, '#5b5470', 400)}`;
+}).join('');
+
+const own = projects.filter((item) => item.own);
+if (own.length !== 11) throw new Error(`The squad needs eleven own products, found ${own.length}`);
+const carries = (name: string) => /^11(?!Hopem)/.test(name);
+const squad = [...own].sort((a, b) => Number(carries(b.name)) - Number(carries(a.name)));
+const LINES = [3, 3, 4, 1];
+let turn = 0;
+const pitch = LINES.map((count, row) => Array.from({ length: count }, (_, k) => {
+  const item = squad[turn++];
+  const x = 40 + (1240 / count) * (k + 0.5);
+  const y = 690 + row * 150;
+  return `${box(x - 9, y, 18, 72, carries(item.name) ? '#fff' : S)}<text x="${x}" y="${y + 106}" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="23" font-weight="600" fill="#fff" stroke="none">${item.name}</text>`;
+}).join('')).join('');
+
+const line = (text: string, y: number) => { const [body] = word(text, 170); return `<g transform="translate(1370 ${y}) scale(.3)">${ones(0, HOP)}${body}</g>`; };
+const family = `${label(40, 60, 34, 'Altı 11 işareti', PAIR.ground)}${signs}
+${box(40, 580, 1240, 720, PAIR.ground, ' rx="16"')}${label(76, 636, 32, 'İlk 11: kendi ürünlerimiz')}${label(560, 636, 22, 'Beyaz bugün 11 taşıyor, gümüş aday', S, 400)}${pitch}
+${box(1310, 580, 850, 720, PAIR.ground, ' rx="16"')}${label(1370, 636, 32, 'Üç basamak')}
+${label(1370, 694, 24, 'Kadrodaki ürün 11 ile yazılır', S, 400)}${line('wedding', 786)}${line('akademi', 896)}${line('create', 1006)}
+${label(1370, 1086, 24, 'Denenen ürün düz adını kullanır', S, 400)}${label(1370, 1126, 34, 'Kargo Kapımda')}${label(1640, 1126, 22, 'bir 11Hopem ürünü', S, 400)}
+${label(1370, 1202, 24, 'Müşteri işi kendi markasıdır', S, 400)}${label(1370, 1242, 34, 'Miss Betyy')}${label(1640, 1242, 22, 'yapan: 11Hopem', S, 400)}`;
+writeFileSync(new URL('family.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1340" viewBox="0 0 2200 1340" fill="none" stroke="#fff" stroke-width="${W}">${box(0, 0, 2200, 1340, '#fff')}${family}</svg>\n`);
