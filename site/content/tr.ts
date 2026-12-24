@@ -4,6 +4,7 @@ import type { Copy } from '../types.ts';
 export const tr: Copy = {
   label: 'Türkçe',
   skip: 'İçeriğe geç',
+  playIntro: 'Sesli izle',
   menu: 'Menü',
   language: 'Dil',
   nav: { work: 'İşler', services: 'Hizmetler', packages: 'Paketler', ai: 'Yapay zekâ', about: 'Hakkımızda', contact: 'İletişim' },

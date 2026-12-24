@@ -26,8 +26,7 @@ export const path = (lang: Lang, page: Page) =>
 
 const each = <T>(items: readonly T[], render: (item: T, index: number) => string) => items.map(render).join('');
 const whatsapp = (c: Copy) => `${WHATSAPP}?text=${encodeURIComponent(c.contact.greeting)}`;
-const mark = (className: string) =>
-  `<svg class="${className}" viewBox="14 12 92 96" aria-hidden="true"><path class="one" d="M14 29 31 12H38V108H14Z"/><path class="one two" d="M82 29 99 12H106V108H82Z"/><path class="bar" d="M46 57H74V69H46Z"/></svg>`;
+const intro = (c: Copy) => `<button class="mark" type="button"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/brand/logo-on-blue.svg"><img src="/assets/images/brand/logo-intro.svg" alt="" width="4149" height="2390"></picture><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9Z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>${c.playIntro}</span></button>`;
 
 type Layout = {
   lang: Lang;
@@ -79,7 +78,7 @@ export function header(lang: Lang, page?: Page) {
   return `<a class="skip" href="#main">${c.skip}</a>
 <header class="top">
 <div class="wrap">
-<a class="logo" href="${path(lang, 'home')}"><img src="/assets/images/brand/logo-on-blue.svg" alt="11Hopem" width="164" height="34"></a>
+<a class="logo" href="${path(lang, 'home')}"><img src="/assets/images/brand/logo-on-blue.svg" alt="11Hopem" width="153" height="34"></a>
 <nav class="links" aria-label="${c.menu}">${navLinks(lang, page)}</nav>
 <details class="drop languages"><summary aria-label="${c.language}: ${c.label}">${lang.toUpperCase()}</summary><div>${languages}</div></details>
 <details class="drop menu"><summary>${c.menu}</summary><nav aria-label="${c.menu}">${navLinks(lang, page)}</nav></details>
@@ -91,7 +90,7 @@ export function footer(lang: Lang, page?: Page) {
   const c = copies[lang];
   return `<footer class="foot">
 <div class="wrap">
-<div class="address"><img src="/assets/images/brand/logo-dark.svg" alt="11Hopem" width="164" height="34">
+<div class="address"><img src="/assets/images/brand/logo-dark.svg" alt="11Hopem" width="153" height="34">
 <a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><span>${c.contact.placeValue}</span></div>
 <nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${navLinks(lang, page)}</nav>
 <nav aria-label="${c.footer.legal}"><h2>${c.footer.legal}</h2><a href="/legal/data-protection.html">${c.footer.kvkk}</a><a href="/legal/privacy-policy.html">${c.footer.privacy}</a><a href="/legal/cookie-policy.html">${c.footer.cookies}</a><a href="/legal/terms-of-service.html">${c.footer.terms}</a><a href="/legal/company-info.html">${c.footer.company}</a></nav>
@@ -170,7 +169,7 @@ const views: Record<Page, (lang: Lang, c: Copy) => string> = {
   home: (lang, c) => `<section class="hero"><div class="wrap">
 <div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
 <div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a></div></div>
-${mark('mark')}
+${intro(c)}
 </div></section>
 <section class="section bridge"><div class="wrap">
 <h2>${c.bridge.title}</h2><p class="lead">${c.bridge.lead}</p>

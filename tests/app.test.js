@@ -144,6 +144,27 @@ test('Contact form asks for consent, traps bots and opens a WhatsApp message', (
   assert.strictEqual(visited.length, 1, 'A filled honeypot must not send');
 });
 
+test('Home page plays the logo sound only after a click and still restarts the picture when sound is blocked', async () => {
+  for (const file of ['index.html', 'en/index.html', 'de/index.html', 'es/index.html', 'fr/index.html', 'ar/index.html']) {
+    assert.match(read(file), /<button class="mark" type="button">[\s\S]*?<\/svg>[^<]+<\/span><\/button>/, `${file} misses the labelled sound button`);
+  }
+  assert.ok(fs.existsSync(path.join(root, 'public/assets/audio/logo-intro.mp3')), 'The sound must be published');
+
+  let played = 0;
+  let click;
+  const image = { src: '' };
+  const mark = { querySelector: (name) => (name === 'img' ? image : null), addEventListener: (type, handler) => { click = handler; } };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf-8'), {
+    document: { querySelectorAll: (name) => (name === '.mark' ? [mark] : []), addEventListener() {}, getElementById: () => null },
+    Audio: class { play() { played++; return Promise.reject(new Error('blocked')); } },
+  });
+  assert.strictEqual(played, 0, 'No sound before a click');
+  click();
+  await new Promise(setImmediate);
+  assert.strictEqual(played, 1);
+  assert.match(image.src, /logo-intro\.svg\?1$/);
+});
+
 test('Sitemap lists every indexable page and robots.txt points to it', () => {
   const sitemap = read('sitemap.xml');
   for (const file of [...marketing, ...legal]) {

@@ -4,6 +4,7 @@ import type { Copy } from '../types.ts';
 export const ar: Copy = {
   label: 'العربية',
   skip: 'انتقل إلى المحتوى',
+  playIntro: 'شاهد مع الصوت',
   menu: 'القائمة',
   language: 'اللغة',
   nav: { work: 'أعمالنا', services: 'الخدمات', packages: 'الباقات', ai: 'الذكاء الاصطناعي', about: 'من نحن', contact: 'اتصل بنا' },
