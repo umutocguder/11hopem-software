@@ -1,11 +1,11 @@
 // Created by 11Hopem
-import { execFileSync, spawnSync } from 'node:child_process';
-import { pose, TIMES } from './hop.ts';
+import type { Beats } from './motions.ts';
 
-const RATE = 48000;
-const SECONDS = 4.8;
+export const RATE = 48000;
+export const SECONDS = 4.8;
 const LENGTH = Math.round(RATE * SECONDS);
 const TAU = 2 * Math.PI;
+const LOUDNESS = -20;
 
 export type Voice = (time: number) => number;
 export const pitch = (note: number) => 440 * 2 ** ((note - 69) / 12);
@@ -29,7 +29,7 @@ export class Track {
     const count = Math.round(seconds * RATE);
     const release = Math.min(count, Math.round(0.012 * RATE));
     for (let i = 0; i < count && first + i < LENGTH; i++) {
-      const value = voice(i / RATE) * Math.min(1, (i + 1) / (0.0015 * RATE), (count - i) / release);
+      const value = voice(i / RATE) * Math.min(1, (i + 1) / (0.001 * RATE), (count - i) / release);
       this.dry[0][first + i] += value * Math.sqrt((1 - pan) / 2);
       this.dry[1][first + i] += value * Math.sqrt((1 + pan) / 2);
       this.wet[first + i] += value * room;
@@ -56,51 +56,16 @@ export class Track {
 
 export const attack = (time: number, seconds: number) => Math.min(1, time / seconds);
 export const fall = (time: number, rate: number) => Math.exp(-time * rate);
-export const sine = (frequency: number): Voice => (time) => Math.sin(TAU * frequency * time);
 
 export function sweep(frequency: Voice, shape: (phase: number) => number = Math.sin): Voice {
   let phase = 0;
   return (time) => {
-    phase += (TAU * frequency(time)) / RATE;
-    return shape(phase);
+    const step = (TAU * frequency(time)) / RATE / 8;
+    let sum = 0;
+    for (let i = 0; i < 8; i++) sum += shape((phase += step));
+    return sum / 8;
   };
 }
-
-export function string(track: Track, frequency: Voice, damping: number, bright = 0.5): Voice {
-  const size = 4096;
-  const line = new Float64Array(size);
-  const start = Math.round(RATE / frequency(0)) + 2;
-  const soft = track.lowpass(1500 + bright * 7000);
-  for (let i = 0; i < start; i++) line[i] = soft(0);
-  let write = start;
-  let last = 0;
-  return (time) => {
-    const at = write - RATE / frequency(time) + 0.5 + size;
-    const whole = Math.floor(at);
-    const part = at - whole;
-    const value = line[whole % size] * (1 - part) + line[(whole + 1) % size] * part;
-    line[write % size] = damping * 0.5 * (value + last);
-    last = value;
-    write++;
-    return value;
-  };
-}
-
-export const bend = {
-  start: TIMES.bend.from,
-  seconds: TIMES.bend.to - TIMES.bend.from,
-  land: TIMES.bend.to - 0.12,
-  amount: (time: number) => pose(TIMES.bend.from + time).bend,
-  speed: (time: number) =>
-    Math.min(1, (pose(TIMES.bend.from + time + 0.004).bend - pose(TIMES.bend.from + time - 0.004).bend) / 0.008 / 4),
-};
-
-export const cue = {
-  first: TIMES.first + 0.06,
-  second: TIMES.second + 0.06,
-  letters: TIMES.letters.map((start) => start + 0.03),
-  last: TIMES.letters[TIMES.letters.length - 1] + 0.14,
-};
 
 function reverb(input: Float64Array, spread: number, decay: number) {
   const out = new Float64Array(LENGTH);
@@ -127,48 +92,68 @@ function reverb(input: Float64Array, spread: number, decay: number) {
   return out;
 }
 
-function loudest(channels: Float64Array[]) {
-  const size = Math.round(0.4 * RATE);
-  let best = 0;
+const biquad = ([b0, b1, b2, a1, a2]: number[], input: Float64Array) => {
+  let [x1, x2, y1, y2] = [0, 0, 0, 0];
+  return input.map((x) => {
+    const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    [x2, x1, y2, y1] = [x1, x, y1, y];
+    return y;
+  });
+};
+
+function loudness(channels: Float64Array[]) {
+  const weighted = channels.map((channel) =>
+    biquad([1, -2, 1, -1.99004745483398, 0.99007225036621], biquad([1.53512485958697, -2.69169618940638, 1.19839281085285, -1.69065929318241, 0.73248077421585], channel)));
+  const size = 0.4 * RATE;
+  const blocks: number[] = [];
   for (let start = 0; start + size <= LENGTH; start += size / 4) {
     let sum = 0;
-    for (const channel of channels) for (let i = start; i < start + size; i++) sum += channel[i] ** 2;
-    best = Math.max(best, sum / (2 * size));
+    for (const channel of weighted) for (let i = start; i < start + size; i++) sum += channel[i] ** 2;
+    blocks.push(sum / size);
   }
-  return Math.sqrt(best);
+  const level = (powers: number[]) => -0.691 + 10 * Math.log10(powers.reduce((a, b) => a + b, 0) / powers.length);
+  const heard = blocks.filter((power) => level([power]) > -70);
+  const gate = level(heard) - 10;
+  return level(heard.filter((power) => level([power]) > gate));
 }
 
-export function mix(track: Track, decay = 0.8) {
+function mix(track: Track, decay: number) {
   const channels = track.dry.map((dry, side) => {
     const room = reverb(track.wet, side * 23, decay);
     let base = 0;
     return dry.map((value, i) => {
       const sum = value + room[i];
       base += 0.0035 * (sum - base);
-      return sum - base;
+      return (sum - base) * Math.sin((Math.PI / 2) * Math.min(1, (LENGTH - i) / (0.7 * RATE))) ** 2;
     });
   });
-  const gain = 0.16 / loudest(channels);
-  const data = Buffer.alloc(LENGTH * 4);
-  for (let i = 0; i < LENGTH; i++) {
-    const fade = Math.sin((Math.PI / 2) * Math.min(1, (LENGTH - i) / (1.3 * RATE))) ** 2;
-    channels.forEach((channel, side) => {
-      const value = channel[i] * gain * fade;
-      const size = Math.abs(value);
-      const level = size < 0.5 ? value : Math.sign(value) * (0.5 + 0.2 * Math.tanh((size - 0.5) / 0.2));
-      data.writeInt16LE(Math.round(level * 32767), i * 4 + side * 2);
-    });
-  }
-  return data;
+  const gain = 10 ** ((LOUDNESS - loudness(channels)) / 20);
+  return channels.map((channel) => channel.map((value) => {
+    const size = Math.abs(value * gain);
+    return size < 0.45 ? value * gain : Math.sign(value) * (0.45 + 0.25 * Math.tanh((size - 0.45) / 0.25));
+  }));
 }
 
-const LOUDNESS = -18;
+export type Kit = {
+  name: string;
+  text: string;
+  decay: number;
+  key: (s: Track, at: number, index: number) => void;
+  bend: (s: Track, beats: Beats) => void;
+  nudge: (s: Track, at: number, index: number) => void;
+  land: (s: Track, at: number) => void;
+  letter: (s: Track, at: number, index: number) => void;
+  finish: (s: Track, at: number) => void;
+};
 
-export function save(data: Buffer, file: string) {
-  const raw = ['-f', 's16le', '-ar', String(RATE), '-ac', '2', '-i', '-'];
-  const report = spawnSync('ffmpeg', ['-hide_banner', ...raw, '-af', 'ebur128', '-f', 'null', '-'], { input: data }).stderr.toString();
-  const found = report.match(/I:\s+(-?[\d.]+) LUFS\s+Threshold/);
-  if (!found) throw new Error(`No loudness measured for ${file}`);
-  const gain = `volume=${(LOUDNESS - Number(found[1])).toFixed(2)}dB,alimiter=limit=0.8:level=false`;
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...raw, '-af', gain, '-b:a', '128k', '-map_metadata', '-1', file], { input: data });
+export function render(kit: Kit, beats: Beats) {
+  const track = new Track(1109);
+  const nudges = beats.nudges ?? [];
+  beats.keys.forEach((at, i) => kit.key(track, at, i));
+  nudges.forEach((at, i) => kit.nudge(track, at, i));
+  if (!(nudges[0] >= beats.bend.from)) kit.bend(track, beats);
+  kit.land(track, beats.land);
+  beats.letters.filter((at) => !beats.keys.includes(at)).sort((a, b) => a - b).forEach((at, i) => kit.letter(track, at, i));
+  kit.finish(track, beats.finish);
+  return mix(track, kit.decay);
 }
