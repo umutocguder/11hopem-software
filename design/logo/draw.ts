@@ -17,7 +17,8 @@ type Option = {
   good: string;
   bad: string;
   mark: (ink: string, accent: string) => Mark;
-  word: (ink: string, accent: string) => Mark;
+  word: (ink: string, accent: string, ground: string) => Mark;
+  icon?: string;
 };
 
 const n = (v: number): string => String(Number(v.toFixed(2)));
@@ -42,7 +43,24 @@ const dash = (ink: string, accent: string): Mark => ({
   svg: `<g transform="translate(-100 -771.75) scale(7.14583)"><path fill="${ink}" d="M14 29 31 12H38V108H14ZM82 29 99 12H106V108H82Z"/><path fill="${accent}" d="M46 57H74V69H46Z"/></g>`,
   width: 657,
 });
-const withName = (mark: Mark, ink: string): Mark => ({ svg: mark.svg + hopem(658, ink), width: 658 + HOPEM_WIDTH });
+const withName = (mark: Mark, ink: string, gap = 52): Mark => ({
+  svg: mark.svg + hopem(mark.width + gap, ink),
+  width: mark.width + gap + HOPEM_WIDTH,
+});
+const path = (fill: string, d: string): string => `<path fill="${fill}" d="${d}"/>`;
+
+const arrow = (ink: string, accent: string): Mark => ({
+  svg: path(ink, one(118, -686)) + `<g transform="translate(576 0) scale(-1 1)">${path(accent, one(118, -686))}</g>`,
+  width: 576,
+});
+const fold = (ink: string, accent: string): Mark => ({
+  svg: [130, 450].map((x) => path(ink, `M${x + 150} -686V0H${x}V-536Z`) + path(accent, `M${x + 150} -686L${x} -536H${x - 130}L${x + 20} -686Z`)).join(''),
+  width: 600,
+});
+const badge = (tile: string, ones: string): Mark => ({
+  svg: `<rect y="-686" width="686" height="686" rx="154" fill="${tile}"/>${path(ones, one(200, -520, 120, 120, 92) + one(446, -520, 120, 120, 92))}`,
+  width: 686,
+});
 
 const options: Option[] = [
   {
@@ -54,6 +72,22 @@ const options: Option[] = [
       const name = withName(plain(ink), ink);
       return { svg: `${mark.svg}<g transform="translate(887 0)">${name.svg}</g>`, width: 887 + name.width };
     },
+  },
+  {
+    id: 'arrow', name: 'D. Ok', idea: 'İki 1 sırt sırta verince yukarı bakan bir ok oluyor.',
+    good: 'İçinde gizli bir fikir var, akılda kalıyor. Tek renkte de çalışır.', bad: 'Uzaktan önce ok, sonra 11 okunuyor.',
+    mark: arrow, word: (ink, accent) => withName(arrow(ink, accent), ink, 70),
+  },
+  {
+    id: 'fold', name: 'E. Katlama', idea: 'Her 1, ucu katlanmış tek bir şerit.',
+    good: 'İlk bakışta 11 okunuyor, derinliği var.', bad: 'Küçük boyda ve tek renkte kat yeri seçilmiyor.',
+    mark: fold, word: (ink, accent) => withName(fold(ink, accent), ink),
+  },
+  {
+    id: 'badge', name: 'F. Rozet', idea: 'Simge adın içine giriyor: kutunun içindeki 11, sonra Hopem.',
+    good: 'Simge ile ad tek parça, ayrı logo gerekmiyor.', bad: 'Yazının başı ağır, tek renk baskıda kutu şart.',
+    mark: () => badge('#fff', BLUE), icon: badge(BLUE, '#fff').svg,
+    word: (ink, _accent, ground) => withName(ground === BLUE ? badge('#fff', BLUE) : badge(BLUE, '#fff'), ink, 80),
   },
   {
     id: 'plain', name: 'A. Düz 11', idea: 'Logo doğrudan adın başı.',
@@ -98,10 +132,10 @@ const here = (path: string): URL => new URL(path, import.meta.url);
 const rows = options.map((option) => {
   mkdirSync(here(`${option.id}/`), { recursive: true });
   const files = {
-    icon: icon(option.mark('#fff', SKY)),
-    light: wordmark(option.word(NAVY, BLUE)),
-    dark: wordmark(option.word('#fff', SKY_DARK)),
-    blue: wordmark(option.word('#fff', SKY)),
+    icon: option.icon ? svg('0 -686 686 686', option.icon, '11Hopem') : icon(option.mark('#fff', SKY)),
+    light: wordmark(option.word(NAVY, BLUE, '#fff')),
+    dark: wordmark(option.word('#fff', SKY_DARK, NIGHT)),
+    blue: wordmark(option.word('#fff', SKY, BLUE)),
   };
   for (const [name, body] of Object.entries(files)) writeFileSync(here(`${option.id}/${name}.svg`), body);
   const sizes = [120, 48, 32, 16].map((s) => `<span style="width:${s}px">${files.icon}</span>`).join('');
