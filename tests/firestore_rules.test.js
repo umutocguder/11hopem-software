@@ -1532,9 +1532,14 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.match(userRulesBody, /allow delete:\s*if isAdmin\(\);/, 'Delete must be restricted to isAdmin');
     assert.match(content, /request\.resource\.data\.role == resource\.data\.role/, 'isUserImmutableUnchanged must block role privilege escalation');
 
-    for (const name of ['payments', 'tasks', 'users', 'boards', 'mail_queue']) {
+    for (const name of ['payments', 'users', 'boards', 'mail_queue']) {
       const [, body] = content.match(new RegExp(`match /hopem_${name}/\\{\\w+\\} \\{([^}]*)`));
       for (const rule of body.match(/allow .*/g)) assert.match(rule, /if (isAdmin\(\)|false)/, `hopem_${name} must be closed to visitors: ${rule}`);
+    }
+    const [, tasksBody] = content.match(/match \/hopem_tasks\/\{\w+\} \{([^}]*)/);
+    for (const rule of tasksBody.match(/allow .*/g)) {
+      assert.match(rule, /if \(?isAdmin\(\)/, `hopem_tasks must require Admin or Firebase Auth verified client: ${rule}`);
+      assert.ok(!/allow \w+:\s*if true/.test(rule), `hopem_tasks must never be open to unauthenticated visitors: ${rule}`);
     }
 
     const paymentMatch = content.match(/match \/hopem_payments\/\{paymentId\}\s*\{([\s\S]*?)\}/);

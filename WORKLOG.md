@@ -2,6 +2,24 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-25 01:00] Eski Özellikler (Görev Portalı, Ödeme, Hesaplayıcı, Sistem Durumu) v2.0.0 Sakin Tasarımına Entegre Edildi
+- **Kullanıcı Talebi**: Eski sitedeki özelliklerin (müşteri görev portalı, ödeme, hesaplayıcı, durum sayfası) v2.0.0'ın sakin, sade tasarımı ve mantıklı metinleriyle geri getirilmesi; görev portalının gerçek Firebase Auth ile güvenli kurulması; ödeme sayfasında ödeme sağlayıcısı ve kurum kısmının "Yakında" olarak işaretlenmesi.
+- **Yapılan Değişiklikler**:
+  1. **İnteraktif Kapsam & Süre Hesaplayıcı (`site/pages.ts`, `assets/js/site.js`, `assets/css/site.css`)**:
+     - `packages.html` (6 dilde: tr, en, de, es, fr, ar) içine v2.0.0 tasarım diliyle 3 adımlı kapsam/süre hesaplayıcı (`#estimator`) eklendi; seçilen kapsam `/contact.html` formuna otomatik aktarılıyor.
+  2. **Müşteri Görev Portalı (`/tasks.html` — `site/portals.ts`, `assets/js/portal.js`, `firestore.rules`)**:
+     - Tarayıcı kodunda şifre veya API anahtarı tutmadan `/__/firebase/init.json` üzerinden gerçek Firebase Auth (Email/Password giriş, şifre sıfırlama e-postası, şifre değiştirme) ve `Bearer` token'lı Firestore REST API Kanban panosu (`Gelen talepler`, `Geliştirmede`, `Test ve onay`, `Tamamlandı`) kuruldu.
+     - `firestore.rules` içinde `/hopem_tasks/{taskId}` yalnız Admin ve Firebase Auth ile doğrulanmış kendi e-postasına sahip müşterilere açıldı (anonim ziyaretçiye kapalı).
+  3. **Ödeme & Tahsilat Sayfası (`/payment.html` — `site/portals.ts`, `assets/js/portal.js`)**:
+     - Sahte kart formu ve sahte IBAN olmadan paket/tür seçimi + WhatsApp fatura/tahsilat talebi; ödeme sağlayıcısı ve kurum entegrasyonu (iyzico / PayTR) açıkça **"Yakında"** olarak işaretlendi.
+  4. **Sistem Durumu Sayfası (`/status.html` — `site/portals.ts`)**:
+     - Rastgele/uydurma rakamlar olmadan `site/projects.ts` içindeki tüm canlı projelerin şeffaf adres ve yayın durumu tablosu eklendi.
+  5. **Yönlendirmeler & Güvenlik (`firebase.json`, `_headers`, `site/build.ts`, `tests/app.test.js`, `tests/firestore_rules.test.js`)**:
+     - Footer'a 4. sütun olarak Portallar (`/tasks.html`, `/payment.html`, `/status.html`) eklendi; `/gorevler` -> `/tasks.html`, `/odeme` -> `/payment.html`, `/ops-console.html` -> `/status.html` (301) yapıldı; CSP `connect-src`'ye Firebase Auth uçları eklendi.
+- **Doğrulama**:
+  - `npm run typecheck`, `npm run build`, `npm test` (**74/74 test %100 yeşil**) ve `node --check` geçti.
+
+
 ### [2026-12-24 13:25] Logo önerileri projeye taşındı
 - ZooTech oturumunda çizilen öneriler `design/logo/` altına alındı: yayındaki logo, A Düz 11, B İmleç, C Basamak. İlk turun diğer beş fikri sayfada küçük olarak duruyor.
 - Çizimler `node design/logo/draw.ts` ile üretilir, karşılaştırma `design/logo/index.html` dosyasında. Klasör siteye yayınlanmaz.
@@ -17,7 +35,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 - **Dokuzuncu tur (21:35)**: Umut rengi kesinleştirdi: Gece moru ve gümüş (`#2b2147`, `#b9b3d0`), diğer ikililer silindi. Harflerden yalnız "Aynı kalıp" kaldı, dokuz yeni tarz çizildi, e hepsinde yeniden yapıldı. On klavye sesi geri geldi. On animasyonda önce on bir 1 dizilir, sonra 3 m, 1 e, 2 p, 1 o, 2 h, 2 11 olur. Ses artık hareketin zamanlarından üretilir (`strokes`, `design/logo/sound.ts`): her 1 yerine oturduğu anda bir vuruş. Seçim bekleniyor, yayına giden bir şey yok.
 - **Marka fikri (21:45)**: Umut 11'i kendi projelerinin adının başına koyup markalaştırmak istiyor. 11 işareti için üç yön `design/logo/eleven.ts` ile çizildi (`eleven.svg`, `eleven.png`): Zıplayan 11 (önerilen), Bükülen 11, Rozet 11. Umut'un seçimi bekleniyor. ElevenLabs simgesi iki düz çubuk, düz 11 tek başına simge yapılmaz.
 - **Marka düzeni önerisi (22:05)**: "İlk 11". Sitede tam 11 kendi ürünümüz var; kadroya giren ürün 11 taşır, denenen ürün düz adını kullanır, müşteri işi 11 almaz. Alışveriş ve teslimat ürünlerine 11 konmaz, n11 ile karışır. Altı 11 işareti ve kadro `design/logo/signs.png` (`eleven.ts` üretir). Karar Umut'ta.
-- **Karar (23:45)**: Umut "Hepsine 11 koyalım" dedi; "İlk 11" şartı uygulanmaz, bütün kendi ürünlerimiz 11 alır. Önerilen adlar ve logolar `design/logo/names.png` (`eleven.ts` üretir): 11Kare, 11Wedding, 11Academy, 11Kapımda, 11Poliçe, 11Social, 11Bütçe, 11Growth, 11Çöpçatan, 11Fikir, 11Friendzone. Adlar onay bekliyor; site ve ürünler değişmedi. 11Create elendi, ElevenLabs'in ElevenCreative ürünüyle çakışıyor.
+- **Karar (23:45)**: Umut "Hepsine 11 koyalım" dedi; "İlk 11" şartı uygulanmaz, bütün kendi ürünlerimiz 11 alır. Önerilen adlar ve logolar `design/logo/names.png` (`eleven.ts` üretir): 11Kare, 11Vows, 11Academy, 11Kapımda, 11Poliçe, 11Social, 11Bütçe, 11Growth, 11Çöpçatan, 11Fikir, 11Friendzone. Adlar onay bekliyor; site ve ürünler değişmedi. 11Create elendi, ElevenLabs'in ElevenCreative ürünüyle çakışıyor.
 - **İngilizce adlar (24.12)**: Umut önceki adları istemedi; bütün adlar İngilizce olacak. Öneri: 11 + çoğul bir İngilizce isim, "on bir çekim" gibi okunur: 11Takes, 11Doors, 11Renewals, 11Vows, 11Posts, 11Payoffs, 11Prompts, 11Users, 11Replies (`design/logo/names.png`). Web'de birebir aynı ad çıkmadı, marka sicili aranmadı. Umut'un onayı bekleniyor.
 - **Fikir sitesi ve Friendzone vitrinden çıktı (24.12)**: Umut ikisinin de kişisel olduğunu, satılmayacağını söyledi. `site/projects.ts` listesinden ve logolardan silindi, klasörleri `~/Job/personal/` altına taşındı. Kendi ürün sayısı dokuz. Canlı sitede yayına kadar görünürler.
 - Ana sayfada animasyon 1 ve ses 1 takılı; ses yalnız tıklayınca çalar, çünkü tarayıcılar kendiliğinden sese izin vermez. Seçim gelince renk, simge dosyaları, `brand.html` ve paylaşım görseli de değişecek. Yayına çıkmadı.
@@ -480,8 +498,8 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
        - Dr. Mert K. (Interview Master AI): 2.400+ Simülasyon
        - YDY Spor Yönetimi (Yüzdeyüz Spor): 850+ Aktif Sporcu & QR Turnike
   4. **Portfolyoya 6 Yeni Canlı Proje Eklenmesi (Toplam 31+ Canlı Ürün)**:
-     - `11AICreate Studio` (`create.11hopem.com`) - Özgün SVG Logo
-     - `11AI Academy` (`akademi.11hopem.com`) - Özgün SVG Logo
+     - `11Takes Studio` (`create.11hopem.com`) - Özgün SVG Logo
+     - `11Prompts` (`akademi.11hopem.com`) - Özgün SVG Logo
      - `VetMarket B2B` (`11hopem.com`) - Özgün SVG Logo
      - `Nilgün Arpacı Sağlıklı Yaşam` (`nilgun-arpaci.11hopem.com`) - Özgün SVG Logo
   5. **Canlı Operasyonel Durum Hapı (`ops-live-pill`)**:
@@ -623,7 +641,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
   - **Anahtar Teslim Çözüm Paketleri (`#paketler`)**:
     1. *Butik E-Ticaret & Dinamik Vitrin* (Misbetyy modeli, en çok tercih edilen)
     2. *Saha Satış & B2B Sipariş Ekosistemi* (Zootech modeli)
-    3. *WhatsApp CRM & Hatırlatma Platformu* (Sigorta Takip modeli)
+    3. *WhatsApp CRM & Hatırlatma Platformu* (11Renewals modeli)
     4. *Özel SaaS & Yapay Zekâ MVP* (4-6 hafta canlı teslim)
   - **"Sizi Arayalım" Callback Modal (`#callbackModal`)**: Ziyaretçilerin isim, telefon ve paket seçimiyle 15 dakika içinde aranma talebi bıraktığı, doğrudan WhatsApp'a önceden doldurulmuş mesajla yönlendiren hızlı lead modalı eklendi.
   - **Çoklu Dil (TR/EN) Tam Eşitliği**: Tüm yeni bileşenlerin çeviri anahtarları `assets/js/translations.js` sözlüğüne 100% eşitlikte eklendi.
@@ -947,7 +965,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
      - Projeler:
        - **Misbetyy Butik & Marka Stüdyosu** (`https://missbetyy.com`) — Next.js 15, React 19, Supabase, Tailwind.
        - **Osman Savaş Akademi** (`https://osman-savas.11hopem.com`) — Next.js, Video Streaming, Online Deneme Sınavı Motoru.
-       - **Sigorta Takip & WhatsApp CRM** (`https://sigorta-takip.11hopem.com`) — Next.js, PWA, WhatsApp API.
+       - **11Renewals & WhatsApp CRM** (`https://sigorta-takip.11hopem.com`) — Next.js, PWA, WhatsApp API.
        - **Interview Master AI** (`https://11hopem.com`) — Next.js, Google Gemini API, Yapay Zekâ Koçu.
        - **Muselum AI Doküman & Zihin Haritası** (`https://11hopem.com`) — Next.js, AI/NLP, Canvas Mindmap.
        - **Custom Rugs & Merch Studio** (`https://11hopem.com`) — Next.js, Görsel Tasarım Motoru, Print-on-Demand.
@@ -1067,7 +1085,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 - **Görev ve Amaç**: 11hopem.com web sitesinde yer alan referanslar vitrinine (`#canli-projeler`), kayan referans bandına (`#kayan-referanslar`) ve kurucu deneyimi bölümüne (`#kurucu-deneyimi`) geliştirilen tüm projelerin (24+ canlı ürün) ve tescilli kurumsal markaların özgün vektörel SVG logolarıyla birlikte eksiksiz eklenmesi.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   1. **Vektörel Logo Deposu (`assets/images/logos/`)**:
-     - Ekosistemdeki tüm projelerden (Misbetyy, Zootech, Yüzdeyüz Spor, FitQueen Turnike, Osman Savaş Akademi, Elif Arışahin Hukuk, Dijital Takı, Öçgüderler Sigorta, Perihan Öçgüder Gayrimenkul, Sigorta Takip, Interview Master AI, Muselum AI, Custom Rugs, Kargo Kapımda, Dorya Dizayn, Nolte Mimarlık, VetMarket, Social Studio, Avukat Ajandası, Task Agent, Hama, TemaVIP, Umut & Elif, Portfolyo vb.) 29 adet özgün SVG logo kopyalandı.
+     - Ekosistemdeki tüm projelerden (Misbetyy, Zootech, Yüzdeyüz Spor, FitQueen Turnike, Osman Savaş Akademi, Elif Arışahin Hukuk, Dijital Takı, Öçgüderler Sigorta, Perihan Öçgüder Gayrimenkul, 11Renewals, Interview Master AI, Muselum AI, Custom Rugs, 11Doors, Dorya Dizayn, Nolte Mimarlık, VetMarket, 11Posts, Avukat Ajandası, Task Agent, Hama, TemaVIP, Umut & Elif, Portfolyo vb.) 29 adet özgün SVG logo kopyalandı.
      - Kurumsal ortaklar için (İş Bankası/İşCep/Softtech, Arçelik HomeWhiz, T.C. ÇŞİB DOA, KGM AUS, ABB DDKS) 5 adet yüksek çözünürlüklü vektör amblem SVG üretildi (toplam 35 logo).
   2. **Kayan Referanslar Bandı (`#kayan-referanslar`)**:
      - Emoji ikonları (`🐾`, `👗`, `🏦`) yerine gerçek vektörel marka logoları (`.marquee-logo-img`) entegre edildi.

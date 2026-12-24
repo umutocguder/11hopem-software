@@ -607,11 +607,11 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 10. Hopem Tasks: Kanban task board and client bug tracker
+    // 10. Hopem Tasks: Kanban task board and client bug tracker (Firebase Auth verified clients & Admin)
     match /hopem_tasks/{taskId} {
-      allow read: if isAdmin();
-      allow create: if isAdmin() && isValidTask(request.resource.data);
-      allow update: if isAdmin() && isValidTask(request.resource.data) && isTaskImmutableUnchanged();
+      allow read: if isAdmin() || (request.auth != null && request.auth.token.email == resource.data.clientEmail);
+      allow create: if (isAdmin() || (request.auth != null && request.auth.token.email == request.resource.data.clientEmail)) && isValidTask(request.resource.data);
+      allow update: if (isAdmin() || (request.auth != null && request.auth.token.email == resource.data.clientEmail)) && isValidTask(request.resource.data) && isTaskImmutableUnchanged();
       allow delete: if isAdmin();
     }
 
