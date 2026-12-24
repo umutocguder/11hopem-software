@@ -1,25 +1,18 @@
 // Created by 11Hopem
 import type { Palette } from './hop.ts';
 
-export const TONES = {
-  vivid: { name: 'Canlı mor', ground: '#5a1fe0', ink: '#1b0a4a' },
-  indigo: { name: 'Maviye yakın mor', ground: '#4527c9', ink: '#150b45' },
-  royal: { name: 'Koyu mor', ground: '#3d1296', ink: '#1a0840' },
-  night: { name: 'Gece moru', ground: '#230b52', ink: '#170736' },
-  orchid: { name: 'Pembeye yakın mor', ground: '#7a1fc2', ink: '#2a0a47' },
-  plum: { name: 'Mürdüm', ground: '#5b1470', ink: '#270930' },
+type Pair = { name: string; text: string; ground: string; second: string; deep: string };
+export const PAIRS: Record<string, Pair> = {
+  lilac: { name: 'Mor ve lila', text: 'Tek renk ailesi. En sakin ve en kolay kullanılan.', ground: '#48307f', second: '#bfafe2', deep: '#8a75c0' },
+  silver: { name: 'Gece moru ve gümüş', text: 'Koyu, ciddi ve kurumsal.', ground: '#2b2147', second: '#b9b3d0', deep: '#8178a6' },
+  sky: { name: 'Menekşe ve buz mavisi', text: 'Serin ve teknolojik, yine de yumuşak.', ground: '#43368f', second: '#a6c0e2', deep: '#5f8bc2' },
+  sage: { name: 'Dumanlı mor ve adaçayı', text: 'Doğal ve dinlendirici.', ground: '#463a66', second: '#a9c1a8', deep: '#6b9270' },
+  sand: { name: 'Patlıcan ve kum', text: 'Sıcak, olgun ve ağırbaşlı.', ground: '#3d2145', second: '#d3b78e', deep: '#a9824c' },
+  cream: { name: 'Lavanta moru ve krem', text: 'Açık ve ferah, kâğıt gibi.', ground: '#574382', second: '#dcc393', deep: '#a88646' },
+  rose: { name: 'Üzüm ve gül kurusu', text: 'Yumuşak ve sıcak.', ground: '#532d63', second: '#dcb0bd', deep: '#b56f84' },
+  powder: { name: 'Mürdüm ve pudra', text: 'Koyu ve zarif.', ground: '#4a1f45', second: '#ddb1aa', deep: '#b5756c' },
 };
-export const ACCENTS = {
-  lime: { name: 'Limon yeşili', colour: '#c8ff4d' },
-  yellow: { name: 'Güneş sarısı', colour: '#ffd83d' },
-  mint: { name: 'Nane', colour: '#6dffbe' },
-  aqua: { name: 'Turkuaz', colour: '#4be8f5' },
-  peach: { name: 'Kayısı', colour: '#ffb066' },
-  pink: { name: 'Pembe', colour: '#ff9bd6' },
-  coral: { name: 'Mercan', colour: '#ff8f80' },
-  lilac: { name: 'Lila', colour: '#c4a3ff' },
-};
-export const colours = (tone: keyof typeof TONES, accent: keyof typeof ACCENTS): Record<'tile' | 'light', Palette> => ({
-  tile: { stem: '#ffffff', bend: ACCENTS[accent].colour, ground: TONES[tone].ground },
-  light: { stem: TONES[tone].ink, bend: TONES[tone].ground, ground: '#ffffff' },
+export const colours = ({ ground, second, deep }: Pair): Record<'tile' | 'light', Palette> => ({
+  tile: { stem: '#ffffff', bend: second, ground },
+  light: { stem: ground, bend: deep, ground: '#ffffff' },
 });

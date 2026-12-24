@@ -123,8 +123,6 @@ function mix(track: Track, decay: number) {
 }
 
 export type Kit = {
-  name: string;
-  text: string;
   decay: number;
   key: (s: Track, at: number, index: number) => void;
   bend: (s: Track, beats: Beats) => void;
