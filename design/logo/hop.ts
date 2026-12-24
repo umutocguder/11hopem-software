@@ -7,11 +7,6 @@ export const PALETTES = {
     dark: { stem: '#ffffff', bend: '#7eabff', ground: '#0b1b3a' },
     tile: { stem: '#ffffff', bend: '#a9c8ff', ground: '#1d4ed8' },
   },
-  violet: {
-    light: { stem: '#1b0a4a', bend: '#6d2bff', ground: '#ffffff' },
-    dark: { stem: '#ffffff', bend: '#c8ff4d', ground: '#1b0a4a' },
-    tile: { stem: '#ffffff', bend: '#c8ff4d', ground: '#5a1fe0' },
-  },
 } satisfies Record<string, Record<'light' | 'dark' | 'tile', Palette>>;
 
 export const WIDTH = 48;
