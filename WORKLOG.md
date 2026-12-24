@@ -9,6 +9,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 - Umut önerileri çiğ ve ucuz buldu. `logo-design` skill'i (kaankiziltug, MIT) incelenip `~/.claude/skills/` altına kuruldu ve yöntemiyle üç yeni fikir çizildi: 1 Hop, 2 Saklı 11, 3 Dört sütun (Umut'un iki çift fikrinin işlenmiş hâli).
 - Umut 1 Hop'u seçti ve daha çok bükülmesini, yeni renk ve font denenmesini istedi. `design/logo/bent/` altında yedi deneme, altı renk ve altı font var. Fontlar açık lisanslı (OFL), harfler çizime çevrildi. Öneri: Baston.
 - Canlıdaki logo değişmedi. Umut'un seçimi bekleniyor.
+- **Dördüncü tur (16:10)**: Umut kıvrık h turunu beğenmedi. `design/logo/round-4/` altında 21 yeni çizim var: A on bambaşka fikir, B özgün Hop üzerine on fikir, C büyük H (dört renk, adın H'si logonun kendisi). Öneri: C. Canlıdaki logo değişmedi, seçim bekleniyor.
 
 ### [2026-12-24 11:15] v2.0.0 canlıya çıktı, eksikler kapatıldı
 - Umut'un isteği: yayın öncesi eksikler tespit edilip giderilsin, sonra yayınlansın.
