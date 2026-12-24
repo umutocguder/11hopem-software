@@ -19,6 +19,8 @@ type Option = {
   mark: (ink: string, accent: string) => Mark;
   word: (ink: string, accent: string, ground: string) => Mark;
   icon?: string;
+  span?: number;
+  featured?: boolean;
 };
 
 const n = (v: number): string => String(Number(v.toFixed(2)));
@@ -57,12 +59,60 @@ const fold = (ink: string, accent: string): Mark => ({
   svg: [130, 450].map((x) => path(ink, `M${x + 150} -686V0H${x}V-536Z`) + path(accent, `M${x + 150} -686L${x} -536H${x - 130}L${x + 20} -686Z`)).join(''),
   width: 600,
 });
+const bar = (x: number, width = 171.5): string => `M${n(x)} -564.5L${n(x + width * 0.708)} -686H${n(x + width)}V0H${n(x)}Z`;
+const open = (ink: string, gap = 314.4): Mark => ({ svg: path(ink, bar(0) + bar(171.5 + gap)), width: 343 + gap });
+const pairs = (ink: string, accent: string): Mark => ({
+  svg: path(accent, bar(0, 150) + bar(206, 150)) + path(ink, bar(506, 150) + bar(886, 150)) + rect(676, -400, 190, 110, accent),
+  width: 1036,
+});
+const OPEM_START = 770.3;
+const OPEM = HOPEM.slice(HOPEM.indexOf('Z') + 1);
 const badge = (tile: string, ones: string): Mark => ({
   svg: `<rect y="-686" width="686" height="686" rx="154" fill="${tile}"/>${path(ones, one(200, -520, 120, 120, 92) + one(446, -520, 120, 120, 92))}`,
   width: 686,
 });
 
+const hop = (ink: string, accent: string): string =>
+  path(ink, 'M40 28H88V228H40Z') + path(accent, 'M102 102H142A78 78 0 0 1 220 180V228H172V180A32 32 0 0 0 140 148H102Z');
+const hidden = (ink: string): string =>
+  path(ink, 'M36 36H100L76 60V92L100 68V112H152V36H220V220H156L180 196V164L156 188V144H104V220H36Z');
+const columns = (ink: string, accent: string): string =>
+  path(accent, 'M36 62 62 36H66V220H36ZM80 62 106 36H110V220H80Z') + path(ink, 'M136 36H166V115H190V36H220V220H190V142H166V220H136Z');
+const tile = (mark: string): string =>
+  `<g transform="translate(0 -686) scale(2.67969)"><rect width="256" height="256" rx="58" fill="${BLUE}"/><g transform="translate(25.6 23.6) scale(.8)">${mark}</g></g>`;
+const beside = (mark: string, scale: number, bottom: number, right: number, left: number, ink: string): Mark => {
+  const at = (right - left) * scale + 190;
+  const name = withName(plain(ink), ink);
+  return {
+    svg: `<g transform="translate(${n(-left * scale)} ${n(-bottom * scale)}) scale(${scale})">${mark}</g><g transform="translate(${n(at)} 0)">${name.svg}</g>`,
+    width: at + name.width,
+  };
+};
+const columnsWord = (ink: string, accent: string): Mark => ({
+  svg: path(accent, 'M0 -576 110 -686H140V0H0ZM200 -576 310 -686H340V0H200Z') +
+    path(ink, 'M420 -686H560V-398H750V-686H890V0H750V-290H560V0H420Z') +
+    `<g transform="translate(${n(942 - OPEM_START)} 0)">${path(ink, OPEM)}</g>`,
+  width: 942 - OPEM_START + HOPEM_WIDTH,
+});
+
 const options: Option[] = [
+  {
+    id: 'hop', name: '1. Hop', idea: 'İlk 1 dik duruyor, ikinci 1 ona doğru eğiliyor. İkisi birlikte Hopem’in h’si oluyor.',
+    good: 'En sade ve en sıcak olanı, 16 pikselde bile net.', bad: 'Küçük h harfini kullanan başka markalar da var.',
+    featured: true, mark: plain, icon: tile(hop('#fff', SKY)),
+    word: (ink, accent) => beside(hop(ink, accent), 4.08, 228, 220, 40, ink),
+  },
+  {
+    id: 'hidden', name: '2. Saklı 11', idea: 'Dolu bir H. İçindeki iki boşluğun her biri bir 1.',
+    good: 'Fark edince akılda kalıyor, tek renkte eksiksiz çalışıyor.', bad: 'İçindeki 11 söylenmeden hemen görülmeyebilir.',
+    featured: true, mark: plain, icon: tile(hidden('#fff')),
+    word: (ink) => beside(hidden(ink), 3.73, 220, 220, 36, ink),
+  },
+  {
+    id: 'columns', name: '3. Dört sütun', idea: 'Sizin iki çift fikriniz: iki 1, yanında arası çizgili iki 1. Yani 11H.',
+    good: 'Logo adın kendisi, 11 bir kere geçiyor.', bad: '16 pikselde sütunlar birbirine yaklaşıyor.',
+    featured: true, mark: plain, icon: tile(columns('#fff', SKY)), word: columnsWord,
+  },
   {
     id: 'current', name: 'Yayındaki', idea: 'İki 1, arasında çizgi. Yanında bir daha 11Hopem.',
     good: 'Sitede, filmde ve sunumda zaten var.', bad: '11 iki kere geçiyor, simge H ya da 1-1 diye okunabiliyor.',
@@ -71,6 +121,20 @@ const options: Option[] = [
       const mark = dash(ink, accent);
       const name = withName(plain(ink), ink);
       return { svg: `${mark.svg}<g transform="translate(887 0)">${name.svg}</g>`, width: 887 + name.width };
+    },
+  },
+  {
+    id: 'open', name: 'G. Çizgisiz', idea: 'Yayındaki logonun aynısı, yalnız aradaki çizgi yok.',
+    good: 'Çok sade, yayındaki logoya en yakın olanı.', bad: 'Ortası boş kalınca 11 yerine iki ayrı çubuk gibi duruyor.',
+    mark: (ink) => open(ink), word: (ink) => withName(open(ink, 70), ink, 40),
+  },
+  {
+    id: 'pairs', name: 'H. İki çift', idea: 'Önce iki 1, yanında arası çizgili iki 1. İkisi birlikte 11H okunuyor.',
+    good: 'Adın başını taşıyor, yazıda H harfinin yerine geçiyor.', bad: 'Dört çubuk var, 16 pikselde birbirine karışıyor.',
+    mark: pairs, span: 82,
+    word: (ink, accent) => {
+      const mark = pairs(ink, accent);
+      return { svg: `${mark.svg}<g transform="translate(${n(mark.width - OPEM_START + 56)} 0)">${path(ink, OPEM)}</g>`, width: mark.width - OPEM_START + 56 + HOPEM_WIDTH };
     },
   },
   {
@@ -121,8 +185,8 @@ const earlier: [string, string][] = [
 const svg = (viewBox: string, body: string, label: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" viewBox="${viewBox}">${body}</svg>\n`;
 
-const icon = (mark: Mark): string => {
-  const scale = 67.2 / Math.max(mark.width, 686);
+const icon = (mark: Mark, span = 67.2): string => {
+  const scale = span / Math.max(mark.width, 686);
   return svg('0 0 120 120', `<rect width="120" height="120" rx="27" fill="${BLUE}"/><g transform="translate(${n(60 - (mark.width * scale) / 2)} ${n(60 + 343 * scale)}) scale(${scale.toFixed(5)})">${mark.svg}</g>`, '11Hopem');
 };
 const wordmark = (mark: Mark): string => svg(`0 -700 ${n(mark.width)} 900`, mark.svg, '11Hopem');
@@ -132,7 +196,7 @@ const here = (path: string): URL => new URL(path, import.meta.url);
 const rows = options.map((option) => {
   mkdirSync(here(`${option.id}/`), { recursive: true });
   const files = {
-    icon: option.icon ? svg('0 -686 686 686', option.icon, '11Hopem') : icon(option.mark('#fff', SKY)),
+    icon: option.icon ? svg('0 -686 686 686', option.icon, '11Hopem') : icon(option.mark('#fff', SKY), option.span),
     light: wordmark(option.word(NAVY, BLUE, '#fff')),
     dark: wordmark(option.word('#fff', SKY_DARK, NIGHT)),
     blue: wordmark(option.word('#fff', SKY, BLUE)),
@@ -142,7 +206,8 @@ const rows = options.map((option) => {
   return `<section id="${option.id}">
 <header><h2>${option.name}</h2><p>${option.idea}</p><p><b>Artısı</b> ${option.good}</p><p><b>Eksisi</b> ${option.bad}</p></header>
 <div class="icons">${sizes}</div>
-<div class="words"><div class="word">${files.light}</div><div class="word" style="background:${NIGHT}">${files.dark}</div><div class="word" style="background:${BLUE}">${files.blue}</div></div>
+<div class="words"><div class="word">${files.light}</div><div class="word" style="background:${NIGHT}">${files.dark}</div><div class="word" style="background:${BLUE}">${files.blue}</div></div>${option.featured ? `
+<div class="use"><div class="nav">${files.light}<i></i><i></i><i></i><em>Teklif alın</em></div><div class="card">${files.dark}<p>Web siteleri, uygulamalar, paneller<br>11hopem.com</p></div><div class="card" style="background:#fff;color:${NAVY};border:1px solid #d5dbe6">${files.light}<p>Web siteleri, uygulamalar, paneller<br>11hopem.com</p></div></div>` : ''}
 </section>`;
 }).join('\n');
 
@@ -158,8 +223,9 @@ h1{font-size:28px;line-height:1.2;margin-bottom:24px}h2{font-size:20px;line-heig
 section{display:grid;grid-template-columns:260px 270px 1fr;gap:32px;align-items:center;padding:28px 0;border-top:1px solid #d5dbe6}
 header p{font-size:14px;margin-top:4px}.icons{display:flex;align-items:flex-end;gap:14px}.icons span{flex:none}
 .words{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #d5dbe6}.word{display:grid;place-items:center;height:150px;padding:0 24px}.word svg{height:64px;width:auto;max-width:100%}
+.use{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;align-items:center;background:#eef2f8;padding:28px}.nav{display:flex;align-items:center;gap:28px;background:#fff;padding:18px 24px}.nav svg{height:42px;width:auto;margin-right:auto}.nav i{width:52px;height:8px;background:#d5dbe6}.nav em{font-style:normal;white-space:nowrap;font-size:14px;font-weight:600;color:#fff;background:#1d4ed8;padding:9px 16px}.card{background:#0b1b3a;color:#fff;aspect-ratio:1.7;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.card svg{height:44px;width:auto;margin-right:auto}.card p{font-size:13px}
 .old{display:flex;flex-wrap:wrap;gap:24px;padding-top:16px}figure{width:88px}figcaption{font-size:14px;margin-top:8px;text-align:center}
-@media(max-width:1100px){section{grid-template-columns:1fr;gap:20px}}@media(max-width:640px){.words{grid-template-columns:1fr}}
+@media(max-width:1100px){section{grid-template-columns:1fr;gap:20px}}@media(max-width:640px){.words,.use{grid-template-columns:1fr}.nav i{display:none}}
 </style></head><body><main><h1>11Hopem logo çalışması</h1>
 ${rows}
 <section style="display:block"><h2>İlk turdaki diğer fikirler</h2><div class="old">${old}</div></section>
