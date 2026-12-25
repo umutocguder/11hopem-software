@@ -6,7 +6,7 @@ type E = { wide?: number; flat?: number; bar?: number; at?: number; curl?: numbe
 export type Style = {
   name: string; text: string;
   weight: number; x: number; radius: number; gap: number; flat?: number; fold?: boolean; leaf?: boolean; open?: number;
-  counters: { h: number; o: number; p: number; m: number }; space: number; e: E;
+  counters: { h: number; o: number; p: number; m: number }; space: number; e: E; pair?: number; after?: number;
 };
 type Piece = { long: number; turn: number };
 export type Stroke = { x: number; y: number; heading: number; pieces: Piece[]; foot: number; tone: 'stem' | 'bend'; letter: number; flat: number };
@@ -15,7 +15,7 @@ export type Word = { style: Style; strokes: Stroke[]; bar: number[][]; letters: 
 const mix = (from: number, to: number, move: number) => from + (to - from) * move;
 
 export function build(style: Style): Word {
-  const { weight: w, x: tall, radius, gap, flat = 1, fold, leaf, open = 0, counters, space, e } = style;
+  const { weight: w, x: tall, radius, gap, flat = 1, fold, leaf, open = 0, counters, space, e, pair = 0.75 * w, after = 1.5 * w } = style;
   const strokes: Stroke[] = [];
   const letters: Word['letters'] = [];
   let bar: number[][] = [];
@@ -39,9 +39,9 @@ export function build(style: Style): Word {
   };
 
   one(w / 2, TALL);
-  close(w, 0.75 * w);
+  close(w, pair);
   one(w / 2, TALL, 0, 'bend');
-  close(w, 1.5 * w);
+  close(w, after);
 
   one(w / 2, TALL);
   arch(w + gap, w * 1.5 + counters.h, 'bend');
@@ -82,7 +82,7 @@ export function build(style: Style): Word {
     ], w / 2, 'stem', squash);
     if (!whole) {
       const from = apart ? w + apart : w / 2;
-      bar = [[from, -thick / 2], [wide - w / 2, -thick / 2], [wide - w / 2, thick / 2], [from, thick / 2]].map(([px, py]) => spin(px, py - middle)).map(([px, py]) => [left + px, py]);
+      bar = [[from, -thick / 2], [wide - w + 1, -thick / 2], [wide - w + 1, thick / 2], [from, thick / 2]].map(([px, py]) => spin(px, py - middle)).map(([px, py]) => [left + px, py]);
     }
     close(wide, space);
   }
@@ -126,8 +126,8 @@ export function draw(p: Palette, word: Word, i: number, pose: Pose = {}) {
   const { amount = 1, lift = 0 } = pose;
   const flat = mix(1, stroke.flat, amount);
   const line = `<path fill="none" stroke="${p[stroke.tone]}" stroke-width="${n(word.style.weight)}"${flat === 1 ? '' : ` transform="scale(1 ${n(flat, 4)})"`} d="${path(word, i, { ...pose, lift: lift / flat })}"/>`;
-  if (stroke.letter !== 5 || amount < 0.9 || !word.bar.length) return line;
-  const grow = (amount - 0.9) * 10;
+  if (stroke.letter !== 5 || amount < 0.7 || !word.bar.length) return line;
+  const grow = (amount - 0.7) / 0.3;
   const [near] = word.bar;
   const points = word.bar.map(([x, y]) => `${n(near[0] + (x - near[0]) * grow)} ${n(y + lift)}`).join(' ');
   return `${line}<polygon points="${points}" fill="${p[stroke.tone]}"/>`;
@@ -140,6 +140,12 @@ export function icon(p: Palette, word: Word) {
   const { from, to } = word.letters[2];
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="11hopem" viewBox="0 0 256 256"><rect width="256" height="256" rx="58" fill="${p.ground}"/><g transform="translate(${n(128 - ((from + to) / 2) * 0.8)} 208) scale(0.8)">${draw(p, word, 2)}${draw(p, word, 3)}</g></svg>`;
 }
+
+const U = 40;
+export const FINAL: Style = {
+  name: 'Tek ölçü', text: 'Her ölçü 1’in genişliğinden çıkar.', weight: U, x: 4 * U, radius: 1.5 * U, gap: 0.35 * U,
+  counters: { h: 2 * U, o: 2 * U, p: 2 * U, m: 1.5 * U }, space: 0.65 * U, pair: U / 2, after: 2 * U, e: { bar: 0.75 * U, at: 0.5, curl: 42 },
+};
 
 export const STYLES: Record<string, Style> = {
   mould: { name: 'Aynı kalıp', text: 'Sevdiğiniz tarz. Yalnız e yeniden çizildi: gözü büyüdü, altı açıldı.', weight: 48, x: 153.6, radius: 55, gap: 14, counters: { h: 84, o: 84, p: 84, m: 60 }, space: 30, e: { wide: 66, flat: 0.68, bar: 19, at: 0.49, curl: 36 } },

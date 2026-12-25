@@ -1,5 +1,5 @@
 // Created by 11Hopem
-import { ORDER, type Beats } from './motions.ts';
+import { ORDER, SHORT, type Beats } from './motions.ts';
 import { fall, mix, Track } from './studio.ts';
 
 export type Switch = { name: string; text: string; decay: number; modes: number[]; ring: number; body: number; click: number; low: number; bright: number; snap: number; puff: number; up: number; gap: number; room: number };
@@ -34,9 +34,9 @@ export function strokes({ keys, hits, locks }: Beats): Stroke[] {
   ].sort((a, b) => a.at - b.at);
 }
 
-export function render(kit: Switch, beats: Beats) {
+export function render(kit: Switch, list: Stroke[]) {
   const track = new Track(1109);
-  for (const { at, bar, power, weight, up } of strokes(beats)) {
+  for (const { at, bar, power, weight, up } of list) {
     const drift = 1 + 0.04 * track.noise();
     const hit = (start: number, level: number, tune: number) => {
       const modes = kit.modes.map((f, i) => ({ turn: (2 * Math.PI * f * drift * tune) / weight ** 0.6, rate: (kit.ring * (1 + i * 0.5)) / weight, level: 0.72 ** i }));
@@ -50,3 +50,8 @@ export function render(kit: Switch, beats: Beats) {
   }
   return mix(track, kit.decay);
 }
+
+export const shortStrokes = (): Stroke[] => [
+  ...SHORT.keys.map((at, k) => ({ at, bar: 4 + 2 * k, power: 0.8, weight: 1.05 - 0.1 * k, up: QUIET })),
+  { at: SHORT.lock, bar: 5, power: 1.35, weight: 1.8, up: 1 },
+];

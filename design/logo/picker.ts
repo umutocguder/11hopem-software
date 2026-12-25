@@ -1,19 +1,10 @@
 // Created by 11Hopem
-import { readFileSync, writeFileSync } from 'node:fs';
-import { stripTypeScriptTypes } from 'node:module';
+import { writeFileSync } from 'node:fs';
+import { base64, here, module } from './bundle.ts';
 import { COLOURS, PAIR } from './colours.ts';
 import { logo, STYLES, WORDS } from './letters.ts';
 import { MOTIONS } from './motions.ts';
 import { SOUNDS } from './sound.ts';
-
-const here = (file: string) => new URL(file, import.meta.url);
-const base64 = (file: string) => readFileSync(here(file)).toString('base64');
-const module = (name: string) => {
-  const source = readFileSync(here(`${name}.ts`), 'utf8');
-  const names = [...source.matchAll(/^export (?:const|function|class) (\w+)/gm)].map((match) => match[1]);
-  const body = stripTypeScriptTypes(source).replace(/^import (\{.*\}) from '\.\/(\w+)\.ts';$/gm, 'const $1 = $2;').replace(/^export (?=const|function|class)/gm, '');
-  return `const ${name} = (() => {\n${body}\nreturn { ${names.join(', ')} };\n})();`;
-};
 
 const LIKED = ['mould'];
 const HINT = 'Yeniden oynatmak için görüntüye dokunun. Telefonda ses gelmiyorsa sessiz modu kapatın.';
@@ -112,7 +103,7 @@ const dress = () => {
 const buffer = () => {
   const id = chosen.motion + chosen.sound;
   if (ready.id !== id) {
-    const channels = sound.render(sound.SOUNDS[chosen.sound], MOTIONS[chosen.motion].beats);
+    const channels = sound.render(sound.SOUNDS[chosen.sound], sound.strokes(MOTIONS[chosen.motion].beats));
     ready = { id, sound: speaker.createBuffer(2, channels[0].length, studio.RATE) };
     channels.forEach((channel, side) => ready.sound.copyToChannel(Float32Array.from(channel), side));
   }
