@@ -231,6 +231,13 @@ test('Logo sound plays only after a click, and the picture still plays when soun
   assert.deepStrictEqual([still.seen.length, still.calls.started], [0, 1], 'Reduced motion keeps the picture still');
 });
 
+test('Legal texts describe what the client portal really stores', () => {
+  assert.ok(read('assets/js/portal.js').includes('sessionStorage'));
+  assert.match(read('legal/cookie-policy.html'), /oturum kaydı/);
+  assert.match(read('legal/privacy-policy.html'), /Müşteri Portalı:/);
+  assert.match(read('legal/data-protection.html'), /müşteri portalındaki hesap/);
+});
+
 test('Every published logo is the approved drawing', () => {
   const brand = (name) => fs.readFileSync(path.join(root, 'design/logo/brand', name), 'utf-8');
   for (const [file, name] of [['assets/images/brand/logo-dark.svg', 'wordmark-on-dark.svg'], ['assets/images/brand/logo-light.svg', 'wordmark-on-light.svg'], ['assets/images/logos/11hopem.svg', 'icon.svg'], ['logo.svg', 'icon.svg'], ['favicon.svg', 'icon-small.svg']]) {
