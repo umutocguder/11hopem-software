@@ -116,6 +116,6 @@ export function mix(track: Track, decay: number) {
   const gain = 10 ** ((LOUDNESS - loudness(channels)) / 20);
   return channels.map((channel) => channel.map((value) => {
     const size = Math.abs(value * gain);
-    return size < 0.6 ? value * gain : Math.sign(value) * (0.6 + 0.35 * Math.tanh((size - 0.6) / 0.35));
+    return size < 0.4 ? value * gain : Math.sign(value) * (0.4 + 0.2 * Math.tanh((size - 0.4) / 0.2));
   }));
 }

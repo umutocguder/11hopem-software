@@ -15,6 +15,8 @@ const TURN = 0.26;
 const CLOSE = 1.3;
 
 const mix = (from: number, to: number, move: number) => from + (to - from) * move;
+const channels = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+const blend = (from: string, to: string, move: number) => `#${channels(from).map((value, i) => Math.round(mix(value, channels(to)[i], move)).toString(16).padStart(2, '0')).join('')}`;
 const run = (start: number, step: number, count: number) => Array.from({ length: count }, (_, i) => start + i * step);
 const slam = (move: number) => move ** 2.4;
 const arrive = (time: number, at: number, seconds = TURN) => slam(span(time, at - seconds, at));
@@ -32,8 +34,10 @@ function scene(p: Palette, word: Word, { keys, locks }: Beats, time: number, zoo
     const { x = row(word, i), wide = 1, lift = 0, lean = 0, pivot = [0, 0], amount = arrive(time, locks[i]), ...rest } = pose(i);
     const foot = mix(x, word.strokes[i].foot, wide);
     const fallen = drop * (slam(span(time, key - 0.07, key)) - 1);
-    const body = draw(p, word, i, { ...rest, foot, amount, lift: lift + fallen + dip(time, key) + dip(time, locks[i]) });
-    return Math.abs(lean) > 0.01 ? `<g transform="rotate(${n(lean)} ${n(foot + pivot[0])} ${n(pivot[1])})">${body}</g>` : body;
+    const body = draw({ ...p, bend: blend(p.stem, p.bend, amount) }, word, i, { ...rest, foot, amount, lift: lift + fallen + dip(time, key) + dip(time, locks[i]) });
+    const shown = span(time, key - 0.07, key - 0.04);
+    const seen = shown < 1 ? `<g opacity="${n(shown)}">${body}</g>` : body;
+    return Math.abs(lean) > 0.01 ? `<g transform="rotate(${n(lean)} ${n(foot + pivot[0])} ${n(pivot[1])})">${seen}</g>` : seen;
   }).join('');
   const [left, top, wide, high] = STAGE;
   return `<rect x="${left}" y="${top}" width="${wide}" height="${high}" fill="${p.ground}"/><g transform="scale(${n((1200 / word.wide) * zoom, 4)}) translate(${n(-focus)} ${TALL / 2})">${bars}</g>`;
@@ -171,3 +175,19 @@ export const MOTIONS: Record<string, Motion> = {
     },
   },
 };
+
+export const SHORT = { keys: [0.12, 0.28], lock: 0.68, end: 1 };
+export function short(p: Palette, word: Word, time: number) {
+  const stem = word.strokes[2].x;
+  const amount = arrive(time, SHORT.lock, 0.3);
+  const leg = word.strokes[3].x;
+  const step = mix(stem + 60, leg, 1 - (1 - amount) ** 3);
+  const bars = [2, 3].map((i, k) => {
+    if (time < SHORT.keys[k] - 0.07) return '';
+    const fallen = 70 * (slam(span(time, SHORT.keys[k] - 0.07, SHORT.keys[k])) - 1);
+    const shown = span(time, SHORT.keys[k] - 0.07, SHORT.keys[k] - 0.04);
+    return `<g opacity="${n(shown)}">${draw({ ...p, bend: blend(p.stem, p.bend, amount) }, word, i, { amount: k ? amount : 1, foot: k && amount < 1 ? (step - leg * amount) / (1 - amount) : stem, lift: fallen + dip(time, SHORT.keys[k]) + (k ? dip(time, SHORT.lock) : 0) })}</g>`;
+  }).join('');
+  const { from, to } = word.letters[2];
+  return `<rect width="256" height="256" rx="58" fill="${p.ground}"/><g transform="translate(${n(128 - 0.8 * mix(stem + 30, (from + to) / 2, amount))} 208) scale(0.8)">${bars}</g>`;
+}
