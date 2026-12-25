@@ -150,25 +150,93 @@ test('Contact form asks for consent, traps bots and opens a WhatsApp message', (
   assert.strictEqual(visited.length, 1, 'A filled honeypot must not send');
 });
 
-test('Home page plays the logo sound only after a click and still restarts the picture when sound is blocked', async () => {
-  for (const file of ['index.html', 'en/index.html', 'de/index.html', 'es/index.html', 'fr/index.html', 'ar/index.html']) {
-    assert.match(read(file), /<button class="mark" type="button">[\s\S]*?<\/svg>[^<]+<\/span><\/button>/, `${file} misses the labelled sound button`);
-  }
-  assert.ok(fs.existsSync(path.join(root, 'public/assets/audio/logo-intro.mp3')), 'The sound must be published');
+const homes = ['index.html', 'en/index.html', 'de/index.html', 'es/index.html', 'fr/index.html', 'ar/index.html'];
 
-  let played = 0;
+async function runIntro({ blocked = false, reduced = false, frozen = false } = {}) {
+  let time = 0;
   let click;
-  const image = { src: '' };
-  const mark = { querySelector: (name) => (name === 'img' ? image : null), addEventListener: (type, handler) => { click = handler; } };
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf-8'), {
-    document: { querySelectorAll: (name) => (name === '.mark' ? [mark] : []), addEventListener() {}, getElementById: () => null },
-    Audio: class { play() { played++; return Promise.reject(new Error('blocked')); } },
+  let frames = [];
+  const seen = [];
+  const calls = { fetched: [], started: 0 };
+  const film = {
+    dataset: { sound: '/assets/audio/logo-intro.mp3' },
+    classList: { add() {} },
+    closest: () => ({ addEventListener: (type, handler) => { click = handler; } }),
+    set innerHTML(value) { seen.push(value); },
+  };
+  const speaker = {
+    currentTime: 0,
+    resume: () => (blocked ? Promise.reject(new Error('blocked')) : Promise.resolve()),
+    decodeAudioData: () => Promise.resolve({}),
+    createBufferSource: () => ({ connect() {}, start() { calls.started++; }, stop() {} }),
+  };
+  vm.runInNewContext(read('assets/js/intro.js'), {
+    document: { querySelector: (name) => (name === '.mark svg' ? film : null) },
+    matchMedia: () => ({ matches: reduced }),
+    setTimeout,
+    fetch: (url) => { calls.fetched.push(url); return Promise.resolve({ arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) }); },
+    AudioContext: class { constructor() { return speaker; } },
+    requestAnimationFrame: (step) => { frames.push(step); },
   });
-  assert.strictEqual(played, 0, 'No sound before a click');
-  click();
-  await new Promise(setImmediate);
-  assert.strictEqual(played, 1);
-  assert.match(image.src, /logo-intro\.svg\?1$/);
+  const play = () => {
+    for (let i = 0; i < 400 && frames.length; i++) {
+      const now = frames;
+      frames = [];
+      time += 1000 / 60;
+      if (!frozen) speaker.currentTime += 1 / 60;
+      now.forEach((step) => step(time));
+    }
+  };
+  return { seen, calls, play, waiting: () => frames.length, click: async () => { click(); await new Promise((done) => setTimeout(done, 5)); } };
+}
+
+test('Home page shows the finished logo in the HTML and the intro ends on exactly that drawing', async () => {
+  const intro = await runIntro();
+  intro.play();
+  const last = intro.seen.at(-1);
+  assert.ok(intro.seen.length > 200, 'The intro must run frame by frame');
+  for (const file of homes) {
+    const html = read(file);
+    assert.match(html, /<button class="mark" type="button"><svg class="film"[\s\S]*?<\/svg>[^<]+<\/span><\/button>/, `${file} misses the labelled sound button`);
+    assert.ok(html.includes(last), `${file} does not show the final frame`);
+    assert.match(html, /<script src="\/assets\/js\/intro\.js\?v=[0-9a-f]{8}" defer>/);
+  }
+  assert.ok(!read('about.html').includes('intro.js'), 'Only the home page needs the intro');
+});
+
+test('Logo sound plays only after a click, and the picture still plays when sound is blocked', async () => {
+  assert.ok(fs.existsSync(path.join(root, 'public/assets/audio/logo-intro.mp3')), 'The sound must be published');
+  const intro = await runIntro();
+  intro.play();
+  assert.deepStrictEqual([intro.calls.fetched.length, intro.calls.started], [0, 0], 'No sound before a click');
+  await intro.click();
+  assert.deepStrictEqual([intro.calls.fetched, intro.calls.started], [['/assets/audio/logo-intro.mp3'], 1]);
+
+  const quiet = await runIntro({ blocked: true });
+  quiet.play();
+  const before = quiet.seen.length;
+  await quiet.click();
+  quiet.play();
+  assert.strictEqual(quiet.calls.started, 0);
+  assert.ok(quiet.seen.length > before + 200, 'The picture must replay without sound');
+
+  const stuck = await runIntro({ frozen: true });
+  await stuck.click();
+  stuck.play();
+  assert.strictEqual(stuck.waiting(), 0, 'A frozen sound clock must not keep the picture running');
+
+  const still = await runIntro({ reduced: true });
+  await still.click();
+  still.play();
+  assert.deepStrictEqual([still.seen.length, still.calls.started], [0, 1], 'Reduced motion keeps the picture still');
+});
+
+test('Every published logo is the approved drawing', () => {
+  const brand = (name) => fs.readFileSync(path.join(root, 'design/logo/brand', name), 'utf-8');
+  for (const [file, name] of [['assets/images/brand/logo-dark.svg', 'wordmark-on-dark.svg'], ['assets/images/brand/logo-light.svg', 'wordmark-on-light.svg'], ['assets/images/logos/11hopem.svg', 'icon.svg'], ['logo.svg', 'icon.svg'], ['favicon.svg', 'icon-small.svg']]) {
+    assert.strictEqual(read(file), brand(name), `${file} differs from the approved ${name}`);
+  }
+  assert.ok(!read('assets/css/site.css').includes('#1d4ed8'), 'The old blue must be gone');
 });
 
 test('Sitemap lists every indexable page and robots.txt points to it', () => {

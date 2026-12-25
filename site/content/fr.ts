@@ -102,7 +102,7 @@ export const fr: Copy = {
   },
   about: {
     title: 'Nous créons des logiciels à Ankara',
-    lead: 'Les deux uns de notre logo sont deux côtés, et le trait entre eux est notre métier : relier une activité à son logiciel.',
+    lead: 'Les deux uns de notre logo se tiennent côte à côte : le premier, c’est vous, le second, c’est nous. Le second prend la forme dont votre travail a besoin.',
     faqTitle: 'Questions fréquentes',
     faq: [
       { q: 'À qui appartient le logiciel ?', a: 'À vous. Code source, fichiers de design et base de données sont remis à la livraison.' },

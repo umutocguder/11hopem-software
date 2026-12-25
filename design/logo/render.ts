@@ -1,17 +1,20 @@
 // Created by 11Hopem
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { icon, intro, PALETTES, still, symbol, wordmark } from './hop.ts';
+import { icon, intro, still, symbol, wordmark, type Palette } from './hop.ts';
+
+const PALETTES = {
+  current: {
+    light: { stem: '#0b1b3a', bend: '#1d4ed8', ground: '#ffffff' },
+    dark: { stem: '#ffffff', bend: '#7eabff', ground: '#0b1b3a' },
+    tile: { stem: '#ffffff', bend: '#a9c8ff', ground: '#1d4ed8' },
+  },
+} satisfies Record<string, Record<'light' | 'dark' | 'tile', Palette>>;
 
 if (process.argv[2] === 'frames') {
   const [fps, seconds, name] = [Number(process.argv[3]), Number(process.argv[4]), process.argv[5] as keyof typeof PALETTES];
   for (let i = 0; i < Math.round(fps * seconds); i++) process.stdout.write(`${still(PALETTES[name].tile, i / fps)}\n`);
 } else {
-  const brand = new URL('../../assets/images/brand/', import.meta.url);
-  const live = PALETTES.current;
-  writeFileSync(new URL('logo-on-blue.svg', brand), wordmark(live.tile));
-  writeFileSync(new URL('logo-dark.svg', brand), wordmark(live.dark));
-  writeFileSync(new URL('logo-intro.svg', brand), intro(live.tile));
-
+  // The approved logo comes from identity.ts and export-brand.ts; this older study never writes into the site.
   const out = new URL('hop-final/', import.meta.url);
   for (const [name, set] of Object.entries(PALETTES)) {
     const folder = new URL(`${name}/`, out);

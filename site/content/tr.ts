@@ -102,7 +102,7 @@ export const tr: Copy = {
   },
   about: {
     title: 'Ankara’da yazılım yapıyoruz',
-    lead: 'Logomuzdaki iki “1” iki tarafı, aradaki çizgi de işimizi anlatıyor: işletmeyle yazılımı birbirine bağlamak.',
+    lead: 'Logomuzdaki iki “1” yan yana duruyor: ilki siz, ikincisi biziz. İkinci 1, sizin işinize göre biçim alıyor.',
     faqTitle: 'Sık sorulanlar',
     faq: [
       { q: 'Yazılım kime ait oluyor?', a: 'Size. Kaynak kod, tasarım dosyaları ve veritabanı teslimde devredilir.' },
