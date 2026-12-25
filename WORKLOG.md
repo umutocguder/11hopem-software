@@ -971,7 +971,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
        - **Osman Savaş Akademi** (`https://osman-savas.11hopem.com`) — Next.js, Video Streaming, Online Deneme Sınavı Motoru.
        - **11Renewals & WhatsApp CRM** (`https://sigorta-takip.11hopem.com`) — Next.js, PWA, WhatsApp API.
        - **Interview Master AI** (`https://11hopem.com`) — Next.js, Google Gemini API, Yapay Zekâ Koçu.
-       - **Muselum AI Doküman & Zihin Haritası** (`https://11hopem.com`) — Next.js, AI/NLP, Canvas Mindmap.
+       - **11Muselum Doküman & Zihin Haritası** (`https://11hopem.com`) — Next.js, AI/NLP, Canvas Mindmap.
        - **Custom Rugs & Merch Studio** (`https://11hopem.com`) — Next.js, Görsel Tasarım Motoru, Print-on-Demand.
        - **Umut Öçgüder Kişisel Vitrin** (`https://11hopem.com`) — Next.js, React, TypeScript.
        - **Zootech Saha Satış & GPS Takip** — Swift, SwiftUI, iPadOS Native, Supabase, CoreLocation.
@@ -1089,7 +1089,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 - **Görev ve Amaç**: 11hopem.com web sitesinde yer alan referanslar vitrinine (`#canli-projeler`), kayan referans bandına (`#kayan-referanslar`) ve kurucu deneyimi bölümüne (`#kurucu-deneyimi`) geliştirilen tüm projelerin (24+ canlı ürün) ve tescilli kurumsal markaların özgün vektörel SVG logolarıyla birlikte eksiksiz eklenmesi.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   1. **Vektörel Logo Deposu (`assets/images/logos/`)**:
-     - Ekosistemdeki tüm projelerden (Misbetyy, Zootech, Yüzdeyüz Spor, FitQueen Turnike, Osman Savaş Akademi, Elif Arışahin Hukuk, Dijital Takı, Öçgüderler Sigorta, Perihan Öçgüder Gayrimenkul, 11Renewals, Interview Master AI, Muselum AI, Custom Rugs, 11Doors, Dorya Dizayn, Nolte Mimarlık, VetMarket, 11Posts, Avukat Ajandası, Task Agent, Hama, TemaVIP, Umut & Elif, Portfolyo vb.) 29 adet özgün SVG logo kopyalandı.
+     - Ekosistemdeki tüm projelerden (Misbetyy, Zootech, Yüzdeyüz Spor, FitQueen Turnike, Osman Savaş Akademi, Elif Arışahin Hukuk, Dijital Takı, Öçgüderler Sigorta, Perihan Öçgüder Gayrimenkul, 11Renewals, Interview Master AI, 11Muselum, Custom Rugs, 11Doors, Dorya Dizayn, Nolte Mimarlık, VetMarket, 11Posts, 11Hearings, Task Agent, Hama, TemaVIP, Umut & Elif, Portfolyo vb.) 29 adet özgün SVG logo kopyalandı.
      - Kurumsal ortaklar için (İş Bankası/İşCep/Softtech, Arçelik HomeWhiz, T.C. ÇŞİB DOA, KGM AUS, ABB DDKS) 5 adet yüksek çözünürlüklü vektör amblem SVG üretildi (toplam 35 logo).
   2. **Kayan Referanslar Bandı (`#kayan-referanslar`)**:
      - Emoji ikonları (`🐾`, `👗`, `🏦`) yerine gerçek vektörel marka logoları (`.marquee-logo-img`) entegre edildi.
