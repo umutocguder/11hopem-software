@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-25] Hareketli imza dosyaları
+- `design/logo/signature.ts`, onaylı "On bir tane 1" hareketini tek SVG dosyası olarak yazar: `design/logo/brand/signature-on-dark.svg` ve `signature-on-light.svg` (sıkıştırılmış yaklaşık 10 KB). Diğer projelerin alt bilgisi ve README'si bunları kullanır.
+- Son kare `wordmark-on-dark.svg` ile aynıdır. Hareketi azalt ayarı açıksa logo durağan görünür. Ses yoktur.
+- İlk deneme: perihan-ocguder.11hopem.com.
+
 ### [2026-12-25 03:10] Onaylanan ürün adları
 - **Karar:** Umut dokuz adı onayladı: 11Takes, 11Doors, 11Renewals, 11Vows, 11Posts, 11Payoffs, 11Prompts, 11Users, 11Replies.
 - Adlar proje klasörlerine ve MD dosyalarına işlendi. Logo, tasarım ve site içeriği bilerek değiştirilmedi; vitrin eski adları gösterir.
