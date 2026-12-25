@@ -2,14 +2,15 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import nodePath from 'node:path';
-import { path, renderLegal, renderNotFound, renderPage, SITE } from './pages.ts';
+import { module } from '../design/logo/bundle.ts';
+import { path, renderLegal, renderNotFound, renderPage, SITE, versioned } from './pages.ts';
 import { renderPaymentPage, renderStatusPage, renderTasksPage } from './portals.ts';
 import { LANGS, PAGES, type Page } from './types.ts';
 
 const root = nodePath.join(import.meta.dirname, '..');
 const out = nodePath.join(root, 'public');
 const COPIED = [
-  'assets', 'experience.html', 'brand.html',
+  'assets', 'experience.html',
   'favicon.ico', 'favicon.svg', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-144x144.png', 'favicon-192x192.png',
   'favicon-512x512.png', 'apple-touch-icon.png', 'logo.png', 'logo.svg', 'og-image.png', 'site.webmanifest', 'manifest.json',
   'robots.txt', '_headers',
@@ -20,13 +21,16 @@ const write = (file: string, text: string) => {
   fs.mkdirSync(nodePath.dirname(target), { recursive: true });
   fs.writeFileSync(target, text);
 };
-const versioned = (file: string) =>
-  `/${file}?v=${createHash('sha256').update(fs.readFileSync(nodePath.join(root, file))).digest('hex').slice(0, 8)}`;
 
 fs.rmSync(out, { recursive: true, force: true });
 for (const item of COPIED) fs.cpSync(nodePath.join(root, item), nodePath.join(out, item), { recursive: true });
 
+const introJs = `// Created by 11Hopem\n(() => {\n${['hop', 'letters', 'motions', 'colours'].map(module).join('\n')}\n${fs.readFileSync(nodePath.join(import.meta.dirname, 'intro.js'), 'utf-8')}})();\n`;
+write('assets/js/intro.js', introJs);
+fs.cpSync(nodePath.join(root, 'design/logo/identity.html'), nodePath.join(out, 'brand.html'));
+
 const assets = {
+  intro: `/assets/js/intro.js?v=${createHash('sha256').update(introJs).digest('hex').slice(0, 8)}`,
   css: versioned('assets/css/site.css'),
   js: versioned('assets/js/site.js'),
   portalJs: versioned('assets/js/portal.js'),

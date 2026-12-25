@@ -1,4 +1,9 @@
 // Created by 11Hopem
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { COLOURS } from '../design/logo/colours.ts';
+import { build, FINAL } from '../design/logo/letters.ts';
+import { MOTIONS } from '../design/logo/motions.ts';
 import { ar } from './content/ar.ts';
 import { de } from './content/de.ts';
 import { en } from './content/en.ts';
@@ -9,6 +14,9 @@ import { projects } from './projects.ts';
 import { LANGS, PAGES, type Copy, type Lang, type Page, type Project } from './types.ts';
 
 export const SITE = 'https://11hopem.com';
+export const versioned = (file: string) =>
+  `/${file}?v=${createHash('sha256').update(readFileSync(new URL(`../${file}`, import.meta.url))).digest('hex').slice(0, 8)}`;
+const LOGO = versioned('assets/images/brand/logo-dark.svg');
 export const copies: Record<Lang, Copy> = { tr, en, de, es, fr, ar };
 
 const PHONE = '+90 507 490 26 05';
@@ -21,12 +29,18 @@ const PACKAGES = [
   { id: 'custom', weeks: '4–6' },
 ];
 
+const WORDMARK = MOTIONS.row.draw(COLOURS.tile, build(FINAL), 3.9);
+const bars = (weeks: string) => {
+  const [least, most] = weeks.split('–').map(Number);
+  return `<span class="bars" aria-hidden="true">${Array.from({ length: most }, (_, i) => `<i${i < least ? '' : ' class="maybe"'}></i>`).join('')}</span>`;
+};
+
 export const path = (lang: Lang, page: Page) =>
   `${lang === 'tr' ? '' : `/${lang}`}/${page === 'home' ? '' : PAGES[page]}`;
 
 const each = <T>(items: readonly T[], render: (item: T, index: number) => string) => items.map(render).join('');
 const whatsapp = (c: Copy) => `${WHATSAPP}?text=${encodeURIComponent(c.contact.greeting)}`;
-const intro = (c: Copy) => `<button class="mark" type="button"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/brand/logo-on-blue.svg"><img src="/assets/images/brand/logo-intro.svg" alt="" width="4149" height="2390"></picture><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9Z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>${c.playIntro}</span></button>`;
+const intro = (c: Copy) => `<button class="mark" type="button"><svg class="film" viewBox="-604 -236 1208 400" data-sound="${versioned('assets/audio/logo-intro.mp3')}" role="img" aria-label="11Hopem">${WORDMARK}</svg><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9Z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>${c.playIntro}</span></button>`;
 
 type Layout = {
   lang: Lang;
@@ -34,7 +48,7 @@ type Layout = {
   title: string;
   desc: string;
   canonical?: string;
-  assets: { css: string; js: string };
+  assets: { css: string; js: string; intro?: string };
   body: string;
 };
 
@@ -80,9 +94,9 @@ export function header(lang: Lang, page?: Page) {
   return `<a class="skip" href="#main">${c.skip}</a>
 <header class="top">
 <div class="wrap">
-<a class="logo" href="${path(lang, 'home')}"><img src="/assets/images/brand/logo-on-blue.svg" alt="11Hopem" width="153" height="34"></a>
+<a class="logo" href="${path(lang, 'home')}"><img src="${LOGO}" alt="11Hopem" width="165" height="34"></a>
 <nav class="links" aria-label="${c.menu}">${navLinks(lang, page)}</nav>
-<details class="drop languages"><summary aria-label="${c.language}: ${c.label}">${lang.toUpperCase()}</summary><div>${languages}</div></details>
+<details class="drop languages"><summary aria-label="${lang.toUpperCase()}, ${c.language}: ${c.label}">${lang.toUpperCase()}</summary><div>${languages}</div></details>
 <details class="drop menu"><summary>${c.menu}</summary><nav aria-label="${c.menu}">${navLinks(lang, page)}</nav></details>
 </div>
 </header>`;
@@ -152,7 +166,7 @@ export function footer(lang: Lang, page?: Page) {
   const p = PORTAL_LABELS[lang];
   return `<footer class="foot">
 <div class="wrap">
-<div class="address"><img src="/assets/images/brand/logo-dark.svg" alt="11Hopem" width="153" height="34">
+<div class="address"><img src="${LOGO}" alt="11Hopem" width="165" height="34">
 <a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><span>${c.contact.placeValue}</span></div>
 <nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${navLinks(lang, page)}</nav>
 <nav aria-label="${p.head}"><h2>${p.head}</h2><a href="/tasks.html">${p.tasks}</a><a href="/payment.html">${p.payment}</a><a href="/status.html">${p.status}</a></nav>
@@ -174,7 +188,7 @@ export function layout({ lang, page, title, desc, canonical, assets, body }: Lay
 <meta name="description" content="${desc}">
 <meta name="author" content="11Hopem">
 <meta name="robots" content="${url ? 'index, follow' : 'noindex'}">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#2b2147">
 <meta name="google-site-verification" content="gDRdDHSSNPNIurjTAFlvg4R4-66AzqbBPH0dDWSJ5xc">
 ${url ? `<link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}">` : ''}
@@ -194,7 +208,8 @@ ${page ? `${each(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${SI
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="${assets.css}">
 ${page ? `<script type="application/ld+json">${JSON.stringify(structuredData(lang, page))}</script>` : ''}
-<script src="${assets.js}" defer></script>
+<script src="${assets.js}" defer></script>${page === 'home' ? `
+<script src="${assets.intro}" defer></script>` : ''}
 </head>
 <body>
 ${header(lang, page)}
@@ -336,7 +351,7 @@ ${intro(c)}
 </div></section>
 <section class="section bridge"><div class="wrap">
 <h2>${c.bridge.title}</h2><p class="lead">${c.bridge.lead}</p>
-<ul>${each(c.bridge.rows, (r, i) => `<li><a href="${path(lang, 'packages')}#${PACKAGES[i].id}"><span class="from">${r.from}</span><span class="line"></span><strong>${r.to}</strong><span class="time"><bdi dir="ltr">${PACKAGES[i].weeks}</bdi> ${c.packages.weeks}</span></a></li>`)}</ul>
+<ul>${each(c.bridge.rows, (r, i) => `<li><a href="${path(lang, 'packages')}#${PACKAGES[i].id}"><span class="from">${r.from}</span>${bars(PACKAGES[i].weeks)}<strong>${r.to}</strong><span class="time"><bdi dir="ltr">${PACKAGES[i].weeks}</bdi> ${c.packages.weeks}</span></a></li>`)}</ul>
 </div></section>
 <section class="section tint" id="work"><div class="wrap">
 <h2>${c.work.title}</h2><p class="lead">${c.work.lead}</p>

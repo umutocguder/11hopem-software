@@ -102,7 +102,7 @@ export const es: Copy = {
   },
   about: {
     title: 'Hacemos software en Ankara',
-    lead: 'Los dos unos de nuestro logotipo son dos lados, y la línea que los une es nuestro trabajo: conectar un negocio con su software.',
+    lead: 'Los dos unos de nuestro logotipo están uno al lado del otro: el primero es usted y el segundo somos nosotros. El segundo toma la forma que su trabajo necesita.',
     faqTitle: 'Preguntas frecuentes',
     faq: [
       { q: '¿De quién es el software?', a: 'Suyo. El código, los archivos de diseño y la base de datos se entregan al terminar.' },

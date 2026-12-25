@@ -1,14 +1,6 @@
 // Created by 11Hopem
 export type Palette = { stem: string; bend: string; ground: string };
 
-export const PALETTES = {
-  current: {
-    light: { stem: '#0b1b3a', bend: '#1d4ed8', ground: '#ffffff' },
-    dark: { stem: '#ffffff', bend: '#7eabff', ground: '#0b1b3a' },
-    tile: { stem: '#ffffff', bend: '#a9c8ff', ground: '#1d4ed8' },
-  },
-} satisfies Record<string, Record<'light' | 'dark' | 'tile', Palette>>;
-
 export const WIDTH = 48;
 export const HEIGHT = 200;
 export const LEG = 156;

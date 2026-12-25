@@ -4,8 +4,8 @@
   "description": "11Hopem - Milyonlarca kullanıcıya ulaşan yüksek mühendislik mimarileri: iOS, Android, FinTech, IoT, Web ve Bulut Sistemleri.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08090b",
-  "theme_color": "#08090b",
+  "background_color": "#2b2147",
+  "theme_color": "#2b2147",
   "icons": [
     {
       "src": "/favicon-48x48.png",

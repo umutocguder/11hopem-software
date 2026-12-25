@@ -102,7 +102,7 @@ export const en: Copy = {
   },
   about: {
     title: 'We build software in Ankara',
-    lead: 'The two ones in our logo are two sides, and the line between them is our job: connecting a business to its software.',
+    lead: 'The two ones in our logo stand side by side: the first is you, the second is us. The second one takes the shape your work needs.',
     faqTitle: 'Common questions',
     faq: [
       { q: 'Who owns the software?', a: 'You do. Source code, design files and the database are handed over on delivery.' },

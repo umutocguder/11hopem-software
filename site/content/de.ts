@@ -102,7 +102,7 @@ export const de: Copy = {
   },
   about: {
     title: 'Wir entwickeln Software in Ankara',
-    lead: 'Die zwei Einsen in unserem Logo sind zwei Seiten, der Strich dazwischen ist unsere Arbeit: ein Geschäft mit seiner Software zu verbinden.',
+    lead: 'Die zwei Einsen in unserem Logo stehen nebeneinander: Die erste sind Sie, die zweite sind wir. Die zweite nimmt die Form an, die Ihre Arbeit braucht.',
     faqTitle: 'Häufige Fragen',
     faq: [
       { q: 'Wem gehört die Software?', a: 'Ihnen. Quellcode, Designdateien und Datenbank werden bei Lieferung übergeben.' },

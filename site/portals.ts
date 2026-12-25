@@ -37,7 +37,7 @@ export function renderTasksPage(assets: Assets) {
       </label>
       <div class="actions">
         <button type="submit" class="button solid">Giriş yap</button>
-        <button type="button" id="btnResetPassword" class="button" style="border-color: var(--rule); color: var(--navy);">Şifremi unuttum</button>
+        <button type="button" id="btnResetPassword" class="button" style="border-color: var(--rule); color: var(--night);">Şifremi unuttum</button>
       </div>
       <p id="portalAuthMsg" class="portal-msg" role="status" aria-live="polite"></p>
     </form>
@@ -52,8 +52,8 @@ export function renderTasksPage(assets: Assets) {
     </div>
     <div class="actions">
       <button type="button" id="btnToggleNewTask" class="button solid">Yeni görev / hata aç</button>
-      <button type="button" id="btnToggleChangePass" class="button" style="border-color: var(--rule); color: var(--navy);">Şifre değiştir</button>
-      <button type="button" id="btnPortalLogout" class="button" style="border-color: var(--rule); color: var(--navy);">Çıkış yap</button>
+      <button type="button" id="btnToggleChangePass" class="button" style="border-color: var(--rule); color: var(--night);">Şifre değiştir</button>
+      <button type="button" id="btnPortalLogout" class="button" style="border-color: var(--rule); color: var(--night);">Çıkış yap</button>
     </div>
   </div>
 
@@ -65,7 +65,7 @@ export function renderTasksPage(assets: Assets) {
       </label>
       <div class="actions">
         <button type="submit" class="button solid">Şifreyi kaydet</button>
-        <button type="button" id="btnCancelChangePass" class="button" style="border-color: var(--rule); color: var(--navy);">Vazgeç</button>
+        <button type="button" id="btnCancelChangePass" class="button" style="border-color: var(--rule); color: var(--night);">Vazgeç</button>
       </div>
       <p id="portalPassMsg" class="portal-msg" role="status" aria-live="polite"></p>
     </form>
@@ -101,7 +101,7 @@ export function renderTasksPage(assets: Assets) {
       </label>
       <div class="actions">
         <button type="submit" class="button solid">Görevi kaydet</button>
-        <button type="button" id="btnCancelNewTask" class="button" style="border-color: var(--rule); color: var(--navy);">Vazgeç</button>
+        <button type="button" id="btnCancelNewTask" class="button" style="border-color: var(--rule); color: var(--night);">Vazgeç</button>
       </div>
       <p id="portalTaskMsg" class="portal-msg" role="status" aria-live="polite"></p>
     </form>
@@ -114,7 +114,7 @@ export function renderTasksPage(assets: Assets) {
       <option value="Genel">11Hopem Genel</option>
     </select>
     <input id="searchTaskInput" type="search" aria-label="Görevlerde ara" placeholder="Görevlerde ara...">
-    <button type="button" id="btnRefreshTasks" class="button" style="border-color: var(--rule); color: var(--navy);">Yenile</button>
+    <button type="button" id="btnRefreshTasks" class="button" style="border-color: var(--rule); color: var(--night);">Yenile</button>
     <p id="portalBoardStatus" class="portal-msg" role="status" aria-live="polite"></p>
   </div>
 
@@ -224,7 +224,7 @@ export function renderPaymentPage(assets: Assets) {
       <li><span>Online kart (iyzico / PayTR): <strong>Yakında</strong></span></li>
       <li><span>Sözleşme &amp; fatura: <strong>Teslim öncesi yazılı onay</strong></span></li>
     </ul>
-    <a class="button" style="border-color: var(--rule); color: var(--navy);" href="${WHATSAPP}?text=${encodeURIComponent('Merhaba, 11Hopem ödeme ve fatura süreci hakkında bilgi almak istiyorum.')}" ${EXTERNAL}>WhatsApp’tan doğrudan sor</a>
+    <a class="button" style="border-color: var(--rule); color: var(--night);" href="${WHATSAPP}?text=${encodeURIComponent('Merhaba, 11Hopem ödeme ve fatura süreci hakkında bilgi almak istiyorum.')}" ${EXTERNAL}>WhatsApp’tan doğrudan sor</a>
   </div>
 </div>
 </div></section>

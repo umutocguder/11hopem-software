@@ -161,14 +161,6 @@ const hop = (() => {
 // Created by 11Hopem
                                                                      
 
-const PALETTES = {
-  current: {
-    light: { stem: '#0b1b3a', bend: '#1d4ed8', ground: '#ffffff' },
-    dark: { stem: '#ffffff', bend: '#7eabff', ground: '#0b1b3a' },
-    tile: { stem: '#ffffff', bend: '#a9c8ff', ground: '#1d4ed8' },
-  },
-}                                                                     ;
-
 const WIDTH = 48;
 const HEIGHT = 200;
 const LEG = 156;
@@ -294,7 +286,7 @@ function intro(p         ) {
   return svg(INTRO_BOX, `${letters.join('')}<g transform="translate(${n(MARK_X)} 0)">${transform('translate', (s) => `${n(position(s).x)} ${n(position(s).y)}`)}<g transform="scale(${n(SCALE, 4)})">${transform('scale', (s) => n(position(s).scale, 4))}<path fill="${p.stem}" d="M0 0V-${HEIGHT}H${WIDTH}V0Z">${animate('opacity', (s) => n(s.first, 3))}${transform('translate', (s) => `0 ${n(SLIDE * (1 - s.first))}`)}</path><path fill="none" stroke="${p.bend}" stroke-width="${WIDTH}" d="${bendPath(1)}">${animate('d', (s) => bendPath(s.bend))}${animate('opacity', (s) => n(s.second, 3))}${transform('translate', (s) => `0 ${n(-SLIDE * (1 - s.second))}`)}</path></g></g>`);
 }
 
-return { PALETTES, WIDTH, HEIGHT, LEG, CAP, SCALE, PITCH, ONES_X, MARK_X, LETTERS_X, WORD_WIDTH, n, bendPath, stem, bend, glyphs, wordmark, icon, symbol, clamp, span, settle, glide, INTRO_SECONDS, TIMES, pose, place, still, INTRO_BOX, intro };
+return { WIDTH, HEIGHT, LEG, CAP, SCALE, PITCH, ONES_X, MARK_X, LETTERS_X, WORD_WIDTH, n, bendPath, stem, bend, glyphs, wordmark, icon, symbol, clamp, span, settle, glide, INTRO_SECONDS, TIMES, pose, place, still, INTRO_BOX, intro };
 })();
 const colours = (() => {
 // Created by 11Hopem
