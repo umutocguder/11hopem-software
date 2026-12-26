@@ -147,6 +147,7 @@ p { text-wrap: pretty; max-width: 62ch; }
 .contact dl { display: grid; gap: 28px; align-content: start; }
 .contact dt { color: var(--soft); }
 .contact dd { font-size: clamp(1.15rem, 1.7vw, 1.4rem); font-weight: 600; overflow-wrap: anywhere; }
+.contact dd a { display: inline-block; padding-block: 8px; }
 .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .close { background: var(--night); color: #fff; padding-block: var(--space); }
