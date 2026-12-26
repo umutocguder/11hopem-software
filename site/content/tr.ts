@@ -10,22 +10,22 @@ export const tr: Copy = {
   nav: { work: 'İşler', services: 'Hizmetler', packages: 'Paketler', ai: 'Yapay zekâ', about: 'Hakkımızda', contact: 'İletişim' },
   cta: 'Projenizi anlatın',
   meta: {
-    home: { title: '11Hopem | Mobil uygulama, e-ticaret ve yapay zekâ', desc: '11Hopem; mobil uygulama, e-ticaret, saha satış ve yapay zekâ yazılımları geliştirir. Kapsam, süre ve kod mülkiyeti işe başlamadan önce yazılı olarak netleşir.' },
+    home: { title: '11Hopem | Mobil uygulama, e-ticaret ve yapay zekâ', desc: '11Hopem mobil uygulama, e-ticaret, saha satış ve yapay zekâ yazılımları geliştirir. Tasarımı, yazılımı ve yayını Ankara’daki aynı ekip yapar.' },
     work: { title: 'İşler | 11Hopem', desc: '11Hopem tarafından geliştirilen ve bugün yayında olan web siteleri, mobil uygulamalar ve yazılım ürünleri. Hepsini kendi adresinde açıp inceleyebilirsiniz.' },
     services: { title: 'Hizmetler | 11Hopem', desc: 'iOS ve Android uygulama, web sitesi, e-ticaret, yapay zekâ, ödeme sistemi, cihaz bağlantısı ve kod denetimi. 11Hopem’in yaptığı işler ve kapsamları.' },
-    packages: { title: 'Paketler ve süreler | 11Hopem', desc: 'Butik e-ticaret, saha satış, WhatsApp ile müşteri takibi ve özel ürün geliştirme paketleri. Her paketin içinde ne olduğu ve kaç hafta sürdüğü burada yazılı.' },
+    packages: { title: 'Paketler | 11Hopem', desc: 'Butik e-ticaret, saha satış, WhatsApp ile müşteri takibi ve özel ürün geliştirme paketleri. Her paketin içinde neler olduğu burada tek tek yazılı.' },
     ai: { title: 'Yapay zekâ | 11Hopem', desc: 'WhatsApp’tan sipariş alan asistan, belgelerinizden cevap veren arama ve faturayı okuyup sisteme işleyen akışlar. Yapay zekâyı işinize nasıl bağladığımız.' },
-    about: { title: 'Hakkımızda ve sorular | 11Hopem', desc: '11Hopem Ankara’da yazılım geliştirir. Nasıl çalıştığımız, neye söz verdiğimiz ve kod mülkiyeti, gizlilik, garanti hakkında en çok sorulan sorular.' },
-    contact: { title: 'İletişim | 11Hopem', desc: 'Projenizi WhatsApp ya da telefonla anlatın. İlk 30 dakikalık görüşme ücretsizdir ve sonunda kapsamı, süresi belli bir öneri alırsınız.' },
+    about: { title: 'Hakkımızda ve sorular | 11Hopem', desc: '11Hopem Ankara’da yazılım geliştirir. Nasıl çalıştığımız ve gizlilik, garanti, fiyat, yurt dışı hakkında en çok sorulan soruların kısa cevapları.' },
+    contact: { title: 'İletişim | 11Hopem', desc: 'Projenizi WhatsApp ya da telefonla anlatın. İlk 30 dakikalık görüşme ücretsizdir ve sonunda kapsamı belli bir öneri alırsınız.' },
   },
   hero: {
     title: 'İşinizi yazılıma bağlıyoruz',
-    lead: 'Mobil uygulama, e-ticaret, saha satış ve yapay zekâ. Ne yapılacağı, kaç hafta süreceği ve kodun kime ait olacağı baştan yazılı.',
+    lead: 'Mobil uygulama, e-ticaret, saha satış ve yapay zekâ. Tasarımı, yazılımı ve yayını biz yaparız.',
     second: 'İşlerimize bakın',
   },
   bridge: {
     title: 'Bugünkü işiniz ve yerine geçecek olan',
-    lead: 'Dört yaygın durum ve ortalama teslim süreleri.',
+    lead: 'Sizinkine en yakın olanı seçin, pakette ne olduğunu görün.',
     rows: [
       { from: 'Kâğıda yazılan sipariş', to: 'iPad’den girilen sipariş' },
       { from: 'Instagram mesajından satış', to: 'Kendi mağazanız' },
@@ -46,17 +46,8 @@ export const tr: Copy = {
     title: 'Nasıl ilerliyoruz',
     items: [
       { title: 'Konuşuruz', text: 'İlk 30 dakika ücretsiz. Dinleriz, soru sorarız, 48 saat içinde kapsamı ve fiyatı yazılı öneririz.' },
-      { title: 'Yaparız', text: 'İş bir iki haftalık parçalara bölünür. Her parçanın sonunda çalışan sürümü kendiniz denersiniz.' },
+      { title: 'Yaparız', text: 'Yazılım ilerledikçe çalışan sürümü kendiniz denersiniz, düzeltmeleri birlikte yaparız.' },
       { title: 'Yayına alırız', text: 'Mağaza ya da sunucu kurulumunu biz yaparız. Sonraki 30 gün çıkan hataları ücretsiz düzeltiriz.' },
-    ],
-  },
-  promises: {
-    title: 'Baştan verdiğimiz sözler',
-    items: [
-      { title: 'Kod sizindir', text: 'Kaynak kod, tasarım ve sunucu erişimi teslimde size geçer. Dilerseniz başka bir ekiple devam edersiniz.' },
-      { title: 'Kapsam sabittir', text: 'Anlaştığımız işin fiyatı sonradan değişmez. Yeni istek olursa önce ayrıca konuşuruz.' },
-      { title: 'Gizlilik önce gelir', text: 'Fikrinizi paylaşmadan önce gizlilik sözleşmesi imzalarız.' },
-      { title: '30 gün garanti', text: 'Yayından sonraki 30 gün içinde çıkan hataları ücretsiz gideririz.' },
     ],
   },
   close: { title: 'Aklınızdaki işi anlatın', lead: 'Birkaç cümle yeter. Aynı iş günü döneriz.', whatsapp: 'WhatsApp’tan yazın', call: 'Arayın' },
@@ -74,14 +65,13 @@ export const tr: Copy = {
   },
   packages: {
     title: 'Paketler',
-    lead: 'Kapsamı belli dört başlangıç noktası. Süreler ortalamadır, kesin tarih teklifte yazar.',
-    weeks: 'hafta',
+    lead: 'Dört başlangıç noktası. Hangisi size yakınsa oradan başlarız.',
     ask: 'Bu paketi sorun',
     items: [
       { title: 'Saha satış ve sipariş', text: 'Sahada satış yapan ekipler ve onları merkezden yönetenler için.', list: ['iPad ve tabletten sipariş', 'Ziyaret rotası ve GPS takibi', 'Taban fiyat ve hediye ürün hesabı', 'İnternet yokken çalışma', 'Yönetici, satışçı ve depo rolleri'] },
       { title: 'Butik mağaza', text: 'Instagram’dan satan butikler ve kendi markasını büyütenler için.', list: ['Beden ve renk seçenekli ürünler', 'Sepet ve kartla ödeme', 'WhatsApp ve Instagram’dan sipariş', 'Google’da bulunma ayarları', '30 gün ücretsiz destek'] },
       { title: 'WhatsApp ile müşteri takibi', text: 'Sigorta acenteleri, klinikler ve randevuyla çalışan işletmeler için.', list: ['Müşteri, poliçe ve randevu kayıtları', 'Vakti yaklaşanların listesi', 'Tek dokunuşla WhatsApp mesajı', 'Excel’den içeri aktarma', 'Telefona kurulabilen panel'] },
-      { title: 'Özel ürün ve yapay zekâ', text: 'Yeni bir fikri hızla denemek isteyenler için.', list: ['Sistem ve veritabanı tasarımı', 'Üyelik ve abonelik', 'Yapay zekâ bağlantısı', 'Her hafta denenebilir sürüm', 'Sunucu kurulumu'] },
+      { title: 'Özel ürün ve yapay zekâ', text: 'Yeni bir fikri hızla denemek isteyenler için.', list: ['Sistem ve veritabanı tasarımı', 'Üyelik ve abonelik', 'Yapay zekâ bağlantısı', 'Geliştirirken denenebilir sürümler', 'Sunucu kurulumu'] },
     ],
   },
   ai: {
@@ -105,7 +95,6 @@ export const tr: Copy = {
     lead: 'Logomuzdaki iki “1” yan yana duruyor: ilki siz, ikincisi biziz. İkinci 1, sizin işinize göre biçim alıyor.',
     faqTitle: 'Sık sorulanlar',
     faq: [
-      { q: 'Yazılım kime ait oluyor?', a: 'Size. Kaynak kod, tasarım dosyaları ve veritabanı teslimde devredilir.' },
       { q: 'Gizlilik sözleşmesi imzalıyor musunuz?', a: 'Evet. Ayrıntıları paylaşmadan önce imzalarız.' },
       { q: 'Teslimden sonra ne oluyor?', a: 'İlk 30 gün hatalar ücretsiz düzeltilir. Sonrası için isterseniz aylık çalışma anlaşması yaparız.' },
       { q: 'Fiyat nasıl belirleniyor?', a: 'Ücretsiz görüşmeden sonra kapsamı ve teslim adımlarını çıkarırız. Fiyat bu listeye göre sabitlenir.' },
@@ -116,7 +105,7 @@ export const tr: Copy = {
   contact: {
     title: 'Projenizi anlatın',
     lead: 'Formu doldurunca mesajınız WhatsApp’ta hazır açılır. Göndermeden önce okuyup değiştirebilirsiniz.',
-    name: 'Adınız', company: 'Firma (isteğe bağlı)', need: 'Ne lazım?', message: 'Kısaca anlatın',
+    name: 'Adınız', company: 'Firma (isteğe bağlı)', need: 'Neye ihtiyacınız var?', message: 'Kısaca anlatın',
     messageHint: 'Bugün nasıl yapıyorsunuz, ne değişsin istiyorsunuz?',
     other: 'Emin değilim',
     consent: '{kvkk} okudum, bilgilerimin bu talep için kullanılmasını kabul ediyorum.',

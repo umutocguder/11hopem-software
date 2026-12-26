@@ -37,7 +37,7 @@ test('Every page exists in every language with its own language, title and descr
     assert.ok(title.length <= 60, `${file} title is ${title.length} characters`);
     assert.ok(desc.length >= 90 && desc.length <= 160, `${file} description is ${desc.length} characters`);
     titles.add(lang + title);
-    for (const l of LANGS) assert.ok(html.includes(`hreflang="${l}" href="https://11hopem.com/`), `${file} must link ${l}`);
+    for (const l of LANGS) assert.ok(html.includes(`hreflang="${l}" href="https://www.11hopem.com/`), `${file} must link ${l}`);
     assert.ok(!html.includes('undefined') && !html.includes('{kvkk}'), `${file} has an unfilled value`);
   }
   assert.strictEqual(titles.size, marketing.length, 'Titles must be unique within a language');
@@ -94,7 +94,6 @@ test('Published folder holds no keys, personal addresses, fake bank accounts or 
   }
   assert.ok(read('tasks.html').includes('portalLoginForm'), 'tasks.html must use real Firebase Auth login form');
   assert.ok(read('payment.html').includes('Yakında'), 'payment.html must mark payment provider as coming soon');
-  assert.ok(read('packages.html').includes('id="estimator"'), 'packages.html must include interactive estimator');
   for (const page of ['/gorevler', '/odeme', '/ops-console.html']) {
     const target = redirects.find((r) => r.source === page)?.destination;
     assert.ok(target && fs.existsSync(path.join(site, target)), `${page} must redirect to a published page`);
@@ -249,9 +248,9 @@ test('Every published logo is the approved drawing', () => {
 test('Sitemap lists every indexable page and robots.txt points to it', () => {
   const sitemap = read('sitemap.xml');
   for (const file of [...marketing, ...legal]) {
-    assert.ok(sitemap.includes(`<loc>https://11hopem.com/${file.replace(/index\.html$/, '')}</loc>`), `sitemap misses ${file}`);
+    assert.ok(sitemap.includes(`<loc>https://www.11hopem.com/${file.replace(/index\.html$/, '')}</loc>`), `sitemap misses ${file}`);
   }
-  assert.ok(read('robots.txt').includes('Sitemap: https://11hopem.com/sitemap.xml'));
+  assert.ok(read('robots.txt').includes('Sitemap: https://www.11hopem.com/sitemap.xml'));
   assert.ok(read('404.html').includes('content="noindex"'), '404 page must not be indexed');
 });
 
@@ -268,7 +267,7 @@ test('Search result assets, manifest and structured data are complete', () => {
     const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     if (file.endsWith('index.html')) {
       assert.deepStrictEqual(data['@graph'].map((item) => item['@type']), ['Organization', 'WebSite']);
-      assert.strictEqual(data['@graph'][0].logo, 'https://11hopem.com/logo.png');
+      assert.strictEqual(data['@graph'][0].logo, 'https://www.11hopem.com/logo.png');
     } else {
       assert.strictEqual(data['@type'], 'BreadcrumbList');
     }
@@ -301,5 +300,13 @@ test('Verify security headers in _headers', () => {
     assert.ok(headerKeys.includes('X-Content-Type-Options'), 'X-Content-Type-Options required');
     assert.ok(headerKeys.includes('Strict-Transport-Security'), 'Strict-Transport-Security required');
     assert.ok(headerKeys.includes('Content-Security-Policy'), 'Content-Security-Policy required');
+  }
+});
+
+test('No page promises a delivery time in weeks or hands over the source code', () => {
+  const promise = /hafta|\bweeks?\b|\bwochen?\b|semanas?\b|semaines?\b|أسبوع|أسابيع|kaynak kod|source code|quellcode|código fuente|code source|الشيفرة المصدرية/i;
+  for (const file of fs.globSync('**/*.html', { cwd: site })) {
+    const found = read(file).match(promise)?.[0];
+    assert.equal(found, undefined, `${file} says "${found}"`);
   }
 });

@@ -10,22 +10,22 @@ export const es: Copy = {
   nav: { work: 'Proyectos', services: 'Servicios', packages: 'Paquetes', ai: 'IA', about: 'Nosotros', contact: 'Contacto' },
   cta: 'Cuéntenos su proyecto',
   meta: {
-    home: { title: '11Hopem | Apps móviles, tiendas online e IA', desc: '11Hopem desarrolla apps móviles, tiendas online, herramientas de venta en ruta e IA. El alcance, el plazo y la propiedad del código quedan por escrito.' },
+    home: { title: '11Hopem | Apps móviles, tiendas online e IA', desc: '11Hopem desarrolla apps móviles, tiendas online, herramientas de venta en ruta e IA. Un solo equipo en Ankara diseña, desarrolla y publica.' },
     work: { title: 'Proyectos | 11Hopem', desc: 'Sitios web, apps móviles y productos de software creados por 11Hopem y en línea hoy. Puede abrir cada uno en su propia dirección y probarlo.' },
     services: { title: 'Servicios | 11Hopem', desc: 'Apps para iOS y Android, sitios web, tiendas online, IA, pagos, dispositivos conectados y auditoría de código. Qué hace 11Hopem y qué incluye.' },
-    packages: { title: 'Paquetes y plazos | 11Hopem', desc: 'Paquetes para boutiques, venta en ruta, seguimiento de clientes por WhatsApp y productos a medida. Qué incluye cada uno y cuántas semanas lleva.' },
+    packages: { title: 'Paquetes | 11Hopem', desc: 'Paquetes para boutiques, venta en ruta, seguimiento de clientes por WhatsApp y productos a medida. Aquí se detalla lo que incluye cada uno.' },
     ai: { title: 'IA | 11Hopem', desc: 'Asistentes que toman pedidos por WhatsApp, búsqueda en sus documentos y procesos que leen facturas. Así conectamos la IA con su trabajo diario.' },
-    about: { title: 'Nosotros y preguntas | 11Hopem', desc: '11Hopem desarrolla software en Ankara. Cómo trabajamos, qué prometemos y respuestas sobre la propiedad del código, la confidencialidad y la garantía.' },
-    contact: { title: 'Contacto | 11Hopem', desc: 'Cuéntenos su proyecto por WhatsApp o teléfono. Los primeros 30 minutos son gratis y recibe una propuesta con alcance y plazo claros.' },
+    about: { title: 'Nosotros y preguntas | 11Hopem', desc: '11Hopem desarrolla software en Ankara. Cómo trabajamos y respuestas breves sobre confidencialidad, garantía, precio y trabajo con otros países.' },
+    contact: { title: 'Contacto | 11Hopem', desc: 'Cuéntenos su proyecto por WhatsApp o teléfono. Los primeros 30 minutos son gratis y recibe una propuesta con un alcance claro.' },
   },
   hero: {
     title: 'Conectamos su negocio con el software',
-    lead: 'Apps móviles, tiendas online, venta en ruta e IA. Qué se hará, cuántas semanas llevará y de quién será el código queda escrito antes de empezar.',
+    lead: 'Apps móviles, tiendas online, venta en ruta e IA. Nos ocupamos del diseño, el desarrollo y la publicación.',
     second: 'Ver proyectos',
   },
   bridge: {
     title: 'Cómo trabaja hoy y qué vendrá después',
-    lead: 'Cuatro casos habituales y sus plazos medios.',
+    lead: 'Elija el caso más parecido al suyo y vea qué incluye el paquete.',
     rows: [
       { from: 'Pedidos escritos en papel', to: 'Pedidos desde el iPad' },
       { from: 'Ventas por mensajes de Instagram', to: 'Su propia tienda' },
@@ -46,17 +46,8 @@ export const es: Copy = {
     title: 'Cómo avanzamos',
     items: [
       { title: 'Hablamos', text: 'Los primeros 30 minutos son gratis. Escuchamos, preguntamos y enviamos alcance y precio por escrito en 48 horas.' },
-      { title: 'Desarrollamos', text: 'El trabajo se divide en partes de una o dos semanas. Al final de cada una usted prueba la versión en marcha.' },
+      { title: 'Desarrollamos', text: 'A medida que avanza el trabajo, usted prueba la versión en marcha y hacemos juntos las correcciones.' },
       { title: 'Publicamos', text: 'Nos ocupamos de la tienda de apps o del servidor. Durante los 30 días siguientes corregimos errores gratis.' },
-    ],
-  },
-  promises: {
-    title: 'Lo que prometemos desde el inicio',
-    items: [
-      { title: 'El código es suyo', text: 'El código, el diseño y el acceso al servidor pasan a usted con la entrega. Puede seguir con otro equipo si lo desea.' },
-      { title: 'El alcance es fijo', text: 'El precio de lo acordado no cambia después. Los pedidos nuevos se hablan antes y aparte.' },
-      { title: 'Confidencialidad primero', text: 'Firmamos un acuerdo de confidencialidad antes de que comparta su idea.' },
-      { title: '30 días de garantía', text: 'Los errores que aparezcan en los 30 días tras la publicación se corrigen gratis.' },
     ],
   },
   close: { title: 'Cuéntenos lo que tiene en mente', lead: 'Bastan unas frases. Respondemos el mismo día laborable.', whatsapp: 'Escribir por WhatsApp', call: 'Llamar' },
@@ -74,14 +65,13 @@ export const es: Copy = {
   },
   packages: {
     title: 'Paquetes',
-    lead: 'Cuatro puntos de partida con alcance claro. Los plazos son medios; la fecha exacta figura en la propuesta.',
-    weeks: 'semanas',
+    lead: 'Cuatro puntos de partida. Empezamos por el más cercano a usted.',
     ask: 'Preguntar por este paquete',
     items: [
       { title: 'Venta en ruta y pedidos', text: 'Para equipos que venden fuera de la oficina y quienes los dirigen.', list: ['Pedidos desde iPad y tableta', 'Rutas de visita y GPS', 'Cálculo de precio base y producto gratis', 'Funciona sin internet', 'Roles de dirección, ventas y almacén'] },
       { title: 'Tienda boutique', text: 'Para boutiques que venden por Instagram y marcas en crecimiento.', list: ['Productos con tallas y colores', 'Carrito y pago con tarjeta', 'Pedidos por WhatsApp e Instagram', 'Ajustes para buscadores', '30 días de soporte gratis'] },
       { title: 'Seguimiento de clientes por WhatsApp', text: 'Para agencias de seguros, clínicas y negocios con cita previa.', list: ['Clientes, pólizas y citas', 'Lista de próximos vencimientos', 'Mensaje de WhatsApp con un toque', 'Importación desde Excel', 'Panel instalable en el móvil'] },
-      { title: 'Producto a medida e IA', text: 'Para quien quiere probar una idea nueva con rapidez.', list: ['Diseño del sistema y la base de datos', 'Cuentas y suscripciones', 'Conexión con IA', 'Una versión para probar cada semana', 'Configuración del servidor'] },
+      { title: 'Producto a medida e IA', text: 'Para quien quiere probar una idea nueva con rapidez.', list: ['Diseño del sistema y la base de datos', 'Cuentas y suscripciones', 'Conexión con IA', 'Versiones para probar durante el desarrollo', 'Configuración del servidor'] },
     ],
   },
   ai: {
@@ -105,7 +95,6 @@ export const es: Copy = {
     lead: 'Los dos unos de nuestro logotipo están uno al lado del otro: el primero es usted y el segundo somos nosotros. El segundo toma la forma que su trabajo necesita.',
     faqTitle: 'Preguntas frecuentes',
     faq: [
-      { q: '¿De quién es el software?', a: 'Suyo. El código, los archivos de diseño y la base de datos se entregan al terminar.' },
       { q: '¿Firman un acuerdo de confidencialidad?', a: 'Sí, antes de que comparta los detalles.' },
       { q: '¿Qué pasa después de la entrega?', a: 'Durante los primeros 30 días corregimos errores gratis. Después podemos acordar un trabajo mensual si lo desea.' },
       { q: '¿Cómo se fija el precio?', a: 'Tras la llamada gratuita escribimos el alcance y los pasos de entrega. El precio se fija según esa lista.' },

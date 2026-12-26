@@ -10,22 +10,22 @@ export const de: Copy = {
   nav: { work: 'Projekte', services: 'Leistungen', packages: 'Pakete', ai: 'KI', about: 'Über uns', contact: 'Kontakt' },
   cta: 'Projekt beschreiben',
   meta: {
-    home: { title: '11Hopem | Mobile Apps, Onlineshops und KI', desc: '11Hopem entwickelt mobile Apps, Onlineshops, Außendienst-Lösungen und KI-Software. Umfang, Dauer und Rechte am Code stehen vor Beginn schriftlich fest.' },
+    home: { title: '11Hopem | Mobile Apps, Onlineshops und KI', desc: '11Hopem entwickelt mobile Apps, Onlineshops, Außendienst-Lösungen und KI-Software. Design, Entwicklung und Start übernimmt ein Team in Ankara.' },
     work: { title: 'Projekte | 11Hopem', desc: 'Websites, mobile Apps und Softwareprodukte von 11Hopem, die heute online sind. Jedes Projekt lässt sich unter seiner eigenen Adresse öffnen und testen.' },
     services: { title: 'Leistungen | 11Hopem', desc: 'Apps für iOS und Android, Websites, Onlineshops, KI, Zahlungen, vernetzte Geräte und Code-Prüfung. Was 11Hopem entwickelt und was dazugehört.' },
-    packages: { title: 'Pakete und Laufzeiten | 11Hopem', desc: 'Pakete für Boutiquen, Außendienst, Kundenbetreuung über WhatsApp und eigene Produkte. Was enthalten ist und wie viele Wochen es dauert.' },
+    packages: { title: 'Pakete | 11Hopem', desc: 'Pakete für Boutiquen, Außendienst, Kundenbetreuung über WhatsApp und eigene Produkte. Hier steht genau, was in jedem Paket enthalten ist.' },
     ai: { title: 'KI | 11Hopem', desc: 'Assistenten, die Bestellungen über WhatsApp annehmen, Suche in Ihren Dokumenten und Abläufe, die Rechnungen lesen. So verbinden wir KI mit Ihrer Arbeit.' },
-    about: { title: 'Über uns und Fragen | 11Hopem', desc: '11Hopem entwickelt Software in Ankara. Wie wir arbeiten, was wir zusagen und Antworten auf Fragen zu Code-Rechten, Vertraulichkeit und Garantie.' },
+    about: { title: 'Über uns und Fragen | 11Hopem', desc: '11Hopem entwickelt Software in Ankara. Wie wir arbeiten, dazu kurze Antworten auf Fragen zu Vertraulichkeit, Garantie, Preis und Arbeit im Ausland.' },
     contact: { title: 'Kontakt | 11Hopem', desc: 'Beschreiben Sie Ihr Projekt per WhatsApp oder Telefon. Die ersten 30 Minuten sind kostenlos, danach erhalten Sie ein Angebot mit klarem Umfang.' },
   },
   hero: {
     title: 'Wir verbinden Ihr Geschäft mit Software',
-    lead: 'Mobile Apps, Onlineshops, Außendienst und KI. Was gebaut wird, wie viele Wochen es dauert und wem der Code gehört, steht vorher fest.',
+    lead: 'Mobile Apps, Onlineshops, Außendienst und KI. Design, Entwicklung und Start übernehmen wir.',
     second: 'Projekte ansehen',
   },
   bridge: {
     title: 'So arbeiten Sie heute, und das kommt danach',
-    lead: 'Vier typische Fälle und durchschnittliche Lieferzeiten.',
+    lead: 'Wählen Sie den Fall, der Ihrem am nächsten kommt, und sehen Sie, was im Paket steckt.',
     rows: [
       { from: 'Bestellungen auf Papier', to: 'Bestellungen auf dem iPad' },
       { from: 'Verkauf über Instagram-Nachrichten', to: 'Ihr eigener Shop' },
@@ -46,17 +46,8 @@ export const de: Copy = {
     title: 'So läuft es ab',
     items: [
       { title: 'Wir sprechen', text: 'Die ersten 30 Minuten sind kostenlos. Wir hören zu, fragen nach und senden innerhalb von 48 Stunden Umfang und Preis schriftlich.' },
-      { title: 'Wir entwickeln', text: 'Die Arbeit wird in Abschnitte von ein bis zwei Wochen geteilt. Nach jedem testen Sie die laufende Version selbst.' },
+      { title: 'Wir entwickeln', text: 'Während der Arbeit testen Sie die laufende Version selbst, Korrekturen machen wir gemeinsam.' },
       { title: 'Wir gehen online', text: 'App Store oder Server richten wir ein. In den 30 Tagen danach beheben wir Fehler kostenlos.' },
-    ],
-  },
-  promises: {
-    title: 'Was wir vorab zusagen',
-    items: [
-      { title: 'Der Code gehört Ihnen', text: 'Quellcode, Design und Serverzugang gehen bei Lieferung an Sie. Sie können auch mit einem anderen Team weitermachen.' },
-      { title: 'Der Umfang steht fest', text: 'Der Preis der vereinbarten Arbeit ändert sich nicht. Neue Wünsche besprechen wir vorher gesondert.' },
-      { title: 'Vertraulichkeit zuerst', text: 'Wir unterschreiben eine Geheimhaltungsvereinbarung, bevor Sie Ihre Idee teilen.' },
-      { title: '30 Tage Garantie', text: 'Fehler in den ersten 30 Tagen nach dem Start beheben wir kostenlos.' },
     ],
   },
   close: { title: 'Erzählen Sie uns, was Sie vorhaben', lead: 'Ein paar Sätze genügen. Wir antworten am selben Werktag.', whatsapp: 'Per WhatsApp schreiben', call: 'Anrufen' },
@@ -74,14 +65,13 @@ export const de: Copy = {
   },
   packages: {
     title: 'Pakete',
-    lead: 'Vier Ausgangspunkte mit klarem Umfang. Die Zeiten sind Durchschnittswerte, das genaue Datum steht im Angebot.',
-    weeks: 'Wochen',
+    lead: 'Vier Ausgangspunkte. Wir beginnen mit dem, der am besten zu Ihnen passt.',
     ask: 'Paket anfragen',
     items: [
       { title: 'Außendienst und Bestellungen', text: 'Für Teams im Außendienst und die Personen, die sie steuern.', list: ['Bestellungen auf iPad und Tablet', 'Besuchsrouten und GPS', 'Berechnung von Grundpreis und Gratisware', 'Funktioniert ohne Internet', 'Rollen für Leitung, Verkauf und Lager'] },
       { title: 'Boutique-Shop', text: 'Für Boutiquen, die über Instagram verkaufen, und wachsende Marken.', list: ['Produkte mit Größen und Farben', 'Warenkorb und Kartenzahlung', 'Bestellungen über WhatsApp und Instagram', 'Einrichtung für Suchmaschinen', '30 Tage kostenlose Betreuung'] },
       { title: 'Kundenbetreuung über WhatsApp', text: 'Für Versicherungsagenturen, Praxen und Betriebe mit Terminen.', list: ['Kunden, Policen und Termine', 'Liste anstehender Fristen', 'WhatsApp-Nachricht mit einem Tippen', 'Import aus Excel', 'Auf dem Handy installierbar'] },
-      { title: 'Eigenes Produkt und KI', text: 'Für alle, die eine neue Idee schnell testen wollen.', list: ['System- und Datenbankentwurf', 'Mitgliedschaft und Abonnements', 'KI-Anbindung', 'Jede Woche eine Testversion', 'Server-Einrichtung'] },
+      { title: 'Eigenes Produkt und KI', text: 'Für alle, die eine neue Idee schnell testen wollen.', list: ['System- und Datenbankentwurf', 'Mitgliedschaft und Abonnements', 'KI-Anbindung', 'Testversionen während der Entwicklung', 'Server-Einrichtung'] },
     ],
   },
   ai: {
@@ -105,7 +95,6 @@ export const de: Copy = {
     lead: 'Die zwei Einsen in unserem Logo stehen nebeneinander: Die erste sind Sie, die zweite sind wir. Die zweite nimmt die Form an, die Ihre Arbeit braucht.',
     faqTitle: 'Häufige Fragen',
     faq: [
-      { q: 'Wem gehört die Software?', a: 'Ihnen. Quellcode, Designdateien und Datenbank werden bei Lieferung übergeben.' },
       { q: 'Unterschreiben Sie eine Geheimhaltungsvereinbarung?', a: 'Ja. Bevor Sie uns Einzelheiten mitteilen.' },
       { q: 'Was passiert nach der Lieferung?', a: 'In den ersten 30 Tagen beheben wir Fehler kostenlos. Danach ist auf Wunsch eine monatliche Vereinbarung möglich.' },
       { q: 'Wie entsteht der Preis?', a: 'Nach dem kostenlosen Gespräch schreiben wir Umfang und Lieferschritte auf. Danach richtet sich der feste Preis.' },

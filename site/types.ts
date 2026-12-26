@@ -29,10 +29,9 @@ export type Copy = {
   bridge: { title: string; lead: string; rows: Four<{ from: string; to: string }> };
   work: Record<'title' | 'lead' | 'all' | 'clients' | 'own' | 'appStore' | 'visit', string>;
   steps: { title: string; items: [Item, Item, Item] };
-  promises: { title: string; items: Four<Item> };
   close: Record<'title' | 'lead' | 'whatsapp' | 'call', string>;
   services: { title: string; lead: string; items: (Item & { tools: string })[] };
-  packages: { title: string; lead: string; weeks: string; ask: string; items: Four<Item & { list: string[] }> };
+  packages: { title: string; lead: string; ask: string; items: Four<Item & { list: string[] }> };
   ai: { title: string; lead: string; items: Four<Item>; limitsTitle: string; limits: string[] };
   about: { title: string; lead: string; faqTitle: string; faq: { q: string; a: string }[] };
   contact: Record<

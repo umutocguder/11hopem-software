@@ -13,7 +13,7 @@ import { tr } from './content/tr.ts';
 import { projects } from './projects.ts';
 import { LANGS, PAGES, type Copy, type Lang, type Page, type Project } from './types.ts';
 
-export const SITE = 'https://11hopem.com';
+export const SITE = 'https://www.11hopem.com';
 export const versioned = (file: string) =>
   `/${file}?v=${createHash('sha256').update(readFileSync(new URL(`../${file}`, import.meta.url))).digest('hex').slice(0, 8)}`;
 const LOGO = versioned('assets/images/brand/logo-dark.svg');
@@ -22,18 +22,10 @@ export const copies: Record<Lang, Copy> = { tr, en, de, es, fr, ar };
 const PHONE = '+90 507 490 26 05';
 const WHATSAPP = 'https://wa.me/905074902605';
 const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
-const PACKAGES = [
-  { id: 'field-sales', weeks: '6–8' },
-  { id: 'boutique', weeks: '3–4' },
-  { id: 'whatsapp', weeks: '3–5' },
-  { id: 'custom', weeks: '4–6' },
-];
+const PACKAGES = ['field-sales', 'boutique', 'whatsapp', 'custom'];
 
 const WORDMARK = MOTIONS.row.draw(COLOURS.tile, build(FINAL), 3.9);
-const bars = (weeks: string) => {
-  const [least, most] = weeks.split('–').map(Number);
-  return `<span class="bars" aria-hidden="true">${Array.from({ length: most }, (_, i) => `<i${i < least ? '' : ' class="maybe"'}></i>`).join('')}</span>`;
-};
+const ARROW = '<svg class="to" viewBox="0 0 44 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 10h41M32 1l9 9-9 9"/></svg>';
 
 export const path = (lang: Lang, page: Page) =>
   `${lang === 'tr' ? '' : `/${lang}`}/${page === 'home' ? '' : PAGES[page]}`;
@@ -81,9 +73,11 @@ function structuredData(lang: Lang, page: Page) {
   };
 }
 
-const navLinks = (lang: Lang, page?: Page) =>
+const pageLinks = (lang: Lang, page?: Page) =>
   each(Object.entries(copies[lang].nav) as [Page, string][], ([key, label]) =>
-    `<a href="${path(lang, key)}"${key === page ? ' aria-current="page"' : ''}>${label}</a>`)
+    `<a href="${path(lang, key)}"${key === page ? ' aria-current="page"' : ''}>${label}</a>`);
+
+const navLinks = (lang: Lang, page?: Page) => pageLinks(lang, page)
   + `<a href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a>`
   + `<a href="/payment.html">${PORTAL_LABELS[lang].payment}</a>`;
 
@@ -111,56 +105,6 @@ const PORTAL_LABELS: Record<Lang, { head: string; tasks: string; payment: string
   ar: { head: 'البوابات', tasks: 'بوابة العملاء', payment: 'الدفع', status: 'حالة النظام' },
 };
 
-const ESTIMATOR_COPY: Record<Lang, {
-  title: string; lead: string; s1: string; s2: string; s3: string; out: string; cta: string;
-  types: [string, string, string, string];
-  mods: [string, string, string, string];
-  modes: [string, string];
-}> = {
-  tr: {
-    title: 'Kapsam ve süre hesaplayıcı', lead: 'İhtiyacınızı seçin, tahmini süreyi anında görün.',
-    s1: '1. Platform türü', s2: '2. Ek özellikler', s3: '3. Teslim hızı', out: 'Tahmini teslim süresi', cta: 'Bu kapsamla iletişime geç',
-    types: ['Web ve SaaS', 'Butik e-ticaret', 'Mobil uygulama', 'Yapay zekâ ve RAG'],
-    mods: ['Ödeme entegrasyonu', 'Yapay zekâ asistanı', 'WhatsApp bildirimi', 'İleri güvenlik ve log'],
-    modes: ['Hızlı ilk sürüm (MVP)', 'Tam ölçekli kurumsal'],
-  },
-  en: {
-    title: 'Scope and timeline estimator', lead: 'Pick what you need and see an estimated delivery window.',
-    s1: '1. Platform type', s2: '2. Extra modules', s3: '3. Delivery mode', out: 'Estimated timeline', cta: 'Continue with this scope',
-    types: ['Web & SaaS', 'Boutique e-commerce', 'Mobile app', 'AI & RAG'],
-    mods: ['Payment integration', 'AI assistant', 'WhatsApp alerts', 'Security & audit logs'],
-    modes: ['Fast first release (MVP)', 'Full-scale production'],
-  },
-  de: {
-    title: 'Umfangs- und Zeitrechner', lead: 'Wählen Sie Ihren Bedarf und sehen Sie die voraussichtliche Dauer.',
-    s1: '1. Plattform', s2: '2. Zusatzmodule', s3: '3. Liefertempo', out: 'Geschätzte Dauer', cta: 'Mit diesem Umfang anfragen',
-    types: ['Web & SaaS', 'Boutique-Onlineshop', 'Mobile App', 'KI & RAG'],
-    mods: ['Zahlungsanbindung', 'KI-Assistent', 'WhatsApp-Benachrichtigung', 'Sicherheit & Protokolle'],
-    modes: ['Schnelle Erstversion (MVP)', 'Vollständiger Ausbau'],
-  },
-  es: {
-    title: 'Calculadora de alcance y plazo', lead: 'Elija lo que necesita y vea una estimación al instante.',
-    s1: '1. Plataforma', s2: '2. Módulos extra', s3: '3. Ritmo de entrega', out: 'Plazo estimado', cta: 'Continuar con este alcance',
-    types: ['Web y SaaS', 'Tienda boutique', 'App móvil', 'IA y RAG'],
-    mods: ['Integración de pagos', 'Asistente IA', 'Avisos por WhatsApp', 'Seguridad y registros'],
-    modes: ['Primera versión rápida (MVP)', 'Escala completa'],
-  },
-  fr: {
-    title: 'Estimateur de périmètre et délai', lead: 'Choisissez vos besoins et voyez le délai estimé.',
-    s1: '1. Plateforme', s2: '2. Modules en plus', s3: '3. Rythme', out: 'Délai estimé', cta: 'Poursuivre avec ce périmètre',
-    types: ['Web et SaaS', 'Boutique en ligne', 'Application mobile', 'IA et RAG'],
-    mods: ['Paiement en ligne', 'Assistant IA', 'Alertes WhatsApp', 'Sécurité et journaux'],
-    modes: ['Première version rapide (MVP)', 'Déploiement complet'],
-  },
-  ar: {
-    title: 'حاسبة النطاق والمدة', lead: 'اختر ما تحتاجه لتعرف المدة التقريبية للتسليم.',
-    s1: '1. نوع المنصة', s2: '2. وحدات إضافية', s3: '3. وتيرة التسليم', out: 'المدة التقريبية', cta: 'المتابعة بهذا النطاق',
-    types: ['ويب وSaaS', 'متجر إلكتروني', 'تطبيق جوال', 'ذكاء اصطناعي'],
-    mods: ['ربط الدفع', 'مساعد ذكي', 'إشعارات واتساب', 'أمان وسجلات'],
-    modes: ['إصدار أول سريع', 'إصدار متكامل'],
-  },
-};
-
 export function footer(lang: Lang, page?: Page) {
   const c = copies[lang];
   const p = PORTAL_LABELS[lang];
@@ -168,7 +112,7 @@ export function footer(lang: Lang, page?: Page) {
 <div class="wrap">
 <div class="address"><img src="${LOGO}" alt="11Hopem" width="165" height="34">
 <a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><span>${c.contact.placeValue}</span></div>
-<nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${navLinks(lang, page)}</nav>
+<nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${pageLinks(lang, page)}</nav>
 <nav aria-label="${p.head}"><h2>${p.head}</h2><a href="/tasks.html">${p.tasks}</a><a href="/payment.html">${p.payment}</a><a href="/status.html">${p.status}</a></nav>
 <nav aria-label="${c.footer.legal}"><h2>${c.footer.legal}</h2><a href="/legal/data-protection.html">${c.footer.kvkk}</a><a href="/legal/privacy-policy.html">${c.footer.privacy}</a><a href="/legal/cookie-policy.html">${c.footer.cookies}</a><a href="/legal/terms-of-service.html">${c.footer.terms}</a><a href="/legal/company-info.html">${c.footer.company}</a></nav>
 <p>© 2026 11Hopem</p>
@@ -228,11 +172,6 @@ const head = (title: string, lead: string) =>
 const close = (c: Copy) => `<section class="close"><div class="wrap">
 <div><h2>${c.close.title}</h2><p>${c.close.lead}</p></div>
 <div class="actions"><a class="button" href="${whatsapp(c)}" ${EXTERNAL}>${c.close.whatsapp}</a><a class="button ghost" href="tel:${PHONE.replaceAll(' ', '')}">${c.close.call} <span dir="ltr">${PHONE}</span></a></div>
-</div></section>`;
-
-const promises = (c: Copy) => `<section class="section split"><div class="wrap">
-<h2>${c.promises.title}</h2>
-<dl>${each(c.promises.items, (i) => `<div><dt>${i.title}</dt><dd>${i.text}</dd></div>`)}</dl>
 </div></section>`;
 
 const gallery = (lang: Lang, items: Project[]) => `<ul class="gallery">${each(items, (p) =>
@@ -303,43 +242,10 @@ const PORTAL_SECTION_COPY: Record<Lang, {
   },
 };
 
-const estimatorSection = (lang: Lang, c: Copy) => {
-  const e = ESTIMATOR_COPY[lang];
-  return `<section class="section tint" id="estimator"><div class="wrap">
-<h2>${e.title}</h2><p class="lead">${e.lead}</p>
-<div class="estimator-grid" data-estimator data-weeks-unit="${c.packages.weeks}" data-contact-url="${path(lang, 'contact')}">
-  <div>
-    <div class="est-group"><span class="est-label">${e.s1}</span>
-      <div class="choice-grid">
-        <button type="button" class="choice-btn active" aria-pressed="true" data-est-type="saas" data-min="4" data-max="6"><strong>${e.types[0]}</strong></button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-est-type="boutique" data-min="3" data-max="4"><strong>${e.types[1]}</strong></button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-est-type="field-sales" data-min="5" data-max="8"><strong>${e.types[2]}</strong></button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-est-type="custom" data-min="4" data-max="6"><strong>${e.types[3]}</strong></button>
-      </div>
-    </div>
-    <div class="est-group"><span class="est-label">${e.s2}</span>
-      <div class="choice-grid">
-        <button type="button" class="choice-btn" aria-pressed="false" data-est-mod="payment" data-add="1"><strong>${e.mods[0]}</strong></button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-est-mod="ai" data-add="1"><strong>${e.mods[1]}</strong></button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-est-mod="whatsapp" data-add="1"><strong>${e.mods[2]}</strong></button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-est-mod="security" data-add="1"><strong>${e.mods[3]}</strong></button>
-      </div>
-    </div>
-    <div class="est-group"><span class="est-label">${e.s3}</span>
-      <div class="choice-grid">
-        <button type="button" class="choice-btn active" aria-pressed="true" data-est-mode="mvp" data-mult="1"><strong>${e.modes[0]}</strong></button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-est-mode="full" data-mult="1.5"><strong>${e.modes[1]}</strong></button>
-      </div>
-    </div>
-  </div>
-  <div class="summary-box">
-    <div><span class="est-label">${e.out}</span><p class="weeks"><b id="estWeeksOut" dir="ltr">4–6</b> ${c.packages.weeks}</p></div>
-    <ul id="estScopeList" class="summary-list"><li><span>${e.types[0]}</span></li><li><span>${e.modes[0]}</span></li></ul>
-    <a id="estCtaLink" class="button solid" href="${path(lang, 'contact')}?package=custom">${e.cta}</a>
-  </div>
-</div>
+const steps = (c: Copy) => `<section class="section steps"><div class="wrap">
+<h2>${c.steps.title}</h2>
+<ol>${each(c.steps.items, (s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`)}</ol>
 </div></section>`;
-};
 
 const views: Record<Page, (lang: Lang, c: Copy) => string> = {
   home: (lang, c) => {
@@ -351,7 +257,7 @@ ${intro(c)}
 </div></section>
 <section class="section bridge"><div class="wrap">
 <h2>${c.bridge.title}</h2><p class="lead">${c.bridge.lead}</p>
-<ul>${each(c.bridge.rows, (r, i) => `<li><a href="${path(lang, 'packages')}#${PACKAGES[i].id}"><span class="from">${r.from}</span>${bars(PACKAGES[i].weeks)}<strong>${r.to}</strong><span class="time"><bdi dir="ltr">${PACKAGES[i].weeks}</bdi> ${c.packages.weeks}</span></a></li>`)}</ul>
+<ul>${each(c.bridge.rows, (r, i) => `<li><a href="${path(lang, 'packages')}#${PACKAGES[i]}"><span class="from">${r.from}</span>${ARROW}<strong>${r.to}</strong></a></li>`)}</ul>
 </div></section>
 <section class="section tint" id="work"><div class="wrap">
 <h2>${c.work.title}</h2><p class="lead">${c.work.lead}</p>
@@ -362,12 +268,7 @@ ${gallery(lang, projects.filter((p) => p.shot))}
 <h2>${ps.title}</h2><p class="lead">${ps.lead}</p>
 <ul class="rows" style="margin-top: 36px;">${each(ps.items, (item) => `<li><h3>${item.title}</h3><p>${item.text}</p><a class="button solid" href="${item.href}">${item.cta}</a></li>`)}</ul>
 </div></section>
-${estimatorSection(lang, c)}
-<section class="section steps"><div class="wrap">
-<h2>${c.steps.title}</h2>
-<ol>${each(c.steps.items, (s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`)}</ol>
-</div></section>
-${promises(c)}
+${steps(c)}
 <section class="section tint split"><div class="wrap"><h2>${c.about.faqTitle}</h2>
 <div class="faq">${each(c.about.faq, (f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</div></div></section>
 ${close(c)}`;
@@ -386,12 +287,11 @@ ${close(c)}`,
 ${close(c)}`,
 
   packages: (lang, c) => `${head(c.packages.title, c.packages.lead)}
-<section class="section"><div class="wrap packages">${each(c.packages.items, (p, i) => `<article id="${PACKAGES[i].id}">
-<div><h2>${p.title}</h2><p>${p.text}</p><p class="weeks"><b dir="ltr">${PACKAGES[i].weeks}</b> ${c.packages.weeks}</p></div>
-<div><ul>${each(p.list, (l) => `<li>${l}</li>`)}</ul><a class="button solid" href="${path(lang, 'contact')}?package=${PACKAGES[i].id}">${c.packages.ask}</a></div>
+<section class="section"><div class="wrap packages">${each(c.packages.items, (p, i) => `<article id="${PACKAGES[i]}">
+<div><h2>${p.title}</h2><p>${p.text}</p></div>
+<div><ul>${each(p.list, (l) => `<li>${l}</li>`)}</ul><a class="button solid" href="${path(lang, 'contact')}?package=${PACKAGES[i]}">${c.packages.ask}</a></div>
 </article>`)}</div></section>
-${estimatorSection(lang, c)}
-${promises(c)}`,
+${close(c)}`,
 
   ai: (_, c) => `${head(c.ai.title, c.ai.lead)}
 <section class="section"><div class="wrap"><ul class="rows">${each(c.ai.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p></li>`)}</ul></div></section>
@@ -399,7 +299,7 @@ ${promises(c)}`,
 ${close(c)}`,
 
   about: (_, c) => `${head(c.about.title, c.about.lead)}
-${promises(c)}
+${steps(c)}
 <section class="section tint split"><div class="wrap"><h2>${c.about.faqTitle}</h2>
 <div class="faq">${each(c.about.faq, (f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</div></div></section>
 ${close(c)}`,
@@ -409,7 +309,7 @@ ${close(c)}`,
 <form id="contactForm" action="${WHATSAPP}" target="_blank" data-greeting="${c.contact.greeting}">
 <label for="formName">${c.contact.name}</label><input id="formName" autocomplete="name" maxlength="80" required>
 <label for="formCompany">${c.contact.company}</label><input id="formCompany" autocomplete="organization" maxlength="80">
-<label for="formNeed">${c.contact.need}</label><select id="formNeed"><option>${c.contact.other}</option>${each(c.packages.items, (p, i) => `<option data-package="${PACKAGES[i].id}">${p.title}</option>`)}${each(c.services.items, (s) => `<option>${s.title}</option>`)}</select>
+<label for="formNeed">${c.contact.need}</label><select id="formNeed"><option>${c.contact.other}</option>${each(c.packages.items, (p, i) => `<option data-package="${PACKAGES[i]}">${p.title}</option>`)}${each(c.services.items, (s) => `<option>${s.title}</option>`)}</select>
 <label for="formMessage">${c.contact.message}</label><textarea id="formMessage" rows="6" maxlength="1000" placeholder="${c.contact.messageHint}" required></textarea>
 <div class="trap" aria-hidden="true"><input id="formHoneypot" tabindex="-1" autocomplete="off"></div>
 <label class="consent"><input type="checkbox" id="formKvkkConsent" required><span>${c.contact.consent.replace('{kvkk}', `<a href="/legal/data-protection.html" ${EXTERNAL}>${c.contact.kvkk}</a>`)}</span></label>

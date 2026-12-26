@@ -55,10 +55,13 @@ biometrics, PCI-DSS) · e-commerce and web (Next.js, React, Node, PostgreSQL, Su
 hardware messaging (MQTT, BLE) · code audit and architecture consulting.
 
 **Turnkey packages:** boutique e-commerce · field sales & B2B ordering · WhatsApp CRM &
-follow-up · custom MVP & AI (4–6 weeks).
+follow-up · custom MVP & AI.
 
-**Stated commitments:** 30-day free code warranty · intellectual property belongs to the client ·
+**Stated commitments:** 30-day free bug fixing ·
 99.99% availability target.
+
+**Never state:** delivery times in weeks, or that source code or its ownership goes to the client.
+Neither is true for 11Hopem (owner's decision, 25 December 2026).
 
 **Technical constraints:**
 - Static HTML/CSS/JS, no framework. `npm run build` (`site/build.ts`) generates `public/`, the
@@ -106,7 +109,7 @@ employee headcount, or any limited-company legal identity.
 ## Product Principles
 
 1. **Lead with what runs.** A clickable live system outranks any adjective. Evidence before claim.
-2. **Speak the owner's language.** Scope, timeline and ownership in plain Turkish; architecture
+2. **Speak the owner's language.** Scope and price in plain Turkish; architecture
    vocabulary only where an enterprise evaluator needs it, and never in the opening move.
 3. **AI is the spine, not a section.** The differentiator is working autonomous agents in the
    field; the site should read as an AI-native builder, not a general agency with an AI page.

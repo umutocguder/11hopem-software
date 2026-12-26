@@ -10,22 +10,22 @@ export const en: Copy = {
   nav: { work: 'Work', services: 'Services', packages: 'Packages', ai: 'AI', about: 'About', contact: 'Contact' },
   cta: 'Tell us your project',
   meta: {
-    home: { title: '11Hopem | Mobile apps, online stores and AI', desc: '11Hopem builds mobile apps, online stores, field sales tools and AI software. Scope, timeline and code ownership are agreed in writing before work starts.' },
+    home: { title: '11Hopem | Mobile apps, online stores and AI', desc: '11Hopem builds mobile apps, online stores, field sales tools and AI software. One team in Ankara handles the design, the build and the launch.' },
     work: { title: 'Work | 11Hopem', desc: 'Websites, mobile apps and software products built by 11Hopem and live today. Open any of them at its own address and try it for yourself.' },
     services: { title: 'Services | 11Hopem', desc: 'iOS and Android apps, websites, online stores, AI, payments, connected devices and code audits. What 11Hopem builds and what each service covers.' },
-    packages: { title: 'Packages and timelines | 11Hopem', desc: 'Packages for boutique stores, field sales, WhatsApp customer follow-up and custom products. See what each one includes and how many weeks it takes.' },
+    packages: { title: 'Packages | 11Hopem', desc: 'Packages for boutique stores, field sales, WhatsApp customer follow-up and custom products. See exactly what each one includes before you ask.' },
     ai: { title: 'AI | 11Hopem', desc: 'Assistants that take orders on WhatsApp, search that answers from your documents and flows that read invoices. How we connect AI to your daily work.' },
-    about: { title: 'About and questions | 11Hopem', desc: '11Hopem builds software in Ankara. How we work, what we promise and answers to common questions about code ownership, confidentiality and warranty.' },
-    contact: { title: 'Contact | 11Hopem', desc: 'Tell us about your project on WhatsApp or by phone. The first 30 minutes are free and you get a proposal with a clear scope and timeline.' },
+    about: { title: 'About and questions | 11Hopem', desc: '11Hopem builds software in Ankara. How we work, and short answers to common questions about confidentiality, warranty, price and working abroad.' },
+    contact: { title: 'Contact | 11Hopem', desc: 'Tell us about your project on WhatsApp or by phone. The first 30 minutes are free and you get a proposal with a clear scope.' },
   },
   hero: {
     title: 'We connect your business to software',
-    lead: 'Mobile apps, online stores, field sales and AI. What gets built, how many weeks it takes and who owns the code are written down first.',
+    lead: 'Mobile apps, online stores, field sales and AI. We do the design, the build and the launch.',
     second: 'See our work',
   },
   bridge: {
     title: 'How you work today, and what replaces it',
-    lead: 'Four common situations and average delivery times.',
+    lead: 'Pick the one closest to yours and see what the package includes.',
     rows: [
       { from: 'Orders written on paper', to: 'Orders entered on an iPad' },
       { from: 'Selling through Instagram messages', to: 'A store of your own' },
@@ -46,17 +46,8 @@ export const en: Copy = {
     title: 'How it goes',
     items: [
       { title: 'We talk', text: 'The first 30 minutes are free. We listen, ask questions and send a written scope and price within 48 hours.' },
-      { title: 'We build', text: 'Work is split into parts of one or two weeks. After each part you try the running version yourself.' },
+      { title: 'We build', text: 'You try the running version yourself as the work moves on, and we make the corrections together.' },
       { title: 'We launch', text: 'We handle the app store or server setup. For the next 30 days we fix any bug free of charge.' },
-    ],
-  },
-  promises: {
-    title: 'What we promise up front',
-    items: [
-      { title: 'The code is yours', text: 'Source code, design and server access pass to you on delivery. You can carry on with another team if you like.' },
-      { title: 'The scope is fixed', text: 'The price of the agreed work does not change later. New requests are discussed separately first.' },
-      { title: 'Confidentiality first', text: 'We sign a non-disclosure agreement before you share your idea.' },
-      { title: '30-day warranty', text: 'Bugs found within 30 days of launch are fixed free of charge.' },
     ],
   },
   close: { title: 'Tell us what you have in mind', lead: 'A few sentences are enough. We reply the same business day.', whatsapp: 'Write on WhatsApp', call: 'Call us' },
@@ -74,14 +65,13 @@ export const en: Copy = {
   },
   packages: {
     title: 'Packages',
-    lead: 'Four starting points with a clear scope. Times are averages; the exact date is in the proposal.',
-    weeks: 'weeks',
+    lead: 'Four starting points. We begin with the one closest to you.',
     ask: 'Ask about this package',
     items: [
       { title: 'Field sales and orders', text: 'For teams selling on the road and the people managing them.', list: ['Orders from iPad and tablet', 'Visit routes and GPS tracking', 'Base price and free goods calculation', 'Works without internet', 'Manager, sales and warehouse roles'] },
       { title: 'Boutique store', text: 'For boutiques selling on Instagram and growing brands.', list: ['Products with size and colour options', 'Cart and card payment', 'Orders from WhatsApp and Instagram', 'Search engine setup', '30 days of free support'] },
       { title: 'Customer follow-up on WhatsApp', text: 'For insurance agencies, clinics and appointment-based businesses.', list: ['Customer, policy and appointment records', 'A list of upcoming dates', 'WhatsApp message in one tap', 'Import from Excel', 'A panel you can install on your phone'] },
-      { title: 'Custom product and AI', text: 'For anyone who wants to test a new idea quickly.', list: ['System and database design', 'Membership and subscriptions', 'AI connection', 'A version to try every week', 'Server setup'] },
+      { title: 'Custom product and AI', text: 'For anyone who wants to test a new idea quickly.', list: ['System and database design', 'Membership and subscriptions', 'AI connection', 'Versions to try along the way', 'Server setup'] },
     ],
   },
   ai: {
@@ -105,7 +95,6 @@ export const en: Copy = {
     lead: 'The two ones in our logo stand side by side: the first is you, the second is us. The second one takes the shape your work needs.',
     faqTitle: 'Common questions',
     faq: [
-      { q: 'Who owns the software?', a: 'You do. Source code, design files and the database are handed over on delivery.' },
       { q: 'Do you sign a non-disclosure agreement?', a: 'Yes. We sign it before you share the details.' },
       { q: 'What happens after delivery?', a: 'Bugs are fixed free of charge for the first 30 days. After that we can agree on monthly work if you wish.' },
       { q: 'How is the price set?', a: 'After the free call we write down the scope and delivery steps. The price is fixed against that list.' },
