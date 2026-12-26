@@ -162,21 +162,21 @@ export function renderPaymentPage(assets: Assets) {
     <div class="est-group">
       <span class="est-label">1. Kapsam veya paket seçin</span>
       <div class="choice-grid" id="payPackageChoices">
-        <button type="button" class="choice-btn active" aria-pressed="true" data-pkg="Butik mağaza" data-weeks="3–4 hafta">
+        <button type="button" class="choice-btn active" aria-pressed="true" data-pkg="Butik mağaza">
           <strong>Butik mağaza</strong>
-          <span>3–4 hafta · E-ticaret</span>
+          <span>E-ticaret</span>
         </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Saha satış ve sipariş" data-weeks="6–8 hafta">
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Saha satış ve sipariş">
           <strong>Saha satış ve sipariş</strong>
-          <span>6–8 hafta · B2B</span>
+          <span>B2B</span>
         </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="WhatsApp ile müşteri takibi" data-weeks="3–5 hafta">
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="WhatsApp ile müşteri takibi">
           <strong>WhatsApp müşteri takibi</strong>
-          <span>3–5 hafta · CRM</span>
+          <span>CRM</span>
         </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Özel ürün ve yapay zekâ" data-weeks="4–6 hafta">
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Özel ürün ve yapay zekâ">
           <strong>Özel ürün ve yapay zekâ</strong>
-          <span>4–6 hafta · SaaS / AI</span>
+          <span>SaaS / AI</span>
         </button>
       </div>
     </div>
@@ -220,7 +220,6 @@ export function renderPaymentPage(assets: Assets) {
     </div>
     <ul class="summary-list">
       <li><span>Paket: <strong id="paySummaryPkg">Butik mağaza</strong></span></li>
-      <li><span>Ortalama süre: <strong id="paySummaryWeeks">3–4 hafta</strong></span></li>
       <li><span>Online kart (iyzico / PayTR): <strong>Yakında</strong></span></li>
       <li><span>Sözleşme &amp; fatura: <strong>Teslim öncesi yazılı onay</strong></span></li>
     </ul>

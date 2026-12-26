@@ -10,9 +10,7 @@
   const payForm = document.getElementById('payRequestForm');
   if (payChoices && payForm) {
     let selectedPkg = 'Butik mağaza';
-    let selectedWeeks = '3–4 hafta';
     const pkgEl = document.getElementById('paySummaryPkg');
-    const weeksEl = document.getElementById('paySummaryWeeks');
 
     payChoices.querySelectorAll('.choice-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -23,9 +21,7 @@
         btn.classList.add('active');
         btn.setAttribute('aria-pressed', 'true');
         selectedPkg = btn.dataset.pkg || selectedPkg;
-        selectedWeeks = btn.dataset.weeks || selectedWeeks;
         if (pkgEl) pkgEl.textContent = selectedPkg;
-        if (weeksEl) weeksEl.textContent = selectedWeeks;
       });
     });
 
@@ -37,7 +33,7 @@
       const lines = [
         'Merhaba, 11Hopem ödeme ve fatura talebi oluşturmak istiyorum.',
         `Ad / Firma: ${name}`,
-        `Paket: ${selectedPkg} (${selectedWeeks})`,
+        `Paket: ${selectedPkg}`,
         `Ödeme türü: ${stage}`,
       ];
       if (ref) lines.push(`Proje / Not: ${ref}`);

@@ -10,4 +10,4 @@ Allow: /logo.png
 Allow: /og-image.png
 Allow: /assets/images/
 
-Sitemap: https://11hopem.com/sitemap.xml
+Sitemap: https://www.11hopem.com/sitemap.xml

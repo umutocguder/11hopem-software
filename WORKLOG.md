@@ -2,6 +2,12 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-26] Tutulmayan sözler kaldırıldı, site gözden geçirildi
+- **Karar (Umut):** 11Hopem kaynak kodu müşteriye vermez ve işleri hafta ile söylemez. İkisi de sitede bir daha yazılmaz; `tests/app.test.js` içindeki test bunu altı dilde denetler.
+- "Baştan verdiğimiz sözler" bölümü, paketlerdeki hafta sayıları, hafta çubukları, ilk sık sorulan soru ve kapsam/süre hesaplayıcı silindi. Ödeme sayfasındaki süreler de kalktı.
+- Yayını 24 Aralık'ta kapatılan beş proje listeden çıkarıldı; site onları hâlâ "Yayında" gösteriyordu.
+- Sayfaların kendi adresi `www.11hopem.com` oldu (adres zaten oraya yönleniyordu). Alt menüdeki tekrar, telefonda bölünen adresler ve sık sorulanların hizası düzeltildi.
+
 ### [2026-12-25] Hareketli imza dosyaları
 - `design/logo/signature.ts`, onaylı "On bir tane 1" hareketini tek SVG dosyası olarak yazar: `design/logo/brand/signature-on-dark.svg` ve `signature-on-light.svg` (sıkıştırılmış yaklaşık 10 KB). Diğer projelerin alt bilgisi ve README'si bunları kullanır.
 - Son kare `wordmark-on-dark.svg` ile aynıdır. Hareketi azalt ayarı açıksa logo durağan görünür. Ses yoktur.

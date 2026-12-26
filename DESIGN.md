@@ -66,11 +66,11 @@ Page width follows `--gutter`, section spacing follows `--space`. The gallery al
 
 ## Motion
 
-The hero mark plays once in silence: eleven 1s land, then become letters from right to left. "Play with sound" replays it with the keyboard sound on the same clock. The drawing code is shared with `design/logo/` and bundled into `/assets/js/intro.js` by the build. `prefers-reduced-motion` shows the finished logo at once. The week bars grow on scroll.
+The hero mark plays once in silence: eleven 1s land, then become letters from right to left. "Play with sound" replays it with the keyboard sound on the same clock. The drawing code is shared with `design/logo/` and bundled into `/assets/js/intro.js` by the build. `prefers-reduced-motion` shows the finished logo at once.
 
 ## Components
 
-- **Bridge row:** today's way, one bar per week, what replaces it, weeks in words. Dark bars are the shortest time, silver bars the possible extra weeks.
+- **Bridge row:** today's way, an arrow, what replaces it. The whole row links to its package.
 - **Work item:** a real screenshot or the client's logo, name, one line. No invented quotes, ratings or numbers.
 - **Buttons:** filled white on night, filled night on white, outlined as the second choice. 6px radius.
 - **List marker:** a small bar with the proportions of the 1.
