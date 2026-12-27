@@ -2,6 +2,12 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.4.0: üç ofis, harita ve e-posta
+- **Umut'un isteği:** Ankara, İstanbul ve Konya ofisleri haritada görünsün, e-postalar kendisine ulaşsın. Adresler `site/offices.ts` dosyasında; harita logodaki gibi çubuklardan çizilir, dışarıdan harita gömülmez ve çerez bırakmaz.
+- Sitede `info@11hopem.com` yazar. Cloudflare Email Routing bu adresi şirket posta kutusuna yönlendirir; kutunun kendi adresi sitede görünmez, test bunu denetler.
+- KVKK aydınlatma metni ve gizlilik politikası (sürüm 1.4) e-posta yolunu anlatır.
+- **Yayın listesi:** Telif: sınır verisi Natural Earth, kamu malı; harita ve işaretler kendi çizimimiz. Çerez: yeni çerez yok. Metinler: güncel. Gerçeklik: yönlendirme yayından önce açıldı. Güvenlik: yeni betik ya da dış istek yok. Risk: gelen kutusu tek kişide.
+
 ### [2026-12-27] v2.3.0: 11Suite araçları vitrinde
 - **Umut'un isteği:** Yayındaki bütün SaaS ürünleri 11hopem.com üzerinden görülebilsin. 11Suite'in 20 aracı "Kendi ürünlerimiz" listesine altı dilde, kendi işaretleriyle eklendi; durum sayfası ve görev portalı aynı listeyi okur.
 - Metinler araçların kendi açıklama ve sınırlarıyla karşılaştırıldı. `apps.11hopem.com` bağlanmadı: gizlilik ve koşul sayfaları orada açılmıyor.
