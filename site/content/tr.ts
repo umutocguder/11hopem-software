@@ -20,7 +20,7 @@ export const tr: Copy = {
   },
   hero: {
     title: 'İşinizi yazılıma bağlıyoruz',
-    lead: 'Mobil uygulama, e-ticaret, saha satış ve yapay zekâ. Tasarımı, yazılımı ve yayını biz yaparız.',
+    lead: 'Mobil uygulama, e-ticaret, saha satış ve yapay zekâ.',
     second: 'İşlerimize bakın',
   },
   bridge: {
@@ -112,7 +112,7 @@ export const tr: Copy = {
     kvkk: 'KVKK aydınlatma metnini',
     submit: 'WhatsApp’ta aç',
     greeting: 'Merhaba, 11hopem.com üzerinden yazıyorum.',
-    phone: 'Telefon ve WhatsApp', place: 'Yer', placeValue: 'Ankara, Türkiye',
+    phone: 'Telefon ve WhatsApp', place: 'Yer', placeValue: 'Ankara, İstanbul, Konya',
   },
   footer: { privacy: 'Gizlilik', kvkk: 'KVKK', cookies: 'Çerezler', terms: 'Kullanım koşulları', company: 'Künye', pages: 'Sayfalar', legal: 'Yasal' },
   notFound: { title: 'Bu sayfa yok', lead: 'Adres değişmiş ya da yanlış yazılmış olabilir.', back: 'Ana sayfaya dön' },

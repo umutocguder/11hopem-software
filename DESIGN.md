@@ -70,7 +70,7 @@ The hero mark plays once in silence: eleven 1s land, then become letters from ri
 
 ## Components
 
-- **Bridge row:** today's way, an arrow, what replaces it. The whole row links to its package.
+- **Bridge row:** today's way, an arrow, what replaces it. The whole row links to its package. On hover the result is underlined and the arrow turns night; the background never changes.
 - **Work item:** a real screenshot or the client's logo, name, one line. No invented quotes, ratings or numbers.
 - **Buttons:** filled white on night, filled night on white, outlined as the second choice. 6px radius.
 - **List marker:** a small bar with the proportions of the 1.

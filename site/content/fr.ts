@@ -20,7 +20,7 @@ export const fr: Copy = {
   },
   hero: {
     title: 'Nous relions votre activité au logiciel',
-    lead: 'Applications mobiles, boutiques en ligne, vente terrain et IA. Nous assurons le design, le développement et la mise en ligne.',
+    lead: 'Applications mobiles, boutiques en ligne, vente terrain et IA.',
     second: 'Voir nos projets',
   },
   bridge: {
@@ -112,7 +112,7 @@ export const fr: Copy = {
     kvkk: 'notice de protection des données (en turc)',
     submit: 'Ouvrir dans WhatsApp',
     greeting: 'Bonjour, je vous écris depuis 11hopem.com.',
-    phone: 'Téléphone et WhatsApp', place: 'Lieu', placeValue: 'Ankara, Turquie',
+    phone: 'Téléphone et WhatsApp', place: 'Lieu', placeValue: 'Ankara, Istanbul, Konya',
   },
   footer: { privacy: 'Confidentialité', kvkk: 'Protection des données', cookies: 'Cookies', terms: 'Conditions d’utilisation', company: 'Mentions légales', pages: 'Pages', legal: 'Informations légales' },
   notFound: { title: 'Cette page n’existe pas', lead: 'L’adresse a peut-être changé ou contient une erreur.', back: 'Retour à l’accueil' },

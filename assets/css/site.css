@@ -78,13 +78,13 @@ p { text-wrap: pretty; max-width: 62ch; }
 
 .bridge ul { margin-top: clamp(36px, 5vw, 72px); border-top: 1px solid var(--rule); }
 .bridge li { border-bottom: 1px solid var(--rule); }
-.bridge a { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.1fr); align-items: center; gap: clamp(16px, 2.4vw, 36px); padding-block: clamp(24px, 2.8vw, 40px); text-decoration: none; font-size: clamp(1.2rem, 2.1vw, 1.9rem); line-height: 1.2; letter-spacing: -.02em; transition: background .25s, color .25s, box-shadow .25s; }
+.bridge a { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.1fr); align-items: center; gap: clamp(16px, 2.4vw, 36px); padding-block: clamp(24px, 2.8vw, 40px); text-decoration: none; font-size: clamp(1.2rem, 2.1vw, 1.9rem); line-height: 1.2; letter-spacing: -.02em; }
 .bridge strong { font-weight: 700; }
 .bridge .from { color: var(--soft); }
 .bridge .to { width: 44px; color: var(--deep); }
 [dir="rtl"] .bridge .to { scale: -1 1; }
-.bridge a:hover { background: var(--night); box-shadow: 0 0 0 100vmax var(--night); clip-path: inset(0 -100vmax); color: #fff; }
-.bridge a:hover :is(.from, .to) { color: #e4e1ee; }
+.bridge a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.bridge a:hover .to { color: var(--night); }
 
 .gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 28px); margin-block: clamp(32px, 4vw, 56px); }
 .gallery li { grid-column: span 5; }

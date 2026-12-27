@@ -20,7 +20,7 @@ export const es: Copy = {
   },
   hero: {
     title: 'Conectamos su negocio con el software',
-    lead: 'Apps móviles, tiendas online, venta en ruta e IA. Nos ocupamos del diseño, el desarrollo y la publicación.',
+    lead: 'Apps móviles, tiendas online, venta en ruta e IA.',
     second: 'Ver proyectos',
   },
   bridge: {
@@ -112,7 +112,7 @@ export const es: Copy = {
     kvkk: 'aviso de protección de datos (en turco)',
     submit: 'Abrir en WhatsApp',
     greeting: 'Hola, escribo desde 11hopem.com.',
-    phone: 'Teléfono y WhatsApp', place: 'Ubicación', placeValue: 'Ankara, Turquía',
+    phone: 'Teléfono y WhatsApp', place: 'Ubicación', placeValue: 'Ankara, Estambul, Konya',
   },
   footer: { privacy: 'Privacidad', kvkk: 'Protección de datos', cookies: 'Cookies', terms: 'Condiciones de uso', company: 'Datos de la empresa', pages: 'Páginas', legal: 'Legal' },
   notFound: { title: 'Esta página no existe', lead: 'Puede que la dirección haya cambiado o esté mal escrita.', back: 'Volver al inicio' },

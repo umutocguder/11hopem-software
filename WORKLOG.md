@@ -2,6 +2,10 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-27] v2.2.0: ana sayfa düzeltmeleri
+- Umut'un isteğiyle ana sayfadaki "Tasarımı, yazılımı ve yayını biz yaparız." cümlesi altı dilden kaldırıldı; konum "Ankara, İstanbul, Konya" oldu. Yasal metinlerdeki adres değişmedi.
+- "Bugünkü işiniz" satırları üzerine gelince ekranı boydan boya koyuya boyuyor, geçişte yazı kayboluyordu. Artık yalnız yazının altı çiziliyor ve ok koyulaşıyor.
+
 ### [2026-12-26] Tutulmayan sözler kaldırıldı, site gözden geçirildi
 - **Karar (Umut):** 11Hopem kaynak kodu müşteriye vermez ve işleri hafta ile söylemez. İkisi de sitede bir daha yazılmaz; `tests/app.test.js` içindeki test bunu altı dilde denetler.
 - "Baştan verdiğimiz sözler" bölümü, paketlerdeki hafta sayıları, hafta çubukları, ilk sık sorulan soru ve kapsam/süre hesaplayıcı silindi. Ödeme sayfasındaki süreler de kalktı.

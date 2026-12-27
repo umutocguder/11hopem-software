@@ -20,7 +20,7 @@ export const en: Copy = {
   },
   hero: {
     title: 'We connect your business to software',
-    lead: 'Mobile apps, online stores, field sales and AI. We do the design, the build and the launch.',
+    lead: 'Mobile apps, online stores, field sales and AI.',
     second: 'See our work',
   },
   bridge: {
@@ -112,7 +112,7 @@ export const en: Copy = {
     kvkk: 'data protection notice (Turkish)',
     submit: 'Open in WhatsApp',
     greeting: 'Hello, I am writing from 11hopem.com.',
-    phone: 'Phone and WhatsApp', place: 'Location', placeValue: 'Ankara, Türkiye',
+    phone: 'Phone and WhatsApp', place: 'Location', placeValue: 'Ankara, Istanbul, Konya',
   },
   footer: { privacy: 'Privacy', kvkk: 'Data protection', cookies: 'Cookies', terms: 'Terms of use', company: 'Company details', pages: 'Pages', legal: 'Legal' },
   notFound: { title: 'This page does not exist', lead: 'The address may have changed or been mistyped.', back: 'Back to home' },
