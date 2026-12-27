@@ -2,6 +2,9 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.4.1: e-posta adresi olduğu gibi yayınlanır
+- Cloudflare e-posta adreslerini gizlemek için sayfalara betik ekliyordu; betik harita bağlantılarında hata veriyor, JavaScript kapalıyken adresi gizliyordu. Sayfa gövdesi `email_off` notuyla bunun dışında tutulur.
+
 ### [2026-12-28] v2.4.0: üç ofis, harita ve e-posta
 - **Umut'un isteği:** Ankara, İstanbul ve Konya ofisleri haritada görünsün, e-postalar kendisine ulaşsın. Adresler `site/offices.ts` dosyasında; harita logodaki gibi çubuklardan çizilir, dışarıdan harita gömülmez ve çerez bırakmaz.
 - Sitede `info@11hopem.com` yazar. Cloudflare Email Routing bu adresi şirket posta kutusuna yönlendirir; kutunun kendi adresi sitede görünmez, test bunu denetler.

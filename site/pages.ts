@@ -125,6 +125,7 @@ export function footer(lang: Lang, page?: Page) {
 </footer>`;
 }
 
+/** `email_off` stops Cloudflare from swapping mail addresses for a script. That script breaks on the links of the office map. */
 export function layout({ lang, page, title, desc, canonical, assets, body }: Layout) {
   const url = page ? SITE + path(lang, page) : canonical;
 
@@ -161,11 +162,13 @@ ${page ? `<script type="application/ld+json">${JSON.stringify(structuredData(lan
 <script src="${assets.intro}" defer></script>` : ''}
 </head>
 <body>
+<!--email_off-->
 ${header(lang, page)}
 <main id="main">
 ${body}
 </main>
 ${footer(lang, page)}
+<!--/email_off-->
 </body>
 </html>
 `;

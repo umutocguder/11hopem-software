@@ -121,6 +121,7 @@ test('Contact page shows the three offices and the company mailbox in every lang
     assert.strictEqual((section.match(/<text [^>]*>[^<]+<\/text>/g) || []).length, 3, `${lang} must name three cities on the map`);
     assert.ok(!html.includes('undefined'), `${lang} has a missing text`);
     assert.ok(html.includes('href="mailto:info@11hopem.com"'), `${lang} misses the mail address`);
+    assert.match(html, /<!--email_off-->[^]*mailto:[^]*<!--\/email_off-->/, `${lang} must keep Cloudflare from rewriting the mail address`);
   }
 });
 
