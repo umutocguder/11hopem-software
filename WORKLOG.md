@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-27] v2.3.0: 11Suite araçları vitrinde
+- **Umut'un isteği:** Yayındaki bütün SaaS ürünleri 11hopem.com üzerinden görülebilsin. 11Suite'in 20 aracı "Kendi ürünlerimiz" listesine altı dilde, kendi işaretleriyle eklendi; durum sayfası ve görev portalı aynı listeyi okur.
+- Metinler araçların kendi açıklama ve sınırlarıyla karşılaştırıldı. `apps.11hopem.com` bağlanmadı: gizlilik ve koşul sayfaları orada açılmıyor.
+- Hakkımızda başlığı ve açıklaması üç şehri söyler: Ankara, İstanbul ve Konya.
+
 ### [2026-12-27] v2.2.0: ana sayfa düzeltmeleri
 - Umut'un isteğiyle ana sayfadaki "Tasarımı, yazılımı ve yayını biz yaparız." cümlesi altı dilden kaldırıldı; konum "Ankara, İstanbul, Konya" oldu. Yasal metinlerdeki adres değişmedi.
 - "Bugünkü işiniz" satırları üzerine gelince ekranı boydan boya koyuya boyuyor, geçişte yazı kayboluyordu. Artık yalnız yazının altı çiziliyor ve ok koyulaşıyor.
