@@ -10,6 +10,7 @@ import { en } from './content/en.ts';
 import { es } from './content/es.ts';
 import { fr } from './content/fr.ts';
 import { tr } from './content/tr.ts';
+import { OFFICES, officeMap } from './offices.ts';
 import { projects } from './projects.ts';
 import { LANGS, PAGES, type Copy, type Lang, type Page, type Project } from './types.ts';
 
@@ -21,6 +22,8 @@ export const copies: Record<Lang, Copy> = { tr, en, de, es, fr, ar };
 
 const PHONE = '+90 507 490 26 05';
 const WHATSAPP = 'https://wa.me/905074902605';
+const EMAIL = 'info@11hopem.com';
+const MAIL = `<a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>`;
 const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
 const PACKAGES = ['field-sales', 'boutique', 'whatsapp', 'custom'];
 
@@ -31,6 +34,7 @@ export const path = (lang: Lang, page: Page) =>
   `${lang === 'tr' ? '' : `/${lang}`}/${page === 'home' ? '' : PAGES[page]}`;
 
 const each = <T>(items: readonly T[], render: (item: T, index: number) => string) => items.map(render).join('');
+const cities = (c: Copy) => c.contact.placeValue.split(/[,،] /);
 const whatsapp = (c: Copy) => `${WHATSAPP}?text=${encodeURIComponent(c.contact.greeting)}`;
 const intro = (c: Copy) => `<button class="mark" type="button"><svg class="film" viewBox="-604 -236 1208 400" data-sound="${versioned('assets/audio/logo-intro.mp3')}" role="img" aria-label="11Hopem">${WORDMARK}</svg><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9Z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>${c.playIntro}</span></button>`;
 
@@ -66,7 +70,8 @@ function structuredData(lang: Lang, page: Page) {
         url: `${SITE}/`,
         logo: `${SITE}/logo.png`,
         telephone: PHONE.replaceAll(' ', ''),
-        address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
+        email: EMAIL,
+        address: OFFICES.map((o) => ({ '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.city.split(', ')[0], addressRegion: o.city.split(', ')[1], postalCode: o.postalCode, addressCountry: 'TR' })),
       },
       { '@type': 'WebSite', name: '11Hopem', url: `${SITE}/`, inLanguage: lang, publisher: { '@id': `${SITE}/#organization` } },
     ],
@@ -111,7 +116,7 @@ export function footer(lang: Lang, page?: Page) {
   return `<footer class="foot">
 <div class="wrap">
 <div class="address"><img src="${LOGO}" alt="11Hopem" width="165" height="34">
-<a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><span>${c.contact.placeValue}</span></div>
+<a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a>${MAIL}<a href="${path(lang, 'contact')}#offices">${c.contact.placeValue}</a></div>
 <nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${pageLinks(lang, page)}</nav>
 <nav aria-label="${p.head}"><h2>${p.head}</h2><a href="/tasks.html">${p.tasks}</a><a href="/payment.html">${p.payment}</a><a href="/status.html">${p.status}</a></nav>
 <nav aria-label="${c.footer.legal}"><h2>${c.footer.legal}</h2><a href="/legal/data-protection.html">${c.footer.kvkk}</a><a href="/legal/privacy-policy.html">${c.footer.privacy}</a><a href="/legal/cookie-policy.html">${c.footer.cookies}</a><a href="/legal/terms-of-service.html">${c.footer.terms}</a><a href="/legal/company-info.html">${c.footer.company}</a></nav>
@@ -315,7 +320,11 @@ ${close(c)}`,
 <label class="consent"><input type="checkbox" id="formKvkkConsent" required><span>${c.contact.consent.replace('{kvkk}', `<a href="/legal/data-protection.html" ${EXTERNAL}>${c.contact.kvkk}</a>`)}</span></label>
 <button class="button solid">${c.contact.submit}</button>
 </form>
-<dl><div><dt>${c.contact.phone}</dt><dd><a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a></dd></div><div><dt>${c.contact.place}</dt><dd>${c.contact.placeValue}</dd></div></dl>
+<dl><div><dt>${c.contact.phone}</dt><dd><a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a></dd></div><div><dt>${c.contact.email}</dt><dd>${MAIL}</dd></div></dl>
+</div></section>
+<section class="section tint" id="offices"><div class="wrap"><h2>${c.contact.offices}</h2>
+<div class="offices">${officeMap(cities(c))}
+<ul>${each(OFFICES, (o, i) => `<li><h3>${cities(c)[i]}</h3><address lang="tr" dir="ltr">${o.street}<br>${o.postalCode ? `${o.postalCode} ` : ''}${o.city}</address><a href="${o.map}" ${EXTERNAL} aria-label="${cities(c)[i]}: ${c.contact.openMap}">${c.contact.openMap}</a></li>`)}</ul></div>
 </div></section>`,
 };
 

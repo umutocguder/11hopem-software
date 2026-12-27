@@ -112,7 +112,7 @@ export const tr: Copy = {
     kvkk: 'KVKK aydınlatma metnini',
     submit: 'WhatsApp’ta aç',
     greeting: 'Merhaba, 11hopem.com üzerinden yazıyorum.',
-    phone: 'Telefon ve WhatsApp', place: 'Yer', placeValue: 'Ankara, İstanbul, Konya',
+    phone: 'Telefon ve WhatsApp', email: 'E-posta', offices: 'Ofislerimiz', openMap: 'Haritada aç', placeValue: 'Ankara, İstanbul, Konya',
   },
   footer: { privacy: 'Gizlilik', kvkk: 'KVKK', cookies: 'Çerezler', terms: 'Kullanım koşulları', company: 'Künye', pages: 'Sayfalar', legal: 'Yasal' },
   notFound: { title: 'Bu sayfa yok', lead: 'Adres değişmiş ya da yanlış yazılmış olabilir.', back: 'Ana sayfaya dön' },

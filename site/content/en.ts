@@ -112,7 +112,7 @@ export const en: Copy = {
     kvkk: 'data protection notice (Turkish)',
     submit: 'Open in WhatsApp',
     greeting: 'Hello, I am writing from 11hopem.com.',
-    phone: 'Phone and WhatsApp', place: 'Location', placeValue: 'Ankara, Istanbul, Konya',
+    phone: 'Phone and WhatsApp', email: 'Email', offices: 'Our offices', openMap: 'Open in Maps', placeValue: 'Ankara, Istanbul, Konya',
   },
   footer: { privacy: 'Privacy', kvkk: 'Data protection', cookies: 'Cookies', terms: 'Terms of use', company: 'Company details', pages: 'Pages', legal: 'Legal' },
   notFound: { title: 'This page does not exist', lead: 'The address may have changed or been mistyped.', back: 'Back to home' },

@@ -70,7 +70,7 @@ test('New-tab links are protected and removed content stays removed', () => {
     for (const [link] of html.matchAll(/<a\s[^>]*target="_blank"[^>]*>/g)) {
       assert.ok(link.includes('rel="noopener noreferrer"'), `${file}: ${link}`);
     }
-    for (const banned of ['taşeron', 'zero outsourcing', 'LTD. ŞTİ', 'Ltd. Şti', 'Limited Şirket', 'reviewCount', 'aggregateRating', 'gym.11hopem.com', 'vercel.app', 'fonts.googleapis.com', '@11hopem.com']) {
+    for (const banned of ['taşeron', 'zero outsourcing', 'LTD. ŞTİ', 'Ltd. Şti', 'Limited Şirket', 'reviewCount', 'aggregateRating', 'gym.11hopem.com', 'vercel.app', 'fonts.googleapis.com']) {
       assert.ok(!html.includes(banned), `${file} must not contain ${banned}`);
     }
   }
@@ -109,6 +109,18 @@ test('Work page shows every live project with a logo or a screenshot in every la
       if (project.url) assert.ok(html.includes(`href="${project.url}" target="_blank"`), `${lang} misses ${project.url}`);
       assert.ok(html.includes(project.shot ? `/work/${project.shot}.webp` : `/logos/${project.logo}.svg`), `${lang} misses the image of ${project.name}`);
     }
+  }
+});
+
+test('Contact page shows the three offices and the company mailbox in every language', () => {
+  for (const lang of LANGS) {
+    const html = read(`${prefix(lang)}contact.html`);
+    const section = html.slice(html.indexOf('id="offices"'));
+    assert.strictEqual((section.match(/<address /g) || []).length, 3, `${lang} must list three offices`);
+    for (const street of ['1543. Sk. No: 27/9', 'DAP Dalga Kule, A162', 'Baruthane Cad. No: 83/3']) assert.ok(section.includes(street), `${lang} misses ${street}`);
+    assert.strictEqual((section.match(/<text [^>]*>[^<]+<\/text>/g) || []).length, 3, `${lang} must name three cities on the map`);
+    assert.ok(!html.includes('undefined'), `${lang} has a missing text`);
+    assert.ok(html.includes('href="mailto:info@11hopem.com"'), `${lang} misses the mail address`);
   }
 });
 
