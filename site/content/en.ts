@@ -15,7 +15,7 @@ export const en: Copy = {
     services: { title: 'Services | 11Hopem', desc: 'iOS and Android apps, websites, online stores, AI, payments, connected devices and code audits. What 11Hopem builds and what each service covers.' },
     packages: { title: 'Packages | 11Hopem', desc: 'Packages for boutique stores, field sales, WhatsApp customer follow-up and custom products. See exactly what each one includes before you ask.' },
     ai: { title: 'AI | 11Hopem', desc: 'Assistants that take orders on WhatsApp, search that answers from your documents and flows that read invoices. How we connect AI to your daily work.' },
-    about: { title: 'About and questions | 11Hopem', desc: '11Hopem builds software in Ankara. How we work, and short answers to common questions about confidentiality, warranty, price and working abroad.' },
+    about: { title: 'About and questions | 11Hopem', desc: '11Hopem builds software in Ankara, Istanbul and Konya. How we work, and short answers about confidentiality, warranty, price and working abroad.' },
     contact: { title: 'Contact | 11Hopem', desc: 'Tell us about your project on WhatsApp or by phone. The first 30 minutes are free and you get a proposal with a clear scope.' },
   },
   hero: {
@@ -91,7 +91,7 @@ export const en: Copy = {
     ],
   },
   about: {
-    title: 'We build software in Ankara',
+    title: 'We build software in Ankara, Istanbul and Konya',
     lead: 'The two ones in our logo stand side by side: the first is you, the second is us. The second one takes the shape your work needs.',
     faqTitle: 'Common questions',
     faq: [

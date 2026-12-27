@@ -15,7 +15,7 @@ export const tr: Copy = {
     services: { title: 'Hizmetler | 11Hopem', desc: 'iOS ve Android uygulama, web sitesi, e-ticaret, yapay zekâ, ödeme sistemi, cihaz bağlantısı ve kod denetimi. 11Hopem’in yaptığı işler ve kapsamları.' },
     packages: { title: 'Paketler | 11Hopem', desc: 'Butik e-ticaret, saha satış, WhatsApp ile müşteri takibi ve özel ürün geliştirme paketleri. Her paketin içinde neler olduğu burada tek tek yazılı.' },
     ai: { title: 'Yapay zekâ | 11Hopem', desc: 'WhatsApp’tan sipariş alan asistan, belgelerinizden cevap veren arama ve faturayı okuyup sisteme işleyen akışlar. Yapay zekâyı işinize nasıl bağladığımız.' },
-    about: { title: 'Hakkımızda ve sorular | 11Hopem', desc: '11Hopem Ankara’da yazılım geliştirir. Nasıl çalıştığımız ve gizlilik, garanti, fiyat, yurt dışı hakkında en çok sorulan soruların kısa cevapları.' },
+    about: { title: 'Hakkımızda ve sorular | 11Hopem', desc: '11Hopem Ankara, İstanbul ve Konya’da yazılım geliştirir. Nasıl çalıştığımız ve gizlilik, garanti, fiyat, yurt dışı sorularının kısa cevapları.' },
     contact: { title: 'İletişim | 11Hopem', desc: 'Projenizi WhatsApp ya da telefonla anlatın. İlk 30 dakikalık görüşme ücretsizdir ve sonunda kapsamı belli bir öneri alırsınız.' },
   },
   hero: {
@@ -91,7 +91,7 @@ export const tr: Copy = {
     ],
   },
   about: {
-    title: 'Ankara’da yazılım yapıyoruz',
+    title: 'Ankara, İstanbul ve Konya’da yazılım yapıyoruz',
     lead: 'Logomuzdaki iki “1” yan yana duruyor: ilki siz, ikincisi biziz. İkinci 1, sizin işinize göre biçim alıyor.',
     faqTitle: 'Sık sorulanlar',
     faq: [
