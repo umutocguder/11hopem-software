@@ -10,24 +10,29 @@ export const en: Copy = {
   nav: { work: 'Work', services: 'Services', ai: 'AI', about: 'About', contact: 'Contact' },
   cta: 'Tell us your project',
   meta: {
-    home: { title: '11Hopem | Software, social media and consulting', desc: '11Hopem builds any kind of software, manages social media accounts, guides founders and gives technical advice. Based in Ankara, Istanbul and Konya.' },
+    home: { title: '11Hopem | AI, websites and software', desc: 'One is you, one is us: side by side, eleven. AI, websites, mobile apps, online stores, business software and consulting. Ankara, Istanbul and Konya.' },
     work: { title: 'Work | 11Hopem', desc: 'Websites, mobile apps and software products built by 11Hopem. Open any live project at its own address and try it for yourself.' },
-    services: { title: 'Services | 11Hopem', desc: 'Custom software, websites, mobile apps, online stores, AI, social media management, guidance for founders and consulting. What 11Hopem does.' },
+    services: { title: 'Services | 11Hopem', desc: 'AI, websites, online stores, mobile apps, business software, integrations, security, social media and consulting. The areas 11Hopem works in.' },
     ai: { title: 'AI | 11Hopem', desc: 'Assistants that take orders on WhatsApp, search that answers from your documents and flows that read invoices. How we connect AI to your daily work.' },
     about: { title: 'About and questions | 11Hopem', desc: '11Hopem builds software in Ankara, Istanbul and Konya. How we work, and short answers about confidentiality, warranty, price and working abroad.' },
     contact: { title: 'Contact | 11Hopem', desc: 'Tell us about your project on WhatsApp or by phone. The first 30 minutes are free and you get a proposal with a clear scope.' },
   },
   hero: {
-    title: 'We connect your business to software',
+    title: 'One is you, one is us: side by side, eleven.',
+    lead: 'We take the business you already run and make it digital.',
     second: 'See our work',
   },
   offer: {
     title: 'How we can help you',
     items: [
-      { title: 'We build your software', text: 'A website, a mobile app, a store, a business system or AI. If no ready-made product fits, we write it from scratch.' },
+      { title: 'We add AI to your work', text: 'We set up assistants that answer customers, read documents and take over the tasks you repeat every day.' },
+      { title: 'We build your website and store', text: 'A company site, a landing page or an online store. It opens fast on a phone and can run in several languages.' },
+      { title: 'We make your mobile app', text: 'We write apps for iPhone, iPad and Android and handle the store submission too.' },
+      { title: 'We write your business software', text: 'Stock, bookings, quotes, production, customer records. If no ready-made product fits, we write it from scratch.' },
+      { title: 'We connect your systems', text: 'Payments, accounting, shipping, marketplaces and devices share the same data, so nobody enters it twice.' },
       { title: 'We run your social media', text: 'We plan what to post, prepare the visuals and the text, and keep your account active.' },
       { title: 'We guide founders', text: 'We weigh your idea together: what to do first, what can wait and where the money should go. Then we ship the first version.' },
-      { title: 'We advise, and write the code too', text: 'We review the software or the plan you have. We tell you what should change and make the change if you want us to.' },
+      { title: 'We advise, and write the code too', text: 'We review the software or the plan you have. We tell you what should change and make the change if you want.' },
     ],
   },
   work: {
@@ -51,17 +56,58 @@ export const en: Copy = {
   close: { title: 'Tell us what you have in mind', lead: 'A few sentences are enough. We reply the same business day.', whatsapp: 'Write on WhatsApp', call: 'Call us' },
   services: {
     title: 'What we do',
-    lead: 'This is what we do most. If the software you have in mind is not listed, let’s talk about it anyway.',
-    items: [
-      { title: 'Custom software', text: 'A system shaped around your work: stock, bookings, production, accounting links, a customer panel or an entirely new product.' },
-      { title: 'Mobile apps', text: 'Apps for iPhone, iPad and Android, including store submission and approval.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
-      { title: 'Websites and online stores', text: 'Sites and stores that open fast on a phone. You manage products, stock and orders yourself.', tools: 'TypeScript, React, Next.js, PostgreSQL' },
-      { title: 'AI', text: 'Assistants that answer customers, read documents and enter records into your system.', tools: 'Claude, GPT, Gemini' },
-      { title: 'Payments', text: 'Card, bank transfer and instalment payment connections.', tools: 'iyzico, PayTR, Stripe' },
-      { title: 'Devices and sensors', text: 'Systems that bring data from turnstiles, meters and sensors onto one screen.', tools: 'MQTT, Bluetooth, WebSocket' },
-      { title: 'Social media management', text: 'Monthly content plan, visuals and copy, posting and account upkeep.' },
-      { title: 'Guidance for founders', text: 'Testing the idea, scoping the first version, putting the budget in order and preparing the launch.' },
-      { title: 'Consulting and code audits', text: 'Choosing software, technical planning, and the security, speed and maintenance problems in your current code. You get it in writing, and we can do the fixes too.' },
+    lead: 'These are the areas we work in. If the software you have in mind is not listed, let’s talk about it anyway.',
+    groups: [
+      {
+        title: 'AI',
+        items: [
+          { title: 'AI assistant', text: 'Answers customers on WhatsApp, on your site or in your app, and takes orders and bookings.', tools: 'Claude, GPT, Gemini' },
+          { title: 'Document reading and search', text: 'Reads invoices, contracts and catalogues, then finds the answer or enters the lines into your system.' },
+          { title: 'Automation with AI', text: 'Takes over repeated work such as sorting email, entering records and writing reports. The final approval stays with you.' },
+          { title: 'Image, video and text generation', text: 'Tools that prepare product images, promotional videos and product descriptions.' },
+          { title: 'Forecasts and analysis', text: 'Reports that use past sales and stock to estimate the period ahead.' },
+        ],
+      },
+      {
+        title: 'Web and mobile',
+        items: [
+          { title: 'Website', text: 'A company site, a landing page or a site in several languages. It opens fast on a phone.', tools: 'TypeScript, React, Next.js' },
+          { title: 'Online store', text: 'Products, stock, orders and shipping in one panel. You run the store yourself.', tools: 'Next.js, PostgreSQL, iyzico' },
+          { title: 'Mobile app', text: 'Apps for iPhone, iPad and Android, including store submission and approval.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
+          { title: 'Web app and panel', text: 'A customer, dealer, student or admin panel that opens in the browser. People see only what they are allowed to see.', tools: 'React, Node.js, PostgreSQL' },
+          { title: 'Interface design', text: 'We settle the screens, the flow and the look of your brand together before any code is written.' },
+        ],
+      },
+      {
+        title: 'Business software',
+        items: [
+          { title: 'Custom software', text: 'A system shaped around your work: stock, production, quotes, service tracking or an entirely new product.' },
+          { title: 'Customers and sales', text: 'Customer records, conversations, quotes and collections in one place.' },
+          { title: 'Bookings and memberships', text: 'Calendar, sessions, memberships and reminders for clinics, salons, studios and courses.' },
+          { title: 'Subscription software', text: 'Software you sell to your own customers, with accounts, plans, payments and an admin panel.' },
+          { title: 'Payments', text: 'Card, bank transfer and instalment payment connections.', tools: 'iyzico, PayTR, Stripe' },
+        ],
+      },
+      {
+        title: 'Infrastructure and security',
+        items: [
+          { title: 'Integrations', text: 'We connect accounting, shipping, marketplace, SMS and e-invoice systems to each other.', tools: 'REST, GraphQL, Webhook' },
+          { title: 'Cloud and hosting', text: 'Setup of servers, domains, backups and outage alerts.', tools: 'Cloudflare, Firebase, Supabase' },
+          { title: 'Replacing old software', text: 'We move a slow or hard-to-maintain program to a new system together with its data.' },
+          { title: 'Devices and sensors', text: 'Systems that bring data from turnstiles, meters and sensors onto one screen.', tools: 'MQTT, Bluetooth, WebSocket' },
+          { title: 'Security and code audit', text: 'We find the security, speed and maintenance problems in your code and give them to you in writing. We can do the fixes too.' },
+        ],
+      },
+      {
+        title: 'Consulting and growth',
+        items: [
+          { title: 'Digitalisation plan', text: 'We list the work that runs on notebooks, Excel and phone calls, and decide what should move to software first.' },
+          { title: 'Software consulting', text: 'What to buy, what to build and in which order. We draw up the technical plan together.' },
+          { title: 'Guidance for founders', text: 'Testing the idea, scoping the first version, putting the budget in order and preparing the launch.' },
+          { title: 'Social media management', text: 'Monthly content plan, visuals and copy, posting and account upkeep.' },
+          { title: 'Search visibility', text: 'We bring your site’s speed, headings and content structure in line with what search engines expect.' },
+        ],
+      },
     ],
   },
   ai: {
@@ -72,6 +118,10 @@ export const en: Copy = {
       { title: 'Answers from documents', text: 'Searches your catalogues, contracts and manuals, and shows where the answer came from.' },
       { title: 'Invoices and delivery notes', text: 'Reads the document, splits it into lines and passes it to your accounting system.' },
       { title: 'Sales forecast', text: 'Uses past sales to predict which product will run out and when.' },
+      { title: 'Booking appointments', text: 'Sees the free hours in the calendar, agrees on a time with the customer and records the booking.' },
+      { title: 'Customer reviews', text: 'Sorts reviews and complaints by topic and shows what comes up most often.' },
+      { title: 'Product text and images', text: 'Drafts descriptions and images from your product data; you choose and correct them.' },
+      { title: 'A helper for the team', text: 'Searches your company’s rules and records and answers your employees’ questions.' },
     ],
     limitsTitle: 'We also draw the limits',
     limits: [

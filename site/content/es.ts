@@ -10,21 +10,26 @@ export const es: Copy = {
   nav: { work: 'Proyectos', services: 'Servicios', ai: 'IA', about: 'Nosotros', contact: 'Contacto' },
   cta: 'Cuéntenos su proyecto',
   meta: {
-    home: { title: '11Hopem | Software, redes sociales y consultoría', desc: '11Hopem desarrolla todo tipo de software, gestiona redes sociales, orienta a emprendedores y ofrece consultoría. Ankara, Estambul y Konya.' },
+    home: { title: '11Hopem | IA, sitios web y software', desc: 'Uno es usted, otro nosotros: juntos, once. IA, sitios web, apps, tiendas online, software de gestión y consultoría en Turquía.' },
     work: { title: 'Proyectos | 11Hopem', desc: 'Sitios web, apps móviles y productos de software creados por 11Hopem. Puede abrir los que están en línea en su propia dirección y probarlos.' },
-    services: { title: 'Servicios | 11Hopem', desc: 'Software a medida, sitios web, apps, tiendas online, IA, gestión de redes sociales, orientación para emprendedores y consultoría. Lo que hace 11Hopem.' },
+    services: { title: 'Servicios | 11Hopem', desc: 'IA, sitios web, tiendas online, apps, software de gestión, integraciones, seguridad, redes sociales y consultoría. Las áreas de trabajo de 11Hopem.' },
     ai: { title: 'IA | 11Hopem', desc: 'Asistentes que toman pedidos por WhatsApp, búsqueda en sus documentos y procesos que leen facturas. Así conectamos la IA con su trabajo diario.' },
     about: { title: 'Nosotros y preguntas | 11Hopem', desc: '11Hopem desarrolla software en Ankara, Estambul y Konya. Cómo trabajamos y respuestas sobre confidencialidad, garantía, precio y trabajo con otros países.' },
     contact: { title: 'Contacto | 11Hopem', desc: 'Cuéntenos su proyecto por WhatsApp o teléfono. Los primeros 30 minutos son gratis y recibe una propuesta con un alcance claro.' },
   },
   hero: {
-    title: 'Conectamos su negocio con el software',
+    title: 'Uno es usted, otro nosotros: juntos, once.',
+    lead: 'Llevamos al mundo digital el negocio que ya tiene.',
     second: 'Ver proyectos',
   },
   offer: {
     title: 'Cómo podemos ayudarle',
     items: [
-      { title: 'Hacemos su software', text: 'Un sitio web, una app, una tienda, un programa de gestión o IA. Si ningún producto existente encaja, lo escribimos desde cero.' },
+      { title: 'Incorporamos la IA a su trabajo', text: 'Creamos asistentes que responden a clientes, leen documentos y asumen las tareas que se repiten cada día.' },
+      { title: 'Creamos su sitio web y su tienda', text: 'Un sitio corporativo, una página de presentación o una tienda online. Abre rápido en el móvil y admite varios idiomas.' },
+      { title: 'Hacemos su app', text: 'Desarrollamos apps para iPhone, iPad y Android y nos ocupamos también del envío a las tiendas.' },
+      { title: 'Escribimos su programa de gestión', text: 'Existencias, citas, presupuestos, producción, clientes. Si ningún producto existente encaja, lo escribimos desde cero.' },
+      { title: 'Conectamos sus sistemas', text: 'Pagos, contabilidad, envíos, marketplaces y dispositivos usan los mismos datos; nadie los introduce dos veces.' },
       { title: 'Gestionamos sus redes sociales', text: 'Planificamos qué publicar, preparamos imágenes y textos y mantenemos su cuenta activa.' },
       { title: 'Orientamos a emprendedores', text: 'Valoramos su idea juntos: qué hacer primero, qué puede esperar y en qué gastar. Después lanzamos la primera versión.' },
       { title: 'Asesoramos y también escribimos el código', text: 'Revisamos el software o el plan que ya tiene. Le decimos qué debe cambiar y, si quiere, hacemos el cambio.' },
@@ -51,17 +56,58 @@ export const es: Copy = {
   close: { title: 'Cuéntenos lo que tiene en mente', lead: 'Bastan unas frases. Respondemos el mismo día laborable.', whatsapp: 'Escribir por WhatsApp', call: 'Llamar' },
   services: {
     title: 'Qué hacemos',
-    lead: 'Esto es lo que más hacemos. Si el software que tiene en mente no está en la lista, hablemos igualmente.',
-    items: [
-      { title: 'Software a medida', text: 'Un sistema según su trabajo: existencias, citas, producción, conexión con contabilidad, panel de clientes o un producto nuevo.' },
-      { title: 'Apps móviles', text: 'Apps para iPhone, iPad y Android, con el envío y la aprobación en la tienda incluidos.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
-      { title: 'Sitios web y tiendas online', text: 'Sitios y tiendas que abren rápido en el móvil. Usted gestiona productos, existencias y pedidos.', tools: 'TypeScript, React, Next.js, PostgreSQL' },
-      { title: 'IA', text: 'Asistentes que responden a clientes, leen documentos y registran datos en su sistema.', tools: 'Claude, GPT, Gemini' },
-      { title: 'Pagos', text: 'Conexión de pagos con tarjeta, transferencia y a plazos.', tools: 'iyzico, PayTR, Stripe' },
-      { title: 'Dispositivos y sensores', text: 'Sistemas que reúnen en una pantalla los datos de torniquetes, contadores y sensores.', tools: 'MQTT, Bluetooth, WebSocket' },
-      { title: 'Gestión de redes sociales', text: 'Plan mensual de contenidos, imágenes y textos, publicación y cuidado de la cuenta.' },
-      { title: 'Orientación para emprendedores', text: 'Probar la idea, definir la primera versión, ordenar el presupuesto y preparar el lanzamiento.' },
-      { title: 'Consultoría y auditoría de código', text: 'Elección de software, plan técnico y los problemas de seguridad, velocidad y mantenimiento de su código. Lo entregamos por escrito y, si quiere, también lo corregimos.' },
+    lead: 'Estas son nuestras áreas de trabajo. Si el software que tiene en mente no está en la lista, hablemos igualmente.',
+    groups: [
+      {
+        title: 'IA',
+        items: [
+          { title: 'Asistente de IA', text: 'Responde a clientes en WhatsApp, en su sitio o en su app, y recibe pedidos y citas.', tools: 'Claude, GPT, Gemini' },
+          { title: 'Lectura y búsqueda de documentos', text: 'Lee facturas, contratos y catálogos; encuentra el dato o pasa las líneas a su sistema.' },
+          { title: 'Automatización con IA', text: 'Asume tareas repetidas como clasificar correos, introducir registros y redactar informes. La aprobación final es suya.' },
+          { title: 'Imágenes, vídeos y textos', text: 'Herramientas que preparan imágenes de producto, vídeos promocionales y descripciones.' },
+          { title: 'Previsión y análisis', text: 'Informes que estiman el próximo periodo a partir de las ventas y existencias anteriores.' },
+        ],
+      },
+      {
+        title: 'Web y móvil',
+        items: [
+          { title: 'Sitio web', text: 'Un sitio corporativo, una página de presentación o un sitio en varios idiomas. Abre rápido en el móvil.', tools: 'TypeScript, React, Next.js' },
+          { title: 'Tienda online', text: 'Productos, existencias, pedidos y envíos en un solo panel. Usted mismo gestiona la tienda.', tools: 'Next.js, PostgreSQL, iyzico' },
+          { title: 'App móvil', text: 'Apps para iPhone, iPad y Android, con el envío y la aprobación en las tiendas incluidos.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
+          { title: 'Aplicación web y panel', text: 'Un panel para clientes, distribuidores, alumnos o administración que se abre en el navegador. Cada persona ve solo lo que le corresponde.', tools: 'React, Node.js, PostgreSQL' },
+          { title: 'Diseño de interfaz', text: 'Definimos juntos las pantallas, el recorrido y el aspecto de su marca antes de escribir código.' },
+        ],
+      },
+      {
+        title: 'Software de gestión',
+        items: [
+          { title: 'Software a medida', text: 'Un sistema según su trabajo: existencias, producción, presupuestos, servicio técnico o un producto nuevo.' },
+          { title: 'Clientes y ventas', text: 'Fichas de clientes, conversaciones, presupuestos y cobros en un mismo lugar.' },
+          { title: 'Citas y socios', text: 'Calendario, sesiones, abonos y recordatorios para clínicas, salones, estudios y academias.' },
+          { title: 'Software por suscripción', text: 'Software que usted vende a sus propios clientes, con cuentas, planes, pagos y panel de administración.' },
+          { title: 'Sistemas de pago', text: 'Conexión de pagos con tarjeta, transferencia y a plazos.', tools: 'iyzico, PayTR, Stripe' },
+        ],
+      },
+      {
+        title: 'Infraestructura y seguridad',
+        items: [
+          { title: 'Integraciones', text: 'Conectamos entre sí contabilidad, envíos, marketplaces, SMS y factura electrónica.', tools: 'REST, GraphQL, Webhook' },
+          { title: 'Nube y publicación', text: 'Configuración de servidores, dominios, copias de seguridad y avisos de caída.', tools: 'Cloudflare, Firebase, Supabase' },
+          { title: 'Renovar software antiguo', text: 'Trasladamos a un sistema nuevo, con sus datos, el programa que va lento o cuesta mantener.' },
+          { title: 'Dispositivos y sensores', text: 'Sistemas que reúnen en una pantalla los datos de tornos, contadores y sensores.', tools: 'MQTT, Bluetooth, WebSocket' },
+          { title: 'Auditoría de seguridad y código', text: 'Encontramos los problemas de seguridad, velocidad y mantenimiento de su código y se los damos por escrito. También podemos corregirlos.' },
+        ],
+      },
+      {
+        title: 'Consultoría y crecimiento',
+        items: [
+          { title: 'Plan de digitalización', text: 'Identificamos lo que hoy funciona con libreta, Excel y teléfono, y decidimos qué debe pasar primero al software.' },
+          { title: 'Consultoría de software', text: 'Qué comprar, qué desarrollar y en qué orden. Preparamos juntos el plan técnico.' },
+          { title: 'Orientación para emprendedores', text: 'Probar la idea, definir la primera versión, ordenar el presupuesto y preparar el lanzamiento.' },
+          { title: 'Gestión de redes sociales', text: 'Plan mensual de contenidos, imágenes y textos, publicación y cuidado de la cuenta.' },
+          { title: 'Visibilidad en buscadores', text: 'Adaptamos la velocidad, los títulos y la estructura de su sitio a lo que piden los buscadores.' },
+        ],
+      },
     ],
   },
   ai: {
@@ -72,6 +118,10 @@ export const es: Copy = {
       { title: 'Respuestas desde documentos', text: 'Busca en catálogos, contratos y manuales, y muestra de dónde sale la respuesta.' },
       { title: 'Facturas y albaranes', text: 'Lee el documento, lo separa en líneas y lo pasa a su sistema contable.' },
       { title: 'Previsión de ventas', text: 'Estima con las ventas pasadas qué producto se agotará y cuándo.' },
+      { title: 'Reserva de citas', text: 'Ve las horas libres en el calendario, acuerda una con el cliente y anota la cita.' },
+      { title: 'Opiniones de clientes', text: 'Agrupa opiniones y quejas por tema y muestra lo que más se repite.' },
+      { title: 'Textos e imágenes de producto', text: 'Prepara borradores a partir de los datos del producto; usted elige y corrige.' },
+      { title: 'Ayuda para el equipo', text: 'Busca en las normas y registros de su empresa y responde a las preguntas de los empleados.' },
     ],
     limitsTitle: 'También marcamos los límites',
     limits: [

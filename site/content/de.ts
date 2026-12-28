@@ -10,24 +10,29 @@ export const de: Copy = {
   nav: { work: 'Projekte', services: 'Leistungen', ai: 'KI', about: 'Über uns', contact: 'Kontakt' },
   cta: 'Projekt beschreiben',
   meta: {
-    home: { title: '11Hopem | Software, Social Media und Beratung', desc: '11Hopem entwickelt Software jeder Art, betreut Social-Media-Konten, begleitet Gründer und berät technisch. In Ankara, Istanbul und Konya.' },
+    home: { title: '11Hopem | KI, Websites und Software', desc: 'Eine Eins sind Sie, eine sind wir: zusammen elf. KI, Websites, Apps, Onlineshops, Unternehmenssoftware und Beratung. Ankara, Istanbul und Konya.' },
     work: { title: 'Projekte | 11Hopem', desc: 'Websites, mobile Apps und Softwareprodukte von 11Hopem. Jedes Projekt, das online ist, lässt sich unter seiner eigenen Adresse öffnen und testen.' },
-    services: { title: 'Leistungen | 11Hopem', desc: 'Individuelle Software, Websites, Apps, Onlineshops, KI, Social-Media-Betreuung, Begleitung für Gründer und Beratung. Das macht 11Hopem.' },
+    services: { title: 'Leistungen | 11Hopem', desc: 'KI, Websites, Onlineshops, Apps, Unternehmenssoftware, Schnittstellen, Sicherheit, Social Media und Beratung. Die Arbeitsbereiche von 11Hopem.' },
     ai: { title: 'KI | 11Hopem', desc: 'Assistenten, die Bestellungen über WhatsApp annehmen, Suche in Ihren Dokumenten und Abläufe, die Rechnungen lesen. So verbinden wir KI mit Ihrer Arbeit.' },
     about: { title: 'Über uns und Fragen | 11Hopem', desc: '11Hopem entwickelt Software in Ankara, Istanbul und Konya. Wie wir arbeiten, dazu kurze Antworten zu Vertraulichkeit, Garantie, Preis und Arbeit im Ausland.' },
     contact: { title: 'Kontakt | 11Hopem', desc: 'Beschreiben Sie Ihr Projekt per WhatsApp oder Telefon. Die ersten 30 Minuten sind kostenlos, danach erhalten Sie ein Angebot mit klarem Umfang.' },
   },
   hero: {
-    title: 'Wir verbinden Ihr Geschäft mit Software',
+    title: 'Eine Eins sind Sie, eine sind wir: zusammen elf.',
+    lead: 'Wir machen Ihr bestehendes Geschäft digital.',
     second: 'Projekte ansehen',
   },
   offer: {
     title: 'So helfen wir Ihnen',
     items: [
-      { title: 'Wir entwickeln Ihre Software', text: 'Website, App, Shop, Betriebssoftware oder KI. Passt kein fertiges Produkt, schreiben wir es von Grund auf.' },
+      { title: 'Wir bringen KI in Ihre Arbeit', text: 'Wir richten Assistenten ein, die Kunden antworten, Dokumente lesen und täglich wiederkehrende Aufgaben übernehmen.' },
+      { title: 'Wir bauen Ihre Website und Ihren Shop', text: 'Firmenwebsite, Landingpage oder Onlineshop. Lädt auf dem Handy schnell und kann in mehreren Sprachen erscheinen.' },
+      { title: 'Wir entwickeln Ihre App', text: 'Wir schreiben Apps für iPhone, iPad und Android und übernehmen auch die Einreichung im Store.' },
+      { title: 'Wir schreiben Ihre Unternehmenssoftware', text: 'Lager, Termine, Angebote, Produktion, Kundendaten. Passt kein fertiges Produkt, schreiben wir es von Grund auf.' },
+      { title: 'Wir verbinden Ihre Systeme', text: 'Zahlung, Buchhaltung, Versand, Marktplätze und Geräte nutzen dieselben Daten. Niemand gibt etwas doppelt ein.' },
       { title: 'Wir betreuen Ihre Social-Media-Konten', text: 'Wir planen die Beiträge, erstellen Bilder und Texte und halten Ihr Konto aktiv.' },
       { title: 'Wir begleiten Gründer', text: 'Wir prüfen Ihre Idee gemeinsam: was zuerst kommt, was warten kann und wofür das Geld gebraucht wird. Dann bringen wir die erste Version heraus.' },
-      { title: 'Wir beraten und schreiben auch den Code', text: 'Wir sehen uns Ihre Software oder Ihren Plan an, sagen, was sich ändern sollte, und setzen es auf Wunsch selbst um.' },
+      { title: 'Wir beraten und schreiben auch den Code', text: 'Wir sehen uns Ihre Software oder Ihren Plan an, sagen, was sich ändern sollte, und setzen es auf Wunsch um.' },
     ],
   },
   work: {
@@ -51,17 +56,58 @@ export const de: Copy = {
   close: { title: 'Erzählen Sie uns, was Sie vorhaben', lead: 'Ein paar Sätze genügen. Wir antworten am selben Werktag.', whatsapp: 'Per WhatsApp schreiben', call: 'Anrufen' },
   services: {
     title: 'Was wir machen',
-    lead: 'Das machen wir am häufigsten. Fehlt Ihre Software in der Liste, sprechen wir trotzdem darüber.',
-    items: [
-      { title: 'Individuelle Software', text: 'Ein System für Ihre Arbeit: Lager, Termine, Produktion, Anbindung an die Buchhaltung, Kundenbereich oder ein ganz neues Produkt.' },
-      { title: 'Mobile Apps', text: 'Apps für iPhone, iPad und Android, einschließlich Einreichung und Freigabe im Store.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
-      { title: 'Websites und Onlineshops', text: 'Seiten und Shops, die auf dem Handy schnell öffnen. Produkte, Bestand und Bestellungen verwalten Sie selbst.', tools: 'TypeScript, React, Next.js, PostgreSQL' },
-      { title: 'KI', text: 'Assistenten, die Kunden antworten, Dokumente lesen und Daten in Ihr System eintragen.', tools: 'Claude, GPT, Gemini' },
-      { title: 'Zahlungen', text: 'Anbindung von Karten-, Überweisungs- und Ratenzahlung.', tools: 'iyzico, PayTR, Stripe' },
-      { title: 'Geräte und Sensoren', text: 'Systeme, die Daten von Drehkreuzen, Zählern und Sensoren auf einem Bildschirm zeigen.', tools: 'MQTT, Bluetooth, WebSocket' },
-      { title: 'Social-Media-Betreuung', text: 'Monatlicher Inhaltsplan, Bilder und Texte, Veröffentlichung und Pflege der Konten.' },
-      { title: 'Begleitung für Gründer', text: 'Idee prüfen, Umfang der ersten Version festlegen, Budget ordnen und den Start vorbereiten.' },
-      { title: 'Beratung und Code-Prüfung', text: 'Softwareauswahl, technische Planung sowie Sicherheits-, Tempo- und Wartungsprobleme Ihres Codes. Sie erhalten alles schriftlich, die Korrekturen übernehmen wir auf Wunsch.' },
+    lead: 'Das sind unsere Arbeitsbereiche. Fehlt Ihre Software in der Liste, sprechen wir trotzdem darüber.',
+    groups: [
+      {
+        title: 'KI',
+        items: [
+          { title: 'KI-Assistent', text: 'Antwortet Kunden auf WhatsApp, auf Ihrer Website oder in Ihrer App und nimmt Bestellungen und Termine an.', tools: 'Claude, GPT, Gemini' },
+          { title: 'Dokumente lesen und durchsuchen', text: 'Liest Rechnungen, Verträge und Kataloge, findet die gesuchte Angabe oder überträgt die Zeilen in Ihr System.' },
+          { title: 'Automatisierung mit KI', text: 'Übernimmt wiederkehrende Aufgaben wie E-Mails sortieren, Daten erfassen und Berichte schreiben. Die letzte Freigabe bleibt bei Ihnen.' },
+          { title: 'Bilder, Videos und Texte', text: 'Werkzeuge, die Produktbilder, Werbevideos und Produktbeschreibungen vorbereiten.' },
+          { title: 'Prognosen und Auswertung', text: 'Berichte, die aus bisherigen Verkäufen und Beständen die kommende Zeit abschätzen.' },
+        ],
+      },
+      {
+        title: 'Web und Mobil',
+        items: [
+          { title: 'Website', text: 'Firmenwebsite, Landingpage oder mehrsprachige Website. Lädt auf dem Handy schnell.', tools: 'TypeScript, React, Next.js' },
+          { title: 'Onlineshop', text: 'Produkte, Bestand, Bestellungen und Versand in einer Oberfläche. Den Shop verwalten Sie selbst.', tools: 'Next.js, PostgreSQL, iyzico' },
+          { title: 'Mobile App', text: 'Apps für iPhone, iPad und Android, einschließlich Einreichung und Freigabe im Store.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
+          { title: 'Webanwendung und Portal', text: 'Ein Portal für Kunden, Händler, Schüler oder die Verwaltung, direkt im Browser. Jeder sieht nur, wofür er berechtigt ist.', tools: 'React, Node.js, PostgreSQL' },
+          { title: 'Oberflächendesign', text: 'Bildschirme, Abläufe und das Aussehen Ihrer Marke klären wir gemeinsam, bevor Code entsteht.' },
+        ],
+      },
+      {
+        title: 'Unternehmenssoftware',
+        items: [
+          { title: 'Individuelle Software', text: 'Ein System für Ihre Arbeit: Lager, Produktion, Angebote, Serviceaufträge oder ein ganz neues Produkt.' },
+          { title: 'Kunden und Vertrieb', text: 'Kundendaten, Gespräche, Angebote und Zahlungseingänge an einem Ort.' },
+          { title: 'Termine und Mitgliedschaften', text: 'Kalender, Kurse, Mitgliedschaften und Erinnerungen für Praxen, Salons, Studios und Schulen.' },
+          { title: 'Software im Abo', text: 'Software, die Sie Ihren eigenen Kunden verkaufen, mit Konten, Tarifen, Zahlung und Verwaltung.' },
+          { title: 'Zahlungssysteme', text: 'Anbindung von Karten-, Überweisungs- und Ratenzahlung.', tools: 'iyzico, PayTR, Stripe' },
+        ],
+      },
+      {
+        title: 'Infrastruktur und Sicherheit',
+        items: [
+          { title: 'Schnittstellen', text: 'Wir verbinden Buchhaltung, Versand, Marktplätze, SMS und E-Rechnung miteinander.', tools: 'REST, GraphQL, Webhook' },
+          { title: 'Cloud und Betrieb', text: 'Einrichtung von Servern, Domains, Backups und Ausfallmeldungen.', tools: 'Cloudflare, Firebase, Supabase' },
+          { title: 'Alte Software ablösen', text: 'Ein langsames oder schwer zu pflegendes Programm übertragen wir samt Daten in ein neues System.' },
+          { title: 'Geräte und Sensoren', text: 'Systeme, die Daten von Drehkreuzen, Zählern und Sensoren auf einem Bildschirm sammeln.', tools: 'MQTT, Bluetooth, WebSocket' },
+          { title: 'Sicherheits- und Code-Prüfung', text: 'Wir finden Sicherheits-, Tempo- und Wartungsprobleme in Ihrem Code und halten sie schriftlich fest. Auf Wunsch beheben wir sie auch.' },
+        ],
+      },
+      {
+        title: 'Beratung und Wachstum',
+        items: [
+          { title: 'Plan zur Digitalisierung', text: 'Wir erfassen, was über Notizbuch, Excel und Telefon läuft, und legen fest, was zuerst in Software wandert.' },
+          { title: 'Softwareberatung', text: 'Was kaufen, was selbst entwickeln und in welcher Reihenfolge? Den technischen Plan erstellen wir gemeinsam.' },
+          { title: 'Begleitung für Gründer', text: 'Idee prüfen, Umfang der ersten Version festlegen, Budget ordnen und den Start vorbereiten.' },
+          { title: 'Social-Media-Betreuung', text: 'Monatlicher Redaktionsplan, Bilder und Texte, Veröffentlichung und Pflege des Kontos.' },
+          { title: 'Sichtbarkeit in der Suche', text: 'Wir richten Tempo, Überschriften und Inhaltsstruktur Ihrer Website auf Suchmaschinen aus.' },
+        ],
+      },
     ],
   },
   ai: {
@@ -72,6 +118,10 @@ export const de: Copy = {
       { title: 'Antworten aus Dokumenten', text: 'Durchsucht Kataloge, Verträge und Anleitungen und zeigt, woher die Antwort stammt.' },
       { title: 'Rechnungen und Lieferscheine', text: 'Liest das Dokument, teilt es in Positionen und übergibt es an Ihre Buchhaltung.' },
       { title: 'Absatzprognose', text: 'Schätzt anhand früherer Verkäufe, welches Produkt wann ausgeht.' },
+      { title: 'Termine vereinbaren', text: 'Sieht freie Zeiten im Kalender, stimmt sich mit dem Kunden ab und trägt den Termin ein.' },
+      { title: 'Kundenbewertungen', text: 'Ordnet Bewertungen und Beschwerden nach Themen und zeigt, was am häufigsten vorkommt.' },
+      { title: 'Produkttexte und Bilder', text: 'Entwirft aus Ihren Produktdaten Beschreibungen und Bilder; Sie wählen aus und korrigieren.' },
+      { title: 'Hilfe für das Team', text: 'Sucht in Regeln und Unterlagen Ihrer Firma und beantwortet Fragen der Mitarbeitenden.' },
     ],
     limitsTitle: 'Wir ziehen auch die Grenze',
     limits: [

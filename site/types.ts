@@ -13,7 +13,6 @@ export const PAGES = {
 export type Page = keyof typeof PAGES;
 
 type Item = { title: string; text: string };
-type Four<T> = [T, T, T, T];
 
 export type Copy = {
   label: string;
@@ -24,13 +23,13 @@ export type Copy = {
   nav: Record<Exclude<Page, 'home'>, string>;
   cta: string;
   meta: Record<Page, { title: string; desc: string }>;
-  hero: { title: string; second: string };
-  offer: { title: string; items: Four<Item> };
+  hero: { title: string; lead: string; second: string };
+  offer: { title: string; items: Item[] };
   work: Record<'title' | 'all' | 'clients' | 'own' | 'appStore' | 'visit' | 'building' | 'offline', string>;
   steps: { title: string; items: [Item, Item, Item] };
   close: Record<'title' | 'lead' | 'whatsapp' | 'call', string>;
-  services: { title: string; lead: string; items: (Item & { tools?: string })[] };
-  ai: { title: string; lead: string; items: Four<Item>; limitsTitle: string; limits: string[] };
+  services: { title: string; lead: string; groups: { title: string; items: (Item & { tools?: string })[] }[] };
+  ai: { title: string; lead: string; items: Item[]; limitsTitle: string; limits: string[] };
   about: { title: string; lead: string; faqTitle: string; faq: { q: string; a: string }[] };
   contact: Record<
     | 'title' | 'lead' | 'name' | 'company' | 'need' | 'message' | 'messageHint' | 'other' | 'consent' | 'kvkk'

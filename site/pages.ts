@@ -255,7 +255,7 @@ const views: Record<Page, (lang: Lang, c: Copy) => string> = {
   home: (lang, c) => {
     const ps = PORTAL_SECTION_COPY[lang];
     return `<section class="hero"><div class="wrap">
-<div><h1>${c.hero.title}</h1>
+<div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
 <div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div>
 ${intro(c)}
 </div></section>
@@ -287,7 +287,8 @@ ${projectList(lang, own)}</div></section>`)}
 ${close(c)}`,
 
   services: (_, c) => `${head(c.services.title, c.services.lead)}
-<section class="section"><div class="wrap"><ul class="rows">${each(c.services.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p>${s.tools ? `<small dir="ltr">${s.tools}</small>` : ''}</li>`)}</ul></div></section>
+${each(c.services.groups, (g, i) => `<section class="section split${i % 2 ? ' tint' : ''}"><div class="wrap"><h2>${g.title}</h2>
+<ul class="rows">${each(g.items, (s) => `<li><h3>${s.title}</h3><p>${s.text}${s.tools ? `<small dir="ltr">${s.tools}</small>` : ''}</p></li>`)}</ul></div></section>`)}
 ${close(c)}`,
 
   ai: (_, c) => `${head(c.ai.title, c.ai.lead)}
@@ -306,7 +307,7 @@ ${close(c)}`,
 <form id="contactForm" action="${WHATSAPP}" target="_blank" data-greeting="${c.contact.greeting}">
 <label for="formName">${c.contact.name}</label><input id="formName" autocomplete="name" maxlength="80" required>
 <label for="formCompany">${c.contact.company}</label><input id="formCompany" autocomplete="organization" maxlength="80">
-<label for="formNeed">${c.contact.need}</label><select id="formNeed"><option>${c.contact.other}</option>${each(c.services.items, (s) => `<option>${s.title}</option>`)}</select>
+<label for="formNeed">${c.contact.need}</label><select id="formNeed"><option>${c.contact.other}</option>${each(c.services.groups, (g) => `<optgroup label="${g.title}">${each(g.items, (s) => `<option>${s.title}</option>`)}</optgroup>`)}</select>
 <label for="formMessage">${c.contact.message}</label><textarea id="formMessage" rows="6" maxlength="1000" placeholder="${c.contact.messageHint}" required></textarea>
 <div class="trap" aria-hidden="true"><input id="formHoneypot" tabindex="-1" autocomplete="off"></div>
 <label class="consent"><input type="checkbox" id="formKvkkConsent" required><span>${c.contact.consent.replace('{kvkk}', `<a href="/legal/data-protection.html" ${EXTERNAL}>${c.contact.kvkk}</a>`)}</span></label>

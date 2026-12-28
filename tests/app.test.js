@@ -51,6 +51,18 @@ test('Translations hold different text, not copies of another language', () => {
   }
 });
 
+test('Work areas have the same shape in every language and reach the pages', () => {
+  const shape = (l) => [copies[l].offer.items.length, copies[l].ai.items.length, copies[l].services.groups.map((g) => g.items.map((i) => i.tools ?? ''))];
+  for (const lang of LANGS) {
+    assert.deepStrictEqual(shape(lang), shape('tr'), `${lang} work areas differ from Turkish`);
+    const dir = lang === 'tr' ? '' : `${lang}/`;
+    const [services, contact] = [read(`${dir}services.html`), read(`${dir}contact.html`)];
+    for (const { title } of copies[lang].services.groups.flatMap((g) => g.items)) {
+      assert.ok(services.includes(`<h3>${title}</h3>`) && contact.includes(`<option>${title}</option>`), `${lang}: ${title} is missing from a page`);
+    }
+  }
+});
+
 test('Every internal link and asset resolves to a built file, and every anchor to an id', () => {
   for (const file of everyPage) {
     const html = read(file);

@@ -10,21 +10,26 @@ export const tr: Copy = {
   nav: { work: 'İşler', services: 'Hizmetler', ai: 'Yapay zekâ', about: 'Hakkımızda', contact: 'İletişim' },
   cta: 'Projenizi anlatın',
   meta: {
-    home: { title: '11Hopem | Yazılım, sosyal medya ve danışmanlık', desc: '11Hopem her tür yazılımı geliştirir, sosyal medya hesaplarını yönetir, girişimcilere yol gösterir ve danışmanlık verir. Ankara, İstanbul ve Konya.' },
+    home: { title: '11Hopem | Yapay zekâ, web sitesi ve yazılım', desc: 'Bir siz, bir biz: on bir ederiz. Yapay zekâ, web sitesi, mobil uygulama, e-ticaret, işletme yazılımı ve danışmanlık. Ankara, İstanbul ve Konya.' },
     work: { title: 'İşler | 11Hopem', desc: '11Hopem tarafından geliştirilen web siteleri, mobil uygulamalar ve yazılım ürünleri. Yayında olanları kendi adresinde açıp inceleyebilirsiniz.' },
-    services: { title: 'Hizmetler | 11Hopem', desc: 'Özel yazılım, web sitesi, mobil uygulama, e-ticaret, yapay zekâ, sosyal medya yönetimi, girişimcilere yol gösterme ve danışmanlık. 11Hopem’in yaptığı işler.' },
+    services: { title: 'Hizmetler | 11Hopem', desc: 'Yapay zekâ, web sitesi, e-ticaret, mobil uygulama, işletme yazılımı, entegrasyon, güvenlik, sosyal medya ve danışmanlık. 11Hopem’in çalışma alanları.' },
     ai: { title: 'Yapay zekâ | 11Hopem', desc: 'WhatsApp’tan sipariş alan asistan, belgelerinizden cevap veren arama ve faturayı okuyup sisteme işleyen akışlar. Yapay zekâyı işinize nasıl bağladığımız.' },
     about: { title: 'Hakkımızda ve sorular | 11Hopem', desc: '11Hopem Ankara, İstanbul ve Konya’da yazılım geliştirir. Nasıl çalıştığımız ve gizlilik, garanti, fiyat, yurt dışı sorularının kısa cevapları.' },
     contact: { title: 'İletişim | 11Hopem', desc: 'Projenizi WhatsApp ya da telefonla anlatın. İlk 30 dakikalık görüşme ücretsizdir ve sonunda kapsamı belli bir öneri alırsınız.' },
   },
   hero: {
-    title: 'İşinizi yazılıma bağlıyoruz',
+    title: 'Bir siz, bir biz: on bir ederiz.',
+    lead: 'Mevcut işinizi dijital hâle getiririz.',
     second: 'İşlerimize bakın',
   },
   offer: {
     title: 'Size nasıl yardımcı oluruz',
     items: [
-      { title: 'Yazılımınızı yaparız', text: 'Web sitesi, mobil uygulama, mağaza, işletme programı ya da yapay zekâ. Hazır bir ürüne sığmayan işi sıfırdan yazarız.' },
+      { title: 'Yapay zekâyı işinize ekleriz', text: 'Müşteriye cevap veren, belge okuyan ve her gün tekrarlanan işi üstlenen asistanlar kurarız.' },
+      { title: 'Web sitenizi ve mağazanızı kurarız', text: 'Kurumsal site, tanıtım sayfası ya da online mağaza. Telefonda hızlı açılır, birden çok dilde yayınlanabilir.' },
+      { title: 'Mobil uygulamanızı yaparız', text: 'iPhone, iPad ve Android için uygulama yazar, mağaza başvurusunu da biz yürütürüz.' },
+      { title: 'İşletme programınızı yazarız', text: 'Stok, randevu, teklif, üretim, müşteri takibi. Hazır bir ürüne sığmayan işi sıfırdan yazarız.' },
+      { title: 'Sistemlerinizi birbirine bağlarız', text: 'Ödeme, muhasebe, kargo, pazaryeri ve cihazlar aynı bilgiyi kullanır; kimse iki kez kayıt girmez.' },
       { title: 'Sosyal medyanızı yönetiriz', text: 'Ne paylaşılacağını planlar, görselini ve metnini hazırlar, hesabınızı düzenli tutarız.' },
       { title: 'Girişimcilere yol gösteririz', text: 'Fikrinizi birlikte tartarız: ilk ne yapılmalı, ne bekleyebilir, para nereye gitmeli. Sonra ilk sürümü çıkarırız.' },
       { title: 'Danışmanlık verir, kodunu da yazarız', text: 'Elinizdeki yazılımı ya da planı inceleriz. Neyin değişmesi gerektiğini söyler, isterseniz değişikliği biz yaparız.' },
@@ -51,17 +56,58 @@ export const tr: Copy = {
   close: { title: 'Aklınızdaki işi anlatın', lead: 'Birkaç cümle yeter. Aynı iş günü döneriz.', whatsapp: 'WhatsApp’tan yazın', call: 'Arayın' },
   services: {
     title: 'Neler yapıyoruz',
-    lead: 'En çok yaptığımız işler bunlar. Aklınızdaki yazılım listede yoksa onu da konuşalım.',
-    items: [
-      { title: 'Özel yazılım', text: 'İşinize göre program: stok, randevu, üretim, muhasebe bağlantısı, müşteri paneli ya da baştan yeni bir ürün.' },
-      { title: 'Mobil uygulama', text: 'iPhone, iPad ve Android için uygulama. Mağaza başvurusu ve onay süreci dahil.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
-      { title: 'Web sitesi ve e-ticaret', text: 'Telefonda hızlı açılan site ve mağaza. Ürün, stok ve siparişi kendiniz yönetirsiniz.', tools: 'TypeScript, React, Next.js, PostgreSQL' },
-      { title: 'Yapay zekâ', text: 'Müşteriye cevap veren, belge okuyan ve sisteminize kayıt giren asistanlar.', tools: 'Claude, GPT, Gemini' },
-      { title: 'Ödeme sistemi', text: 'Kart, havale ve taksitli tahsilat bağlantıları.', tools: 'iyzico, PayTR, Stripe' },
-      { title: 'Cihaz ve sensör', text: 'Turnike, sayaç ve sensörlerden gelen veriyi tek ekranda toplayan sistemler.', tools: 'MQTT, Bluetooth, WebSocket' },
-      { title: 'Sosyal medya yönetimi', text: 'Aylık içerik planı, görsel ve metin hazırlığı, paylaşım ve hesap düzeni.' },
-      { title: 'Girişimcilere yol gösterme', text: 'Fikri sınama, ilk sürümün kapsamını belirleme, bütçeyi sıraya koyma ve ürünü yayına hazırlama.' },
-      { title: 'Danışmanlık ve kod denetimi', text: 'Yazılım seçimi, teknik plan ve elinizdeki kodun güvenlik, hız ve bakım sorunları. Sonucu yazılı verir, isterseniz düzeltmeyi de yaparız.' },
+    lead: 'Çalıştığımız alanlar bunlar. Aklınızdaki yazılım listede yoksa onu da konuşalım.',
+    groups: [
+      {
+        title: 'Yapay zekâ',
+        items: [
+          { title: 'Yapay zekâ asistanı', text: 'WhatsApp’ta, sitenizde ya da uygulamanızda müşteriye cevap verir, sipariş ve randevu alır.', tools: 'Claude, GPT, Gemini' },
+          { title: 'Belge okuma ve arama', text: 'Fatura, sözleşme ve katalogları okur; aranan bilgiyi bulur ya da satırları sisteminize aktarır.' },
+          { title: 'Yapay zekâ ile otomasyon', text: 'E-posta ayırma, kayıt girme ve rapor yazma gibi tekrarlanan işleri üstlenir. Son onay sizde kalır.' },
+          { title: 'Görsel, video ve metin üretimi', text: 'Ürün görseli, tanıtım videosu ve ürün açıklaması hazırlayan araçlar.' },
+          { title: 'Tahmin ve analiz', text: 'Geçmiş satış ve stok verisinden önümüzdeki dönemi öngören raporlar.' },
+        ],
+      },
+      {
+        title: 'Web ve mobil',
+        items: [
+          { title: 'Web sitesi', text: 'Kurumsal site, tanıtım sayfası ya da çok dilli site. Telefonda hızlı açılır.', tools: 'TypeScript, React, Next.js' },
+          { title: 'E-ticaret mağazası', text: 'Ürün, stok, sipariş ve kargo tek panelde. Mağazayı kendiniz yönetirsiniz.', tools: 'Next.js, PostgreSQL, iyzico' },
+          { title: 'Mobil uygulama', text: 'iPhone, iPad ve Android için uygulama. Mağaza başvurusu ve onay süreci dahil.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
+          { title: 'Web uygulaması ve panel', text: 'Tarayıcıdan açılan müşteri, bayi, öğrenci ya da yönetim paneli. Herkes yalnız yetkisi olan bilgiyi görür.', tools: 'React, Node.js, PostgreSQL' },
+          { title: 'Arayüz tasarımı', text: 'Ekranları, akışı ve markanızın görünümünü kod yazılmadan önce birlikte netleştiririz.' },
+        ],
+      },
+      {
+        title: 'İşletme yazılımı',
+        items: [
+          { title: 'Özel yazılım', text: 'İşinize göre program: stok, üretim, teklif, servis takibi ya da baştan yeni bir ürün.' },
+          { title: 'Müşteri ve satış takibi', text: 'Müşteri kaydı, görüşme, teklif ve tahsilat aynı yerde.' },
+          { title: 'Randevu ve üyelik', text: 'Takvim, seans, üyelik ve hatırlatma. Klinik, salon, stüdyo ve kurslar için.' },
+          { title: 'Abonelikli yazılım ürünü', text: 'Üyelik, paket, ödeme ve yönetim paneliyle kendi müşterilerinize satacağınız yazılım.' },
+          { title: 'Ödeme sistemi', text: 'Kart, havale ve taksitli tahsilat bağlantıları.', tools: 'iyzico, PayTR, Stripe' },
+        ],
+      },
+      {
+        title: 'Altyapı ve güvenlik',
+        items: [
+          { title: 'Entegrasyon', text: 'Muhasebe, kargo, pazaryeri, SMS ve e-fatura sistemlerini birbirine bağlarız.', tools: 'REST, GraphQL, Webhook' },
+          { title: 'Bulut ve yayın', text: 'Sunucu, alan adı, yedekleme ve kesinti uyarısı kurulumu.', tools: 'Cloudflare, Firebase, Supabase' },
+          { title: 'Eski yazılımı yenileme', text: 'Yavaşlayan ya da bakımı zorlaşan programı verisiyle birlikte yeni sisteme taşırız.' },
+          { title: 'Cihaz ve sensör', text: 'Turnike, sayaç ve sensörlerden gelen veriyi tek ekranda toplayan sistemler.', tools: 'MQTT, Bluetooth, WebSocket' },
+          { title: 'Güvenlik ve kod denetimi', text: 'Elinizdeki kodun güvenlik, hız ve bakım sorunlarını bulur, yazılı veririz. İsterseniz düzeltmeyi de yaparız.' },
+        ],
+      },
+      {
+        title: 'Danışmanlık ve büyüme',
+        items: [
+          { title: 'Dijitalleşme planı', text: 'Defterde, Excel’de ve telefonda yürüyen işleri çıkarır, yazılıma önce hangisinin geçeceğini belirleriz.' },
+          { title: 'Yazılım danışmanlığı', text: 'Hangi yazılım alınmalı, hangisi yazılmalı, hangi sırayla? Teknik planı birlikte çıkarırız.' },
+          { title: 'Girişimcilere yol gösterme', text: 'Fikri sınama, ilk sürümün kapsamını belirleme, bütçeyi sıraya koyma ve ürünü yayına hazırlama.' },
+          { title: 'Sosyal medya yönetimi', text: 'Aylık içerik planı, görsel ve metin hazırlığı, paylaşım ve hesap düzeni.' },
+          { title: 'Aramada görünürlük', text: 'Sitenizin hızını, başlıklarını ve içerik düzenini arama motorlarına uygun hâle getiririz.' },
+        ],
+      },
     ],
   },
   ai: {
@@ -72,6 +118,10 @@ export const tr: Copy = {
       { title: 'Belgeden cevap', text: 'Katalog, sözleşme ve kılavuzlarınızda arar; cevabı bulduğu yeri de gösterir.' },
       { title: 'Fatura ve irsaliye', text: 'Belgeyi okur, satırlara ayırır, muhasebe sisteminize aktarır.' },
       { title: 'Satış tahmini', text: 'Geçmiş satışlardan hangi ürünün ne zaman biteceğini öngörür.' },
+      { title: 'Randevu alma', text: 'Boş saatleri takvimden görür, müşteriyle saatte anlaşır, randevuyu yazar.' },
+      { title: 'Müşteri yorumları', text: 'Yorum ve şikâyetleri konularına ayırır, en çok neyin tekrarlandığını gösterir.' },
+      { title: 'Ürün metni ve görseli', text: 'Ürün bilgisinden açıklama ve görsel taslağı hazırlar; siz seçip düzeltirsiniz.' },
+      { title: 'Ekibin yardımcısı', text: 'Şirketinizin kural ve kayıtlarında arar, çalışanların sorusunu cevaplar.' },
     ],
     limitsTitle: 'Sınırını da çiziyoruz',
     limits: [

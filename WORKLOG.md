@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.8.0: "on bir" sloganı ve geniş iş alanları
+- **Umut'un isteği:** Ana sayfada "Bir siz, bir biz: on bir ederiz." ve "Mevcut işinizi dijital hâle getiririz." yazar; düzen aynı kalır. İş alanları yazılım ağırlıklı doldurulur, başta yapay zekâ ve web sitesi durur.
+- Hizmetler sayfası beş başlıkta 25 iş alanı gösterir (`services.groups`), iletişim formu aynı listeyi başlıklarıyla kullanır. Ana sayfada sekiz, yapay zekâ sayfasında sekiz iş vardır. Altı dilin aynı yapıda olduğunu test denetler.
+- **Yayın listesi:** Telif: metinler bize ait, slogan kısa internet aramasında başka şirkette çıkmadı, marka araştırması yapılmadı. Yasal açık: yeni veri toplanmıyor. Müşteri izinleri: yeni müşteri bilgisi yok. Çerez: yeni çerez yok. Metinler: altı dilde güncel. Gerçeklik: süre, sayı ya da sonuç sözü verilmedi. Sızma testi: yeni betik ve dış istek yok, form alanları değişmedi. Geliştirici sorumluluğu: teslim ve kod sözü yok. Risk: listedeki her alan sunulan hizmettir, Umut istemediğini çıkarır.
+
 ### [2026-12-28] v2.7.0: ürün bağlantıları 11'li adreslere gider
 - `site/projects.ts` içindeki 33 ürün `11ad.11hopem.com` adresine bağlanır; geliştirilen beş ürün de adres taşır, yanında "Geliştiriliyor" yazar.
 - `design/styles/build.ts`: Umut'un seçmesi için üç ana sayfa tarzı (Gece, Dizin, Afiş) ve altı slogan. Siteye henüz uygulanmadı.

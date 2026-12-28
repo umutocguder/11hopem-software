@@ -10,24 +10,29 @@ export const fr: Copy = {
   nav: { work: 'Projets', services: 'Services', ai: 'IA', about: 'À propos', contact: 'Contact' },
   cta: 'Décrire votre projet',
   meta: {
-    home: { title: '11Hopem | Logiciels, réseaux sociaux et conseil', desc: '11Hopem développe tout type de logiciel, gère les réseaux sociaux, guide les entrepreneurs et conseille. À Ankara, Istanbul et Konya.' },
+    home: { title: '11Hopem | IA, sites web et logiciels', desc: 'Un pour vous, un pour nous : côte à côte, onze. IA, sites web, applications, boutiques, logiciels de gestion et conseil. Ankara, Istanbul et Konya.' },
     work: { title: 'Projets | 11Hopem', desc: 'Sites web, applications mobiles et logiciels créés par 11Hopem. Ouvrez et essayez ceux qui sont en ligne à leur propre adresse.' },
-    services: { title: 'Services | 11Hopem', desc: 'Logiciels sur mesure, sites web, applications, boutiques, IA, réseaux sociaux, accompagnement des entrepreneurs et conseil. Ce que fait 11Hopem.' },
+    services: { title: 'Services | 11Hopem', desc: 'IA, sites web, boutiques, applications, logiciels de gestion, intégrations, sécurité, réseaux sociaux et conseil. Les domaines de 11Hopem.' },
     ai: { title: 'IA | 11Hopem', desc: 'Assistants qui prennent des commandes sur WhatsApp, recherche dans vos documents et lecture de factures. Comment nous relions l’IA à votre travail.' },
     about: { title: 'À propos et questions | 11Hopem', desc: '11Hopem développe des logiciels à Ankara, Istanbul et Konya. Notre méthode et des réponses courtes sur la confidentialité, la garantie, le prix et l’étranger.' },
     contact: { title: 'Contact | 11Hopem', desc: 'Décrivez votre projet par WhatsApp ou téléphone. Les 30 premières minutes sont gratuites et vous recevez une proposition au périmètre clair.' },
   },
   hero: {
-    title: 'Nous relions votre activité au logiciel',
+    title: 'Un pour vous, un pour nous : côte à côte, onze.',
+    lead: 'Nous rendons numérique l’activité que vous avez déjà.',
     second: 'Voir nos projets',
   },
   offer: {
     title: 'Comment nous vous aidons',
     items: [
-      { title: 'Nous créons votre logiciel', text: 'Site web, application, boutique, outil de gestion ou IA. Si aucun produit existant ne convient, nous l’écrivons de zéro.' },
+      { title: 'Nous intégrons l’IA à votre travail', text: 'Nous créons des assistants qui répondent aux clients, lisent les documents et prennent en charge les tâches quotidiennes répétées.' },
+      { title: 'Nous créons votre site et votre boutique', text: 'Site d’entreprise, page de présentation ou boutique en ligne. Il s’ouvre vite sur téléphone et peut exister en plusieurs langues.' },
+      { title: 'Nous réalisons votre application', text: 'Nous développons pour iPhone, iPad et Android et gérons aussi la soumission aux stores.' },
+      { title: 'Nous écrivons votre logiciel de gestion', text: 'Stock, rendez-vous, devis, production, clients. Si aucun produit existant ne convient, nous l’écrivons de zéro.' },
+      { title: 'Nous relions vos systèmes', text: 'Paiement, comptabilité, livraison, places de marché et appareils partagent les mêmes données ; personne ne les saisit deux fois.' },
       { title: 'Nous gérons vos réseaux sociaux', text: 'Nous planifions les publications, préparons visuels et textes et gardons votre compte actif.' },
       { title: 'Nous guidons les entrepreneurs', text: 'Nous pesons votre idée ensemble : que faire d’abord, ce qui peut attendre, où mettre l’argent. Puis nous sortons la première version.' },
-      { title: 'Nous conseillons et écrivons aussi le code', text: 'Nous examinons le logiciel ou le plan que vous avez, disons ce qui doit changer et faisons le changement si vous le souhaitez.' },
+      { title: 'Nous conseillons et écrivons aussi le code', text: 'Nous examinons le logiciel ou le plan que vous avez, disons ce qui doit changer et, si vous le souhaitez, faisons la modification.' },
     ],
   },
   work: {
@@ -51,17 +56,58 @@ export const fr: Copy = {
   close: { title: 'Dites-nous ce que vous avez en tête', lead: 'Quelques phrases suffisent. Nous répondons le jour ouvré même.', whatsapp: 'Écrire sur WhatsApp', call: 'Appeler' },
   services: {
     title: 'Ce que nous faisons',
-    lead: 'Voici ce que nous faisons le plus. Si votre logiciel n’est pas dans la liste, parlons-en quand même.',
-    items: [
-      { title: 'Logiciel sur mesure', text: 'Un système adapté à votre travail : stock, rendez-vous, production, lien comptable, espace client ou produit entièrement nouveau.' },
-      { title: 'Applications mobiles', text: 'Applications pour iPhone, iPad et Android, dépôt et validation en boutique compris.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
-      { title: 'Sites web et boutiques', text: 'Des sites et boutiques rapides sur téléphone. Vous gérez vous-même produits, stock et commandes.', tools: 'TypeScript, React, Next.js, PostgreSQL' },
-      { title: 'IA', text: 'Des assistants qui répondent aux clients, lisent des documents et remplissent votre système.', tools: 'Claude, GPT, Gemini' },
-      { title: 'Paiement', text: 'Connexion des paiements par carte, par virement et en plusieurs fois.', tools: 'iyzico, PayTR, Stripe' },
-      { title: 'Appareils et capteurs', text: 'Des systèmes qui réunissent sur un écran les données de tourniquets, compteurs et capteurs.', tools: 'MQTT, Bluetooth, WebSocket' },
-      { title: 'Gestion des réseaux sociaux', text: 'Plan de contenu mensuel, visuels et textes, publication et suivi du compte.' },
-      { title: 'Accompagnement des entrepreneurs', text: 'Tester l’idée, définir la première version, organiser le budget et préparer le lancement.' },
-      { title: 'Conseil et audit de code', text: 'Choix de logiciels, plan technique et problèmes de sécurité, de vitesse et de maintenance de votre code. Nous remettons le tout par écrit et pouvons aussi corriger.' },
+    lead: 'Voici nos domaines de travail. Si votre logiciel n’est pas dans la liste, parlons-en quand même.',
+    groups: [
+      {
+        title: 'IA',
+        items: [
+          { title: 'Assistant IA', text: 'Répond aux clients sur WhatsApp, sur votre site ou dans votre application, et prend commandes et rendez-vous.', tools: 'Claude, GPT, Gemini' },
+          { title: 'Lecture et recherche de documents', text: 'Lit factures, contrats et catalogues, trouve l’information ou saisit les lignes dans votre système.' },
+          { title: 'Automatisation avec l’IA', text: 'Prend en charge les tâches répétées : trier les e-mails, saisir des données, rédiger des rapports. La validation finale vous revient.' },
+          { title: 'Images, vidéos et textes', text: 'Des outils qui préparent visuels de produit, vidéos de présentation et descriptions.' },
+          { title: 'Prévision et analyse', text: 'Des rapports qui estiment la période à venir à partir des ventes et du stock passés.' },
+        ],
+      },
+      {
+        title: 'Web et mobile',
+        items: [
+          { title: 'Site web', text: 'Site d’entreprise, page de présentation ou site multilingue. Il s’ouvre vite sur téléphone.', tools: 'TypeScript, React, Next.js' },
+          { title: 'Boutique en ligne', text: 'Produits, stock, commandes et livraison dans un seul espace. Vous gérez la boutique vous-même.', tools: 'Next.js, PostgreSQL, iyzico' },
+          { title: 'Application mobile', text: 'Applications pour iPhone, iPad et Android, soumission et validation sur les stores comprises.', tools: 'Swift, SwiftUI, Kotlin, React Native' },
+          { title: 'Application web et espace dédié', text: 'Un espace client, revendeur, élève ou administrateur qui s’ouvre dans le navigateur. Chacun ne voit que ce qui le concerne.', tools: 'React, Node.js, PostgreSQL' },
+          { title: 'Design d’interface', text: 'Nous définissons ensemble les écrans, le parcours et l’image de votre marque avant d’écrire le code.' },
+        ],
+      },
+      {
+        title: 'Logiciels de gestion',
+        items: [
+          { title: 'Logiciel sur mesure', text: 'Un système adapté à votre travail : stock, production, devis, suivi du service ou produit entièrement nouveau.' },
+          { title: 'Clients et ventes', text: 'Fiches clients, échanges, devis et encaissements au même endroit.' },
+          { title: 'Rendez-vous et abonnements', text: 'Calendrier, séances, adhésions et rappels pour cliniques, salons, studios et cours.' },
+          { title: 'Logiciel par abonnement', text: 'Un logiciel que vous vendez à vos propres clients, avec comptes, formules, paiement et administration.' },
+          { title: 'Systèmes de paiement', text: 'Connexion des paiements par carte, par virement et en plusieurs fois.', tools: 'iyzico, PayTR, Stripe' },
+        ],
+      },
+      {
+        title: 'Infrastructure et sécurité',
+        items: [
+          { title: 'Intégrations', text: 'Nous relions comptabilité, livraison, places de marché, SMS et facture électronique.', tools: 'REST, GraphQL, Webhook' },
+          { title: 'Cloud et mise en ligne', text: 'Mise en place des serveurs, domaines, sauvegardes et alertes de panne.', tools: 'Cloudflare, Firebase, Supabase' },
+          { title: 'Remplacer un ancien logiciel', text: 'Nous transférons vers un nouveau système, avec ses données, le programme devenu lent ou difficile à maintenir.' },
+          { title: 'Appareils et capteurs', text: 'Des systèmes qui réunissent sur un écran les données des tourniquets, compteurs et capteurs.', tools: 'MQTT, Bluetooth, WebSocket' },
+          { title: 'Audit de sécurité et de code', text: 'Nous trouvons les problèmes de sécurité, de vitesse et de maintenance de votre code et vous les remettons par écrit. Nous pouvons aussi les corriger.' },
+        ],
+      },
+      {
+        title: 'Conseil et croissance',
+        items: [
+          { title: 'Plan de numérisation', text: 'Nous repérons ce qui passe par le carnet, Excel et le téléphone, et décidons de ce qui passe au logiciel en premier.' },
+          { title: 'Conseil en logiciel', text: 'Que faut-il acheter, développer, et dans quel ordre ? Nous établissons le plan technique ensemble.' },
+          { title: 'Accompagnement des entrepreneurs', text: 'Tester l’idée, définir la première version, ordonner le budget et préparer le lancement.' },
+          { title: 'Gestion des réseaux sociaux', text: 'Planning mensuel, visuels et textes, publication et suivi du compte.' },
+          { title: 'Visibilité dans les recherches', text: 'Nous adaptons la vitesse, les titres et la structure de votre site aux attentes des moteurs de recherche.' },
+        ],
+      },
     ],
   },
   ai: {
@@ -72,6 +118,10 @@ export const fr: Copy = {
       { title: 'Réponses tirées des documents', text: 'Cherche dans vos catalogues, contrats et manuels, et montre d’où vient la réponse.' },
       { title: 'Factures et bons de livraison', text: 'Lit le document, le découpe en lignes et le transmet à votre comptabilité.' },
       { title: 'Prévision des ventes', text: 'Estime d’après les ventes passées quel produit manquera et quand.' },
+      { title: 'Prise de rendez-vous', text: 'Voit les créneaux libres du calendrier, convient d’une heure avec le client et inscrit le rendez-vous.' },
+      { title: 'Avis des clients', text: 'Classe avis et réclamations par sujet et montre ce qui revient le plus souvent.' },
+      { title: 'Textes et images de produit', text: 'Prépare des ébauches à partir des données du produit ; vous choisissez et corrigez.' },
+      { title: 'Une aide pour l’équipe', text: 'Cherche dans les règles et dossiers de votre entreprise et répond aux questions des employés.' },
     ],
     limitsTitle: 'Nous fixons aussi les limites',
     limits: [
