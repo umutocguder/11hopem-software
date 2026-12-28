@@ -96,16 +96,11 @@ p { text-wrap: pretty; max-width: 62ch; }
 .clients a:hover :is(strong, em) { text-decoration: underline; }
 
 
-.strip { overflow: hidden; margin-top: clamp(32px, 4vw, 56px); }
-.strip ul { display: flex; gap: 20px; width: max-content; }
-.strip li > * { display: grid; justify-items: center; width: clamp(168px, 17vw, 232px); text-decoration: none; }
-.strip img { width: 100%; height: clamp(104px, 10vw, 140px); margin-bottom: 14px; padding: 22px 26px; object-fit: contain; border: 1px solid var(--rule); border-radius: 6px; background: #fff; transition: border-color .2s; }
-.strip a:hover img { border-color: var(--night); }
-.strip a:hover strong { text-decoration: underline; }
-.strip strong { font-weight: 600; }
+.strip { --gap: max(44px, 6vw); overflow: hidden; margin-top: clamp(32px, 4vw, 56px); mix-blend-mode: multiply; }
+.strip ul { display: flex; align-items: center; gap: var(--gap); width: max-content; }
+.strip li > * { display: block; }
+.strip img { display: block; width: auto; max-width: clamp(140px, 14vw, 200px); height: clamp(60px, 6vw, 84px); object-fit: contain; border-radius: 6px; }
 .strip a:focus-visible { outline-offset: -3px; }
-.still { display: none; margin-top: 20px; gap: 10px; align-items: center; width: max-content; min-height: 24px; font-size: 1rem; color: var(--soft); cursor: pointer; }
-.still input { width: 18px; height: 18px; }
 #work .wrap ~ .wrap h2 { margin-top: clamp(48px, 6vw, 80px); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,10 +110,9 @@ p { text-wrap: pretty; max-width: 62ch; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes strip { to { transform: translateX(calc(-50% - 10px)); } }
+  @keyframes strip { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
   .strip ul { animation: strip 60s linear infinite; }
-  .strip:is(:hover, :focus-within) ul, #work:has(.still :checked) .strip ul { animation-play-state: paused; }
-  .still { display: flex; }
+  .strip:is(:hover, :focus-within) ul { animation-play-state: paused; }
 }
 
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); column-gap: clamp(24px, 4vw, 64px); }
@@ -172,6 +166,8 @@ p { text-wrap: pretty; max-width: 62ch; }
 .contact .consent { display: flex; gap: 12px; align-items: flex-start; margin-block: 18px; font-weight: 400; }
 .consent input { flex: none; width: 22px; height: 22px; margin-top: 2px; }
 .contact .button { justify-self: start; }
+.contact [aria-busy="true"] .button { opacity: .6; }
+.contact [role="status"] { min-height: 1.6em; font-weight: 600; }
 .contact dl { display: grid; gap: 28px; align-content: start; }
 .contact dt { color: var(--soft); }
 .contact dd { font-size: clamp(1.15rem, 1.7vw, 1.4rem); font-weight: 600; overflow-wrap: anywhere; }

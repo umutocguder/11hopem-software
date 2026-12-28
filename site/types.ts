@@ -25,7 +25,7 @@ export type Copy = {
   meta: Record<Page, { title: string; desc: string }>;
   hero: { title: string; lead: string; second: string };
   offer: { title: string; items: Item[] };
-  work: Record<'title' | 'all' | 'still' | 'clients' | 'own' | 'appStore' | 'visit' | 'building' | 'offline', string>;
+  work: Record<'title' | 'all' | 'clients' | 'own' | 'appStore' | 'visit' | 'building' | 'offline', string>;
   steps: { title: string; items: [Item, Item, Item] };
   close: Record<'title' | 'lead' | 'whatsapp' | 'call', string>;
   services: { title: string; lead: string; groups: { title: string; items: (Item & { tools?: string })[] }[] };
@@ -33,7 +33,7 @@ export type Copy = {
   about: { title: string; lead: string; faqTitle: string; faq: { q: string; a: string }[] };
   contact: Record<
     | 'title' | 'lead' | 'name' | 'company' | 'need' | 'message' | 'messageHint' | 'other' | 'consent' | 'kvkk'
-    | 'submit' | 'greeting' | 'phone' | 'email' | 'offices' | 'openMap' | 'placeValue',
+    | 'submit' | 'reach' | 'sent' | 'failed' | 'greeting' | 'phone' | 'offices' | 'openMap' | 'placeValue',
     string
   >;
   footer: Record<

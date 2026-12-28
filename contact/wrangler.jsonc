@@ -1,0 +1,17 @@
+// Created by 11Hopem
+// Receives the contact form of 11hopem.com. The rest of the site stays on Firebase Hosting.
+// The inbox address is a secret: npx wrangler secret put INBOX -c contact/wrangler.jsonc
+{
+  "name": "11contact",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "11hopem.com/api/contact", "zone_name": "11hopem.com" },
+    { "pattern": "www.11hopem.com/api/contact", "zone_name": "11hopem.com" }
+  ],
+  "send_email": [{ "name": "MAIL", "allowed_sender_addresses": ["form@11hopem.com"] }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1101", "simple": { "limit": 5, "period": 60 } }]
+}

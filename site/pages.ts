@@ -22,8 +22,6 @@ export const copies: Record<Lang, Copy> = { tr, en, de, es, fr, ar };
 
 const PHONE = '+90 507 490 26 05';
 const WHATSAPP = 'https://wa.me/905074902605';
-const EMAIL = 'info@11hopem.com';
-const MAIL = `<a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>`;
 const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
 
 const WORDMARK = MOTIONS.row.draw(COLOURS.tile, build(FINAL), 3.9);
@@ -68,7 +66,6 @@ function structuredData(lang: Lang, page: Page) {
         url: `${SITE}/`,
         logo: `${SITE}/logo.png`,
         telephone: PHONE.replaceAll(' ', ''),
-        email: EMAIL,
         address: OFFICES.map((o) => ({ '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.city.split(', ')[0], addressRegion: o.city.split(', ')[1], postalCode: o.postalCode, addressCountry: 'TR' })),
       },
       { '@type': 'WebSite', name: '11Hopem', url: `${SITE}/`, inLanguage: lang, publisher: { '@id': `${SITE}/#organization` } },
@@ -114,7 +111,7 @@ export function footer(lang: Lang, page?: Page) {
   return `<footer class="foot">
 <div class="wrap">
 <div class="address"><img src="${LOGO}" alt="11Hopem" width="165" height="34">
-<a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a>${MAIL}<a href="${path(lang, 'contact')}#offices">${c.contact.placeValue}</a></div>
+<a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><a href="${path(lang, 'contact')}#offices">${c.contact.placeValue}</a></div>
 <nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${pageLinks(lang, page)}</nav>
 <nav aria-label="${p.head}"><h2>${p.head}</h2><a href="/tasks.html">${p.tasks}</a><a href="/payment.html">${p.payment}</a><a href="/status.html">${p.status}</a></nav>
 <nav aria-label="${c.footer.legal}"><h2>${c.footer.legal}</h2><a href="/legal/data-protection.html">${c.footer.kvkk}</a><a href="/legal/privacy-policy.html">${c.footer.privacy}</a><a href="/legal/cookie-policy.html">${c.footer.cookies}</a><a href="/legal/terms-of-service.html">${c.footer.terms}</a><a href="/legal/company-info.html">${c.footer.company}</a></nav>
@@ -181,11 +178,10 @@ const close = (c: Copy) => `<section class="close"><div class="wrap">
 </div></section>`;
 
 // The list is printed twice so the loop has no seam; the second copy is hidden from keyboards and screen readers.
-const clientStrip = (c: Copy) => `<div class="strip" dir="ltr"><ul>${each([false, true], (copy) => each(projects.filter((p) => !p.own), (p) => {
-  const body = `<img src="/assets/images/clients/${p.logo}.webp" alt=""><strong>${p.name}</strong>`;
+const clientStrip = () => `<div class="strip" dir="ltr"><ul>${each([false, true], (copy) => each(projects.filter((p) => !p.own), (p) => {
+  const body = `<img src="/assets/images/clients/${p.logo}.webp" alt="${p.name}">`;
   return `<li${copy ? ' aria-hidden="true"' : ''}>${p.url ? `<a href="${p.url}" ${EXTERNAL}${copy ? ' tabindex="-1"' : ''}>${body}</a>` : `<div>${body}</div>`}</li>`;
-}))}</ul></div>
-<div class="wrap"><label class="still"><input type="checkbox">${c.work.still}</label></div>`;
+}))}</ul></div>`;
 
 const projectList = (lang: Lang, own: boolean, brief = false) => `<ul class="${own ? 'projects' : 'clients'}${brief ? ' brief' : ''}">${each(projects.filter((p) => Boolean(p.own) === own), (p) => {
   const body = `<img src="/assets/images/${own ? `logos/${p.logo}.svg` : `clients/${p.logo}.webp`}" alt="" loading="lazy"><strong>${p.name}</strong>${brief ? '' : `<span>${p.text[lang]}</span>`}`;
@@ -272,7 +268,7 @@ ${intro(c)}
 <a class="button solid" href="${path(lang, 'services')}">${c.services.title}</a>
 </div></section>
 <section class="section tint" id="work"><div class="wrap"><h2>${c.work.clients}</h2></div>
-${clientStrip(c)}
+${clientStrip()}
 <div class="wrap">
 <h2>${c.work.own}</h2>
 ${projectList(lang, true, true)}
@@ -311,16 +307,18 @@ ${close(c)}`,
 
   contact: (_, c) => `${head(c.contact.title, c.contact.lead)}
 <section class="section"><div class="wrap contact">
-<form id="contactForm" action="${WHATSAPP}" target="_blank" data-greeting="${c.contact.greeting}">
-<label for="formName">${c.contact.name}</label><input id="formName" autocomplete="name" maxlength="80" required>
-<label for="formCompany">${c.contact.company}</label><input id="formCompany" autocomplete="organization" maxlength="80">
-<label for="formNeed">${c.contact.need}</label><select id="formNeed"><option>${c.contact.other}</option>${each(c.services.groups, (g) => `<optgroup label="${g.title}">${each(g.items, (s) => `<option>${s.title}</option>`)}</optgroup>`)}</select>
-<label for="formMessage">${c.contact.message}</label><textarea id="formMessage" rows="6" maxlength="1000" placeholder="${c.contact.messageHint}" required></textarea>
-<div class="trap" aria-hidden="true"><input id="formHoneypot" tabindex="-1" autocomplete="off"></div>
-<label class="consent"><input type="checkbox" id="formKvkkConsent" required><span>${c.contact.consent.replace('{kvkk}', `<a href="/legal/data-protection.html" ${EXTERNAL}>${c.contact.kvkk}</a>`)}</span></label>
+<form id="contactForm" action="/api/contact" method="post" data-sent="${c.contact.sent}" data-failed="${c.contact.failed}">
+<label for="formName">${c.contact.name}</label><input id="formName" name="name" autocomplete="name" maxlength="80" required>
+<label for="formCompany">${c.contact.company}</label><input id="formCompany" name="company" autocomplete="organization" maxlength="80">
+<label for="formReach">${c.contact.reach}</label><input id="formReach" name="reach" maxlength="120" required>
+<label for="formNeed">${c.contact.need}</label><select id="formNeed" name="need"><option>${c.contact.other}</option>${each(c.services.groups, (g) => `<optgroup label="${g.title}">${each(g.items, (s) => `<option>${s.title}</option>`)}</optgroup>`)}</select>
+<label for="formMessage">${c.contact.message}</label><textarea id="formMessage" name="message" rows="6" maxlength="1000" placeholder="${c.contact.messageHint}" required></textarea>
+<div class="trap" aria-hidden="true"><input id="formHoneypot" name="website" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" id="formKvkkConsent" name="consent" required><span>${c.contact.consent.replace('{kvkk}', `<a href="/legal/data-protection.html" ${EXTERNAL}>${c.contact.kvkk}</a>`)}</span></label>
 <button class="button solid">${c.contact.submit}</button>
+<p role="status"></p>
 </form>
-<dl><div><dt>${c.contact.phone}</dt><dd><a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a></dd></div><div><dt>${c.contact.email}</dt><dd>${MAIL}</dd></div></dl>
+<dl><div><dt>${c.contact.phone}</dt><dd><a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><br><a href="${whatsapp(c)}" ${EXTERNAL}>${c.close.whatsapp}</a></dd></div></dl>
 </div></section>
 <section class="section tint" id="offices"><div class="wrap"><h2>${c.contact.offices}</h2>
 <div class="offices">${officeMap(cities(c))}

@@ -2,6 +2,12 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.10.0: Form e-postayla iletilir, logolar yalın kayar
+- **Umut'un isteği:** Sitede e-posta adresi görünmez, form doldurulunca ileti onun kutusuna gider. Kayan logolarda durdurma kutusu, beyaz zemin ve isim olmaz.
+- `contact/worker.ts` (`11contact`) `11hopem.com/api/contact` adresinde formu alır ve Cloudflare e-posta servisiyle iletir. Alıcı adres `INBOX` gizli ayarındadır, repoda yazmaz. Forma "Telefonunuz ya da e-postanız" alanı eklendi; e-posta yazıldıysa iletiye doğrudan yanıt verilebilir. Gönderilemezse yazılanlar formda kalır.
+- `info@11hopem.com` sayfalardan, alt bilgiden, künyeden ve arama motoru verisinden kaldırıldı. Yönlendirme kuralı Cloudflare'de duruyor.
+- Yayın öncesi dokuz madde: (1) Telif: yeni görsel yok, müşterilerin kendi logoları. (2) Yasal açık: künyede e-posta yerine form ve telefon var; şirket tescil edilince elektronik iletişim adresi zorunluluğu yeniden bakılacak. (3) Müşteri izinleri: yeni müşteri bilgisi yok. (4) Çerez: yok. (5) Metinler: altı dil, KVKK ve gizlilik metni 1.5 sürümünde formun e-postayla iletildiğini yazar. (6) Gerçeklik: "aynı iş günü döneriz" sözü sitede zaten vardı. (7) Sızma testi: yabancı kaynak, tuzak alan, uzun metin, onaysız ve art arda gönderim testle reddediliyor; IP başına dakikada beş ileti. (8) Geliştirici sorumluluğu: ileti içeriği günlüğe yazılmaz, yalnız hata kodu yazılır. (9) Projeye özel risk: ileti istenmeyen kutusuna düşebilir; yayından sonra gerçek form gönderilip bakıldı.
+
 ### [2026-12-28] Dört örnek site, esin siteleri yakından izlenerek yeniden çizildi
 - Sekiz büyük yazılım şirketinin ana sayfası baştan sona incelendi. `design/styles/` artık dört örnek üretir: İzler (Endava), Paneller (Thoughtworks), Işık (Softtech), Stüdyo (ikas). Düzen ve hareket fikri onlardan, logo, renk, yazı, çizim ve metin bizden. Önceki dört taslak git geçmişindedir. Yayındaki site değişmedi.
 

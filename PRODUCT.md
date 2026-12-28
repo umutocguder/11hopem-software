@@ -82,8 +82,8 @@ registration number or VAT identity is claimed as a limited company.
   pixel-identical at 1:1, and the ICO/PNG set derives from the same render.
 - The founder is named **Umut Öçgüder**, identified as *Kurucu* (founder). The "CEO" title was
   removed by the user on 28.10.2026 and must not be reintroduced.
-- No e-mail address is published: contact is phone and WhatsApp. The owner's personal address stays out of
-  the site and the repo, and no `@11hopem.com` mailbox exists, so none may be written.
+- No e-mail address is published: contact is the form, phone and WhatsApp. The form is mailed to the owner by
+  `contact/worker.ts`; the owner's address is a Cloudflare secret and stays out of the site and the repo.
 - The site has no login, takes no payment and prints no bank account. A login or payment page may return only
   with server-side authentication, a real payment provider and verified account details.
 - The "Resmi Domain: 11hopem.com" callout was removed from marketing surfaces at the user's

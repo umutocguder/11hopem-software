@@ -11,16 +11,15 @@ document.addEventListener('keydown', (e) => {
 
 const form = document.getElementById('contactForm');
 if (form) {
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (form.formHoneypot.value) return;
-    const company = form.formCompany.value.trim();
-    const text = [
-      form.dataset.greeting,
-      form.formName.value.trim() + (company && `, ${company}`),
-      form.formNeed.value,
-      form.formMessage.value.trim(),
-    ].join('\n\n');
-    location.assign(`${form.action}?text=${encodeURIComponent(text)}`);
+    if (form.ariaBusy === 'true') return;
+    form.ariaBusy = 'true';
+    const note = form.querySelector('[role="status"]');
+    note.textContent = '';
+    const sent = await fetch(form.action, { method: 'POST', body: new FormData(form) }).then((r) => r.ok, () => false);
+    form.ariaBusy = 'false';
+    note.textContent = sent ? form.dataset.sent : form.dataset.failed;
+    if (sent) form.reset();
   });
 }

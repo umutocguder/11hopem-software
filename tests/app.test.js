@@ -51,13 +51,14 @@ test('Translations hold different text, not copies of another language', () => {
   }
 });
 
-test('The home page slides every client logo twice for a seamless loop and can be stopped', () => {
+test('The home page slides every client logo twice for a seamless loop, as logos only', () => {
   const clients = projects.filter((p) => !p.own);
   for (const lang of LANGS) {
-    const [strip, after] = read(`${prefix(lang)}index.html`).split('class="strip"')[1].split('class="still"');
+    const strip = read(`${prefix(lang)}index.html`).split('class="strip"')[1].split('<ul>')[1].split('</ul>')[0];
     assert.strictEqual(strip.split('<li').length - 1, clients.length * 2, lang);
     assert.strictEqual(strip.split('<li aria-hidden="true"').length - 1, clients.length, lang);
-    assert.ok(after.includes(copies[lang].work.still), lang);
+    assert.strictEqual(strip.replace(/<[^>]*>/g, '').trim(), '', `${lang} shows text next to the logos`);
+    for (const { name } of clients) assert.ok(strip.includes(`alt="${name}"`), `${name} has no text for screen readers`);
   }
 });
 
@@ -103,7 +104,7 @@ test('Published folder holds no keys, personal addresses, fake bank accounts or 
   assert.ok(files.length > 50);
   for (const file of files) {
     const text = read(file);
-    for (const banned of [/AIza[\w-]{20}/, /@gmail\.com/, /\bTR\d{2} ?\d{4}/, /passcode|accessKey/, /PCI-DSS|ISO 27001/, /Tescil Sürecinde/]) {
+    for (const banned of [/AIza[\w-]{20}/, /@gmail\.com/, /[\w.]@11hopem\.com/, /mailto:/, /\bTR\d{2} ?\d{4}/, /passcode|accessKey/, /PCI-DSS|ISO 27001/, /Tescil Sürecinde/]) {
       assert.ok(!banned.test(text), `${file} must not contain ${banned}`);
     }
   }
@@ -167,7 +168,7 @@ test('Every product of ours is named 11 and opens at its own 11 address', () => 
   }
 });
 
-test('Contact page shows the three offices and the company mailbox in every language', () => {
+test('Contact page shows the three offices in every language', () => {
   for (const lang of LANGS) {
     const html = read(`${prefix(lang)}contact.html`);
     const section = html.slice(html.indexOf('id="offices"'));
@@ -175,42 +176,64 @@ test('Contact page shows the three offices and the company mailbox in every lang
     for (const street of ['1543. Sk. No: 27/9', 'DAP Dalga Kule, A162', 'Baruthane Cad. No: 83/3']) assert.ok(section.includes(street), `${lang} misses ${street}`);
     assert.strictEqual((section.match(/<text [^>]*>[^<]+<\/text>/g) || []).length, 3, `${lang} must name three cities on the map`);
     assert.ok(!html.includes('undefined'), `${lang} has a missing text`);
-    assert.ok(html.includes('href="mailto:info@11hopem.com"'), `${lang} misses the mail address`);
-    assert.match(html, /<!--email_off-->[^]*mailto:[^]*<!--\/email_off-->/, `${lang} must keep Cloudflare from rewriting the mail address`);
   }
 });
 
-test('Contact form asks for consent, traps bots and opens a WhatsApp message', () => {
+test('Contact form asks for consent, sends once and keeps the text when sending fails', async () => {
   const html = read('contact.html');
-  assert.ok(html.includes('id="formKvkkConsent" required>'), 'Consent must be required and not pre-checked');
-  assert.ok(html.includes('id="formHoneypot"'), 'Honeypot must exist');
+  assert.ok(html.includes('id="formKvkkConsent" name="consent" required>'), 'Consent must be required and not pre-checked');
+  assert.ok(html.includes('id="formHoneypot" name="website"'), 'Honeypot must exist');
 
-  const field = (value) => ({ value });
   const listeners = {};
-  const visited = [];
+  const calls = [];
+  const note = {};
+  let resets = 0;
+  let answer = async () => ({ ok: true });
   const form = {
-    action: 'https://wa.me/905074902605',
-    dataset: { greeting: 'Merhaba' },
-    formName: field(' Ayşe '),
-    formCompany: field('Örnek & Co'),
-    formNeed: { value: 'Butik mağaza' },
-    formMessage: field('Mağaza istiyorum'),
-    formHoneypot: field(''),
+    action: '/api/contact',
+    dataset: { sent: 'Ulaştı', failed: 'Gönderilemedi' },
+    querySelector: () => note,
+    reset: () => { resets += 1; },
     addEventListener: (type, handler) => { listeners[type] = handler; },
   };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf-8'), {
     document: { querySelectorAll: () => [], addEventListener() {}, getElementById: () => form },
-    location: { assign: (url) => visited.push(url) },
-    encodeURIComponent,
+    FormData: class {},
+    fetch: (url, options) => { calls.push([url, options.method]); return answer(); },
   });
-  listeners.submit({ preventDefault() {} });
-  const sent = new URL(visited[0]);
-  assert.strictEqual(sent.origin + sent.pathname, 'https://wa.me/905074902605');
-  assert.strictEqual(sent.searchParams.get('text'), 'Merhaba\n\nAyşe, Örnek & Co\n\nButik mağaza\n\nMağaza istiyorum');
+  const submit = () => listeners.submit({ preventDefault() {} });
+  await Promise.all([submit(), submit()]);
+  assert.deepStrictEqual([calls, note.textContent, resets], [[['/api/contact', 'POST']], 'Ulaştı', 1], 'A double click must send once');
+  for (const broken of [async () => ({ ok: false }), async () => { throw new Error('offline'); }]) {
+    answer = broken;
+    await submit();
+    assert.deepStrictEqual([note.textContent, resets], ['Gönderilemedi', 1], 'A failed message must stay in the form');
+  }
+});
 
-  form.formHoneypot.value = 'bot';
-  listeners.submit({ preventDefault() {} });
-  assert.strictEqual(visited.length, 1, 'A filled honeypot must not send');
+test('Contact worker mails a real message and refuses the rest', async () => {
+  const { default: worker } = await import('../contact/worker.ts');
+  const good = { name: 'Ayşe\nBcc: x', company: '', reach: 'ayse@ornek.com', need: 'Web sitesi', message: 'Merhaba\r\nsite', consent: 'on' };
+  const post = async (fields, { origin = 'https://11hopem.com', success = true, broken = false } = {}) => {
+    const mails = [];
+    const body = new URLSearchParams(fields).toString();
+    const response = await worker.fetch(
+      new Request('https://11hopem.com/api/contact', { method: 'POST', body, headers: { origin, 'content-length': String(body.length), 'content-type': 'application/x-www-form-urlencoded' } }),
+      { INBOX: 'inbox@example.com', LIMIT: { limit: async () => ({ success }) }, MAIL: { send: async (mail) => { if (broken) throw new Error('down'); mails.push(mail); } } },
+    );
+    return [response.status, mails];
+  };
+  const [status, [mail]] = await post(good);
+  assert.strictEqual(status, 200);
+  assert.deepStrictEqual([mail.to, mail.replyTo, mail.subject], ['inbox@example.com', 'ayse@ornek.com', 'Yeni proje talebi: Ayşe Bcc: x']);
+  assert.ok(mail.text.endsWith('\n\nMerhaba\nsite\n'));
+  assert.strictEqual((await post({ ...good, reach: '0507 000 00 00' }))[1][0].replyTo, undefined);
+  assert.deepStrictEqual(await post({ ...good, message: 'ü\r\n'.repeat(500).trim() }).then(([s, m]) => [s, m.length]), [200, 1], 'Line breaks count once, as in the browser');
+  const refused = [[{ ...good, website: 'bot' }, {}, 200], [{ ...good, reach: ' ' }, {}, 400], [{ ...good, consent: '' }, {}, 400], [{ ...good, message: 'a'.repeat(1001) }, {}, 400], [{ ...good, message: 'a'.repeat(30_000) }, {}, 413], [good, { origin: 'https://evil.example' }, 403], [good, { success: false }, 429], [good, { broken: true }, 502]];
+  const quiet = console.error;
+  console.error = () => {};
+  for (const [fields, options, expected] of refused) assert.deepStrictEqual(await post(fields, options), [expected, []]);
+  console.error = quiet;
 });
 
 const homes = ['index.html', 'en/index.html', 'de/index.html', 'es/index.html', 'fr/index.html', 'ar/index.html'];
