@@ -1,6 +1,7 @@
 // Created by 11Hopem
 // The build puts BARS (the country as upright bars) and CITIES (its three offices) in front of this file.
-// Points of light build the 11. The first 1 stays; the second turns into the work each [data-scene] section describes.
+// The logo film opens the page. On scroll its letters break into points of light: the first 1 stays, the second turns into
+// the work each [data-scene] section describes.
 // Without WebGL 2 or this script the sections keep their own backgrounds, so the page still reads as text.
 const root = document.documentElement;
 const canvas = document.getElementById('scene');
@@ -24,7 +25,7 @@ let edges = [];
 let goal = 0;
 const aim = () => {
   const middle = scrollY + innerHeight / 2;
-  goal = edges.reduce((sum, edge) => sum + ease(edge - innerHeight * 0.32, edge + innerHeight * 0.32, middle), 0);
+  goal = edges.reduce((sum, edge, i) => sum + ease(edge - innerHeight * (i ? 0.32 : 0.45), edge + innerHeight * 0.32, middle), 0);
   root.classList.toggle('on-light', scenes[Math.round(goal)].classList.contains('light'));
 };
 const measure = () => {
@@ -61,7 +62,7 @@ const SKY = [
 if (innerWidth < 860) SKY.forEach((sky, i) => { if (i !== CLIENTS) for (const k of [9, 10, 11]) sky[k] *= 0.4; });
 const VIVID = hex('#4a1fff #a63dff #ff4fb4 #3f8bff');
 const DOT = [
-  '#8f7bff #d9d0ff #ffffff', '#6f7bff #c9b0ff #ffd9f0', '#4fa8ff #a9d4ff #ffffff', '#a06bff #ff9ed0 #ffe9d6', '#2fd0c8 #9fe6ff #ffffff',
+  '#b9b3d0 #e4e1ee #ffffff', '#6f7bff #c9b0ff #ffd9f0', '#4fa8ff #a9d4ff #ffffff', '#a06bff #ff9ed0 #ffe9d6', '#2fd0c8 #9fe6ff #ffffff',
   '#7a6bff #8fc4ff #ffffff', '#ff7d9e #ffb6c9 #fff0e6', '#ffa05a #ffd9a0 #ffffff', '#6b7bff #b9b3ff #ffffff', '#7a5fd8 #4a3b9c #2b2147',
   '#8a6bff #d3b8ff #ffffff', '#4fb6e6 #a9c4ff #ffffff', '#6b52d6 #a994ff #e6dcff', '#4f7bff #a9b8ff #ffffff', '#9a7bff #e2c9ff #ffffff',
 ].map(hex);
@@ -73,7 +74,7 @@ const skyAt = (at) => {
 
 /* across, up, size, turn, tilt. The text stands on the other side, so Arabic mirrors "across". */
 const WIDE = [
-  [0.62, 0, 0.78, -0.35, 0.06],
+  [], // where the film is, see draw()
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => ((i % 2 === 1) !== rtl ? [-0.66, 0, 0.6, 0.42, 0.1] : [0.5, 0, 0.6, -0.42, 0.1])),
   [0, -0.1, 1, 0, 0.34],
   [0.86, 0, 0.58, 0, 0.2],
@@ -82,9 +83,9 @@ const WIDE = [
   [0, 0.26, 0.78, 0, -0.42],
   [0.66, 0, 0.8, -0.35, 0.05],
 ];
-if (rtl) for (const i of [0, PRODUCTS, 14]) WIDE[i][0] *= -1;
+if (rtl) for (const i of [PRODUCTS, 14]) WIDE[i][0] *= -1;
 const NARROW = [
-  [0, 0.48, 0.33, -0.28, 0.06],
+  [],
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => [-0.15, 0.42, 0.33, i % 2 ? 0.34 : -0.34, 0.1]),
   [0, -0.35, 0.8, 0, 0.34],
   [0, 0.42, 0.5, 0, 0.2],
@@ -151,6 +152,22 @@ const waves = (y, height) => {
 const side = (z) => (random() < 0.5 ? z : -z);
 const one = () => box(-0.86, 0, 0, 0.3, 1.9, 0.3);
 const eleven = () => { const p = random() < 0.5 ? one() : box(-0.3, 0, 0, 0.3, 1.9, 0.3); p[0] += 0.58; return p; };
+/** The finished logo of the film, so the points take over exactly where the letters stand. */
+const film = document.querySelector('.film');
+const logo = (() => {
+  const { x, y, width, height } = film.viewBox.baseVal, { a, d, e, f } = film.querySelector('g').transform.baseVal.consolidate().matrix;
+  const ink = new OffscreenCanvas(width, height).getContext('2d');
+  ink.setTransform(a, 0, 0, d, e - x, f - y);
+  ink.lineWidth = 40;
+  for (const line of film.querySelectorAll('g path')) ink.stroke(new Path2D(line.getAttribute('d')));
+  for (const bar of film.querySelectorAll('g polygon')) ink.fill(new Path2D(`M${bar.getAttribute('points')}Z`));
+  const { data } = ink.getImageData(0, 0, width, height), inside = [];
+  for (let i = 0; i < width * height; i++) if (data[i * 4 + 3] > 127) inside.push(i);
+  return () => {
+    const i = pick(inside);
+    return [((i % width) + random() - width / 2) / (height / 2), 1 - (Math.floor(i / width) + random()) / (height / 2), 0];
+  };
+})();
 const X = 0.42; // the middle of whatever the second 1 has become
 const products = document.querySelectorAll('.projects li').length;
 const hubs = Array.from({ length: products }, (_, i) => {
@@ -219,7 +236,7 @@ const country = () => {
   const a = pick(BARS), b = pick(BARS), [x, top, bottom] = a[2] - a[1] > b[2] - b[1] || random() < 0.35 ? a : b; // long bars need more points
   return [(x + random() * 12 - 525) / 330, (240 - top - random() * (bottom - top)) / 330, spread() * 0.02];
 };
-const SHAPES = [eleven, star, website, phone, blocks, links, chat, compass, code, () => waves(-0.95, 1.2), globe, stages, () => waves(-0.75, 1.9), country, eleven];
+const SHAPES = [logo, star, website, phone, blocks, links, chat, compass, code, () => waves(-0.95, 1.2), globe, stages, () => waves(-0.75, 1.9), country, eleven];
 
 /* ---------- Drawing ---------- */
 const HEAD = '#version 300 es\nprecision highp float;\n';
@@ -294,7 +311,7 @@ function start() {
     shape(next);
     setTimeout(prepare, 50);
   };
-  const cloud = fill(() => ball(0, 0, 0, 1.2 + random() * 3));
+  shape(0); // before intro.js starts to move the letters
   const noise = store(Float32Array.from({ length: count * 4 }, random));
   const empty = gl.createVertexArray();
   const points = gl.createVertexArray();
@@ -313,7 +330,7 @@ function start() {
   let mouseX = 0, mouseY = 0, mx = 0, my = 0;
   addEventListener('pointermove', (e) => { mouseX = (e.clientX / innerWidth) * 2 - 1; mouseY = 1 - (e.clientY / innerHeight) * 2; }, { passive: true });
 
-  let at = goal, time = 0, last = 0, born = calm || goal > 0 ? 1 : 0;
+  let at = goal, time = 0, last = 0;
   let scale = Math.min(devicePixelRatio, 1.5), spent = 0, frames = 0;
 
   const draw = (now) => {
@@ -323,7 +340,6 @@ function start() {
     if (calm) at = Math.round(goal);
     else {
       time += passed;
-      born = Math.min(1, born + passed / 2.4);
       at += (goal - at) * (1 - Math.exp(-passed * 5));
       mx += (mouseX - mx) * (1 - Math.exp(-passed * 3));
       my += (mouseY - my) * (1 - Math.exp(-passed * 3));
@@ -349,9 +365,11 @@ function start() {
     gl.uniform3fv(sky.at.c, skyAt(at));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    const narrow = innerWidth < 860, aspect = w / h, i = Math.min(Math.floor(at), SHAPES.length - 2), pose = blend(narrow ? NARROW : WIDE, at);
-    const intro = born < 1 && at < 0.02;
-    const pair = intro ? [cloud, shape(0)] : [shape(i), shape(i + 1)];
+    const narrow = innerWidth < 860, aspect = w / h, i = Math.min(Math.floor(at), SHAPES.length - 2), fit = narrow ? 1 : Math.min(1, aspect / 1.6);
+    const places = narrow ? NARROW : WIDE, { left, top, width, height } = film.getBoundingClientRect(), loose = at < 1 ? ease(0.13, 1, at) : 1; // the points hold the logo until the film has faded
+    places[0] = [((left + width / 2) / canvas.clientWidth * 2 - 1) / 0.86, 1 - (top + height / 2) / canvas.clientHeight * 2, height / canvas.clientHeight / fit, 0, 0];
+    const pose = blend(places, at < 1 ? loose : at), pair = [shape(i), shape(i + 1)];
+    film.style.opacity = 1 - ease(0.04, 0.16, at);
     gl.bindVertexArray(points);
     pair.forEach((buffer, slot) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -364,15 +382,15 @@ function start() {
     // The three stages scroll away with their text instead of standing behind the section that follows.
     const away = clamp((innerHeight / 2 - list.top - list.height / 2) / innerHeight) * 2 * ease(STEPS - 0.6, STEPS, at) * ease(STEPS + 1, STEPS + 0.4, at);
     const spin = Math.max(0, 1 - Math.abs(at - PRODUCTS)) * time * 0.12;
-    gl.uniform1f(u.turnInto, intro ? ease(0, 1, born) : at - i);
+    gl.uniform1f(u.turnInto, i ? at - i : loose);
     gl.uniform1f(u.time, time);
     gl.uniform1f(u.aspect, aspect);
-    gl.uniform1f(u.zoom, pose[2] * (narrow ? 1 : Math.min(1, aspect / 1.6)));
+    gl.uniform1f(u.zoom, pose[2] * fit);
     gl.uniform1f(u.px, h / (narrow ? 300 : 330));
-    gl.uniform2f(u.turn, pose[3] + Math.sin(time * 0.35) * 0.13 + mx * 0.16 + spin, pose[4] - my * 0.09);
+    gl.uniform2f(u.turn, pose[3] + (Math.sin(time * 0.35) * 0.13 + mx * 0.16) * loose + spin, pose[4] - my * 0.09 * loose);
     gl.uniform2f(u.move, pose[0] * aspect * 0.86, pose[1] + away);
     gl.uniform3fv(u.k, blend(DOT, at));
-    gl.uniform1f(u.strength, narrow ? 1 - 0.72 * Math.max(0, 1 - Math.abs(at - PRODUCTS)) : 1);
+    gl.uniform1f(u.strength, ease(0.01, 0.08, at) * (narrow ? 1 - 0.72 * Math.max(0, 1 - Math.abs(at - PRODUCTS)) : 1));
     gl.uniform1f(u.ink, ease(CLIENTS - 0.6, CLIENTS - 0.2, at) - ease(CLIENTS + 0.2, CLIENTS + 0.6, at)); // dark dots on the light scene
     gl.drawArrays(gl.POINTS, 0, count);
 

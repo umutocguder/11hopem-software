@@ -67,9 +67,9 @@ Page width follows `--gutter`, section spacing follows `--space`. The gallery al
 
 ## Motion
 
-The home page is one fixed WebGL scene behind the text (`site/home.js`). Points of light build the 11; while the visitor scrolls, the first 1 stays and the second turns into what the section describes. The order of `SKY`, `SHAPES`, `WIDE` and `NARROW` is the order of the `data-scene` sections in `site/pages.ts`; a test compares them. Without WebGL 2 or script each section keeps its own gradient, and `prefers-reduced-motion` shows still pictures.
+The home page is one fixed WebGL scene behind the text (`site/home.js`). It opens with the brand film in solid bars; on scroll the finished logo breaks into points of light exactly where it stands. From there the first 1 stays and the second turns into what the section describes. The order of `SKY`, `SHAPES`, `WIDE` and `NARROW` is the order of the `data-scene` sections in `site/pages.ts`; a test compares them. Without WebGL 2 or script each section keeps its own gradient, and `prefers-reduced-motion` shows still pictures.
 
-The brand film on the about page plays once in silence: eleven 1s land, then become letters from right to left. "Play with sound" replays it with the keyboard sound on the same clock. The drawing code is shared with `design/logo/` and bundled into `/assets/js/intro.js` by the build. `prefers-reduced-motion` shows the finished logo at once.
+The brand film on the home and about pages plays once in silence: eleven 1s land, then become letters from right to left. "Play with sound" replays it with the keyboard sound on the same clock. The drawing code is shared with `design/logo/` and bundled into `/assets/js/intro.js` by the build. `prefers-reduced-motion` shows the finished logo at once.
 
 ## Components
 

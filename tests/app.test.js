@@ -276,18 +276,18 @@ async function runIntro({ blocked = false, reduced = false, frozen = false } = {
   return { seen, calls, play, waiting: () => frames.length, click: async () => { click(); await new Promise((done) => setTimeout(done, 5)); } };
 }
 
-test('About page shows the finished logo in the HTML and the intro ends on exactly that drawing', async () => {
+test('Home and about pages show the finished logo in the HTML and the intro ends on exactly that drawing', async () => {
   const intro = await runIntro();
   intro.play();
   const last = intro.seen.at(-1);
   assert.ok(intro.seen.length > 200, 'The intro must run frame by frame');
-  for (const file of homes.map((home) => home.replace('index', 'about'))) {
+  for (const file of homes.flatMap((home) => [home, home.replace('index', 'about')])) {
     const html = read(file);
     assert.match(html, /<button class="mark" type="button"><svg class="film"[\s\S]*?<\/svg>[^<]+<\/span><\/button>/, `${file} misses the labelled sound button`);
     assert.ok(html.includes(last), `${file} does not show the final frame`);
     assert.match(html, /<script src="\/assets\/js\/intro\.js\?v=[0-9a-f]{8}" defer>/);
   }
-  assert.ok(!read('index.html').includes('intro.js'), 'Only the about page needs the intro');
+  assert.match(read('index.html'), /home\.js[\s\S]*intro\.js/, 'home.js reads the finished logo before the intro moves it');
 });
 
 test('Home page has one section for every shape its script draws, and reads without the script', () => {

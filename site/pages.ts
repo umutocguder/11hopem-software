@@ -156,7 +156,7 @@ ${page ? `${each(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${SI
 <link rel="stylesheet" href="${assets.homeCss}">` : ''}
 ${page ? `<script type="application/ld+json">${JSON.stringify(structuredData(lang, page))}</script>` : ''}
 <script src="${assets.js}" defer></script>${page === 'home' ? `
-<script src="${assets.homeJs}" defer></script>` : ''}${page === 'about' ? `
+<script src="${assets.homeJs}" defer></script>` : ''}${page === 'home' || page === 'about' ? `
 <script src="${assets.intro}" defer></script>` : ''}
 </head>
 <body${page === 'home' ? ' class="home"' : ''}>
@@ -269,7 +269,8 @@ const views: Record<Page, (lang: Lang, c: Copy) => string> = {
     const last = c.offer.items.length - 1;
     return `<canvas id="scene" aria-hidden="true"></canvas>
 <section class="one first dark" data-scene><div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
-<div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div></section>
+<div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div>
+${intro(c)}</section>
 <h2 class="unseen">${c.offer.title}</h2>
 ${each(c.offer.items, (o, i) => `<section class="one dark" data-scene data-read><div><h3>${words(o.title)}</h3><p>${o.text}</p>${i === last ? `
 <div class="actions"><a class="button ghost" href="${path(lang, 'services')}">${c.services.title}</a></div>` : ''}</div></section>

@@ -35,7 +35,8 @@
 .home .one { display: grid; align-items: center; min-height: 128vh; padding-block: 0; }
 .home .one > div { width: min(42rem, 42vw); }
 .home .first { min-height: 112vh; }
-.home .first > div { width: min(50rem, 52vw); }
+.home .first { grid-template-columns: min(50rem, 52vw) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); }
+.home .first > div { width: auto; }
 .home [data-read]:nth-of-type(even) > div { justify-self: end; }
 .home .one p { max-width: 36ch; margin-top: 1.4rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.55; }
 .home .first p { font-size: clamp(1.2rem, 1.9vw, 1.7rem); }
@@ -74,7 +75,7 @@
 @media (max-width: 860px) {
   .home .one { align-items: end; padding-bottom: 24vh; }
   .home :is(.one, .first) > div, .home .half { width: auto; }
-  .home .first { min-height: 100svh; padding-bottom: 7vh; }
+  .home .first { grid-template-columns: minmax(0, 1fr); align-content: end; min-height: 100svh; padding-bottom: 7vh; }
   .home .brief { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home .brief li > * { padding-inline: 2px; }
   .home .steps > :is(ol, ul), .home .ask, .home .places ul { grid-template-columns: minmax(0, 1fr); }

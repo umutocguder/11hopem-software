@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.12.0: Ana sayfa logo filmiyle açılır
+- **Umut'un isteği:** Geçişler kalsın, ilk 11 tozdan yapılmasın, eskisi gibi olsun.
+- Açılışta on bir dolu çubuk dizilir ve 11Hopem yazısına dönüşür, "Sesli izle" düğmesi ana sayfaya da geldi. Aşağı kaydırınca yazı durduğu yerde ışık noktalarına dağılır ve yapay zekâ sahnesine geçer. Noktaların yeri filmin son karesinden okunur (`site/home.js` içinde `logo`), bu yüzden `home.js` sayfada `intro.js`'ten önce gelir. Sayfa sonundaki 11 noktalardan kalır, film Hakkımızda sayfasında da durur.
+- Yayın öncesi dokuz madde: (1) Telif: film ve ses kendi üretimimiz, yeni dosya yok. (2) Yasal açık: yeni iddia ya da söz yok. (3) Müşteri izinleri: müşteri bilgisi değişmedi. (4) Çerez: yeni çerez ya da dış istek yok; ses yalnız tıklayınca kendi alan adımızdan iner. (5) Metinler: yeni metin yok, düğme yazısı altı dilde zaten vardı. (6) Gerçeklik: sayı ya da bilgi değişmedi. (7) Sızma: form ve sunucu değişmedi. (8) Geliştirici sorumluluğu: 85 test geçti; altı dil, 360 ile 1920 piksel arası taşma, WebGL'siz ve hareketsiz hâl, ses düğmesi denendi. (9) Projeye özel risk: gerçek telefonda ve eski bilgisayarda denenmedi.
+
 ### [2026-12-28] v2.11.0: Ana sayfa "Dönüşen 11" oldu
 - **Umut'un isteği:** Gelecekten gelmiş gibi, renk geçişleri yumuşak, aşağı indikçe kendi kendine canlanan bir site. Üç örnekten "Dönüşen 11"i seçti.
 - Işık noktaları 11'i kurar. Sayfa indikçe ilk 1 yerinde kalır, ikinci 1 o bölümde anlatılan işe dönüşür: yapay zekâ, web sitesi, telefon, işletme programı, bağlı sistemler, sosyal medya, pusula, kod. Sonra ürünlerimizin küresi, üç adım, ofislerin haritası ve yeniden 11 gelir. Metinler ve bağlantılar değişmedi, ofisler ana sayfaya da eklendi.
