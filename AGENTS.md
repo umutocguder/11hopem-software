@@ -7,6 +7,8 @@ Bu depo, Umut Öçgüder'in şahsi şirketi olan **11Hopem**'e ait tescilli proj
 
 ## 2. Canlı Proje ve Referans Vitrini Güncelleme Kuralı
 - Umut Öçgüder yeni bir web sitesi, SaaS platformu veya canlı dijital ürün geliştirdiğinde / yayına aldığında (ya da `ai-context/01-projeler.md` dizinine yeni bir canlı proje eklendiğinde); ilgili projenin adı, açıklaması, canlı bağlantısı, teknoloji etiketi ve kategorisi gecikmeksizin `site/projects.ts` listesine altı dilde eklenmelidir.
+- Müşteri, aile ve arşivdeki müşteri işleri ile bütün SaaS ürünleri her zaman listelenir. `tests/app.test.js` içindeki `FOLDERS` klasörleri listeyle karşılaştırır; yeni klasör oraya da eklenir. Kişisel klasörler `~/Job/archived/.not-on-site` dosyasındadır. Yayında olmayan iş adres yerine `status` alır.
+- Yeni projede 11hopem.com sormadan yayınlanır (Umut, 28.12.2026). SaaS adı 11 ile başlar, logosu `design/logo/family.ts` içindeki ikon ailesine eklenir.
 - Sayfa metinleri `site/content/<dil>.ts`, sayfa düzeni `site/pages.ts` dosyasındadır. `public/` elle düzenlenmez.
 - Değişiklik sonrası `npm run build` ile `public/` güncellenmeli, testler (`npm test`) koşturulmalı.
 
