@@ -2,6 +2,9 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] Dört örnek site taslağı
+- `design/styles/build.ts` artık büyük yazılım şirketlerinin sayfa düzeninden yola çıkan dört taslak üretir: Danışman, Ürün rafı, Vitrin, Defterden yazılıma. Önceki üç taslak (Gece, Dizin, Afiş) git geçmişindedir. Yayındaki site değişmedi.
+
 ### [2026-12-28] v2.8.0: "on bir" sloganı ve geniş iş alanları
 - **Umut'un isteği:** Ana sayfada "Bir siz, bir biz: on bir ederiz." ve "Mevcut işinizi dijital hâle getiririz." yazar; düzen aynı kalır. İş alanları yazılım ağırlıklı doldurulur, başta yapay zekâ ve web sitesi durur.
 - Hizmetler sayfası beş başlıkta 25 iş alanı gösterir (`services.groups`), iletişim formu aynı listeyi başlıklarıyla kullanır. Ana sayfada sekiz, yapay zekâ sayfasında sekiz iş vardır. Altı dilin aynı yapıda olduğunu test denetler.
