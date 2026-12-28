@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] Eski site arşivde: 11hopem.11hopem.com
+- **Umut'un isteği:** 1. sürüm ayrı bir adreste görülebilsin. `archive/v1` klasörü 23 Aralık'taki sitenin (b53eb58) tasarımını aynen taşır; Cloudflare Pages projesi `hopem-v1`.
+- Çıkarılanlar: kod teslimi ve hafta sözleri, uydurma yüzdeler, müşteri yorumları, vaka sayıları, kapanmış projeler, müşteri portalı ve ödeme sayfaları, kişisel e-posta. Müşteri logoları gerçekleriyle değişti.
+- **Yayın listesi:** Telif: tasarım ve ikonlar kendi işimiz, yazı tipleri SIL OFL. Yasal açık: yeni veri toplama yok, form yalnız WhatsApp açar; yasal bağlantılar güncel siteye gider. Müşteri izinleri: yalnız güncel sitede listelenen işler. Çerez: çerez ve ölçüm yok. Metinler: tutulmayan sözler çıkarıldı. Gerçeklik: sayı ve yorum yok. Güvenlik: portal, ödeme ve veritabanı bağlantısı yok; CSP yalnız kendi alanına izin verir. Geliştirici sorumluluğu: her sayfada "eski sürüm" uyarısı ve güncel siteye bağlantı. Projeye özel risk: arama motoruna kapalı (noindex).
+
 ### [2026-12-28] v2.6.0: gerçek müşteri logoları, geniş hizmet anlatımı
 - **Umut'un isteği:** Sitelerin önizleme fotoğrafları kalktı; müşteriler kendi logolarıyla listelenir. Altı logo yanlıştı (Miss Betyy, NMG, Öçgüder Sigorta, YDY, Tema VIP, Fit Queen); hepsi müşterinin kendi sitesinden ya da uygulamasından alındı (`assets/images/clients`).
 - Ana sayfadaki açılış cümlesi ve "açıp deneyebilirsiniz" kalktı. İkinci alan artık dört işi anlatır: yazılım, sosyal medya yönetimi, girişimcilere yol gösterme, danışmanlık.

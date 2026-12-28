@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="11Hopem">
+  <defs>
+    <!-- Deep Obsidian Carbon Carrier -->
+    <linearGradient id="hp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1B22" />
+      <stop offset="60%" stop-color="#101116" />
+      <stop offset="100%" stop-color="#07080A" />
+    </linearGradient>
+
+    <!-- Precision Engineered Rim: Signature Stamp Red to Warm Slate Hairline -->
+    <linearGradient id="hp-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B64" stop-opacity="0.85" />
+      <stop offset="35%" stop-color="#E2564F" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ECE6D6" stop-opacity="0.14" />
+    </linearGradient>
+
+    <!-- First numeral "1" (Left Pillar): 11Hopem Signature Stamp Red -->
+    <linearGradient id="hp-col-a" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B64" />
+      <stop offset="45%" stop-color="#E2564F" />
+      <stop offset="100%" stop-color="#B2201C" />
+    </linearGradient>
+
+    <!-- Second numeral "1" (Right Pillar): Complementary Dimensional Vermilion -->
+    <linearGradient id="hp-col-b" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF827A" />
+      <stop offset="45%" stop-color="#EE5A53" />
+      <stop offset="100%" stop-color="#BE2420" />
+    </linearGradient>
+
+    <!-- Bridge: Unites the twin "1"s into the architectural "H" -->
+    <linearGradient id="hp-bridge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2564F" />
+      <stop offset="100%" stop-color="#EE5A53" />
+    </linearGradient>
+
+    <!-- Ambient Core Warmth Glow -->
+    <radialGradient id="hp-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#E2564F" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#E2564F" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle Carrier -->
+  <rect width="512" height="512" rx="112" fill="url(#hp-bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#hp-glow)" />
+  <rect x="3" y="3" width="506" height="506" rx="110" fill="none" stroke="url(#hp-rim)" stroke-width="6" />
+
+  <!-- Bridge first, so its caps tuck smoothly under the stems -->
+  <rect x="172" y="230" width="168" height="52" rx="12" fill="url(#hp-bridge)" />
+
+  <!-- "1" one: flag + stem -->
+  <rect x="99" y="152" width="58" height="22" rx="3" transform="rotate(-45 128 163)" fill="url(#hp-col-a)" />
+  <rect x="142" y="128" width="54" height="256" rx="10" fill="url(#hp-col-a)" />
+
+  <!-- "1" two: flag + stem -->
+  <rect x="273" y="152" width="58" height="22" rx="3" transform="rotate(-45 302 163)" fill="url(#hp-col-b)" />
+  <rect x="316" y="128" width="54" height="256" rx="10" fill="url(#hp-col-b)" />
+</svg>
