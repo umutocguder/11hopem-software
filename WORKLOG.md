@@ -2,6 +2,12 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] Her SaaS 11'li adresinde açılıyor
+- **Umut'un isteği:** her ürün `11ad.11hopem.com` adresinde görülebilsin. Eski kısa adresler çalışmaya devam eder.
+- Yayındaki sekiz ürün Cloudflare Pages'ta, 20 araç 11Suite'te (`v1.1.2`) yeni adresini aldı. 11Clinics kapalı önizlemeyle açıldı: ana sayfa ve örnek klinik, kayıt yok.
+- 11Interviews, 11Muselum, 11Hama ve 11Hearings yayında değil; `upcoming/` klasöründeki tek sayfalık tanıtımlar "Hazırlanıyor" der. Ürün açılınca adresi oradan çıkarılır.
+- **Yayın listesi (`upcoming/`):** Telif: kendi ikonlarımız, Archivo SIL OFL. Yasal açık: veri toplanmaz, bağlantı WhatsApp'a gider. Müşteri izinleri: müşteri işi değil. Çerez: yok. Metinler: gizlilik bağlantısı var. Gerçeklik: sayı ve yorum yok, yayında olmadığı yazıyor. Güvenlik: betik çalışmaz, CSP her şeyi kapatır, veritabanı bağlı değil. Geliştirici sorumluluğu: arama motoruna kapalı. Projeye özel risk: ziyaretçi ürünü hazır sanabilir, ilk cümle "Hazırlanıyor".
+
 ### [2026-12-28] Eski site arşivde: 11hopem.11hopem.com
 - **Umut'un isteği:** 1. sürüm ayrı bir adreste görülebilsin. `archive/v1` klasörü 23 Aralık'taki sitenin (b53eb58) tasarımını aynen taşır; Cloudflare Pages projesi `hopem-v1`.
 - Çıkarılanlar: kod teslimi ve hafta sözleri, uydurma yüzdeler, müşteri yorumları, vaka sayıları, kapanmış projeler, müşteri portalı ve ödeme sayfaları, kişisel e-posta. Müşteri logoları gerçekleriyle değişti.

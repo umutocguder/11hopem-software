@@ -1,0 +1,16 @@
+// Created by 11Hopem
+// One page per product that is not live yet. When a product launches, remove its route here first.
+{
+  "name": "11upcoming",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "11interviews.11hopem.com", "custom_domain": true },
+    { "pattern": "11muselum.11hopem.com", "custom_domain": true },
+    { "pattern": "11hama.11hopem.com", "custom_domain": true },
+    { "pattern": "11hearings.11hopem.com", "custom_domain": true }
+  ],
+  "assets": { "directory": "public" }
+}
