@@ -38,7 +38,7 @@ export const ICONS = ['ai', 'web', 'phone', 'box', 'link', 'chat', 'way', 'code'
 export const slide = (items: string[], cls = '') => `<div class="slide ${cls}"><ul>${each([0, 1], (copy) => each(items, (item) => `<li${copy ? ' aria-hidden="true"' : ''}>${copy ? item.replaceAll('<a ', '<a tabindex="-1" ') : item}</li>`))}</ul></div>`;
 export const controls = (count = '') => `<div class="controls"><button type="button" data-do="stop" aria-pressed="false">Durdur</button>${count}<button type="button" data-do="prev" aria-label="Önceki">${icon('back')}</button><button type="button" data-do="next" aria-label="Sonraki">${icon('arrow')}</button></div>`;
 
-const fonts = [...readFileSync(new URL('assets/css/fonts.css', root), 'utf8').matchAll(/@font-face\s*{[^}]+}/g)].map((m) => m[0].replace(/url\((["']?)[^)]*\/([^/)"']+)["']?\)/g, 'url($2)')).join('');
+export const fonts = [...readFileSync(new URL('assets/css/fonts.css', root), 'utf8').matchAll(/@font-face\s*{[^}]+}/g)].map((m) => m[0].replace(/url\((["']?)[^)]*\/([^/)"']+)["']?\)/g, 'url($2)')).join('');
 
 const base = `${fonts}
 :root{--night:#2b2147;--silver:#b9b3d0;--deep:#6f6695;--tint:#f1eff6;--p:1}
