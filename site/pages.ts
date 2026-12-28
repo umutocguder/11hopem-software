@@ -307,7 +307,7 @@ ${close(c)}`,
 
   contact: (_, c) => `${head(c.contact.title, c.contact.lead)}
 <section class="section"><div class="wrap contact">
-<form id="contactForm" action="/api/contact" method="post" data-sent="${c.contact.sent}" data-failed="${c.contact.failed}">
+<form id="contactForm" action="/api/contact" method="post" data-sending="${c.contact.sending}" data-sent="${c.contact.sent}" data-failed="${c.contact.failed}">
 <label for="formName">${c.contact.name}</label><input id="formName" name="name" autocomplete="name" maxlength="80" required>
 <label for="formCompany">${c.contact.company}</label><input id="formCompany" name="company" autocomplete="organization" maxlength="80">
 <label for="formReach">${c.contact.reach}</label><input id="formReach" name="reach" maxlength="120" required>

@@ -151,6 +151,7 @@ export const tr: Copy = {
     consent: '{kvkk} okudum, bilgilerimin bu talep için kullanılmasını kabul ediyorum.',
     kvkk: 'KVKK aydınlatma metnini',
     submit: 'Gönder', reach: 'Telefonunuz ya da e-postanız',
+    sending: 'Gönderiliyor…',
     sent: 'Mesajınız bize ulaştı. Aynı iş günü döneriz.',
     failed: 'Mesajınız gönderilemedi. Yazdıklarınız duruyor; tekrar deneyin ya da WhatsApp’tan yazın.',
     greeting: 'Merhaba, 11hopem.com üzerinden yazıyorum.',

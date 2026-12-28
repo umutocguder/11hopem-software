@@ -2,6 +2,9 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.10.1: Form gönderirken bilgi verir
+- Canlı denemede ileti gelen kutusuna ulaştı, gönderim birkaç saniye sürdü. Bu sırada formda "Gönderiliyor…" yazar. Dokuz madde v2.10.0 ile aynı, yeni veri ya da görsel yok.
+
 ### [2026-12-28] v2.10.0: Form e-postayla iletilir, logolar yalın kayar
 - **Umut'un isteği:** Sitede e-posta adresi görünmez, form doldurulunca ileti onun kutusuna gider. Kayan logolarda durdurma kutusu, beyaz zemin ve isim olmaz.
 - `contact/worker.ts` (`11contact`) `11hopem.com/api/contact` adresinde formu alır ve Cloudflare e-posta servisiyle iletir. Alıcı adres `INBOX` gizli ayarındadır, repoda yazmaz. Forma "Telefonunuz ya da e-postanız" alanı eklendi; e-posta yazıldıysa iletiye doğrudan yanıt verilebilir. Gönderilemezse yazılanlar formda kalır.

@@ -151,6 +151,7 @@ export const es: Copy = {
     consent: 'He leído el {kvkk} y acepto que mis datos se usen para esta solicitud.',
     kvkk: 'aviso de protección de datos (en turco)',
     submit: 'Enviar', reach: 'Su teléfono o correo',
+    sending: 'Enviando…',
     sent: 'Hemos recibido su mensaje. Respondemos el mismo día laborable.',
     failed: 'No se pudo enviar su mensaje. Su texto sigue aquí; inténtelo de nuevo o escríbanos por WhatsApp.',
     greeting: 'Hola, escribo desde 11hopem.com.',

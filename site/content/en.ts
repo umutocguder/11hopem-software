@@ -151,6 +151,7 @@ export const en: Copy = {
     consent: 'I have read the {kvkk} and agree to my details being used for this request.',
     kvkk: 'data protection notice (Turkish)',
     submit: 'Send', reach: 'Your phone or email',
+    sending: 'Sending…',
     sent: 'We have received your message. We reply the same business day.',
     failed: 'Your message could not be sent. Your text is still here; try again or write to us on WhatsApp.',
     greeting: 'Hello, I am writing from 11hopem.com.',

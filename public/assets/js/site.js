@@ -16,7 +16,7 @@ if (form) {
     if (form.ariaBusy === 'true') return;
     form.ariaBusy = 'true';
     const note = form.querySelector('[role="status"]');
-    note.textContent = '';
+    note.textContent = form.dataset.sending;
     const sent = await fetch(form.action, { method: 'POST', body: new FormData(form) }).then((r) => r.ok, () => false);
     form.ariaBusy = 'false';
     note.textContent = sent ? form.dataset.sent : form.dataset.failed;

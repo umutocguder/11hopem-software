@@ -33,7 +33,7 @@ export type Copy = {
   about: { title: string; lead: string; faqTitle: string; faq: { q: string; a: string }[] };
   contact: Record<
     | 'title' | 'lead' | 'name' | 'company' | 'need' | 'message' | 'messageHint' | 'other' | 'consent' | 'kvkk'
-    | 'submit' | 'reach' | 'sent' | 'failed' | 'greeting' | 'phone' | 'offices' | 'openMap' | 'placeValue',
+    | 'submit' | 'reach' | 'sending' | 'sent' | 'failed' | 'greeting' | 'phone' | 'offices' | 'openMap' | 'placeValue',
     string
   >;
   footer: Record<
