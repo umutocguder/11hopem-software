@@ -2,6 +2,13 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.11.0: Ana sayfa "Dönüşen 11" oldu
+- **Umut'un isteği:** Gelecekten gelmiş gibi, renk geçişleri yumuşak, aşağı indikçe kendi kendine canlanan bir site. Üç örnekten "Dönüşen 11"i seçti.
+- Işık noktaları 11'i kurar. Sayfa indikçe ilk 1 yerinde kalır, ikinci 1 o bölümde anlatılan işe dönüşür: yapay zekâ, web sitesi, telefon, işletme programı, bağlı sistemler, sosyal medya, pusula, kod. Sonra ürünlerimizin küresi, üç adım, ofislerin haritası ve yeniden 11 gelir. Metinler ve bağlantılar değişmedi, ofisler ana sayfaya da eklendi.
+- Çizim `site/home.js`, biçim `assets/css/home.css`. Dış kitaplık yok, betik sıkıştırılmış 8 KB. Çizim yapılamazsa ya da betik kapalıysa bölümler kendi renkleriyle okunur; hareketi azalt ayarında resimler sabittir; yavaş cihazda çözünürlük kendiliğinden düşer.
+- Sesli marka filmi Hakkımızda sayfasına taşındı. Öbür sayfaların başlıkları ve düğmeleri yeni görünüme uyduruldu.
+- Yayın öncesi dokuz madde: (1) Telif: bütün şekiller kendi kodumuzla çizilir, dış görsel ya da kitaplık yok. (2) Yasal açık: yeni iddia ya da söz yok. (3) Müşteri izinleri: yayındaki logolar aynı, yeni ad yok. (4) Çerez: yeni çerez ya da dış istek yok. (5) Metinler: yeni metin yok, altı dil aynı kaynaktan gelir. (6) Gerçeklik: küredeki nokta sayısı ürün listesinden, haritadaki yerler ofis adreslerinden gelir. (7) Sızma: form ve sunucu değişmedi, yeni betik kendi alan adımızdan yüklenir. (8) Geliştirici sorumluluğu: 85 test geçti; altı dil, 360 ile 1920 piksel arası taşma, yazı karşıtlığı, betiksiz, WebGL'siz ve hareketsiz hâl ölçüldü. (9) Projeye özel risk: gerçek telefonda ve eski bilgisayarda denenmedi.
+
 ### [2026-12-28] v2.10.1: Form gönderirken bilgi verir
 - Canlı denemede ileti gelen kutusuna ulaştı, gönderim birkaç saniye sürdü. Bu sırada formda "Gönderiliyor…" yazar. Dokuz madde v2.10.0 ile aynı, yeni veri ya da görsel yok.
 

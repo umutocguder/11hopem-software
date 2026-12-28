@@ -18,6 +18,7 @@ export const SITE = 'https://www.11hopem.com';
 export const versioned = (file: string) =>
   `/${file}?v=${createHash('sha256').update(readFileSync(new URL(`../${file}`, import.meta.url))).digest('hex').slice(0, 8)}`;
 const LOGO = versioned('assets/images/brand/logo-dark.svg');
+const LOGO_ON_LIGHT = versioned('assets/images/brand/logo-light.svg');
 export const copies: Record<Lang, Copy> = { tr, en, de, es, fr, ar };
 
 const PHONE = '+90 507 490 26 05';
@@ -40,7 +41,7 @@ type Layout = {
   title: string;
   desc: string;
   canonical?: string;
-  assets: { css: string; js: string; intro?: string };
+  assets: { css: string; js: string; intro?: string; homeCss?: string; homeJs?: string };
   body: string;
 };
 
@@ -88,7 +89,7 @@ export function header(lang: Lang, page?: Page) {
   return `<a class="skip" href="#main">${c.skip}</a>
 <header class="top">
 <div class="wrap">
-<a class="logo" href="${path(lang, 'home')}"><img src="${LOGO}" alt="11Hopem" width="165" height="34"></a>
+<a class="logo" href="${path(lang, 'home')}"><img src="${LOGO}" alt="11Hopem" width="165" height="34">${page === 'home' ? `<img class="ink" src="${LOGO_ON_LIGHT}" alt="" width="165" height="34">` : ''}</a>
 <nav class="links" aria-label="${c.menu}">${navLinks(lang, page)}</nav>
 <details class="drop languages"><summary aria-label="${lang.toUpperCase()}, ${c.language}: ${c.label}">${lang.toUpperCase()}</summary><div>${languages}</div></details>
 <details class="drop menu"><summary>${c.menu}</summary><nav aria-label="${c.menu}">${navLinks(lang, page)}</nav></details>
@@ -151,12 +152,14 @@ ${page ? `${each(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${SI
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="${assets.css}">
+<link rel="stylesheet" href="${assets.css}">${page === 'home' ? `
+<link rel="stylesheet" href="${assets.homeCss}">` : ''}
 ${page ? `<script type="application/ld+json">${JSON.stringify(structuredData(lang, page))}</script>` : ''}
 <script src="${assets.js}" defer></script>${page === 'home' ? `
+<script src="${assets.homeJs}" defer></script>` : ''}${page === 'about' ? `
 <script src="${assets.intro}" defer></script>` : ''}
 </head>
-<body>
+<body${page === 'home' ? ' class="home"' : ''}>
 <!--email_off-->
 ${header(lang, page)}
 <main id="main">
@@ -249,39 +252,41 @@ const PORTAL_SECTION_COPY: Record<Lang, {
   },
 };
 
+const stepList = (c: Copy) => `<h2>${c.steps.title}</h2>
+<ol>${each(c.steps.items, (s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`)}</ol>`;
 const steps = (c: Copy) => `<section class="section steps"><div class="wrap">
-<h2>${c.steps.title}</h2>
-<ol>${each(c.steps.items, (s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`)}</ol>
+${stepList(c)}
 </div></section>`;
+const faq = (c: Copy) => `<div class="faq">${each(c.about.faq, (f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</div>`;
+const officeList = (c: Copy) => `<ul>${each(OFFICES, (o, i) => `<li><h3>${cities(c)[i]}</h3><address lang="tr" dir="ltr">${o.street}<br>${o.postalCode ? `${o.postalCode} ` : ''}${o.city}</address><a href="${o.map}" ${EXTERNAL} aria-label="${cities(c)[i]}: ${c.contact.openMap}">${c.contact.openMap}</a></li>`)}</ul>`;
+/** The words light up one after another while the visitor scrolls. */
+const words = (text: string) => text.split(' ').map((word) => `<span class="w">${word}</span>`).join(' ');
 
 const views: Record<Page, (lang: Lang, c: Copy) => string> = {
+  // site/home.js draws one shape for each data-scene section, in this order.
   home: (lang, c) => {
     const ps = PORTAL_SECTION_COPY[lang];
-    return `<section class="hero"><div class="wrap">
-<div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
-<div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div>
-${intro(c)}
-</div></section>
-<section class="section"><div class="wrap">
-<h2>${c.offer.title}</h2>
-<ul class="offer">${each(c.offer.items, (o) => `<li><h3>${o.title}</h3><p>${o.text}</p></li>`)}</ul>
-<a class="button solid" href="${path(lang, 'services')}">${c.services.title}</a>
-</div></section>
-<section class="section tint" id="work"><div class="wrap"><h2>${c.work.clients}</h2></div>
-${clientStrip()}
-<div class="wrap">
-<h2>${c.work.own}</h2>
+    const last = c.offer.items.length - 1;
+    return `<canvas id="scene" aria-hidden="true"></canvas>
+<section class="one first dark" data-scene><div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
+<div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div></section>
+<h2 class="unseen">${c.offer.title}</h2>
+${each(c.offer.items, (o, i) => `<section class="one dark" data-scene data-read><div><h3>${words(o.title)}</h3><p>${o.text}</p>${i === last ? `
+<div class="actions"><a class="button ghost" href="${path(lang, 'services')}">${c.services.title}</a></div>` : ''}</div></section>
+`)}<section class="wide light" data-scene id="work"><h2>${c.work.clients}</h2>
+${clientStrip()}</section>
+<section class="wide dark" data-scene><div class="half"><h2>${c.work.own}</h2>
 ${projectList(lang, true, true)}
-<a class="button solid" href="${path(lang, 'work')}">${c.work.all} (${projects.length})</a>
-</div></section>
-<section class="section" id="portals"><div class="wrap">
-<h2>${ps.title}</h2><p class="lead">${ps.lead}</p>
-<ul class="rows" style="margin-top: 36px;">${each(ps.items, (item) => `<li><h3>${item.title}</h3><p>${item.text}</p><a class="button solid" href="${item.href}">${item.cta}</a></li>`)}</ul>
-</div></section>
-${steps(c)}
-<section class="section tint split"><div class="wrap"><h2>${c.about.faqTitle}</h2>
-<div class="faq">${each(c.about.faq, (f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</div></div></section>
-${close(c)}`;
+<a class="button ghost" href="${path(lang, 'work')}">${c.work.all} (${projects.length})</a></div></section>
+<section class="steps dark" data-scene>${stepList(c)}</section>
+<section class="steps portals dark" id="portals"><h2>${ps.title}</h2><p>${ps.lead}</p>
+<ul>${each(ps.items, (item) => `<li><h3>${item.title}</h3><p>${item.text}</p><a href="${item.href}">${item.cta}</a></li>`)}</ul></section>
+<section class="ask dark" data-scene><h2>${c.about.faqTitle}</h2>
+${faq(c)}</section>
+<section class="places dark" data-scene><h2>${c.contact.offices}</h2>
+${officeList(c)}</section>
+<section class="one end dark" data-scene><div><h2>${c.close.title}</h2><p>${c.close.lead}</p>
+<div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="${whatsapp(c)}" ${EXTERNAL}>${c.close.whatsapp}</a><a class="button ghost" href="tel:${PHONE.replaceAll(' ', '')}">${c.close.call} <span dir="ltr">${PHONE}</span></a></div></div></section>`;
   },
 
   work: (lang, c) => `${head(c.work.title)}
@@ -299,10 +304,11 @@ ${close(c)}`,
 <section class="section steps limits"><div class="wrap"><h2>${c.ai.limitsTitle}</h2><ul>${each(c.ai.limits, (l) => `<li>${l}</li>`)}</ul></div></section>
 ${close(c)}`,
 
-  about: (_, c) => `${head(c.about.title, c.about.lead)}
+  about: (_, c) => `<section class="hero"><div class="wrap"><div><h1>${c.about.title}</h1><p>${c.about.lead}</p></div>
+${intro(c)}</div></section>
 ${steps(c)}
 <section class="section tint split"><div class="wrap"><h2>${c.about.faqTitle}</h2>
-<div class="faq">${each(c.about.faq, (f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</div></div></section>
+${faq(c)}</div></section>
 ${close(c)}`,
 
   contact: (_, c) => `${head(c.contact.title, c.contact.lead)}
@@ -322,7 +328,7 @@ ${close(c)}`,
 </div></section>
 <section class="section tint" id="offices"><div class="wrap"><h2>${c.contact.offices}</h2>
 <div class="offices">${officeMap(cities(c))}
-<ul>${each(OFFICES, (o, i) => `<li><h3>${cities(c)[i]}</h3><address lang="tr" dir="ltr">${o.street}<br>${o.postalCode ? `${o.postalCode} ` : ''}${o.city}</address><a href="${o.map}" ${EXTERNAL} aria-label="${cities(c)[i]}: ${c.contact.openMap}">${c.contact.openMap}</a></li>`)}</ul></div>
+${officeList(c)}</div>
 </div></section>`,
 };
 

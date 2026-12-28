@@ -276,18 +276,37 @@ async function runIntro({ blocked = false, reduced = false, frozen = false } = {
   return { seen, calls, play, waiting: () => frames.length, click: async () => { click(); await new Promise((done) => setTimeout(done, 5)); } };
 }
 
-test('Home page shows the finished logo in the HTML and the intro ends on exactly that drawing', async () => {
+test('About page shows the finished logo in the HTML and the intro ends on exactly that drawing', async () => {
   const intro = await runIntro();
   intro.play();
   const last = intro.seen.at(-1);
   assert.ok(intro.seen.length > 200, 'The intro must run frame by frame');
-  for (const file of homes) {
+  for (const file of homes.map((home) => home.replace('index', 'about'))) {
     const html = read(file);
     assert.match(html, /<button class="mark" type="button"><svg class="film"[\s\S]*?<\/svg>[^<]+<\/span><\/button>/, `${file} misses the labelled sound button`);
     assert.ok(html.includes(last), `${file} does not show the final frame`);
     assert.match(html, /<script src="\/assets\/js\/intro\.js\?v=[0-9a-f]{8}" defer>/);
   }
-  assert.ok(!read('about.html').includes('intro.js'), 'Only the home page needs the intro');
+  assert.ok(!read('index.html').includes('intro.js'), 'Only the about page needs the intro');
+});
+
+test('Home page has one section for every shape its script draws, and reads without the script', () => {
+  const script = read('assets/js/home.js');
+  const count = (name) => vm.runInNewContext(`(${script.match(new RegExp(`const ${name} = (\\[[\\s\\S]*?\\n?\\])(?:\\.map\\(hex\\))?;`))[1]})`, new Proxy({}, { has: () => true, get: (_, key) => (key === Symbol.unscopables ? undefined : 0) })).length;
+  const [, bars] = script.match(/const BARS = (.*);/);
+  const [, cities] = script.match(/const CITIES = (.*);/);
+  assert.ok(JSON.parse(bars).length > 30 && JSON.parse(cities).length === 3, 'The map needs its bars and the three offices');
+  for (const [i, lang] of LANGS.entries()) {
+    const html = read(`${prefix(lang)}index.html`);
+    const scenes = html.split(/<section(?=[^>]* data-scene)/).length - 1;
+    for (const list of ['SKY', 'SHAPES']) assert.strictEqual(count(list), scenes, `${lang}: ${list} does not match the sections`);
+    assert.match(html, /<script src="\/assets\/js\/home\.js\?v=[0-9a-f]{8}" defer>/);
+    assert.match(html, /<link rel="stylesheet" href="\/assets\/css\/home\.css\?v=/);
+    const text = html.replace(/<[^>]*>/g, '');
+    for (const { title, text: about } of copies[lang].offer.items) assert.ok(text.includes(title) && text.includes(about), `${lang} home page misses ${title}`);
+    assert.ok(i < homes.length);
+  }
+  assert.match(read('assets/css/home.css'), /:root:not\(\.live\) \.home section\.dark/, 'Sections need their own background when nothing is drawn');
 });
 
 test('Logo sound plays only after a click, and the picture still plays when sound is blocked', async () => {

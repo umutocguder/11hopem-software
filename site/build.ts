@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import nodePath from 'node:path';
 import { module } from '../design/logo/bundle.ts';
+import { BARS, CITIES } from './offices.ts';
 import { path, renderLegal, renderNotFound, renderPage, SITE, versioned } from './pages.ts';
 import { renderPaymentPage, renderStatusPage, renderTasksPage } from './portals.ts';
 import { LANGS, PAGES, type Page } from './types.ts';
@@ -27,10 +28,15 @@ for (const item of COPIED) fs.cpSync(nodePath.join(root, item), nodePath.join(ou
 
 const introJs = `// Created by 11Hopem\n(() => {\n${['hop', 'letters', 'motions', 'colours'].map(module).join('\n')}\n${fs.readFileSync(nodePath.join(import.meta.dirname, 'intro.js'), 'utf-8')}})();\n`;
 write('assets/js/intro.js', introJs);
+const homeJs = `// Created by 11Hopem\n(() => {\nconst BARS = ${JSON.stringify(BARS)};\nconst CITIES = ${JSON.stringify(CITIES)};\n${fs.readFileSync(nodePath.join(import.meta.dirname, 'home.js'), 'utf-8')}})();\n`;
+write('assets/js/home.js', homeJs);
+const hashed = (file: string, text: string) => `/${file}?v=${createHash('sha256').update(text).digest('hex').slice(0, 8)}`;
 fs.cpSync(nodePath.join(root, 'design/logo/identity.html'), nodePath.join(out, 'brand.html'));
 
 const assets = {
-  intro: `/assets/js/intro.js?v=${createHash('sha256').update(introJs).digest('hex').slice(0, 8)}`,
+  intro: hashed('assets/js/intro.js', introJs),
+  homeJs: hashed('assets/js/home.js', homeJs),
+  homeCss: versioned('assets/css/home.css'),
   css: versioned('assets/css/site.css'),
   js: versioned('assets/js/site.js'),
   portalJs: versioned('assets/js/portal.js'),

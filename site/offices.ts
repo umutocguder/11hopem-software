@@ -18,7 +18,7 @@ const y = (lat: number) => Math.round((42.4 - lat) * 70);
 
 /** The country drawn from upright bars, like the letters of the logo. */
 function bars() {
-  let d = '';
+  const all: number[][] = [];
   for (let lon = 26.2; lon < 44.8; lon += 1 / 3) {
     for (const ring of LAND) {
       const cuts = ring.flatMap(([a, b], i) => {
@@ -26,13 +26,16 @@ function bars() {
         return a > lon === c > lon ? [] : [b + ((lon - a) / (c - a)) * (e - b)];
       }).sort((p, q) => q - p);
       for (let i = 0; i < cuts.length; i += 2) {
-        if (cuts[i] - cuts[i + 1] > 0.25) d += `M${x(lon) - 6} ${y(cuts[i])}h12V${y(cuts[i + 1])}h-12Z`;
+        if (cuts[i] - cuts[i + 1] > 0.25) all.push([x(lon) - 6, y(cuts[i]), y(cuts[i + 1])]);
       }
     }
   }
-  return d;
+  return all;
 }
+/** Left edge, top and bottom of each bar, and the place of each office. The home page draws them with points of light. */
+export const BARS = bars();
+export const CITIES = OFFICES.map(({ at }) => [x(at[0]), y(at[1])]);
 
 /** The list beside it carries the same links, so screen readers and the Tab key skip the drawing. */
-export const officeMap = (cities: string[]) => `<svg class="map" viewBox="0 0 1050 480" aria-hidden="true"><path class="land" d="${bars()}"/>${OFFICES.map(({ at, map }, i) =>
+export const officeMap = (cities: string[]) => `<svg class="map" viewBox="0 0 1050 480" aria-hidden="true"><path class="land" d="${BARS.map(([left, top, bottom]) => `M${left} ${top}h12V${bottom}h-12Z`).join('')}"/>${OFFICES.map(({ at, map }, i) =>
   `<a href="${map}" target="_blank" rel="noopener noreferrer" tabindex="-1" transform="translate(${x(at[0])} ${y(at[1])})"><path fill-rule="evenodd" d="M0 0C-8-16-24-28-24-46a24 24 0 0 1 48 0C24-28 8-16 0 0ZM0-36a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><text y="38" text-anchor="middle">${cities[i]}</text></a>`).join('')}</svg>`;
