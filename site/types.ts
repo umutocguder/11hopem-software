@@ -6,7 +6,6 @@ export const PAGES = {
   home: 'index.html',
   work: 'references.html',
   services: 'services.html',
-  packages: 'packages.html',
   ai: 'ai.html',
   about: 'about.html',
   contact: 'contact.html',
@@ -25,13 +24,12 @@ export type Copy = {
   nav: Record<Exclude<Page, 'home'>, string>;
   cta: string;
   meta: Record<Page, { title: string; desc: string }>;
-  hero: { title: string; lead: string; second: string };
-  bridge: { title: string; lead: string; rows: Four<{ from: string; to: string }> };
-  work: Record<'title' | 'lead' | 'all' | 'clients' | 'own' | 'appStore' | 'visit' | 'building' | 'offline', string>;
+  hero: { title: string; second: string };
+  offer: { title: string; items: Four<Item> };
+  work: Record<'title' | 'all' | 'clients' | 'own' | 'appStore' | 'visit' | 'building' | 'offline', string>;
   steps: { title: string; items: [Item, Item, Item] };
   close: Record<'title' | 'lead' | 'whatsapp' | 'call', string>;
-  services: { title: string; lead: string; items: (Item & { tools: string })[] };
-  packages: { title: string; lead: string; ask: string; items: Four<Item & { list: string[] }> };
+  services: { title: string; lead: string; items: (Item & { tools?: string })[] };
   ai: { title: string; lead: string; items: Four<Item>; limitsTitle: string; limits: string[] };
   about: { title: string; lead: string; faqTitle: string; faq: { q: string; a: string }[] };
   contact: Record<
@@ -51,7 +49,6 @@ export type Project = {
   url?: string;
   logo: string;
   own?: true;
-  shot?: string;
   /** Set only when there is no public address to open. */
   status?: 'building' | 'offline';
   text: Record<Lang, string>;

@@ -2,6 +2,12 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.6.0: gerçek müşteri logoları, geniş hizmet anlatımı
+- **Umut'un isteği:** Sitelerin önizleme fotoğrafları kalktı; müşteriler kendi logolarıyla listelenir. Altı logo yanlıştı (Miss Betyy, NMG, Öçgüder Sigorta, YDY, Tema VIP, Fit Queen); hepsi müşterinin kendi sitesinden ya da uygulamasından alındı (`assets/images/clients`).
+- Ana sayfadaki açılış cümlesi ve "açıp deneyebilirsiniz" kalktı. İkinci alan artık dört işi anlatır: yazılım, sosyal medya yönetimi, girişimcilere yol gösterme, danışmanlık.
+- Paketler sayfası kaldırıldı, adresi Hizmetler'e yönlenir. Hizmetlere özel yazılım, sosyal medya yönetimi, girişimcilere yol gösterme ve danışmanlık eklendi.
+- **Yayın listesi:** Telif: logolar müşterilerin kendi logoları, yalnız referans olarak ve değiştirilmeden kullanılır. Yasal açık: yeni veri toplama yok. Müşteri izinleri: listelenmelerini Umut istedi; müşteri verisi yok. Çerez: yeni çerez yok. Metinler: altı dilde, süre ve kod teslimi sözü yok. Gerçeklik: hizmet kapsamı Umut'un beyanı, rakam ya da başarı iddiası yok. Güvenlik: yeni betik ya da dış istek yok. Geliştirici sorumluluğu: iletişim, KVKK ve künye yerinde. Projeye özel risk: eski paket bağlantıları 301 ile yönlenir.
+
 ### [2026-12-28] v2.5.0: bütün işler listede, ürünler 11 adıyla
 - **Umut'un isteği:** `11hopem-customers`, `11hopem-family`, arşivdeki müşteri işleri ve bütün SaaS ürünleri her zaman listelensin; ürün adları 11 ile başlasın, logoları markadan gelsin.
 - Sekiz ürün yeni adını ve ikonunu aldı: 11Takes, 11Doors, 11Vows, 11Posts, 11Payoffs, 11Prompts, 11Users, 11Replies. Eklenen işler: Akıllı Sınav Platformu, Fit Queen Club, Custom Rugs; hazırlanan ürünler: 11Clinics, 11Interviews, 11Muselum, 11Hama, 11Hearings.

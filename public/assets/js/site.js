@@ -11,10 +11,6 @@ document.addEventListener('keydown', (e) => {
 
 const form = document.getElementById('contactForm');
 if (form) {
-  const wanted = new URLSearchParams(location.search).get('package');
-  const option = [...form.formNeed.options].find((o) => wanted && o.dataset.package === wanted);
-  if (option) option.selected = true;
-
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (form.formHoneypot.value) return;

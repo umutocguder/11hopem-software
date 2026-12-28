@@ -12,7 +12,7 @@ import { fr } from './content/fr.ts';
 import { tr } from './content/tr.ts';
 import { OFFICES, officeMap } from './offices.ts';
 import { projects } from './projects.ts';
-import { LANGS, PAGES, type Copy, type Lang, type Page, type Project } from './types.ts';
+import { LANGS, PAGES, type Copy, type Lang, type Page } from './types.ts';
 
 export const SITE = 'https://www.11hopem.com';
 export const versioned = (file: string) =>
@@ -25,10 +25,8 @@ const WHATSAPP = 'https://wa.me/905074902605';
 const EMAIL = 'info@11hopem.com';
 const MAIL = `<a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>`;
 const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
-const PACKAGES = ['field-sales', 'boutique', 'whatsapp', 'custom'];
 
 const WORDMARK = MOTIONS.row.draw(COLOURS.tile, build(FINAL), 3.9);
-const ARROW = '<svg class="to" viewBox="0 0 44 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 10h41M32 1l9 9-9 9"/></svg>';
 
 export const path = (lang: Lang, page: Page) =>
   `${lang === 'tr' ? '' : `/${lang}`}/${page === 'home' ? '' : PAGES[page]}`;
@@ -174,20 +172,18 @@ ${footer(lang, page)}
 `;
 }
 
-const head = (title: string, lead: string) =>
-  `<section class="head"><div class="wrap"><h1>${title}</h1><p>${lead}</p></div></section>`;
+const head = (title: string, lead = '') =>
+  `<section class="head"><div class="wrap"><h1>${title}</h1>${lead && `<p>${lead}</p>`}</div></section>`;
 
 const close = (c: Copy) => `<section class="close"><div class="wrap">
 <div><h2>${c.close.title}</h2><p>${c.close.lead}</p></div>
 <div class="actions"><a class="button" href="${whatsapp(c)}" ${EXTERNAL}>${c.close.whatsapp}</a><a class="button ghost" href="tel:${PHONE.replaceAll(' ', '')}">${c.close.call} <span dir="ltr">${PHONE}</span></a></div>
 </div></section>`;
 
-const gallery = (lang: Lang, items: Project[]) => `<ul class="gallery">${each(items, (p) =>
-  `<li><a href="${p.url}" ${EXTERNAL}><img src="/assets/images/work/${p.shot}.webp" alt="" width="1280" height="800" loading="lazy"><strong>${p.name}</strong><span>${p.text[lang]}</span></a></li>`)}</ul>`;
-
-const projectList = (lang: Lang, items: Project[]) => `<ul class="projects">${each(items, (p) => {
-  const body = `<img src="/assets/images/logos/${p.logo}.svg" alt="" width="44" height="44" loading="lazy"><strong>${p.name}</strong><span>${p.text[lang]}</span>`;
-  return `<li>${p.url ? `<a href="${p.url}" ${EXTERNAL}>${body}<em>${copies[lang].work.visit}</em></a>` : `<div>${body}<em>${copies[lang].work[p.status ?? 'appStore']}</em></div>`}</li>`;
+const projectList = (lang: Lang, own: boolean, brief = false) => `<ul class="${own ? 'projects' : 'clients'}${brief ? ' brief' : ''}">${each(projects.filter((p) => Boolean(p.own) === own), (p) => {
+  const body = `<img src="/assets/images/${own ? `logos/${p.logo}.svg` : `clients/${p.logo}.webp`}" alt="" loading="lazy"><strong>${p.name}</strong>${brief ? '' : `<span>${p.text[lang]}</span>`}`;
+  if (p.url) return `<li><a href="${p.url}" ${EXTERNAL}>${body}${brief ? '' : `<em>${copies[lang].work.visit}</em>`}</a></li>`;
+  return `<li><div>${body}${brief ? '' : `<em>${copies[lang].work[p.status ?? 'appStore']}</em>`}</div></li>`;
 })}</ul>`;
 
 const PORTAL_SECTION_COPY: Record<Lang, {
@@ -199,7 +195,7 @@ const PORTAL_SECTION_COPY: Record<Lang, {
     lead: 'Görev takibi, ödeme talebi ve canlı proje durumu tek çatı altında.',
     items: [
       { title: 'Müşteri görev portalı', text: 'Projenizdeki hata ve talepleri doğrudan açın; geliştirme, test ve yayın aşamalarını canlı izleyin.', cta: 'Portala giriş yap', href: '/tasks.html' },
-      { title: 'Ödeme ve tahsilat', text: 'Paket veya proje aşamanızı seçip fatura talebi oluşturun. Online kartlı ödeme sağlayıcısı yakında.', cta: 'Ödeme sayfası', href: '/payment.html' },
+      { title: 'Ödeme ve tahsilat', text: 'Hizmet veya proje aşamanızı seçip fatura talebi oluşturun. Online kartlı ödeme sağlayıcısı yakında.', cta: 'Ödeme sayfası', href: '/payment.html' },
       { title: 'Sistem durumu', text: 'Yayındaki tüm müşteri işleri ve 11Hopem ürünlerinin şeffaf adres ve yayın listesi.', cta: 'Durumu incele', href: '/status.html' },
     ],
   },
@@ -208,7 +204,7 @@ const PORTAL_SECTION_COPY: Record<Lang, {
     lead: 'Issue tracking, billing requests and live project status in one place.',
     items: [
       { title: 'Client task portal', text: 'Report bugs and requests directly, and follow development, testing and release live.', cta: 'Open portal', href: '/tasks.html' },
-      { title: 'Payment and billing', text: 'Choose your package or milestone and request an invoice. Online card gateway coming soon.', cta: 'Go to payment', href: '/payment.html' },
+      { title: 'Payment and billing', text: 'Choose your service or milestone and request an invoice. Online card gateway coming soon.', cta: 'Go to payment', href: '/payment.html' },
       { title: 'System status', text: 'Transparent list of every live client site and 11Hopem product with direct links.', cta: 'View status', href: '/status.html' },
     ],
   },
@@ -217,7 +213,7 @@ const PORTAL_SECTION_COPY: Record<Lang, {
     lead: 'Aufgabenverfolgung, Zahlungsanfragen und Projektstatus an einem Ort.',
     items: [
       { title: 'Kundenportal', text: 'Melden Sie Fehler und Wünsche direkt und verfolgen Sie den Stand in Echtzeit.', cta: 'Portal öffnen', href: '/tasks.html' },
-      { title: 'Zahlung und Abrechnung', text: 'Paket wählen und Rechnung anfordern. Online-Kartenzahlung folgt in Kürze.', cta: 'Zur Zahlung', href: '/payment.html' },
+      { title: 'Zahlung und Abrechnung', text: 'Leistung wählen und Rechnung anfordern. Online-Kartenzahlung folgt in Kürze.', cta: 'Zur Zahlung', href: '/payment.html' },
       { title: 'Systemstatus', text: 'Transparente Liste aller veröffentlichten Projekte mit direkten Links.', cta: 'Status ansehen', href: '/status.html' },
     ],
   },
@@ -226,7 +222,7 @@ const PORTAL_SECTION_COPY: Record<Lang, {
     lead: 'Seguimiento de tareas, pagos y estado de proyectos en un solo lugar.',
     items: [
       { title: 'Portal de clientes', text: 'Registre incidencias y solicitudes directamente y siga cada entrega en vivo.', cta: 'Abrir portal', href: '/tasks.html' },
-      { title: 'Pago y facturación', text: 'Elija paquete o hito y solicite factura. Pasarela de tarjeta próximamente.', cta: 'Ir a pagos', href: '/payment.html' },
+      { title: 'Pago y facturación', text: 'Elija servicio o hito y solicite factura. Pasarela de tarjeta próximamente.', cta: 'Ir a pagos', href: '/payment.html' },
       { title: 'Estado del sistema', text: 'Lista transparente de todos los proyectos publicados con enlaces directos.', cta: 'Ver estado', href: '/status.html' },
     ],
   },
@@ -235,7 +231,7 @@ const PORTAL_SECTION_COPY: Record<Lang, {
     lead: 'Suivi des tâches, paiements et état des projets au même endroit.',
     items: [
       { title: 'Portail client', text: 'Signalez vos demandes directement et suivez le développement en temps réel.', cta: 'Ouvrir le portail', href: '/tasks.html' },
-      { title: 'Paiement et facturation', text: 'Choisissez un forfait et demandez une facture. Paiement par carte bientôt disponible.', cta: 'Aller au paiement', href: '/payment.html' },
+      { title: 'Paiement et facturation', text: 'Choisissez un service et demandez une facture. Paiement par carte bientôt disponible.', cta: 'Aller au paiement', href: '/payment.html' },
       { title: 'État du système', text: 'Liste transparente de tous les projets en ligne avec liens directs.', cta: 'Voir l’état', href: '/status.html' },
     ],
   },
@@ -244,7 +240,7 @@ const PORTAL_SECTION_COPY: Record<Lang, {
     lead: 'متابعة المهام وطلبات الدفع وحالة المشاريع في مكان واحد.',
     items: [
       { title: 'بوابة المهام للعملاء', text: 'سجّل الأخطاء والطلبات مباشرة وتابع مراحل التطوير والاختبار.', cta: 'دخول البوابة', href: '/tasks.html' },
-      { title: 'الدفع والتحصيل', text: 'اختر الباقة واطلب الفاتورة. بوابة الدفع بالبطاقة قريباً.', cta: 'صفحة الدفع', href: '/payment.html' },
+      { title: 'الدفع والتحصيل', text: 'اختر الخدمة واطلب الفاتورة. بوابة الدفع بالبطاقة قريباً.', cta: 'صفحة الدفع', href: '/payment.html' },
       { title: 'حالة النظام', text: 'قائمة شفافة بجميع المشاريع المنشورة مع روابطها المباشرة.', cta: 'عرض الحالة', href: '/status.html' },
     ],
   },
@@ -259,17 +255,20 @@ const views: Record<Page, (lang: Lang, c: Copy) => string> = {
   home: (lang, c) => {
     const ps = PORTAL_SECTION_COPY[lang];
     return `<section class="hero"><div class="wrap">
-<div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
+<div><h1>${c.hero.title}</h1>
 <div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div>
 ${intro(c)}
 </div></section>
-<section class="section bridge"><div class="wrap">
-<h2>${c.bridge.title}</h2><p class="lead">${c.bridge.lead}</p>
-<ul>${each(c.bridge.rows, (r, i) => `<li><a href="${path(lang, 'packages')}#${PACKAGES[i]}"><span class="from">${r.from}</span>${ARROW}<strong>${r.to}</strong></a></li>`)}</ul>
+<section class="section"><div class="wrap">
+<h2>${c.offer.title}</h2>
+<ul class="offer">${each(c.offer.items, (o) => `<li><h3>${o.title}</h3><p>${o.text}</p></li>`)}</ul>
+<a class="button solid" href="${path(lang, 'services')}">${c.services.title}</a>
 </div></section>
 <section class="section tint" id="work"><div class="wrap">
-<h2>${c.work.title}</h2><p class="lead">${c.work.lead}</p>
-${gallery(lang, projects.filter((p) => p.shot))}
+<h2>${c.work.clients}</h2>
+${projectList(lang, false, true)}
+<h2>${c.work.own}</h2>
+${projectList(lang, true, true)}
 <a class="button solid" href="${path(lang, 'work')}">${c.work.all} (${projects.length})</a>
 </div></section>
 <section class="section" id="portals"><div class="wrap">
@@ -282,23 +281,13 @@ ${steps(c)}
 ${close(c)}`;
   },
 
-  work: (lang, c) => `${head(c.work.title, c.work.lead)}
-${each([false, true], (own) => {
-    const group = projects.filter((p) => Boolean(p.own) === own);
-    return `<section class="section${own ? ' tint' : ''}"><div class="wrap"><h2>${own ? c.work.own : c.work.clients}</h2>
-${gallery(lang, group.filter((p) => p.shot))}${projectList(lang, group.filter((p) => !p.shot))}</div></section>`;
-  })}
+  work: (lang, c) => `${head(c.work.title)}
+${each([false, true], (own) => `<section class="section${own ? ' tint' : ''}"><div class="wrap"><h2>${own ? c.work.own : c.work.clients}</h2>
+${projectList(lang, own)}</div></section>`)}
 ${close(c)}`,
 
   services: (_, c) => `${head(c.services.title, c.services.lead)}
-<section class="section"><div class="wrap"><ul class="rows">${each(c.services.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p><small dir="ltr">${s.tools}</small></li>`)}</ul></div></section>
-${close(c)}`,
-
-  packages: (lang, c) => `${head(c.packages.title, c.packages.lead)}
-<section class="section"><div class="wrap packages">${each(c.packages.items, (p, i) => `<article id="${PACKAGES[i]}">
-<div><h2>${p.title}</h2><p>${p.text}</p></div>
-<div><ul>${each(p.list, (l) => `<li>${l}</li>`)}</ul><a class="button solid" href="${path(lang, 'contact')}?package=${PACKAGES[i]}">${c.packages.ask}</a></div>
-</article>`)}</div></section>
+<section class="section"><div class="wrap"><ul class="rows">${each(c.services.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p>${s.tools ? `<small dir="ltr">${s.tools}</small>` : ''}</li>`)}</ul></div></section>
 ${close(c)}`,
 
   ai: (_, c) => `${head(c.ai.title, c.ai.lead)}
@@ -317,7 +306,7 @@ ${close(c)}`,
 <form id="contactForm" action="${WHATSAPP}" target="_blank" data-greeting="${c.contact.greeting}">
 <label for="formName">${c.contact.name}</label><input id="formName" autocomplete="name" maxlength="80" required>
 <label for="formCompany">${c.contact.company}</label><input id="formCompany" autocomplete="organization" maxlength="80">
-<label for="formNeed">${c.contact.need}</label><select id="formNeed"><option>${c.contact.other}</option>${each(c.packages.items, (p, i) => `<option data-package="${PACKAGES[i]}">${p.title}</option>`)}${each(c.services.items, (s) => `<option>${s.title}</option>`)}</select>
+<label for="formNeed">${c.contact.need}</label><select id="formNeed"><option>${c.contact.other}</option>${each(c.services.items, (s) => `<option>${s.title}</option>`)}</select>
 <label for="formMessage">${c.contact.message}</label><textarea id="formMessage" rows="6" maxlength="1000" placeholder="${c.contact.messageHint}" required></textarea>
 <div class="trap" aria-hidden="true"><input id="formHoneypot" tabindex="-1" autocomplete="off"></div>
 <label class="consent"><input type="checkbox" id="formKvkkConsent" required><span>${c.contact.consent.replace('{kvkk}', `<a href="/legal/data-protection.html" ${EXTERNAL}>${c.contact.kvkk}</a>`)}</span></label>

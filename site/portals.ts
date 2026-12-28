@@ -154,30 +154,30 @@ export function renderTasksPage(assets: Assets) {
 export function renderPaymentPage(assets: Assets) {
   const body = `<section class="head"><div class="wrap">
 <h1>Ödeme ve tahsilat</h1>
-<p>Paket seçiminizi ve ödeme planınızı hazırlayın. Online kartlı ödeme sağlayıcısı entegrasyonu tamamlanana kadar fatura ve tahsilat talebinizi doğrudan buradan başlatabilirsiniz.</p>
+<p>Hizmet seçiminizi ve ödeme planınızı hazırlayın. Online kartlı ödeme sağlayıcısı entegrasyonu tamamlanana kadar fatura ve tahsilat talebinizi doğrudan buradan başlatabilirsiniz.</p>
 </div></section>
 
 <section class="section"><div class="wrap">
 <div class="pay-grid">
   <div>
     <div class="est-group">
-      <span class="est-label">1. Kapsam veya paket seçin</span>
+      <span class="est-label">1. Hizmeti seçin</span>
       <div class="choice-grid" id="payPackageChoices">
-        <button type="button" class="choice-btn active" aria-pressed="true" data-pkg="Butik mağaza">
-          <strong>Butik mağaza</strong>
-          <span>E-ticaret</span>
+        <button type="button" class="choice-btn active" aria-pressed="true" data-pkg="Yazılım projesi">
+          <strong>Yazılım projesi</strong>
+          <span>Web, mobil, özel yazılım</span>
         </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Saha satış ve sipariş">
-          <strong>Saha satış ve sipariş</strong>
-          <span>B2B</span>
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Sosyal medya yönetimi">
+          <strong>Sosyal medya yönetimi</strong>
+          <span>Aylık</span>
         </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="WhatsApp ile müşteri takibi">
-          <strong>WhatsApp müşteri takibi</strong>
-          <span>CRM</span>
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Bakım ve destek">
+          <strong>Bakım ve destek</strong>
+          <span>Aylık</span>
         </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Özel ürün ve yapay zekâ">
-          <strong>Özel ürün ve yapay zekâ</strong>
-          <span>SaaS / AI</span>
+        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Danışmanlık">
+          <strong>Danışmanlık</strong>
+          <span>Teknik ve girişim</span>
         </button>
       </div>
     </div>
@@ -220,7 +220,7 @@ export function renderPaymentPage(assets: Assets) {
       <p class="lead" style="font-size: 1rem; margin-top: 8px;">Kapsam ve tutar, yazılı teklifinizdeki şartlara göre kesinleştirilir.</p>
     </div>
     <ul class="summary-list">
-      <li><span>Paket: <strong id="paySummaryPkg">Butik mağaza</strong></span></li>
+      <li><span>Hizmet: <strong id="paySummaryPkg">Yazılım projesi</strong></span></li>
       <li><span>Online kart (iyzico / PayTR): <strong>Yakında</strong></span></li>
       <li><span>Sözleşme &amp; fatura: <strong>Teslim öncesi yazılı onay</strong></span></li>
     </ul>
@@ -233,7 +233,7 @@ export function renderPaymentPage(assets: Assets) {
   return layout({
     lang: 'tr',
     title: 'Ödeme ve Tahsilat | 11Hopem',
-    desc: '11Hopem proje ödeme talebi, paket seçimi ve yakında aktif olacak online ödeme kuruluşu entegrasyonu.',
+    desc: '11Hopem proje ödeme talebi, hizmet seçimi ve yakında aktif olacak online ödeme kuruluşu entegrasyonu.',
     canonical: `${SITE}/payment.html`,
     assets,
     body,

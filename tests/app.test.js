@@ -24,7 +24,7 @@ const legal = ['cookie-policy', 'privacy-policy', 'data-protection', 'terms-of-s
 const everyPage = [...marketing, ...legal, '404.html'];
 
 test('Every page exists in every language with its own language, title and description', () => {
-  assert.strictEqual(marketing.length, 42);
+  assert.strictEqual(marketing.length, 36);
   const titles = new Set();
   for (const file of marketing) {
     const html = read(file);
@@ -100,14 +100,14 @@ test('Published folder holds no keys, personal addresses, fake bank accounts or 
   }
 });
 
-test('Work page shows every live project with a logo or a screenshot in every language', () => {
+test('Work page shows every live project with its logo in every language', () => {
   for (const lang of LANGS) {
     const html = read(`${prefix(lang)}references.html`);
     for (const project of projects) {
       assert.ok(html.includes(project.name), `${lang} misses ${project.name}`);
       assert.ok(html.includes(project.text[lang]), `${lang} misses the text of ${project.name}`);
       if (project.url) assert.ok(html.includes(`href="${project.url}" target="_blank"`), `${lang} misses ${project.url}`);
-      assert.ok(html.includes(project.shot ? `/work/${project.shot}.webp` : `/logos/${project.logo}.svg`), `${lang} misses the image of ${project.name}`);
+      assert.ok(html.includes(project.own ? `/logos/${project.logo}.svg` : `/clients/${project.logo}.webp`), `${lang} misses the image of ${project.name}`);
     }
   }
 });
@@ -164,25 +164,21 @@ test('Contact form asks for consent, traps bots and opens a WhatsApp message', (
   const field = (value) => ({ value });
   const listeners = {};
   const visited = [];
-  const options = [{ dataset: {} }, { dataset: { package: 'boutique' } }];
   const form = {
     action: 'https://wa.me/905074902605',
     dataset: { greeting: 'Merhaba' },
     formName: field(' Ayşe '),
     formCompany: field('Örnek & Co'),
-    formNeed: { value: 'Butik mağaza', options },
+    formNeed: { value: 'Butik mağaza' },
     formMessage: field('Mağaza istiyorum'),
     formHoneypot: field(''),
     addEventListener: (type, handler) => { listeners[type] = handler; },
   };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf-8'), {
     document: { querySelectorAll: () => [], addEventListener() {}, getElementById: () => form },
-    location: { search: '?package=boutique', assign: (url) => visited.push(url) },
-    URLSearchParams,
+    location: { assign: (url) => visited.push(url) },
     encodeURIComponent,
   });
-  assert.strictEqual(options[1].selected, true, 'The package from the address must be selected');
-
   listeners.submit({ preventDefault() {} });
   const sent = new URL(visited[0]);
   assert.strictEqual(sent.origin + sent.pathname, 'https://wa.me/905074902605');

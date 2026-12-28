@@ -9,7 +9,7 @@
   const payChoices = document.getElementById('payPackageChoices');
   const payForm = document.getElementById('payRequestForm');
   if (payChoices && payForm) {
-    let selectedPkg = 'Butik mağaza';
+    let selectedPkg = 'Yazılım projesi';
     const pkgEl = document.getElementById('paySummaryPkg');
 
     payChoices.querySelectorAll('.choice-btn').forEach((btn) => {
@@ -33,7 +33,7 @@
       const lines = [
         'Merhaba, 11Hopem ödeme ve fatura talebi oluşturmak istiyorum.',
         `Ad / Firma: ${name}`,
-        `Paket: ${selectedPkg}`,
+        `Hizmet: ${selectedPkg}`,
         `Ödeme türü: ${stage}`,
       ];
       if (ref) lines.push(`Proje / Not: ${ref}`);
