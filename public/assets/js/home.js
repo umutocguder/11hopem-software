@@ -4,8 +4,8 @@ const BARS = [[21,105,141],[39,184,225],[39,269,305],[39,31,56],[39,68,150],[57,
 const CITIES = [[383,175],[187,104],[367,318]];
 // Created by 11Hopem
 // The build puts BARS (the country as upright bars) and CITIES (its three offices) in front of this file.
-// The logo film opens the page. On scroll its letters break into points of light: the first 1 stays, the second turns into
-// the work each [data-scene] section describes.
+// The logo film opens the page and stays pinned while its letters break into points of light from right to left. The first 1
+// goes last and becomes the 1 that stays; next to it stands the work each [data-scene] section describes.
 // Without WebGL 2 or this script the sections keep their own backgrounds, so the page still reads as text.
 const root = document.documentElement;
 const canvas = document.getElementById('scene');
@@ -25,14 +25,18 @@ const blend = (list, at) => {
 /* ---------- Where the visitor is: 2.5 is halfway from the third scene to the fourth ---------- */
 const scenes = [...document.querySelectorAll('[data-scene]')];
 const steps = document.querySelector('.steps');
+const pin = document.querySelector('.pin');
 let edges = [];
 let goal = 0;
 const aim = () => {
   const middle = scrollY + innerHeight / 2;
-  goal = edges.reduce((sum, edge, i) => sum + ease(edge - innerHeight * (i ? 0.32 : 0.45), edge + innerHeight * 0.32, middle), 0);
+  // The first change is longer: it starts with the scroll and ends when the pinned opening has left.
+  goal = edges.reduce((sum, edge, i) => sum + (i || calm ? ease(edge - innerHeight * 0.32, edge + innerHeight * 0.32, middle)
+    : clamp((middle - edge) / innerHeight / 1.3 + 0.97)), 0);
   root.classList.toggle('on-light', scenes[Math.round(goal)].classList.contains('light'));
 };
 const measure = () => {
+  pin.style.top = `${Math.min(0, innerHeight - pin.offsetHeight)}px`; // taller than the screen: its end is shown first
   edges = scenes.slice(1).map((scene) => scene.getBoundingClientRect().top + scrollY);
   aim();
 };
@@ -78,7 +82,7 @@ const skyAt = (at) => {
 
 /* across, up, size, turn, tilt. The text stands on the other side, so Arabic mirrors "across". */
 const WIDE = [
-  [], // where the film is, see draw()
+  [], // the film itself
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => ((i % 2 === 1) !== rtl ? [-0.66, 0, 0.6, 0.42, 0.1] : [0.5, 0, 0.6, -0.42, 0.1])),
   [0, -0.1, 1, 0, 0.34],
   [0.86, 0, 0.58, 0, 0.2],
@@ -165,10 +169,10 @@ const logo = (() => {
   ink.lineWidth = 40;
   for (const line of film.querySelectorAll('g path')) ink.stroke(new Path2D(line.getAttribute('d')));
   for (const bar of film.querySelectorAll('g polygon')) ink.fill(new Path2D(`M${bar.getAttribute('points')}Z`));
-  const { data } = ink.getImageData(0, 0, width, height), inside = [];
-  for (let i = 0; i < width * height; i++) if (data[i * 4 + 3] > 127) inside.push(i);
-  return () => {
-    const i = pick(inside);
+  const { data } = ink.getImageData(0, 0, width, height), first = [], rest = [], gap = 50 * a + e - x; // between the two 1s
+  for (let i = 0; i < width * height; i++) if (data[i * 4 + 3] > 127) (i % width < gap ? first : rest).push(i);
+  return (n) => {
+    const i = pick(n % 4 ? rest : first); // every fourth point belongs to the 1 that stays, here and in the next scenes
     return [((i % width) + random() - width / 2) / (height / 2), 1 - (Math.floor(i / width) + random()) / (height / 2), 0];
   };
 })();
@@ -256,20 +260,30 @@ void main(){
   o=vec4(pow(clamp(k,0.,1.),vec3(1./2.2))+(hash(gl_FragCoord.xy)-.5)/120.,1); // the grain hides colour bands
 }`;
 const DOT_VERTEX = `layout(location=0)in vec3 a;layout(location=1)in vec3 b;layout(location=2)in vec4 r;
-uniform float turnInto,time,aspect,zoom,px,ink,strength;uniform vec2 turn,move;uniform vec3 k[3];out vec4 v;
+uniform float turnInto,time,aspect,zoom,px,ink,strength;uniform vec2 turn,move;uniform vec4 film;uniform vec3 k[3];out vec4 v;
+float sweep(float x){return .03+.5*(1.-x);} // when the front reaches x, 0 left to 1 right
 mat2 rot(float x){float c=cos(x),s=sin(x);return mat2(c,s,-s,c);}
 void main(){
-  float t=clamp(turnInto*1.55-r.x*.55,0.,1.);t=t*t*(3.-2.*t);
+  float t=film.w>0.?1.:clamp(turnInto*1.55-r.x*.55,0.,1.);t=t*t*(3.-2.*t);
   vec3 p=mix(a,b,t);
   p+=2.*t*(1.-t)*vec3(sin(r.y*40.+p.y*3.+time*.6),cos(r.z*40.+p.x*3.),sin(r.w*40.+time*.7));
   p+=.011*vec3(sin(time*1.1+r.y*60.),cos(time*.9+r.z*60.),sin(time+r.w*60.));
   if(r.w>.985)p+=(r.xyz-.5)*vec3(1.6,1.3,1.6);
   p.xz=rot(turn.x)*p.xz;p.yz=rot(turn.y)*p.yz;
   float z=1./(1.-p.z*.24);
-  gl_Position=vec4((p.x*z*zoom+move.x)/aspect,p.y*z*zoom+move.y,0,1);
-  gl_PointSize=px*(.55+r.x*r.x*1.9)*z*(1.+ink*.7);
+  vec2 at=p.xy*z*zoom+move;float size=z,light=clamp(.55+p.z*.55,.18,1.);
+  if(film.w>0.){ // the sweep over the logo; draw() cuts the film at the same place
+    bool stays=gl_VertexID%4==0;
+    float gone=turnInto-sweep(a.x/film.w*.5+.5);
+    t=clamp((gone-(stays?0.:r.x*.1))/.42,0.,1.);t=t*t*t*(t*(t*6.-15.)+10.);
+    vec2 drift=vec2(sin(a.y*2.6+a.x*1.3+r.y*1.7),cos(a.x*2.1+r.z*1.7))*.13+(r.yz-.5)*.3;
+    at=mix(a.xy*film.x+film.yz,at,t)+drift*sin(t*3.1416)*(stays?.12:1.);
+    size=mix(.62,z,t);light=mix(1.,light,t)*smoothstep(-.02,.02,gone);
+  }
+  gl_Position=vec4(at.x/aspect,at.y,0,1);
+  gl_PointSize=px*(.55+r.x*r.x*1.9)*size*(1.+ink*.7);
   float g=clamp(p.y*.42+.5+p.x*.12,0.,1.);
-  v=vec4(g<.5?mix(k[0],k[1],g*2.):mix(k[1],k[2],g*2.-1.),strength*(.35+.65*r.y)*clamp(.55+p.z*.55,.18,1.));
+  v=vec4(g<.5?mix(k[0],k[1],g*2.):mix(k[1],k[2],g*2.-1.),strength*(.35+.65*r.y)*light);
 }`;
 const DOT_PIXEL = `in vec4 v;uniform float ink;out vec4 o;
 void main(){float a=v.a*smoothstep(1.,.15,length(gl_PointCoord-.5)*2.);if(a<.01)discard;o=vec4(pow(v.rgb,vec3(1./2.2))*a,a*ink);}`;
@@ -370,10 +384,10 @@ function start() {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     const narrow = innerWidth < 860, aspect = w / h, i = Math.min(Math.floor(at), SHAPES.length - 2), fit = narrow ? 1 : Math.min(1, aspect / 1.6);
-    const places = narrow ? NARROW : WIDE, { left, top, width, height } = film.getBoundingClientRect(), loose = at < 1 ? ease(0.13, 1, at) : 1; // the points hold the logo until the film has faded
-    places[0] = [((left + width / 2) / canvas.clientWidth * 2 - 1) / 0.86, 1 - (top + height / 2) / canvas.clientHeight * 2, height / canvas.clientHeight / fit, 0, 0];
-    const pose = blend(places, at < 1 ? loose : at), pair = [shape(i), shape(i + 1)];
-    film.style.opacity = 1 - ease(0.04, 0.16, at);
+    const pose = blend(narrow ? NARROW : WIDE, Math.max(1, at)), pair = [shape(i), shape(i + 1)];
+    const { left, top, width, height } = film.getBoundingClientRect(), tall = canvas.clientHeight;
+    pin.style.setProperty('--cut', clamp(1 - (at - 0.03) / 0.5, -0.1, 1.1));
+    pin.style.setProperty('--gone', calm ? 0 : ease(0.12, 0.4, at));
     gl.bindVertexArray(points);
     pair.forEach((buffer, slot) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -386,15 +400,16 @@ function start() {
     // The three stages scroll away with their text instead of standing behind the section that follows.
     const away = clamp((innerHeight / 2 - list.top - list.height / 2) / innerHeight) * 2 * ease(STEPS - 0.6, STEPS, at) * ease(STEPS + 1, STEPS + 0.4, at);
     const spin = Math.max(0, 1 - Math.abs(at - PRODUCTS)) * time * 0.12;
-    gl.uniform1f(u.turnInto, i ? at - i : loose);
+    gl.uniform1f(u.turnInto, at - i);
+    gl.uniform4f(u.film, height / tall, ((left + width / 2) * 2 - canvas.clientWidth) / tall, 1 - (top + height / 2) / tall * 2, i ? 0 : width / height);
     gl.uniform1f(u.time, time);
     gl.uniform1f(u.aspect, aspect);
     gl.uniform1f(u.zoom, pose[2] * fit);
     gl.uniform1f(u.px, h / (narrow ? 300 : 330));
-    gl.uniform2f(u.turn, pose[3] + (Math.sin(time * 0.35) * 0.13 + mx * 0.16) * loose + spin, pose[4] - my * 0.09 * loose);
+    gl.uniform2f(u.turn, pose[3] + Math.sin(time * 0.35) * 0.13 + mx * 0.16 + spin, pose[4] - my * 0.09);
     gl.uniform2f(u.move, pose[0] * aspect * 0.86, pose[1] + away);
     gl.uniform3fv(u.k, blend(DOT, at));
-    gl.uniform1f(u.strength, ease(0.01, 0.08, at) * (narrow ? 1 - 0.72 * Math.max(0, 1 - Math.abs(at - PRODUCTS)) : 1));
+    gl.uniform1f(u.strength, narrow ? 1 - 0.72 * Math.max(0, 1 - Math.abs(at - PRODUCTS)) : 1);
     gl.uniform1f(u.ink, ease(CLIENTS - 0.6, CLIENTS - 0.2, at) - ease(CLIENTS + 0.2, CLIENTS + 0.6, at)); // dark dots on the light scene
     gl.drawArrays(gl.POINTS, 0, count);
 

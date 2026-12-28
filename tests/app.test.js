@@ -301,6 +301,7 @@ test('Home page has one section for every shape its script draws, and reads with
     const scenes = html.split(/<section(?=[^>]* data-scene)/).length - 1;
     for (const list of ['SKY', 'SHAPES']) assert.strictEqual(count(list), scenes, `${lang}: ${list} does not match the sections`);
     assert.match(html, /<script src="\/assets\/js\/home\.js\?v=[0-9a-f]{8}" defer>/);
+    assert.match(html, /<div class="pin">[\s\S]*?class="film"/, `${lang}: home.js needs the pinned logo film`);
     assert.match(html, /<link rel="stylesheet" href="\/assets\/css\/home\.css\?v=/);
     const text = html.replace(/<[^>]*>/g, '');
     for (const { title, text: about } of copies[lang].offer.items) assert.ok(text.includes(title) && text.includes(about), `${lang} home page misses ${title}`);

@@ -34,9 +34,12 @@
 /* One scene, one thing we do: text on one side, the shape on the other */
 .home .one { display: grid; align-items: center; min-height: 128vh; padding-block: 0; }
 .home .one > div { width: min(42rem, 42vw); }
-.home .first { min-height: 112vh; }
-.home .first { grid-template-columns: min(50rem, 52vw) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); }
-.home .first > div { width: auto; }
+.home .first { display: block; min-height: 0; }
+.home .first > .pin { position: sticky; display: grid; grid-template-columns: min(50rem, 52vw) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: center; width: auto; min-height: 100vh; padding-block: 84px; }
+/* The opening stays on screen while home.js turns the logo into points; --cut and --gone come from there */
+.moves .first::after { content: ''; display: block; height: 80vh; }
+.live .pin .film { mask: linear-gradient(90deg, #000 calc(var(--cut, 1.1) * 100% - 3%), transparent calc(var(--cut, 1.1) * 100% + 1%)); }
+.live .pin :is(div:not(:focus-within), .mark:not(:focus-visible) span) { opacity: calc(1 - var(--gone, 0)); }
 .home [data-read]:nth-of-type(even) > div { justify-self: end; }
 .home .one p { max-width: 36ch; margin-top: 1.4rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.55; }
 .home .first p { font-size: clamp(1.2rem, 1.9vw, 1.7rem); }
@@ -75,7 +78,8 @@
 @media (max-width: 860px) {
   .home .one { align-items: end; padding-bottom: 24vh; }
   .home :is(.one, .first) > div, .home .half { width: auto; }
-  .home .first { grid-template-columns: minmax(0, 1fr); align-content: end; min-height: 100svh; padding-bottom: 7vh; }
+  .home .first { padding-bottom: 0; }
+  .home .first > .pin { grid-template-columns: minmax(0, 1fr); align-content: end; min-height: 100svh; padding-bottom: 7vh; }
   .home .brief { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home .brief li > * { padding-inline: 2px; }
   .home .steps > :is(ol, ul), .home .ask, .home .places ul { grid-template-columns: minmax(0, 1fr); }

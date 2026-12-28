@@ -268,9 +268,9 @@ const views: Record<Page, (lang: Lang, c: Copy) => string> = {
     const ps = PORTAL_SECTION_COPY[lang];
     const last = c.offer.items.length - 1;
     return `<canvas id="scene" aria-hidden="true"></canvas>
-<section class="one first dark" data-scene><div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
+<section class="one first dark" data-scene><div class="pin"><div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
 <div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div>
-${intro(c)}</section>
+${intro(c)}</div></section>
 <h2 class="unseen">${c.offer.title}</h2>
 ${each(c.offer.items, (o, i) => `<section class="one dark" data-scene data-read><div><h3>${words(o.title)}</h3><p>${o.text}</p>${i === last ? `
 <div class="actions"><a class="button ghost" href="${path(lang, 'services')}">${c.services.title}</a></div>` : ''}</div></section>

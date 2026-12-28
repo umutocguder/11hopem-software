@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.12.1: Logodan toza geçiş yeniden yapıldı
+- **Umut'un isteği:** Açılıştaki geçiş kötü duruyordu, iyileştirilsin.
+- Logo ekranda sabit durur, harfler sağdan sola tane tane çözülür, en son ilk 1 kalkar ve sahnedeki büyük 1 olur. Başlık ve düğmeler bu sırada silinir. Filmin kesildiği yer (`--cut`) ile noktaların kalktığı yer (`sweep`) aynı formülden gelir; biri değişirse öbürü de değişmelidir. Açılış 80vh boyunca sabit kalır; ekrandan uzunsa önce sonu görünür.
+- Yayın öncesi dokuz madde: (1) Telif: yeni dosya yok, çizim kendi kodumuz. (2) Yasal açık: yeni iddia ya da söz yok. (3) Müşteri izinleri: müşteri bilgisi değişmedi. (4) Çerez: yeni çerez ya da dış istek yok. (5) Metinler: değişmedi. (6) Gerçeklik: sayı ya da bilgi değişmedi. (7) Sızma: form ve sunucu değişmedi. (8) Geliştirici sorumluluğu: 85 test geçti; altı dil, 360 ile 1440 piksel arası taşma, yatay telefon ve hareketsiz hâl denendi; klavyeyle gelen düğmeler silinmez. (9) Projeye özel risk: gerçek telefonda denenmedi; alçak ekranlı telefonda uzun başlıklı dillerde logo dağılmadan yukarı kayar.
+
 ### [2026-12-28] v2.12.0: Ana sayfa logo filmiyle açılır
 - **Umut'un isteği:** Geçişler kalsın, ilk 11 tozdan yapılmasın, eskisi gibi olsun.
 - Açılışta on bir dolu çubuk dizilir ve 11Hopem yazısına dönüşür, "Sesli izle" düğmesi ana sayfaya da geldi. Aşağı kaydırınca yazı durduğu yerde ışık noktalarına dağılır ve yapay zekâ sahnesine geçer. Noktaların yeri filmin son karesinden okunur (`site/home.js` içinde `logo`), bu yüzden `home.js` sayfada `intro.js`'ten önce gelir. Sayfa sonundaki 11 noktalardan kalır, film Hakkımızda sayfasında da durur.
