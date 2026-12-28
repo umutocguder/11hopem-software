@@ -136,10 +136,12 @@ test('Site lists every client, family, archive and product project', () => {
   }
 });
 
-test('Every product of ours is named 11 and only live projects have an address', () => {
+test('Every product of ours is named 11 and opens at its own 11 address', () => {
   for (const project of projects) {
-    if (project.own) assert.match(project.name, /^11[A-Z]/);
-    if (project.status) assert.ok(!project.url, `${project.name} has both a status and an address`);
+    if (project.own) {
+      assert.match(project.name, /^11[A-Z]/);
+      assert.equal(project.url, `https://${project.name.toLowerCase()}.11hopem.com`);
+    } else if (project.status) assert.ok(!project.url, `${project.name} has both a status and an address`);
   }
 });
 

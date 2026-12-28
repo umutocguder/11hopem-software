@@ -247,7 +247,7 @@ export function renderStatusPage(assets: Assets) {
       const link = p.url
         ? `<a href="${p.url}" ${EXTERNAL}>${p.url.replace(/^https?:\/\//, '')}</a>`
         : p.status ? '' : 'App Store (iOS / iPad)';
-      const badge = p.url
+      const badge = p.url && !p.status
         ? '<span class="status-badge ok">Yayında</span>'
         : `<span class="status-badge">${p.status ? tr.work[p.status] : 'Mağazada'}</span>`;
       return `<tr><td><strong>${p.name}</strong></td><td>${group}</td><td>${link}</td><td>${badge}</td></tr>`;

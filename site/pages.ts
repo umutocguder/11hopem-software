@@ -182,7 +182,7 @@ const close = (c: Copy) => `<section class="close"><div class="wrap">
 
 const projectList = (lang: Lang, own: boolean, brief = false) => `<ul class="${own ? 'projects' : 'clients'}${brief ? ' brief' : ''}">${each(projects.filter((p) => Boolean(p.own) === own), (p) => {
   const body = `<img src="/assets/images/${own ? `logos/${p.logo}.svg` : `clients/${p.logo}.webp`}" alt="" loading="lazy"><strong>${p.name}</strong>${brief ? '' : `<span>${p.text[lang]}</span>`}`;
-  if (p.url) return `<li><a href="${p.url}" ${EXTERNAL}>${body}${brief ? '' : `<em>${copies[lang].work.visit}</em>`}</a></li>`;
+  if (p.url) return `<li><a href="${p.url}" ${EXTERNAL}>${body}${brief ? '' : `<em>${copies[lang].work[p.status ?? 'visit']}</em>`}</a></li>`;
   return `<li><div>${body}${brief ? '' : `<em>${copies[lang].work[p.status ?? 'appStore']}</em>`}</div></li>`;
 })}</ul>`;
 

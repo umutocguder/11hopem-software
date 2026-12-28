@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.7.0: ürün bağlantıları 11'li adreslere gider
+- `site/projects.ts` içindeki 33 ürün `11ad.11hopem.com` adresine bağlanır; geliştirilen beş ürün de adres taşır, yanında "Geliştiriliyor" yazar.
+- `design/styles/build.ts`: Umut'un seçmesi için üç ana sayfa tarzı (Gece, Dizin, Afiş) ve altı slogan. Siteye henüz uygulanmadı.
+- **Yayın listesi:** Telif, izin, çerez, metin ve güvenlik v2.6.0 ile aynı; yalnız bağlantılar değişti. Gerçeklik: yayında olmayan ürün "Geliştiriliyor" etiketiyle durur. Projeye özel risk: kırık bağlantı; 33 adres yayından önce tek tek açıldı.
+
 ### [2026-12-28] Her SaaS 11'li adresinde açılıyor
 - **Umut'un isteği:** her ürün `11ad.11hopem.com` adresinde görülebilsin. Eski kısa adresler çalışmaya devam eder.
 - Yayındaki sekiz ürün Cloudflare Pages'ta, 20 araç 11Suite'te (`v1.1.2`) yeni adresini aldı. 11Clinics kapalı önizlemeyle açıldı: ana sayfa ve örnek klinik, kayıt yok.
