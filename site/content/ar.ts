@@ -36,6 +36,7 @@ export const ar: Copy = {
     ],
   },
   work: {
+    still: 'إيقاف حركة الشعارات',
     title: 'أعمالنا',
     all: 'كل الأعمال',
     clients: 'لعملائنا',

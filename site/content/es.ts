@@ -36,6 +36,7 @@ export const es: Copy = {
     ],
   },
   work: {
+    still: 'Detener los logotipos',
     title: 'Nuestros proyectos',
     all: 'Todos los proyectos',
     clients: 'Para nuestros clientes',

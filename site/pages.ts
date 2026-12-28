@@ -180,6 +180,13 @@ const close = (c: Copy) => `<section class="close"><div class="wrap">
 <div class="actions"><a class="button" href="${whatsapp(c)}" ${EXTERNAL}>${c.close.whatsapp}</a><a class="button ghost" href="tel:${PHONE.replaceAll(' ', '')}">${c.close.call} <span dir="ltr">${PHONE}</span></a></div>
 </div></section>`;
 
+// The list is printed twice so the loop has no seam; the second copy is hidden from keyboards and screen readers.
+const clientStrip = (c: Copy) => `<div class="strip" dir="ltr"><ul>${each([false, true], (copy) => each(projects.filter((p) => !p.own), (p) => {
+  const body = `<img src="/assets/images/clients/${p.logo}.webp" alt=""><strong>${p.name}</strong>`;
+  return `<li${copy ? ' aria-hidden="true"' : ''}>${p.url ? `<a href="${p.url}" ${EXTERNAL}${copy ? ' tabindex="-1"' : ''}>${body}</a>` : `<div>${body}</div>`}</li>`;
+}))}</ul></div>
+<div class="wrap"><label class="still"><input type="checkbox">${c.work.still}</label></div>`;
+
 const projectList = (lang: Lang, own: boolean, brief = false) => `<ul class="${own ? 'projects' : 'clients'}${brief ? ' brief' : ''}">${each(projects.filter((p) => Boolean(p.own) === own), (p) => {
   const body = `<img src="/assets/images/${own ? `logos/${p.logo}.svg` : `clients/${p.logo}.webp`}" alt="" loading="lazy"><strong>${p.name}</strong>${brief ? '' : `<span>${p.text[lang]}</span>`}`;
   if (p.url) return `<li><a href="${p.url}" ${EXTERNAL}>${body}${brief ? '' : `<em>${copies[lang].work[p.status ?? 'visit']}</em>`}</a></li>`;
@@ -264,9 +271,9 @@ ${intro(c)}
 <ul class="offer">${each(c.offer.items, (o) => `<li><h3>${o.title}</h3><p>${o.text}</p></li>`)}</ul>
 <a class="button solid" href="${path(lang, 'services')}">${c.services.title}</a>
 </div></section>
-<section class="section tint" id="work"><div class="wrap">
-<h2>${c.work.clients}</h2>
-${projectList(lang, false, true)}
+<section class="section tint" id="work"><div class="wrap"><h2>${c.work.clients}</h2></div>
+${clientStrip(c)}
+<div class="wrap">
 <h2>${c.work.own}</h2>
 ${projectList(lang, true, true)}
 <a class="button solid" href="${path(lang, 'work')}">${c.work.all} (${projects.length})</a>

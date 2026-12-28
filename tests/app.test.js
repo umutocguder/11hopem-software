@@ -51,6 +51,16 @@ test('Translations hold different text, not copies of another language', () => {
   }
 });
 
+test('The home page slides every client logo twice for a seamless loop and can be stopped', () => {
+  const clients = projects.filter((p) => !p.own);
+  for (const lang of LANGS) {
+    const [strip, after] = read(`${prefix(lang)}index.html`).split('class="strip"')[1].split('class="still"');
+    assert.strictEqual(strip.split('<li').length - 1, clients.length * 2, lang);
+    assert.strictEqual(strip.split('<li aria-hidden="true"').length - 1, clients.length, lang);
+    assert.ok(after.includes(copies[lang].work.still), lang);
+  }
+});
+
 test('Work areas have the same shape in every language and reach the pages', () => {
   const shape = (l) => [copies[l].offer.items.length, copies[l].ai.items.length, copies[l].services.groups.map((g) => g.items.map((i) => i.tools ?? ''))];
   for (const lang of LANGS) {

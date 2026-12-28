@@ -2,6 +2,10 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.9.0: Kayan müşteri logoları
+- Ana sayfadaki "Müşterilerimiz için" bölümünde logolar yana kayan bir şerit oldu. Üzerine gelince, klavyeyle gezince ya da "Logoları durdur" kutusuyla durur. Hareketi azalt ayarı açık olanlara sabit ve elle kaydırılan liste görünür. İşler sayfasındaki açıklamalı liste değişmedi.
+- Yayın öncesi dokuz madde: (1) Telif: yeni görsel yok, müşterilerin kendi logoları kullanılıyor. (2) Yasal açık: yeni iddia ya da vaat yok. (3) Müşteri izinleri: zaten yayında olan on iki iş, yeni ad eklenmedi. (4) Çerez: yeni çerez ya da dış istek yok. (5) Metinler: tek yeni metin durdurma kutusu, altı dilde. (6) Gerçeklik: liste `site/projects.ts` dosyasından gelir. (7) Sızma: form ya da sunucu değişmedi, yeni betik yok, gizli bilgi taraması temiz. (8) Geliştirici sorumluluğu: 83 test geçti, dikiş ve durma masaüstü, telefon ve Arapçada ölçüldü. (9) Projeye özel risk: hareketten rahatsız olanlar için durdurma var.
+
 ### [2026-12-28] Dört örnek site taslağı
 - `design/styles/build.ts` artık büyük yazılım şirketlerinin sayfa düzeninden yola çıkan dört taslak üretir: Danışman, Ürün rafı, Vitrin, Defterden yazılıma. Önceki üç taslak (Gece, Dizin, Afiş) git geçmişindedir. Yayındaki site değişmedi.
 

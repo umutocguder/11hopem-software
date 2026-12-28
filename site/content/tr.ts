@@ -36,6 +36,7 @@ export const tr: Copy = {
     ],
   },
   work: {
+    still: 'Logoları durdur',
     title: 'İşlerimiz',
     all: 'Bütün işler',
     clients: 'Müşterilerimiz için',

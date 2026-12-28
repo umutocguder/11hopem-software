@@ -94,11 +94,32 @@ p { text-wrap: pretty; max-width: 62ch; }
 .clients em { margin-top: 6px; font-style: normal; font-weight: 600; color: var(--deep); }
 .clients div em { color: #4a4363; }
 .clients a:hover :is(strong, em) { text-decoration: underline; }
-.clients.brief { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); }
-.clients.brief img { height: 130px; padding: 22px 26px; }
-.clients.brief strong { font-size: 1.0625rem; font-weight: 600; }
 
-.clients + h2 { margin-top: clamp(56px, 7vw, 96px); }
+
+.strip { overflow: hidden; margin-top: clamp(32px, 4vw, 56px); }
+.strip ul { display: flex; gap: 20px; width: max-content; }
+.strip li > * { display: grid; justify-items: center; width: clamp(168px, 17vw, 232px); text-decoration: none; }
+.strip img { width: 100%; height: clamp(104px, 10vw, 140px); margin-bottom: 14px; padding: 22px 26px; object-fit: contain; border: 1px solid var(--rule); border-radius: 6px; background: #fff; transition: border-color .2s; }
+.strip a:hover img { border-color: var(--night); }
+.strip a:hover strong { text-decoration: underline; }
+.strip strong { font-weight: 600; }
+.strip a:focus-visible { outline-offset: -3px; }
+.still { display: none; margin-top: 20px; gap: 10px; align-items: center; width: max-content; min-height: 24px; font-size: 1rem; color: var(--soft); cursor: pointer; }
+.still input { width: 18px; height: 18px; }
+#work .wrap ~ .wrap h2 { margin-top: clamp(48px, 6vw, 80px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .strip { overflow-x: auto; }
+  .strip [aria-hidden] { display: none; }
+  .strip ul { padding-inline: var(--gutter); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes strip { to { transform: translateX(calc(-50% - 10px)); } }
+  .strip ul { animation: strip 60s linear infinite; }
+  .strip:is(:hover, :focus-within) ul, #work:has(.still :checked) .strip ul { animation-play-state: paused; }
+  .still { display: flex; }
+}
 
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); column-gap: clamp(24px, 4vw, 64px); }
 .projects li { border-top: 1px solid var(--rule); }
@@ -206,8 +227,6 @@ p { text-wrap: pretty; max-width: 62ch; }
   .split:has(.rows) h2 { position: static; }
   .steps ol, .split .wrap, .limits .wrap, .offer, .contact, .offices, .rows li, .split .rows li { grid-template-columns: 1fr; }
   .offer li:nth-child(n) { padding-inline: 0; border-inline: 0; }
-  .clients.brief { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
-  .clients.brief img { height: 104px; padding: 16px; }
   .map text { font-size: 44px; }
   .foot .wrap { grid-template-columns: 1fr 1fr; }
   .foot .address { grid-column: 1 / -1; }

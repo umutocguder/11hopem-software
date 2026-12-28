@@ -36,6 +36,7 @@ export const de: Copy = {
     ],
   },
   work: {
+    still: 'Logos anhalten',
     title: 'Unsere Projekte',
     all: 'Alle Projekte',
     clients: 'Für unsere Kunden',

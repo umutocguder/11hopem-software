@@ -36,6 +36,7 @@ export const en: Copy = {
     ],
   },
   work: {
+    still: 'Pause the logos',
     title: 'Our work',
     all: 'All work',
     clients: 'For our clients',
