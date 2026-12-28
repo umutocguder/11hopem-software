@@ -27,7 +27,7 @@ export type Copy = {
   meta: Record<Page, { title: string; desc: string }>;
   hero: { title: string; lead: string; second: string };
   bridge: { title: string; lead: string; rows: Four<{ from: string; to: string }> };
-  work: Record<'title' | 'lead' | 'all' | 'clients' | 'own' | 'appStore' | 'visit', string>;
+  work: Record<'title' | 'lead' | 'all' | 'clients' | 'own' | 'appStore' | 'visit' | 'building' | 'offline', string>;
   steps: { title: string; items: [Item, Item, Item] };
   close: Record<'title' | 'lead' | 'whatsapp' | 'call', string>;
   services: { title: string; lead: string; items: (Item & { tools: string })[] };
@@ -52,5 +52,7 @@ export type Project = {
   logo: string;
   own?: true;
   shot?: string;
+  /** Set only when there is no public address to open. */
+  status?: 'building' | 'offline';
   text: Record<Lang, string>;
 };

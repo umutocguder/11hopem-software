@@ -11,7 +11,7 @@ export const de: Copy = {
   cta: 'Projekt beschreiben',
   meta: {
     home: { title: '11Hopem | Mobile Apps, Onlineshops und KI', desc: '11Hopem entwickelt mobile Apps, Onlineshops, Außendienst-Lösungen und KI-Software. Design, Entwicklung und Start übernimmt ein Team in Ankara.' },
-    work: { title: 'Projekte | 11Hopem', desc: 'Websites, mobile Apps und Softwareprodukte von 11Hopem, die heute online sind. Jedes Projekt lässt sich unter seiner eigenen Adresse öffnen und testen.' },
+    work: { title: 'Projekte | 11Hopem', desc: 'Websites, mobile Apps und Softwareprodukte von 11Hopem. Jedes Projekt, das online ist, lässt sich unter seiner eigenen Adresse öffnen und testen.' },
     services: { title: 'Leistungen | 11Hopem', desc: 'Apps für iOS und Android, Websites, Onlineshops, KI, Zahlungen, vernetzte Geräte und Code-Prüfung. Was 11Hopem entwickelt und was dazugehört.' },
     packages: { title: 'Pakete | 11Hopem', desc: 'Pakete für Boutiquen, Außendienst, Kundenbetreuung über WhatsApp und eigene Produkte. Hier steht genau, was in jedem Paket enthalten ist.' },
     ai: { title: 'KI | 11Hopem', desc: 'Assistenten, die Bestellungen über WhatsApp annehmen, Suche in Ihren Dokumenten und Abläufe, die Rechnungen lesen. So verbinden wir KI mit Ihrer Arbeit.' },
@@ -34,13 +34,15 @@ export const de: Copy = {
     ],
   },
   work: {
-    title: 'Projekte, die online sind',
-    lead: 'Öffnen und ausprobieren.',
+    title: 'Unsere Projekte',
+    lead: 'Was online ist, können Sie öffnen und ausprobieren.',
     all: 'Alle Projekte',
     clients: 'Für unsere Kunden',
     own: 'Eigene Produkte',
     appStore: 'Im App Store',
     visit: 'Website öffnen',
+    building: 'In Entwicklung',
+    offline: 'Nicht online',
   },
   steps: {
     title: 'So läuft es ab',

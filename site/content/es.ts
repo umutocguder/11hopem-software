@@ -11,7 +11,7 @@ export const es: Copy = {
   cta: 'Cuéntenos su proyecto',
   meta: {
     home: { title: '11Hopem | Apps móviles, tiendas online e IA', desc: '11Hopem desarrolla apps móviles, tiendas online, herramientas de venta en ruta e IA. Un solo equipo en Ankara diseña, desarrolla y publica.' },
-    work: { title: 'Proyectos | 11Hopem', desc: 'Sitios web, apps móviles y productos de software creados por 11Hopem y en línea hoy. Puede abrir cada uno en su propia dirección y probarlo.' },
+    work: { title: 'Proyectos | 11Hopem', desc: 'Sitios web, apps móviles y productos de software creados por 11Hopem. Puede abrir los que están en línea en su propia dirección y probarlos.' },
     services: { title: 'Servicios | 11Hopem', desc: 'Apps para iOS y Android, sitios web, tiendas online, IA, pagos, dispositivos conectados y auditoría de código. Qué hace 11Hopem y qué incluye.' },
     packages: { title: 'Paquetes | 11Hopem', desc: 'Paquetes para boutiques, venta en ruta, seguimiento de clientes por WhatsApp y productos a medida. Aquí se detalla lo que incluye cada uno.' },
     ai: { title: 'IA | 11Hopem', desc: 'Asistentes que toman pedidos por WhatsApp, búsqueda en sus documentos y procesos que leen facturas. Así conectamos la IA con su trabajo diario.' },
@@ -34,13 +34,15 @@ export const es: Copy = {
     ],
   },
   work: {
-    title: 'Proyectos en línea',
-    lead: 'Ábralos y pruébelos.',
+    title: 'Nuestros proyectos',
+    lead: 'Abra y pruebe los que están en línea.',
     all: 'Todos los proyectos',
     clients: 'Para nuestros clientes',
     own: 'Productos propios',
     appStore: 'En el App Store',
     visit: 'Abrir sitio',
+    building: 'En desarrollo',
+    offline: 'No está en línea',
   },
   steps: {
     title: 'Cómo avanzamos',

@@ -11,7 +11,7 @@ export const en: Copy = {
   cta: 'Tell us your project',
   meta: {
     home: { title: '11Hopem | Mobile apps, online stores and AI', desc: '11Hopem builds mobile apps, online stores, field sales tools and AI software. One team in Ankara handles the design, the build and the launch.' },
-    work: { title: 'Work | 11Hopem', desc: 'Websites, mobile apps and software products built by 11Hopem and live today. Open any of them at its own address and try it for yourself.' },
+    work: { title: 'Work | 11Hopem', desc: 'Websites, mobile apps and software products built by 11Hopem. Open any live project at its own address and try it for yourself.' },
     services: { title: 'Services | 11Hopem', desc: 'iOS and Android apps, websites, online stores, AI, payments, connected devices and code audits. What 11Hopem builds and what each service covers.' },
     packages: { title: 'Packages | 11Hopem', desc: 'Packages for boutique stores, field sales, WhatsApp customer follow-up and custom products. See exactly what each one includes before you ask.' },
     ai: { title: 'AI | 11Hopem', desc: 'Assistants that take orders on WhatsApp, search that answers from your documents and flows that read invoices. How we connect AI to your daily work.' },
@@ -34,13 +34,15 @@ export const en: Copy = {
     ],
   },
   work: {
-    title: 'Work that is live',
-    lead: 'Open them and try them.',
+    title: 'Our work',
+    lead: 'Open the live ones and try them.',
     all: 'All work',
     clients: 'For our clients',
     own: 'Our own products',
     appStore: 'On the App Store',
     visit: 'Open site',
+    building: 'In development',
+    offline: 'Not online',
   },
   steps: {
     title: 'How it goes',

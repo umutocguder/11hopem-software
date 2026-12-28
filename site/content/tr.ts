@@ -11,7 +11,7 @@ export const tr: Copy = {
   cta: 'Projenizi anlatın',
   meta: {
     home: { title: '11Hopem | Mobil uygulama, e-ticaret ve yapay zekâ', desc: '11Hopem mobil uygulama, e-ticaret, saha satış ve yapay zekâ yazılımları geliştirir. Tasarımı, yazılımı ve yayını Ankara’daki aynı ekip yapar.' },
-    work: { title: 'İşler | 11Hopem', desc: '11Hopem tarafından geliştirilen ve bugün yayında olan web siteleri, mobil uygulamalar ve yazılım ürünleri. Hepsini kendi adresinde açıp inceleyebilirsiniz.' },
+    work: { title: 'İşler | 11Hopem', desc: '11Hopem tarafından geliştirilen web siteleri, mobil uygulamalar ve yazılım ürünleri. Yayında olanları kendi adresinde açıp inceleyebilirsiniz.' },
     services: { title: 'Hizmetler | 11Hopem', desc: 'iOS ve Android uygulama, web sitesi, e-ticaret, yapay zekâ, ödeme sistemi, cihaz bağlantısı ve kod denetimi. 11Hopem’in yaptığı işler ve kapsamları.' },
     packages: { title: 'Paketler | 11Hopem', desc: 'Butik e-ticaret, saha satış, WhatsApp ile müşteri takibi ve özel ürün geliştirme paketleri. Her paketin içinde neler olduğu burada tek tek yazılı.' },
     ai: { title: 'Yapay zekâ | 11Hopem', desc: 'WhatsApp’tan sipariş alan asistan, belgelerinizden cevap veren arama ve faturayı okuyup sisteme işleyen akışlar. Yapay zekâyı işinize nasıl bağladığımız.' },
@@ -34,13 +34,15 @@ export const tr: Copy = {
     ],
   },
   work: {
-    title: 'Yayında olan işler',
-    lead: 'Açıp deneyebilirsiniz.',
+    title: 'İşlerimiz',
+    lead: 'Yayında olanları açıp deneyebilirsiniz.',
     all: 'Bütün işler',
     clients: 'Müşterilerimiz için',
     own: 'Kendi ürünlerimiz',
     appStore: 'App Store’da',
     visit: 'Siteyi aç',
+    building: 'Geliştiriliyor',
+    offline: 'Yayında değil',
   },
   steps: {
     title: 'Nasıl ilerliyoruz',

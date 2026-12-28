@@ -11,7 +11,7 @@ export const fr: Copy = {
   cta: 'Décrire votre projet',
   meta: {
     home: { title: '11Hopem | Applications, boutiques en ligne et IA', desc: '11Hopem développe des applications mobiles, des boutiques en ligne, des outils de vente terrain et de l’IA. Design, développement et mise en ligne à Ankara.' },
-    work: { title: 'Projets | 11Hopem', desc: 'Sites web, applications mobiles et logiciels créés par 11Hopem et en ligne aujourd’hui. Ouvrez-les et essayez-les à leur propre adresse.' },
+    work: { title: 'Projets | 11Hopem', desc: 'Sites web, applications mobiles et logiciels créés par 11Hopem. Ouvrez et essayez ceux qui sont en ligne à leur propre adresse.' },
     services: { title: 'Services | 11Hopem', desc: 'Applications iOS et Android, sites web, boutiques, IA, paiement, objets connectés et audit de code. Ce que fait 11Hopem et ce qui est compris.' },
     packages: { title: 'Forfaits | 11Hopem', desc: 'Forfaits pour boutiques, vente terrain, suivi client sur WhatsApp et produits sur mesure. Le contenu de chacun est détaillé ici, point par point.' },
     ai: { title: 'IA | 11Hopem', desc: 'Assistants qui prennent des commandes sur WhatsApp, recherche dans vos documents et lecture de factures. Comment nous relions l’IA à votre travail.' },
@@ -34,13 +34,15 @@ export const fr: Copy = {
     ],
   },
   work: {
-    title: 'Des projets en ligne',
-    lead: 'Ouvrez-les et essayez-les.',
+    title: 'Nos projets',
+    lead: 'Ouvrez et essayez ceux qui sont en ligne.',
     all: 'Tous les projets',
     clients: 'Pour nos clients',
     own: 'Nos propres produits',
     appStore: 'Sur l’App Store',
     visit: 'Ouvrir le site',
+    building: 'En développement',
+    offline: 'Hors ligne',
   },
   steps: {
     title: 'Comment nous avançons',

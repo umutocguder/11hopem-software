@@ -2,6 +2,13 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-28] v2.5.0: bütün işler listede, ürünler 11 adıyla
+- **Umut'un isteği:** `11hopem-customers`, `11hopem-family`, arşivdeki müşteri işleri ve bütün SaaS ürünleri her zaman listelensin; ürün adları 11 ile başlasın, logoları markadan gelsin.
+- Sekiz ürün yeni adını ve ikonunu aldı: 11Takes, 11Doors, 11Vows, 11Posts, 11Payoffs, 11Prompts, 11Users, 11Replies. Eklenen işler: Akıllı Sınav Platformu, Fit Queen Club, Custom Rugs; hazırlanan ürünler: 11Clinics, 11Interviews, 11Muselum, 11Hama, 11Hearings.
+- Yayında olmayan iş adres almaz, "Geliştiriliyor" ya da "Yayında değil" etiketi alır (`status`).
+- **Otomatik denetim:** `tests/app.test.js` bilgisayardaki proje klasörlerini listeyle karşılaştırır; sitede olmayan klasörde test kalır. Kişisel klasörler `~/Job/archived/.not-on-site` dosyasında durur.
+- **Yayın listesi:** Telif: ikonlar kendi çizimimiz, yazı tipi Archivo (SIL OFL, lisansı yanında). Yasal açık: yeni metin ve veri toplama yok. Müşteri izinleri: üç işin eklenmesini Umut istedi; halı işi başka markanın adı ve logosu olmadan yazıldı. Çerez: yeni çerez yok. Metinler: altı dilde güncel. Gerçeklik: adresler tek tek açıldı, yayında olmayanlar etiketli. Sızma testi: gitleaks temiz, 11Takes ve 11Prompts sayfalarından kişisel e-posta silindi. Geliştirici sorumluluğu: taahhüt eklenmedi. Projeye özel risk: ürünlerin adresleri değişmedi; 11Vows, 11Posts ve 11Users sitelerinin yeni görünümü `dev`'de, birleştirme çakışması için Umut'un kararını bekliyor.
+
 ### [2026-12-28] v2.4.1: e-posta adresi olduğu gibi yayınlanır
 - Cloudflare e-posta adreslerini gizlemek için sayfalara betik ekliyordu; betik harita bağlantılarında hata veriyor, JavaScript kapalıyken adresi gizliyordu. Sayfa gövdesi `email_off` notuyla bunun dışında tutulur.
 

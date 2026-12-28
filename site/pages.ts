@@ -187,7 +187,7 @@ const gallery = (lang: Lang, items: Project[]) => `<ul class="gallery">${each(it
 
 const projectList = (lang: Lang, items: Project[]) => `<ul class="projects">${each(items, (p) => {
   const body = `<img src="/assets/images/logos/${p.logo}.svg" alt="" width="44" height="44" loading="lazy"><strong>${p.name}</strong><span>${p.text[lang]}</span>`;
-  return `<li>${p.url ? `<a href="${p.url}" ${EXTERNAL}>${body}<em>${copies[lang].work.visit}</em></a>` : `<div>${body}<em>${copies[lang].work.appStore}</em></div>`}</li>`;
+  return `<li>${p.url ? `<a href="${p.url}" ${EXTERNAL}>${body}<em>${copies[lang].work.visit}</em></a>` : `<div>${body}<em>${copies[lang].work[p.status ?? 'appStore']}</em></div>`}</li>`;
 })}</ul>`;
 
 const PORTAL_SECTION_COPY: Record<Lang, {

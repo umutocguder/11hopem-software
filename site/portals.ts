@@ -1,6 +1,7 @@
 // Created by 11Hopem
 import { layout, SITE } from './pages.ts';
 import { projects } from './projects.ts';
+import { tr } from './content/tr.ts';
 
 type Assets = { css: string; js: string; portalJs: string };
 
@@ -245,10 +246,10 @@ export function renderStatusPage(assets: Assets) {
       const group = p.own ? '11Hopem ürünü' : 'Müşteri işi';
       const link = p.url
         ? `<a href="${p.url}" ${EXTERNAL}>${p.url.replace(/^https?:\/\//, '')}</a>`
-        : 'App Store (iOS / iPad)';
+        : p.status ? '' : 'App Store (iOS / iPad)';
       const badge = p.url
         ? '<span class="status-badge ok">Yayında</span>'
-        : '<span class="status-badge">Mağazada</span>';
+        : `<span class="status-badge">${p.status ? tr.work[p.status] : 'Mağazada'}</span>`;
       return `<tr><td><strong>${p.name}</strong></td><td>${group}</td><td>${link}</td><td>${badge}</td></tr>`;
     })
     .join('');
