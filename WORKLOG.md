@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-29] v2.12.2: iPhone'da üstteki ve alttaki koyu şeritler kalktı
+- **Umut'un isteği:** Telefonda ana sayfanın altında ve üstünde kötü çizgiler vardı.
+- **Neden:** iPhone Safari `position: fixed` öğeyi saat ve adres çubuğunun arkasında keser, orada düz `body` rengi kalır. Sahne artık `.stage` içinde `sticky`; dokunmatik ekranda iki uçtan 90 piksel taşar (`--over`), şekiller ekrana göre yerleşir. Sayfa başının üstüne bir şey çizilemediği için açılışın üst kenarı `body` renginden başlar.
+- Yayın öncesi dokuz madde: (1) Telif: yeni dosya yok. (2) Yasal açık: yeni iddia ya da söz yok. (3) Müşteri izinleri: müşteri bilgisi değişmedi. (4) Çerez: yeni çerez ya da dış istek yok. (5) Metinler: değişmedi. (6) Gerçeklik: bilgi değişmedi. (7) Sızma: form ve sunucu değişmedi. (8) Geliştirici sorumluluğu: 85 test geçti; iPhone 18 Pro simülatöründe Safari ile açılış, geçiş, açık bölüm, iç sayfa ve sayfa sonuna, tarayıcıda masaüstü, yatay telefon, Arapça, hareketsiz ve WebGL'siz hâle bakıldı. (9) Projeye özel risk: gerçek telefonda denenmedi; sahne telefonda biraz daha büyük çizilir, yavaş telefonda çözünürlük kendiliğinden düşer.
+
 ### [2026-12-28] v2.12.1: Logodan toza geçiş yeniden yapıldı
 - **Umut'un isteği:** Açılıştaki geçiş kötü duruyordu, iyileştirilsin.
 - Logo ekranda sabit durur, harfler sağdan sola tane tane çözülür, en son ilk 1 kalkar ve sahnedeki büyük 1 olur. Başlık ve düğmeler bu sırada silinir. Filmin kesildiği yer (`--cut`) ile noktaların kalktığı yer (`sweep`) aynı formülden gelir; biri değişirse öbürü de değişmelidir. Açılış 80vh boyunca sabit kalır; ekrandan uzunsa önce sonu görünür.
