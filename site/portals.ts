@@ -1,7 +1,6 @@
 // Created by 11Hopem
 import { layout, SITE } from './pages.ts';
 import { projects } from './projects.ts';
-import { tr } from './content/tr.ts';
 
 type Assets = { css: string; js: string; portalJs: string };
 
@@ -14,8 +13,8 @@ export function renderTasksPage(assets: Assets) {
     .join('');
 
   const body = `<section class="head"><div class="wrap">
-<h1>Müşteri görev portalı</h1>
-<p>Projenizdeki hata bildirimlerini ve yeni talepleri buradan açın; geliştirme, test ve yayın aşamalarını canlı izleyin.</p>
+<h1>Müşteri portalı</h1>
+<p>Size verilen fiyat teklifini görün, hata ve taleplerinizi açın, işin hangi aşamada olduğunu izleyin.</p>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -108,6 +107,14 @@ export function renderTasksPage(assets: Assets) {
     </form>
   </div>
 
+  <section class="portal-quotes" aria-labelledby="quotesTitle">
+    <h2 id="quotesTitle">Fiyat teklifleriniz</h2>
+    <p id="portalQuoteMsg" class="portal-msg" role="status" aria-live="polite"></p>
+    <button type="button" id="btnVerifyEmail" class="button solid hidden">Doğrulama e-postası gönder</button>
+    <div id="portalQuotes"></div>
+  </section>
+
+  <h2>İşleriniz</h2>
   <div class="portal-controls">
     <select id="filterProject" aria-label="Projeye göre filtrele">
       <option value="ALL">Tüm projeler</option>
@@ -153,8 +160,8 @@ export function renderTasksPage(assets: Assets) {
 
 export function renderPaymentPage(assets: Assets) {
   const body = `<section class="head"><div class="wrap">
-<h1>Ödeme ve tahsilat</h1>
-<p>Hizmet seçiminizi ve ödeme planınızı hazırlayın. Online kartlı ödeme sağlayıcısı entegrasyonu tamamlanana kadar fatura ve tahsilat talebinizi doğrudan buradan başlatabilirsiniz.</p>
+<h1>Ödeme: çok yakında</h1>
+<p>Online kartla ödeme çok yakında açılıyor. O zamana kadar hizmetinizi seçip fatura talebinizi buradan başlatabilirsiniz.</p>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -185,7 +192,7 @@ export function renderPaymentPage(assets: Assets) {
     <div class="est-group">
       <span class="est-label">2. Ödeme yöntemi ve sağlayıcı</span>
       <div class="notice-box">
-        <strong>Online kartlı ödeme ve ödeme kuruluşu — Yakında</strong>
+        <strong>Online kartlı ödeme ve ödeme kuruluşu: çok yakında</strong>
         <p>Lisanslı ödeme kuruluşu (iyzico / PayTR) 3D Secure ve taksitli tahsilat entegrasyonu hazırlanıyor. Ödeme sağlayıcısı ve kurum bilgileri resmi entegrasyon tamamlandığında burada aktif olacaktır.</p>
       </div>
     </div>
@@ -221,7 +228,7 @@ export function renderPaymentPage(assets: Assets) {
     </div>
     <ul class="summary-list">
       <li><span>Hizmet: <strong id="paySummaryPkg">Yazılım projesi</strong></span></li>
-      <li><span>Online kart (iyzico / PayTR): <strong>Yakında</strong></span></li>
+      <li><span>Online kart (iyzico / PayTR): <strong>Çok yakında</strong></span></li>
       <li><span>Sözleşme &amp; fatura: <strong>Teslim öncesi yazılı onay</strong></span></li>
     </ul>
     <a class="button" style="border-color: var(--rule); color: var(--night);" href="${WHATSAPP}?text=${encodeURIComponent('Merhaba, 11Hopem ödeme ve fatura süreci hakkında bilgi almak istiyorum.')}" ${EXTERNAL}>WhatsApp’tan doğrudan sor</a>
@@ -233,50 +240,8 @@ export function renderPaymentPage(assets: Assets) {
   return layout({
     lang: 'tr',
     title: 'Ödeme ve Tahsilat | 11Hopem',
-    desc: '11Hopem proje ödeme talebi, hizmet seçimi ve yakında aktif olacak online ödeme kuruluşu entegrasyonu.',
+    desc: '11Hopem proje ödeme talebi, hizmet seçimi ve çok yakında açılacak online ödeme kuruluşu entegrasyonu.',
     canonical: `${SITE}/payment.html`,
-    assets,
-    body,
-  });
-}
-
-export function renderStatusPage(assets: Assets) {
-  const rows = projects
-    .map((p) => {
-      const group = p.own ? '11Hopem ürünü' : 'Müşteri işi';
-      const link = p.url
-        ? `<a href="${p.url}" ${EXTERNAL}>${p.url.replace(/^https?:\/\//, '')}</a>`
-        : p.status ? '' : 'App Store (iOS / iPad)';
-      const badge = p.url && !p.status
-        ? '<span class="status-badge ok">Yayında</span>'
-        : `<span class="status-badge">${p.status ? tr.work[p.status] : 'Mağazada'}</span>`;
-      return `<tr><td><strong>${p.name}</strong></td><td>${group}</td><td>${link}</td><td>${badge}</td></tr>`;
-    })
-    .join('');
-
-  const body = `<section class="head"><div class="wrap">
-<h1>Sistem durumu</h1>
-<p>11Hopem tarafından geliştirilen ve bugün yayında olan tüm web ve uygulama adreslerinin şeffaf listesi.</p>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="notice-box" style="margin-bottom: 32px;">
-  <strong>Doğrulanabilir canlı bağlantılar</strong>
-  <p>Bu sayfada yapay veya rastgele üretilmiş çalışma yüzdeleri gösterilmez. Her projenin gerçek adresini doğrudan açıp kontrol edebilirsiniz.</p>
-</div>
-<table class="status-table">
-  <thead>
-    <tr><th>Proje</th><th>Kategori</th><th>Adres</th><th>Durum</th></tr>
-  </thead>
-  <tbody>${rows}</tbody>
-</table>
-</div></section>`;
-
-  return layout({
-    lang: 'tr',
-    title: 'Sistem Durumu | 11Hopem',
-    desc: '11Hopem tarafından geliştirilen ve yayında olan projelerin şeffaf adres ve yayın durumu listesi.',
-    canonical: `${SITE}/status.html`,
     assets,
     body,
   });

@@ -67,6 +67,7 @@
 .home .portals { padding-block: 12vh 18vh; }
 .home .portals > p { margin-top: 1.2rem; font-size: 1.2rem; }
 .home .steps > :is(ol, ul) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-top: 3rem; }
+.home .portals > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .home .steps li::before { display: none; }
 .home .steps h3 { margin-bottom: .7rem; font-size: 1.6rem; }
 .home .steps li a, .home .places li a { display: inline-block; margin-top: .4rem; padding-block: 10px; font-weight: 600; }

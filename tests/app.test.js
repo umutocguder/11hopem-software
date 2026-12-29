@@ -119,15 +119,18 @@ test('Published folder holds no keys, personal addresses, fake bank accounts or 
     }
   }
   const { redirects } = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf-8')).hosting;
-  for (const page of ['ops-console.html', 'src']) {
+  for (const page of ['ops-console.html', 'status.html', 'src']) {
     assert.ok(!fs.existsSync(path.join(site, page)), `${page} must not be published`);
   }
-  for (const page of ['tasks.html', 'payment.html', 'status.html']) {
+  for (const page of ['tasks.html', 'payment.html']) {
     assert.ok(fs.existsSync(path.join(site, page)), `${page} must be published`);
   }
   assert.ok(read('tasks.html').includes('portalLoginForm'), 'tasks.html must use real Firebase Auth login form');
-  assert.ok(read('payment.html').includes('Yakında'), 'payment.html must mark payment provider as coming soon');
-  for (const page of ['/gorevler', '/odeme', '/ops-console.html']) {
+  assert.match(read('payment.html'), /<h1>Ödeme: çok yakında<\/h1>/);
+  for (const file of fs.readdirSync(site, { recursive: true }).filter((f) => f.endsWith('.html'))) {
+    assert.ok(!read(file).includes('status.html'), `${file} must not link to the system status, it is in the admin page`);
+  }
+  for (const page of ['/gorevler', '/odeme', '/ops-console.html', '/status.html']) {
     const target = redirects.find((r) => r.source === page)?.destination;
     assert.ok(target && fs.existsSync(path.join(site, target)), `${page} must redirect to a published page`);
   }
@@ -351,6 +354,8 @@ test('Logo sound plays only after a click, and the picture still plays when soun
 test('Legal texts describe what the client portal really stores', () => {
   assert.ok(read('assets/js/portal.js').includes('sessionStorage'));
   assert.match(read('legal/cookie-policy.html'), /oturum kaydı/);
+  assert.match(read('legal/privacy-policy.html'), /teklifler Cloudflare/);
+  assert.match(read('legal/data-protection.html'), /fiyat teklifleri Cloudflare/);
   assert.match(read('legal/privacy-policy.html'), /Müşteri Portalı:/);
   assert.match(read('legal/data-protection.html'), /müşteri portalındaki hesap/);
 });

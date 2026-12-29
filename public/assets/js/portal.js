@@ -83,6 +83,7 @@
   function clearSession() {
     session = null;
     tasksCache = [];
+    showQuotes([]);
     sessionStorage.removeItem(SESSION_KEY);
     workspace.classList.add('hidden');
     authGate.classList.remove('hidden');
@@ -181,16 +182,27 @@
     setMsg(boardStatus, 'Görevler yükleniyor...');
     try {
       const cfg = await loadFirebaseConfig();
-      const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/hopem_tasks?pageSize=200`;
-      const res = await fetch(url, {
-        headers: { Authorization: `Bearer ${session.idToken}` },
-      });
+      const documents = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents`;
+      const headers = { Authorization: `Bearer ${session.idToken}` };
+      let res = await fetch(`${documents}/hopem_tasks?pageSize=200`, { headers });
+      // Only the owner may list every task; the rules let a customer ask for their own.
+      if (res.status === 403) {
+        res = await fetch(`${documents}:runQuery`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ structuredQuery: {
+            from: [{ collectionId: 'hopem_tasks' }],
+            where: { fieldFilter: { field: { fieldPath: 'clientEmail' }, op: 'EQUAL', value: { stringValue: session.email } } },
+            limit: 200,
+          } }),
+        });
+      }
       if (res.status === 401 || res.status === 403) {
         setMsg(boardStatus, 'Bu hesap için görev okuma yetkisi bulunamadı veya oturum süresi doldu.', 'err');
         return;
       }
       const data = await res.json();
-      const docs = Array.isArray(data.documents) ? data.documents : [];
+      const docs = Array.isArray(data) ? data.flatMap((row) => row.document ?? []) : data.documents ?? [];
       tasksCache = docs.map((d) => {
         const f = d.fields || {};
         const docId = d.name.split('/').pop();
@@ -240,12 +252,69 @@
     }
   }
 
+  const quoteMsg = document.getElementById('portalQuoteMsg');
+  const verifyBtn = document.getElementById('btnVerifyEmail');
+  const make = (tag, text = '') => Object.assign(document.createElement(tag), { textContent: text });
+
+  function showQuotes(quotes) {
+    document.getElementById('portalQuotes').replaceChildren(...quotes.map((quote, i) => {
+      const box = make('details');
+      box.open = i === 0;
+      box.append(make('summary', `${quote.customer || 'Teklif'}, ${quote.day}`), make('p', `Son geçerlilik: ${quote.until}`));
+      for (const group of quote.groups) {
+        const rows = make('dl');
+        for (const [name, value] of group.rows) rows.append(make('dt', name), make('dd', value));
+        box.append(make('h3', group.title), rows);
+      }
+      box.append(...quote.notes.map((note) => make('p', note)));
+      return box;
+    }));
+  }
+
+  async function fetchQuotes() {
+    const asked = session;
+    verifyBtn.classList.add('hidden');
+    setMsg(quoteMsg, 'Teklifler yükleniyor...');
+    try {
+      const res = await fetch('/api/quotes', { headers: { Authorization: `Bearer ${asked.idToken}` }, cache: 'no-store' });
+      const quotes = res.ok ? await res.json() : [];
+      if (session !== asked) return; // signed out, or someone else signed in, while waiting
+      showQuotes(quotes);
+      if (res.status === 403) {
+        verifyBtn.classList.remove('hidden');
+        setMsg(quoteMsg, 'Teklifinizi görmek için e-posta adresinizi bir kez doğrulayın.');
+      } else if (res.status === 401) setMsg(quoteMsg, 'Oturum süreniz doldu. Çıkış yapıp yeniden girin.', 'err');
+      else if (!res.ok) throw new Error();
+      else setMsg(quoteMsg, quotes.length ? '' : 'Size verilmiş bir teklif henüz yok.');
+    } catch {
+      if (session === asked) setMsg(quoteMsg, 'Teklifler yüklenemedi, biraz sonra tekrar deneyin.', 'err');
+    }
+  }
+
+  verifyBtn.addEventListener('click', async () => {
+    verifyBtn.disabled = true;
+    try {
+      const cfg = await loadFirebaseConfig();
+      const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${encodeURIComponent(cfg.apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requestType: 'VERIFY_EMAIL', idToken: session.idToken }),
+      });
+      if (!res.ok) throw new Error();
+      setMsg(quoteMsg, 'Bağlantı gönderildi. E-postanızdaki bağlantıya tıklayıp bu sayfayı yenileyin.', 'ok');
+    } catch {
+      setMsg(quoteMsg, 'E-posta gönderilemedi, biraz sonra tekrar deneyin.', 'err');
+    }
+    verifyBtn.disabled = false;
+  });
+
   function enterWorkspace() {
     authGate.classList.add('hidden');
     workspace.classList.remove('hidden');
     const emailEl = document.getElementById('portalUserEmail');
     if (emailEl) emailEl.textContent = session.email;
     fetchTasks();
+    fetchQuotes();
   }
 
   loginForm.addEventListener('submit', async (e) => {

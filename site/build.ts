@@ -5,7 +5,7 @@ import nodePath from 'node:path';
 import { module } from '../design/logo/bundle.ts';
 import { BARS, CITIES } from './offices.ts';
 import { path, renderLegal, renderNotFound, renderPage, SITE, versioned } from './pages.ts';
-import { renderPaymentPage, renderStatusPage, renderTasksPage } from './portals.ts';
+import { renderPaymentPage, renderTasksPage } from './portals.ts';
 import { LANGS, PAGES, type Page } from './types.ts';
 
 const root = nodePath.join(import.meta.dirname, '..');
@@ -48,7 +48,6 @@ for (const lang of LANGS) {
 
 write('tasks.html', renderTasksPage(assets));
 write('payment.html', renderPaymentPage(assets));
-write('status.html', renderStatusPage(assets));
 
 const legalDir = nodePath.join(import.meta.dirname, 'legal');
 const legal = fs.readdirSync(legalDir);

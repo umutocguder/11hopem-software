@@ -97,13 +97,13 @@ export function header(lang: Lang, page?: Page) {
 </header>`;
 }
 
-const PORTAL_LABELS: Record<Lang, { head: string; tasks: string; payment: string; status: string }> = {
-  tr: { head: 'Portallar', tasks: 'Müşteri portalı', payment: 'Ödeme', status: 'Sistem durumu' },
-  en: { head: 'Portals', tasks: 'Client portal', payment: 'Payment', status: 'System status' },
-  de: { head: 'Portale', tasks: 'Kundenportal', payment: 'Zahlung', status: 'Systemstatus' },
-  es: { head: 'Portales', tasks: 'Portal de clientes', payment: 'Pago', status: 'Estado del sistema' },
-  fr: { head: 'Portails', tasks: 'Portail client', payment: 'Paiement', status: 'État du système' },
-  ar: { head: 'البوابات', tasks: 'بوابة العملاء', payment: 'الدفع', status: 'حالة النظام' },
+const PORTAL_LABELS: Record<Lang, { head: string; tasks: string; payment: string; soon: string }> = {
+  tr: { head: 'Portallar', tasks: 'Müşteri portalı', payment: 'Ödeme', soon: 'çok yakında' },
+  en: { head: 'Portals', tasks: 'Client portal', payment: 'Payment', soon: 'coming soon' },
+  de: { head: 'Portale', tasks: 'Kundenportal', payment: 'Zahlung', soon: 'demnächst' },
+  es: { head: 'Portales', tasks: 'Portal de clientes', payment: 'Pago', soon: 'muy pronto' },
+  fr: { head: 'Portails', tasks: 'Portail client', payment: 'Paiement', soon: 'très bientôt' },
+  ar: { head: 'البوابات', tasks: 'بوابة العملاء', payment: 'الدفع', soon: 'قريبًا جدًا' },
 };
 
 export function footer(lang: Lang, page?: Page) {
@@ -114,7 +114,7 @@ export function footer(lang: Lang, page?: Page) {
 <div class="address"><img src="${LOGO}" alt="11Hopem" width="165" height="34">
 <a href="tel:${PHONE.replaceAll(' ', '')}" dir="ltr">${PHONE}</a><a href="${path(lang, 'contact')}#offices">${c.contact.placeValue}</a></div>
 <nav aria-label="${c.footer.pages}"><h2>${c.footer.pages}</h2>${pageLinks(lang, page)}</nav>
-<nav aria-label="${p.head}"><h2>${p.head}</h2><a href="/tasks.html">${p.tasks}</a><a href="/payment.html">${p.payment}</a><a href="/status.html">${p.status}</a></nav>
+<nav aria-label="${p.head}"><h2>${p.head}</h2><a href="/tasks.html">${p.tasks}</a><a href="/payment.html">${p.payment} (${p.soon})</a></nav>
 <nav aria-label="${c.footer.legal}"><h2>${c.footer.legal}</h2><a href="/legal/data-protection.html">${c.footer.kvkk}</a><a href="/legal/privacy-policy.html">${c.footer.privacy}</a><a href="/legal/cookie-policy.html">${c.footer.cookies}</a><a href="/legal/terms-of-service.html">${c.footer.terms}</a><a href="/legal/company-info.html">${c.footer.company}</a></nav>
 <p>© 2026 11Hopem</p>
 </div>
@@ -194,60 +194,54 @@ const projectList = (lang: Lang, own: boolean, brief = false) => `<ul class="${o
 
 const PORTAL_SECTION_COPY: Record<Lang, {
   title: string; lead: string;
-  items: [{ title: string; text: string; cta: string; href: string }, { title: string; text: string; cta: string; href: string }, { title: string; text: string; cta: string; href: string }];
+  items: [{ title: string; text: string; cta: string; href: string }, { title: string; text: string; cta: string; href: string }];
 }> = {
   tr: {
     title: 'Müşteri araçları ve portallar',
-    lead: 'Görev takibi, ödeme talebi ve canlı proje durumu tek çatı altında.',
+    lead: 'Teklifiniz, işleriniz ve ödemeleriniz tek çatı altında.',
     items: [
-      { title: 'Müşteri görev portalı', text: 'Projenizdeki hata ve talepleri doğrudan açın; geliştirme, test ve yayın aşamalarını canlı izleyin.', cta: 'Portala giriş yap', href: '/tasks.html' },
-      { title: 'Ödeme ve tahsilat', text: 'Hizmet veya proje aşamanızı seçip fatura talebi oluşturun. Online kartlı ödeme sağlayıcısı yakında.', cta: 'Ödeme sayfası', href: '/payment.html' },
-      { title: 'Sistem durumu', text: 'Yayındaki tüm müşteri işleri ve 11Hopem ürünlerinin şeffaf adres ve yayın listesi.', cta: 'Durumu incele', href: '/status.html' },
+      { title: 'Müşteri portalı', text: 'Size verilen fiyat teklifini görün, hata ve taleplerinizi açın, işin hangi aşamada olduğunu izleyin.', cta: 'Portala giriş yap', href: '/tasks.html' },
+      { title: 'Ödeme: çok yakında', text: 'Online kartla ödeme çok yakında açılıyor. Şimdilik hizmetinizi seçip fatura isteyebilirsiniz.', cta: 'Ödeme sayfası', href: '/payment.html' },
     ],
   },
   en: {
     title: 'Client tools and portals',
-    lead: 'Issue tracking, billing requests and live project status in one place.',
+    lead: 'Your quote, your requests and your payments in one place.',
     items: [
-      { title: 'Client task portal', text: 'Report bugs and requests directly, and follow development, testing and release live.', cta: 'Open portal', href: '/tasks.html' },
-      { title: 'Payment and billing', text: 'Choose your service or milestone and request an invoice. Online card gateway coming soon.', cta: 'Go to payment', href: '/payment.html' },
-      { title: 'System status', text: 'Transparent list of every live client site and 11Hopem product with direct links.', cta: 'View status', href: '/status.html' },
+      { title: 'Client portal', text: 'See the quote we gave you, report bugs and requests, and follow each stage of the work.', cta: 'Open portal', href: '/tasks.html' },
+      { title: 'Payment: coming soon', text: 'Online card payment opens very soon. For now, choose your service and request an invoice.', cta: 'Go to payment', href: '/payment.html' },
     ],
   },
   de: {
     title: 'Kundenwerkzeuge und Portale',
-    lead: 'Aufgabenverfolgung, Zahlungsanfragen und Projektstatus an einem Ort.',
+    lead: 'Ihr Angebot, Ihre Aufgaben und Ihre Zahlungen an einem Ort.',
     items: [
-      { title: 'Kundenportal', text: 'Melden Sie Fehler und Wünsche direkt und verfolgen Sie den Stand in Echtzeit.', cta: 'Portal öffnen', href: '/tasks.html' },
-      { title: 'Zahlung und Abrechnung', text: 'Leistung wählen und Rechnung anfordern. Online-Kartenzahlung folgt in Kürze.', cta: 'Zur Zahlung', href: '/payment.html' },
-      { title: 'Systemstatus', text: 'Transparente Liste aller veröffentlichten Projekte mit direkten Links.', cta: 'Status ansehen', href: '/status.html' },
+      { title: 'Kundenportal', text: 'Sehen Sie Ihr Angebot ein, melden Sie Fehler und Wünsche und verfolgen Sie den Stand der Arbeit.', cta: 'Portal öffnen', href: '/tasks.html' },
+      { title: 'Zahlung: demnächst', text: 'Die Kartenzahlung öffnet sehr bald. Bis dahin wählen Sie Ihre Leistung und fordern eine Rechnung an.', cta: 'Zur Zahlung', href: '/payment.html' },
     ],
   },
   es: {
     title: 'Herramientas y portales',
-    lead: 'Seguimiento de tareas, pagos y estado de proyectos en un solo lugar.',
+    lead: 'Su presupuesto, sus tareas y sus pagos en un solo lugar.',
     items: [
-      { title: 'Portal de clientes', text: 'Registre incidencias y solicitudes directamente y siga cada entrega en vivo.', cta: 'Abrir portal', href: '/tasks.html' },
-      { title: 'Pago y facturación', text: 'Elija servicio o hito y solicite factura. Pasarela de tarjeta próximamente.', cta: 'Ir a pagos', href: '/payment.html' },
-      { title: 'Estado del sistema', text: 'Lista transparente de todos los proyectos publicados con enlaces directos.', cta: 'Ver estado', href: '/status.html' },
+      { title: 'Portal de clientes', text: 'Consulte su presupuesto, registre incidencias y solicitudes y siga cada etapa del trabajo.', cta: 'Abrir portal', href: '/tasks.html' },
+      { title: 'Pago: muy pronto', text: 'El pago con tarjeta se abrirá muy pronto. Por ahora, elija su servicio y solicite una factura.', cta: 'Ir a pagos', href: '/payment.html' },
     ],
   },
   fr: {
     title: 'Outils clients et portails',
-    lead: 'Suivi des tâches, paiements et état des projets au même endroit.',
+    lead: 'Votre devis, vos demandes et vos paiements au même endroit.',
     items: [
-      { title: 'Portail client', text: 'Signalez vos demandes directement et suivez le développement en temps réel.', cta: 'Ouvrir le portail', href: '/tasks.html' },
-      { title: 'Paiement et facturation', text: 'Choisissez un service et demandez une facture. Paiement par carte bientôt disponible.', cta: 'Aller au paiement', href: '/payment.html' },
-      { title: 'État du système', text: 'Liste transparente de tous les projets en ligne avec liens directs.', cta: 'Voir l’état', href: '/status.html' },
+      { title: 'Portail client', text: 'Consultez votre devis, signalez vos demandes et suivez chaque étape du travail.', cta: 'Ouvrir le portail', href: '/tasks.html' },
+      { title: 'Paiement : très bientôt', text: 'Le paiement par carte ouvre très bientôt. En attendant, choisissez votre service et demandez une facture.', cta: 'Aller au paiement', href: '/payment.html' },
     ],
   },
   ar: {
     title: 'أدوات وبوابات العملاء',
-    lead: 'متابعة المهام وطلبات الدفع وحالة المشاريع في مكان واحد.',
+    lead: 'عرض السعر والمهام والمدفوعات في مكان واحد.',
     items: [
-      { title: 'بوابة المهام للعملاء', text: 'سجّل الأخطاء والطلبات مباشرة وتابع مراحل التطوير والاختبار.', cta: 'دخول البوابة', href: '/tasks.html' },
-      { title: 'الدفع والتحصيل', text: 'اختر الخدمة واطلب الفاتورة. بوابة الدفع بالبطاقة قريباً.', cta: 'صفحة الدفع', href: '/payment.html' },
-      { title: 'حالة النظام', text: 'قائمة شفافة بجميع المشاريع المنشورة مع روابطها المباشرة.', cta: 'عرض الحالة', href: '/status.html' },
+      { title: 'بوابة العملاء', text: 'اطّلع على عرض السعر الخاص بك، وسجّل الأخطاء والطلبات، وتابع مراحل العمل.', cta: 'دخول البوابة', href: '/tasks.html' },
+      { title: 'الدفع: قريبًا جدًا', text: 'الدفع بالبطاقة سيتوفر قريبًا جدًا. حاليًا يمكنك اختيار الخدمة وطلب فاتورة.', cta: 'صفحة الدفع', href: '/payment.html' },
     ],
   },
 };
