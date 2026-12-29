@@ -2,6 +2,11 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-29] v2.13.0: Hizmetler sayfasında altı başlangıç fiyatı
+- **Umut'un kararı:** Altı hizmetin başlangıç fiyatı sitede görünür. İşletme programı, mobil uygulama ve kalan işler teklifle fiyatlanır.
+- Fiyatlar `site/pages.ts` içindeki `PRICES` satırındadır; değişince `PRICED` ayı da değişir. Metinler altı dilde `prices` bölümünde. KDV hariç ve KDV dahil tutar yan yana yazılır.
+- Yayın öncesi dokuz madde: (1) Telif: yeni görsel ya da dosya yok, metinler bizim. (2) Yasal açık: her fiyatın KDV dahil tutarı yazılıdır, fiyatların başlangıç fiyatı olduğu ve ayrıca ücretlenen ya da dahil olmayan işler belirtilir. (3) Müşteri izinleri: müşteri bilgisi yok. (4) Çerez: yeni çerez ya da dış istek yok. (5) Metinler: altı dilde yazıldı, teslim süresi sözü yok. (6) Gerçeklik: fiyatlar Umut'un onayladığı listeden, son güncelleme ayı görünür. (7) Sızma: form ve sunucu değişmedi. (8) Geliştirici sorumluluğu: 86 test geçti; altı dil 320 ile 1440 piksel arasında ölçüldü. (9) Projeye özel risk: fiyatlar eskir, üç ayda bir gözden geçirilmeli.
+
 ### [2026-12-29] v2.12.2: iPhone'da üstteki ve alttaki koyu şeritler kalktı
 - **Umut'un isteği:** Telefonda ana sayfanın altında ve üstünde kötü çizgiler vardı.
 - **Neden:** iPhone Safari `position: fixed` öğeyi saat ve adres çubuğunun arkasında keser, orada düz `body` rengi kalır. Sahne artık `.stage` içinde `sticky`; dokunmatik ekranda iki uçtan 90 piksel taşar (`--over`), şekiller ekrana göre yerleşir. Sayfa başının üstüne bir şey çizilemediği için açılışın üst kenarı `body` renginden başlar.
