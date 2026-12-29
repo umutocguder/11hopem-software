@@ -138,6 +138,16 @@ p { text-wrap: pretty; max-width: 62ch; }
 .split .rows small { display: block; margin-top: 10px; }
 .split:has(.rows) h2 { position: sticky; top: 108px; }
 
+.prices table { width: 100%; margin-block: clamp(28px, 4vw, 52px); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.prices :is(th, td) { padding-block: clamp(18px, 2vw, 28px); border-bottom: 1px solid var(--silver); text-align: start; vertical-align: baseline; font-weight: 400; }
+.prices :is(td, thead th) { padding-inline-start: clamp(20px, 3vw, 48px); white-space: nowrap; }
+.prices thead th { padding-block: 0 12px; font-weight: 600; }
+.prices th:first-child { padding-inline-start: 0; width: 60%; }
+.prices :is(th p, small) { color: #4a4363; font-size: 1rem; }
+.prices th p { margin-top: 6px; }
+.prices td:last-child { font-weight: 700; }
+.prices td { font-size: 1.15rem; }
+
 
 .faq details { border-bottom: 1px solid #d0cbe0; }
 .faq summary { margin-inline-start: 1.2em; padding-block: 22px; list-style-position: outside; font-size: 1.25rem; font-weight: 600; cursor: pointer; }
@@ -210,6 +220,11 @@ p { text-wrap: pretty; max-width: 62ch; }
   .hero .wrap { grid-template-columns: 1fr; align-content: center; padding-block: 28px 40px; gap: 36px; }
   .mark { order: -1; }
   .split:has(.rows) h2 { position: static; }
+  .prices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prices tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; padding-block: 24px; border-bottom: 1px solid var(--silver); }
+  .prices tbody :is(th, td) { padding: 0; border: 0; white-space: normal; }
+  .prices tbody th { grid-column: 1 / -1; width: auto; }
+  .prices td::before { content: attr(data-label); display: block; font-size: .95rem; font-weight: 400; color: #4a4363; }
   .steps ol, .split .wrap, .limits .wrap, .contact, .offices, .rows li, .split .rows li { grid-template-columns: 1fr; }
   .map text { font-size: 44px; }
   .foot .wrap { grid-template-columns: 1fr 1fr; }

@@ -262,6 +262,21 @@ const officeList = (c: Copy) => `<ul>${each(OFFICES, (o, i) => `<li><h3>${cities
 /** The words light up one after another while the visitor scrolls. */
 const words = (text: string) => text.split(' ').map((word) => `<span class="w">${word}</span>`).join(' ');
 
+// Starting prices in TL without VAT, in the order of prices.items. Change the month with them.
+export const PRICES = [{ net: 12000 }, { net: 25000 }, { net: 70000 }, { net: 30000 }, { net: 10600, monthly: true }, { net: 6000, monthly: true }];
+const PRICED = new Date('2026-12-15T12:00:00Z');
+const priceList = (lang: Lang, c: Copy) => {
+  const locale = lang === 'ar' ? 'ar-u-nu-latn' : lang;
+  const price = ({ monthly }: { monthly?: boolean }, amount: number) => {
+    const text = c.prices.price.replace('{n}', `<bdi>${amount.toLocaleString(locale, { useGrouping: 'always' })}</bdi>`);
+    return monthly ? c.prices.month.replace('{p}', text) : text;
+  };
+  return `<section class="section tint prices" id="prices"><div class="wrap"><h2>${c.prices.title}</h2><p class="lead">${c.prices.lead}</p>
+<table><thead><tr><th scope="col">${c.prices.service}</th><th scope="col">${c.prices.net}</th><th scope="col">${c.prices.gross}</th></tr></thead>
+<tbody>${each(c.prices.items, (item, i) => `<tr><th scope="row"><h3>${item.title}</h3><p>${item.text}</p></th><td data-label="${c.prices.net}">${price(PRICES[i], PRICES[i].net)}</td><td data-label="${c.prices.gross}">${price(PRICES[i], PRICES[i].net * 1.2)}</td></tr>`)}</tbody></table>
+<p>${c.prices.other} <a href="${path(lang, 'contact')}">${c.prices.ask}</a></p><p><small>${c.prices.updated.replace('{d}', PRICED.toLocaleDateString(locale, { month: 'long', year: 'numeric' }))}</small></p></div></section>`;
+};
+
 const views: Record<Page, (lang: Lang, c: Copy) => string> = {
   // site/home.js draws one shape for each data-scene section, in this order.
   home: (lang, c) => {
@@ -295,9 +310,10 @@ ${each([false, true], (own) => `<section class="section${own ? ' tint' : ''}"><d
 ${projectList(lang, own)}</div></section>`)}
 ${close(c)}`,
 
-  services: (_, c) => `${head(c.services.title, c.services.lead)}
+  services: (lang, c) => `${head(c.services.title, c.services.lead)}
 ${each(c.services.groups, (g, i) => `<section class="section split${i % 2 ? ' tint' : ''}"><div class="wrap"><h2>${g.title}</h2>
 <ul class="rows">${each(g.items, (s) => `<li><h3>${s.title}</h3><p>${s.text}${s.tools ? `<small dir="ltr">${s.tools}</small>` : ''}</p></li>`)}</ul></div></section>`)}
+${priceList(lang, c)}
 ${close(c)}`,
 
   ai: (_, c) => `${head(c.ai.title, c.ai.lead)}

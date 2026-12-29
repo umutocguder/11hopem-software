@@ -74,6 +74,16 @@ test('Work areas have the same shape in every language and reach the pages', () 
   }
 });
 
+test('Services page shows six starting prices with and without VAT in every language', () => {
+  for (const lang of LANGS) {
+    const html = read(`${lang === 'tr' ? '' : `${lang}/`}services.html`);
+    const rows = [...html.matchAll(/<th scope="row">.*?<\/tr>/g)].map(([row]) => [...row.matchAll(/<bdi>([^<]+)<\/bdi>/g)].map((m) => Number(m[1].replace(/\D/g, ''))));
+    assert.deepStrictEqual(rows, [[12000, 14400], [25000, 30000], [70000, 84000], [30000, 36000], [10600, 12720], [6000, 7200]], lang);
+    assert.equal(copies[lang].prices.items.length, 6);
+    assert.ok(!/\{[npd]\}/.test(html), `${lang} has an unfilled price text`);
+  }
+});
+
 test('Every internal link and asset resolves to a built file, and every anchor to an id', () => {
   for (const file of everyPage) {
     const html = read(file);
