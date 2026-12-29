@@ -2,6 +2,13 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-29] v2.14.0: Fiyat teklifi müşteri portalında, sistem durumu yönetici sayfasında
+- **Umut'un isteği:** Müşteri, hesabı varsa teklifini portalda görsün; Umut aynı teklifleri yönetici sayfasından görsün. Sistem durumu yönetici sayfasına taşınsın. Ödeme sayfası açık kalsın ama "çok yakında" yazsın.
+- `/tasks.html` içinde "Fiyat teklifleriniz" bölümü `/api/quotes` adresinden okur. Adresi sitenin deposunda olmayan yönetici Worker'ı yanıtlar; oturumu Firebase'e sorar ve yalnız doğrulanmış e-postanın tekliflerini verir. Müşterinin kendi iş listesi de artık açılır; önce bütün listeyi istediği için kurallar reddediyordu.
+- Canlı projede Firebase girişi hiç açılmamıştı. Umut'un onayıyla e-posta ve şifreyle giriş açıldı; dışarıdan hesap açma kapalı, hesapları Umut açar.
+- `/status.html` ve `/ops-console.html` artık `/references.html` sayfasına gider.
+- Yayın öncesi dokuz madde: (1) Telif: yeni görsel ya da dosya yok. (2) Yasal açık: tekliflerin Cloudflare'de saklandığı gizlilik ve KVKK metnine yazıldı. (3) Müşteri izinleri: teklifler yalnız kendi müşterisine açık, depoda müşteri bilgisi yok. (4) Çerez: yeni çerez yok, portalın zorunlu oturum kaydı aynı. (5) Metinler: altı dilde yazıldı, süre sözü yok. (6) Gerçeklik: kartla ödeme çalışmadığı için "çok yakında" yazar. (7) Sızma: oturumsuz, başkasının ya da doğrulanmamış e-postayla teklif okunamadığı denendi; maliyet ve indirim kayda girmez. (8) Geliştirici sorumluluğu: 86 site testi ve 10 yönetici testi geçti; akış yerel Firebase benzeticisiyle uçtan uca denendi. (9) Projeye özel risk: canlıda gerçek müşteri hesabıyla giriş, ilk hesap açılınca denenecek.
+
 ### [2026-12-29] v2.13.0: Hizmetler sayfasında altı başlangıç fiyatı
 - **Umut'un kararı:** Altı hizmetin başlangıç fiyatı sitede görünür. İşletme programı, mobil uygulama ve kalan işler teklifle fiyatlanır.
 - Fiyatlar `site/pages.ts` içindeki `PRICES` satırındadır; değişince `PRICED` ayı da değişir. Metinler altı dilde `prices` bölümünde. KDV hariç ve KDV dahil tutar yan yana yazılır.
