@@ -4,9 +4,6 @@ import { projects } from './projects.ts';
 
 type Assets = { css: string; js: string; portalJs: string };
 
-const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
-const WHATSAPP = 'https://wa.me/905074902605';
-
 export function renderTasksPage(assets: Assets) {
   const projectOptions = projects
     .map((p) => `<option value="${p.name}">${p.name}</option>`)
@@ -161,86 +158,13 @@ export function renderTasksPage(assets: Assets) {
 export function renderPaymentPage(assets: Assets) {
   const body = `<section class="head"><div class="wrap">
 <h1>Ödeme: çok yakında</h1>
-<p>Online kartla ödeme çok yakında açılıyor. O zamana kadar hizmetinizi seçip fatura talebinizi buradan başlatabilirsiniz.</p>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="pay-grid">
-  <div>
-    <div class="est-group">
-      <span class="est-label">1. Hizmeti seçin</span>
-      <div class="choice-grid" id="payPackageChoices">
-        <button type="button" class="choice-btn active" aria-pressed="true" data-pkg="Yazılım projesi">
-          <strong>Yazılım projesi</strong>
-          <span>Web, mobil, özel yazılım</span>
-        </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Sosyal medya yönetimi">
-          <strong>Sosyal medya yönetimi</strong>
-          <span>Aylık</span>
-        </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Bakım ve destek">
-          <strong>Bakım ve destek</strong>
-          <span>Aylık</span>
-        </button>
-        <button type="button" class="choice-btn" aria-pressed="false" data-pkg="Danışmanlık">
-          <strong>Danışmanlık</strong>
-          <span>Teknik ve girişim</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="est-group">
-      <span class="est-label">2. Ödeme yöntemi ve sağlayıcı</span>
-      <div class="notice-box">
-        <strong>Online kartlı ödeme ve ödeme kuruluşu: çok yakında</strong>
-        <p>Lisanslı ödeme kuruluşu (iyzico / PayTR) 3D Secure ve taksitli tahsilat entegrasyonu hazırlanıyor. Ödeme sağlayıcısı ve kurum bilgileri resmi entegrasyon tamamlandığında burada aktif olacaktır.</p>
-      </div>
-    </div>
-
-    <div class="est-group">
-      <span class="est-label">3. Fatura ve tahsilat talebi</span>
-      <form id="payRequestForm" class="portal-form">
-        <label for="payClientName">Ad Soyad / Firma
-          <input id="payClientName" type="text" maxlength="100" required placeholder="Adınız veya firma adınız">
-        </label>
-        <label for="payProjectRef">Proje adı veya açıklama
-          <input id="payProjectRef" type="text" maxlength="120" placeholder="Örn: Başlangıç avansı veya faz 1 teslimi">
-        </label>
-        <label for="payStage">Ödeme türü
-          <select id="payStage">
-            <option value="Proje başlangıç ödemesi">Proje başlangıç ödemesi</option>
-            <option value="Ara teslim / Sprint ödemesi">Ara teslim / Sprint ödemesi</option>
-            <option value="Final teslim ödemesi">Final teslim ödemesi</option>
-            <option value="Aylık bakım ve destek">Aylık bakım ve destek</option>
-          </select>
-        </label>
-        <div class="actions">
-          <button type="submit" class="button solid">WhatsApp ile ödeme &amp; fatura talep et</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="summary-box">
-    <div>
-      <h3>Seçili işlem özeti</h3>
-      <p class="lead" style="font-size: 1rem; margin-top: 8px;">Kapsam ve tutar, yazılı teklifinizdeki şartlara göre kesinleştirilir.</p>
-    </div>
-    <ul class="summary-list">
-      <li><span>Hizmet: <strong id="paySummaryPkg">Yazılım projesi</strong></span></li>
-      <li><span>Online kart (iyzico / PayTR): <strong>Çok yakında</strong></span></li>
-      <li><span>Sözleşme &amp; fatura: <strong>Teslim öncesi yazılı onay</strong></span></li>
-    </ul>
-    <a class="button" style="border-color: var(--rule); color: var(--night);" href="${WHATSAPP}?text=${encodeURIComponent('Merhaba, 11Hopem ödeme ve fatura süreci hakkında bilgi almak istiyorum.')}" ${EXTERNAL}>WhatsApp’tan doğrudan sor</a>
-  </div>
-</div>
-</div></section>
-<script src="${assets.portalJs}" defer></script>`;
+<p>Online ödeme ekranımız çok yakında burada açılacak.</p>
+</div></section>`;
 
   return layout({
     lang: 'tr',
-    title: 'Ödeme ve Tahsilat | 11Hopem',
-    desc: '11Hopem proje ödeme talebi, hizmet seçimi ve çok yakında açılacak online ödeme kuruluşu entegrasyonu.',
+    title: 'Ödeme: çok yakında | 11Hopem',
+    desc: '11Hopem online ödeme ekranı çok yakında burada açılacak.',
     canonical: `${SITE}/payment.html`,
     assets,
     body,

@@ -6,7 +6,6 @@ export const PAGES = {
   home: 'index.html',
   work: 'references.html',
   services: 'services.html',
-  ai: 'ai.html',
   about: 'about.html',
   contact: 'contact.html',
 } as const;
@@ -31,7 +30,6 @@ export type Copy = {
   services: { title: string; lead: string; groups: { title: string; items: (Item & { tools?: string })[] }[] };
   /** {n} is the amount, {p} the finished price, {d} the month. */
   prices: Record<'title' | 'lead' | 'service' | 'net' | 'gross' | 'price' | 'month' | 'other' | 'ask' | 'updated', string> & { items: Item[] };
-  ai: { title: string; lead: string; items: Item[]; limitsTitle: string; limits: string[] };
   about: { title: string; lead: string; faqTitle: string; faq: { q: string; a: string }[] };
   contact: Record<
     | 'title' | 'lead' | 'name' | 'company' | 'need' | 'message' | 'messageHint' | 'other' | 'consent' | 'kvkk'

@@ -24,7 +24,7 @@ const legal = ['cookie-policy', 'privacy-policy', 'data-protection', 'terms-of-s
 const everyPage = [...marketing, ...legal, '404.html'];
 
 test('Every page exists in every language with its own language, title and description', () => {
-  assert.strictEqual(marketing.length, 36);
+  assert.strictEqual(marketing.length, 30);
   const titles = new Set();
   for (const file of marketing) {
     const html = read(file);
@@ -63,7 +63,7 @@ test('The home page slides every client logo twice for a seamless loop, as logos
 });
 
 test('Work areas have the same shape in every language and reach the pages', () => {
-  const shape = (l) => [copies[l].offer.items.length, copies[l].ai.items.length, copies[l].services.groups.map((g) => g.items.map((i) => i.tools ?? ''))];
+  const shape = (l) => [copies[l].offer.items.length, copies[l].services.groups.map((g) => g.items.map((i) => i.tools ?? ''))];
   for (const lang of LANGS) {
     assert.deepStrictEqual(shape(lang), shape('tr'), `${lang} work areas differ from Turkish`);
     const dir = lang === 'tr' ? '' : `${lang}/`;
@@ -103,7 +103,7 @@ test('New-tab links are protected and removed content stays removed', () => {
     for (const [link] of html.matchAll(/<a\s[^>]*target="_blank"[^>]*>/g)) {
       assert.ok(link.includes('rel="noopener noreferrer"'), `${file}: ${link}`);
     }
-    for (const banned of ['taşeron', 'zero outsourcing', 'LTD. ŞTİ', 'Ltd. Şti', 'Limited Şirket', 'reviewCount', 'aggregateRating', 'gym.11hopem.com', 'vercel.app', 'fonts.googleapis.com']) {
+    for (const banned of ['taşeron', 'zero outsourcing', 'LTD. ŞTİ', 'Ltd. Şti', 'Limited Şirket', 'reviewCount', 'aggregateRating', 'gym.11hopem.com', 'Fit Queen Club', 'fitqueenclub', 'vercel.app', 'fonts.googleapis.com']) {
       assert.ok(!html.includes(banned), `${file} must not contain ${banned}`);
     }
   }
@@ -153,7 +153,7 @@ const FOLDERS = {
   '11hopem-customers': { 'boutique-platform': 'Miss Betyy', 'nmg-sondaj': 'NMG Sondaj', 'yuzdeyuz-sports-center': 'YDY Spor Merkezi', zootech: 'ZooTech' },
   '11hopem-family': { 'dorya-design': 'Dorya Dizayn', 'ocguder-insurance': 'Öçgüder Sigorta', 'osman-savas-academy': 'Osman Savaş Akademi', 'perihan-ocguder': 'Perihan Öçgüder', 'smart-exam-platform': 'Akıllı Sınav Platformu', temavip: 'Tema VIP' },
   '11hopem-saas': { '11clinics': '11Clinics', '11doors': '11Doors', '11hama': '11Hama', '11interviews': '11Interviews', '11muselum': '11Muselum', '11payoffs': '11Payoffs', '11posts': '11Posts', '11prompts': '11Prompts', '11replies': '11Replies', '11suite': '11Pings', '11takes': '11Takes', '11users': '11Users', '11vows': '11Vows', 'lawyer-planner': '11Hearings' },
-  archived: { 'custom-rugs': 'Custom Rugs', 'fitqueen-gym-system': 'Fit Queen Club' },
+  archived: { 'custom-rugs': 'Custom Rugs' },
 };
 const NOT_LISTED = ['graphify-out', '11hopem-software'];
 

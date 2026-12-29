@@ -310,11 +310,6 @@ ${each(c.services.groups, (g, i) => `<section class="section split${i % 2 ? ' ti
 ${priceList(lang, c)}
 ${close(c)}`,
 
-  ai: (_, c) => `${head(c.ai.title, c.ai.lead)}
-<section class="section"><div class="wrap"><ul class="rows">${each(c.ai.items, (s) => `<li><h2>${s.title}</h2><p>${s.text}</p></li>`)}</ul></div></section>
-<section class="section steps limits"><div class="wrap"><h2>${c.ai.limitsTitle}</h2><ul>${each(c.ai.limits, (l) => `<li>${l}</li>`)}</ul></div></section>
-${close(c)}`,
-
   about: (_, c) => `<section class="hero"><div class="wrap"><div><h1>${c.about.title}</h1><p>${c.about.lead}</p></div>
 ${intro(c)}</div></section>
 ${steps(c)}

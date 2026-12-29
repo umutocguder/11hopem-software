@@ -2,6 +2,14 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-30] Ödeme sayfası sadeleştirildi, İstanbul başa alındı, FitQueen ve ayrı Yapay Zekâ alanı kaldırıldı
+- **Umut'un isteği:** Ödeme ekranında yalnızca "çok yakında" olsun; şehir listelerinde İstanbul başta olsun; FitQueen projelerden ve siteden tamamen kaldırılsın; Yapay zekâ ayrı bir alan/sayfa olmasın.
+- `site/portals.ts`: `/payment.html` yalnızca "Ödeme: çok yakında" başlığı ve tek satır açıklama kalacak şekilde sadeleştirildi (tüm form, paket seçici ve WhatsApp butonları kaldırıldı).
+- `site/offices.ts` ve 6 dil (`site/content/*.ts`): Şehir sıralaması tüm sayfa ve dillerde **İstanbul, Ankara, Konya** (ofislerde Maltepe/İstanbul ilk sırada) yapıldı.
+- `site/projects.ts`, `assets/images/clients/fitqueen*`, `tests/app.test.js`, `~/Job/archived/.not-on-site` ve `~/Job/ai-context/01-projeler.md`: FitQueen tamamen kaldırıldı ve yasaklı listeye eklendi.
+- `site/types.ts`, `site/pages.ts`, `site/content/*.ts`, `firebase.json`: Ayrı `/ai.html` sayfası ve üst/alt menüdeki Yapay Zekâ alanı kaldırıldı; `/ai.html`, `/ai`, `/yapay-zeka.html`, `/yapay-zeka` adresleri `/services.html`'e 301 yönlendirildi.
+- `npm run typecheck`, `npm run build` (30 sayfa + 5 yasal belge) ve `npm test` (**86/86 test**) geçti; `dev` → `master` birleştirilip Firebase Hosting'e yayınlandı.
+
 ### [2026-12-29] v2.14.0: Fiyat teklifi müşteri portalında, sistem durumu yönetici sayfasında
 - **Umut'un isteği:** Müşteri, hesabı varsa teklifini portalda görsün; Umut aynı teklifleri yönetici sayfasından görsün. Sistem durumu yönetici sayfasına taşınsın. Ödeme sayfası açık kalsın ama "çok yakında" yazsın.
 - `/tasks.html` içinde "Fiyat teklifleriniz" bölümü `/api/quotes` adresinden okur. Adresi sitenin deposunda olmayan yönetici Worker'ı yanıtlar; oturumu Firebase'e sorar ve yalnız doğrulanmış e-postanın tekliflerini verir. Müşterinin kendi iş listesi de artık açılır; önce bütün listeyi istediği için kurallar reddediyordu.

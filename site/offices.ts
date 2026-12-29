@@ -3,8 +3,8 @@ type Point = [lon: number, lat: number];
 
 /** Addresses stay in Turkish on every language, that is how mail and maps find them. Same city order as `placeValue`. */
 export const OFFICES: { at: Point; street: string; city: string; postalCode?: string; map: string }[] = [
-  { at: [32.7947, 39.8933], street: 'İşçi Blokları Mah. 1543. Sk. No: 27/9', city: 'Çankaya, Ankara', map: 'https://maps.app.goo.gl/B2bWJmeQwCKj2jsn9' },
   { at: [29.1578, 40.9125], street: 'Cevizli Mah. Cemre Çk. No: 4, DAP Dalga Kule, A162', city: 'Maltepe, İstanbul', postalCode: '34846', map: 'https://www.google.com/maps/search/?api=1&amp;query=DAP%20Dalga%20Kule&amp;query_place_id=ChIJM_-tSwzEyhQR4Yz2iIGNPMY' },
+  { at: [32.7947, 39.8933], street: 'İşçi Blokları Mah. 1543. Sk. No: 27/9', city: 'Çankaya, Ankara', map: 'https://maps.app.goo.gl/B2bWJmeQwCKj2jsn9' },
   { at: [32.4986, 37.8603], street: 'Çaybaşı Mah. Baruthane Cad. No: 83/3', city: 'Meram, Konya', map: 'https://maps.app.goo.gl/b7aWEDF1apFejVbk9' },
 ];
 
