@@ -1,7 +1,14 @@
 /* Created by 11Hopem. The home page only: text sections over the scene that home.js draws.
    html.live = the scene is running, html.moves = motion is allowed, html.on-light = the light scene is on screen. */
-.home { background: #120b26; color: #fff; --edge: max(var(--gutter), (100vw - 1360px) / 2); }
-#scene { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100lvh; }
+.home { position: relative; background: #120b26; color: #fff; --edge: max(var(--gutter), (100vw - 1360px) / 2); }
+/* Sticky, not fixed: iPhone Safari cuts fixed elements off behind the clock and the address bar, which left two dark strips.
+   --over is how far the picture reaches past the screen on both sides. */
+.stage { position: absolute; inset: 0; z-index: -1; --over: 0px; }
+#scene { position: sticky; top: calc(-1 * var(--over)); display: block; width: 100%; height: calc(100lvh + 2 * var(--over)); margin-top: calc(-1 * var(--over)); }
+@media (pointer: coarse) { .stage { --over: 90px; }
+  /* Nothing can be drawn above the start of the page, so the opening begins in the colour Safari shows there. */
+  .live .first { background: linear-gradient(#120b26, #120b2600 220px); }
+}
 :root:not(.live) #scene { visibility: hidden; }
 :root:not(.live) .home section.dark { background: linear-gradient(160deg, #150d33, #4b33a8); }
 :root:not(.live) .home section.light { background: linear-gradient(160deg, #fff, #d9ccff); }

@@ -256,7 +256,7 @@ void main(){
   o=vec4(pow(clamp(k,0.,1.),vec3(1./2.2))+(hash(gl_FragCoord.xy)-.5)/120.,1); // the grain hides colour bands
 }`;
 const DOT_VERTEX = `layout(location=0)in vec3 a;layout(location=1)in vec3 b;layout(location=2)in vec4 r;
-uniform float turnInto,time,aspect,zoom,px,ink,strength;uniform vec2 turn,move;uniform vec4 film;uniform vec3 k[3];out vec4 v;
+uniform float turnInto,time,aspect,zoom,px,ink,strength;uniform vec2 turn,move,screen;uniform vec4 film;uniform vec3 k[3];out vec4 v;
 float sweep(float x){return .03+.5*(1.-x);} // when the front reaches x, 0 left to 1 right
 mat2 rot(float x){float c=cos(x),s=sin(x);return mat2(c,s,-s,c);}
 void main(){
@@ -276,7 +276,7 @@ void main(){
     at=mix(a.xy*film.x+film.yz,at,t)+drift*sin(t*3.1416)*(stays?.12:1.);
     size=mix(.62,z,t);light=mix(1.,light,t)*smoothstep(-.02,.02,gone);
   }
-  gl_Position=vec4(at.x/aspect,at.y,0,1);
+  gl_Position=vec4(at.x/aspect,at.y*screen.x+screen.y,0,1);
   gl_PointSize=px*(.55+r.x*r.x*1.9)*size*(1.+ink*.7);
   float g=clamp(p.y*.42+.5+p.x*.12,0.,1.);
   v=vec4(g<.5?mix(k[0],k[1],g*2.):mix(k[1],k[2],g*2.-1.),strength*(.35+.65*r.y)*light);
@@ -379,9 +379,11 @@ function start() {
     gl.uniform3fv(sky.at.c, skyAt(at));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    const narrow = innerWidth < 860, aspect = w / h, i = Math.min(Math.floor(at), SHAPES.length - 2), fit = narrow ? 1 : Math.min(1, aspect / 1.6);
+    // On a phone the canvas is taller than the screen (home.css, --over); the shapes keep to the screen.
+    const place = canvas.getBoundingClientRect(), tall = place.height + 2 * parseFloat(getComputedStyle(canvas).top), share = tall / place.height;
+    const narrow = innerWidth < 860, aspect = w / (h * share), i = Math.min(Math.floor(at), SHAPES.length - 2), fit = narrow ? 1 : Math.min(1, aspect / 1.6);
     const pose = blend(narrow ? NARROW : WIDE, Math.max(1, at)), pair = [shape(i), shape(i + 1)];
-    const { left, top, width, height } = film.getBoundingClientRect(), tall = canvas.clientHeight;
+    const { left, top, width, height } = film.getBoundingClientRect();
     pin.style.setProperty('--cut', clamp(1 - (at - 0.03) / 0.5, -0.1, 1.1));
     pin.style.setProperty('--gone', calm ? 0 : ease(0.12, 0.4, at));
     gl.bindVertexArray(points);
@@ -398,10 +400,11 @@ function start() {
     const spin = Math.max(0, 1 - Math.abs(at - PRODUCTS)) * time * 0.12;
     gl.uniform1f(u.turnInto, at - i);
     gl.uniform4f(u.film, height / tall, ((left + width / 2) * 2 - canvas.clientWidth) / tall, 1 - (top + height / 2) / tall * 2, i ? 0 : width / height);
+    gl.uniform2f(u.screen, share, 1 - (tall / 2 - place.top) / place.height * 2);
     gl.uniform1f(u.time, time);
     gl.uniform1f(u.aspect, aspect);
     gl.uniform1f(u.zoom, pose[2] * fit);
-    gl.uniform1f(u.px, h / (narrow ? 300 : 330));
+    gl.uniform1f(u.px, h * share / (narrow ? 300 : 330));
     gl.uniform2f(u.turn, pose[3] + Math.sin(time * 0.35) * 0.13 + mx * 0.16 + spin, pose[4] - my * 0.09);
     gl.uniform2f(u.move, pose[0] * aspect * 0.86, pose[1] + away);
     gl.uniform3fv(u.k, blend(DOT, at));

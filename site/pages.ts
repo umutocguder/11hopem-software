@@ -267,7 +267,7 @@ const views: Record<Page, (lang: Lang, c: Copy) => string> = {
   home: (lang, c) => {
     const ps = PORTAL_SECTION_COPY[lang];
     const last = c.offer.items.length - 1;
-    return `<canvas id="scene" aria-hidden="true"></canvas>
+    return `<div class="stage"><canvas id="scene" aria-hidden="true"></canvas></div>
 <section class="one first dark" data-scene><div class="pin"><div><h1>${c.hero.title}</h1><p>${c.hero.lead}</p>
 <div class="actions"><a class="button" href="${path(lang, 'contact')}">${c.cta}</a><a class="button ghost" href="#work">${c.hero.second}</a><a class="button ghost" href="/tasks.html">${PORTAL_LABELS[lang].tasks}</a></div></div>
 ${intro(c)}</div></section>

@@ -288,6 +288,7 @@ test('Home and about pages show the finished logo in the HTML and the intro ends
     assert.match(html, /<script src="\/assets\/js\/intro\.js\?v=[0-9a-f]{8}" defer>/);
   }
   assert.match(read('index.html'), /home\.js[\s\S]*intro\.js/, 'home.js reads the finished logo before the intro moves it');
+  assert.doesNotMatch(read('assets/css/home.css'), /#scene \{[^}]*position: fixed/, 'iPhone Safari cuts a fixed scene off behind the clock and the address bar');
 });
 
 test('Home page has one section for every shape its script draws, and reads without the script', () => {
