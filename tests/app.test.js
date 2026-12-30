@@ -150,7 +150,7 @@ test('Work page shows every live project with its logo in every language', () =>
 
 // Folder on Umut's computer -> name on the site. A new folder must be added here and to site/projects.ts.
 const FOLDERS = {
-  '11hopem-customers': { 'boutique-platform': 'Miss Betyy', 'nmg-sondaj': 'NMG Sondaj', 'yuzdeyuz-sports-center': 'YDY Spor Merkezi', zootech: 'ZooTech' },
+  '11hopem-customers': { 'boutique-platform': 'Miss Betyy', 'kardesler-beyaz-esya': 'Kardeşler Beyaz Eşya', 'nmg-sondaj': 'NMG Sondaj', 'yuzdeyuz-sports-center': 'YDY Spor Merkezi', zootech: 'ZooTech' },
   '11hopem-family': { 'dorya-design': 'Dorya Dizayn', 'ocguder-insurance': 'Öçgüder Sigorta', 'osman-savas-academy': 'Osman Savaş Akademi', 'perihan-ocguder': 'Perihan Öçgüder', 'smart-exam-platform': 'Akıllı Sınav Platformu', temavip: 'Tema VIP' },
   '11hopem-saas': { '11clinics': '11Clinics', '11doors': '11Doors', '11hama': '11Hama', '11interviews': '11Interviews', '11muselum': '11Muselum', '11payoffs': '11Payoffs', '11posts': '11Posts', '11prompts': '11Prompts', '11replies': '11Replies', '11suite': '11Pings', '11takes': '11Takes', '11users': '11Users', '11vows': '11Vows', 'lawyer-planner': '11Hearings' },
   archived: { 'custom-rugs': 'Custom Rugs' },
