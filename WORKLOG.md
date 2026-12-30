@@ -2,6 +2,13 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-30] v2.15.0: Müşteri portalında ve yönetici sayfasında iş panosu
+- **Umut'un isteği:** Müşteri kullanıcı adı ve şifresiyle girince Trello benzeri bir pano görsün, kart açıp süreci izlesin. Umut bütün kartları yönetici sayfasında toplu ve müşteri müşteri görsün, ilerletsin. Pano sonra otomasyona bağlanacak.
+- `assets/js/board.js` ve `assets/css/board.css`: portalın ve yönetici sayfasının ortak panosu. Aşamalar: Sırada, Yapılıyor, Kontrol ve onay, Tamamlandı. Kartları `/api/board` adresindeki yönetici Worker'ı saklar; portal artık Firestore'a hiç bağlanmaz.
+- Müşteri yalnız kendi kartlarını görür, kart açar ve yorum yazar; kartı taşıyamaz, başlanan kartı değiştiremez ve silemez. Yönetici sayfası `/admin/` panoyla açılır, teklif hesabı `/admin/offers/` adresine geçti.
+- Otomasyon girişi aynı adreste hazır, anahtarı tanımlanana kadar kapalı; kart silemez.
+- Yayın öncesi dokuz madde: (1) Telif: yeni görsel ya da dışarıdan kod yok. (2) Yasal açık: iş kartlarının Cloudflare'de saklandığı gizlilik ve KVKK metnine yazıldı. (3) Müşteri izinleri: kartlar yalnız kendi müşterisine açık, depoda müşteri bilgisi yok. (4) Çerez: yeni çerez yok, portalın zorunlu oturum kaydı aynı. (5) Metinler: portal sayfaları önceden olduğu gibi Türkçe, süre sözü yok. (6) Gerçeklik: portal metni yalnız çalışan özellikleri anlatır. (7) Sızma: oturumsuz istek, yabancı adresten gelen istek, başkasının kartı ve anahtarsız otomasyon reddedildi; müşterinin yazdığı metin sayfada yalnız yazı olarak görünür. (8) Geliştirici sorumluluğu: 87 site testi ve 14 yönetici testi geçti; akış örnek kartlarla tarayıcıda ve yerel Cloudflare ortamında denendi. (9) Projeye özel risk: canlıda gerçek müşteri hesabıyla giriş, ilk hesap açılınca denenecek.
+
 ### [2026-12-30] Ödeme sayfası sadeleştirildi, İstanbul başa alındı, FitQueen ve ayrı Yapay Zekâ alanı kaldırıldı
 - **Umut'un isteği:** Ödeme ekranında yalnızca "çok yakında" olsun; şehir listelerinde İstanbul başta olsun; FitQueen projelerden ve siteden tamamen kaldırılsın; Yapay zekâ ayrı bir alan/sayfa olmasın.
 - `site/portals.ts`: `/payment.html` yalnızca "Ödeme: çok yakında" başlığı ve tek satır açıklama kalacak şekilde sadeleştirildi (tüm form, paket seçici ve WhatsApp butonları kaldırıldı).
