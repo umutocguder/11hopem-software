@@ -351,8 +351,13 @@ p { text-wrap: pretty; max-width: 62ch; }
   font-weight: 600;
 }
 
-.portal-quotes { margin-bottom: 48px; }
-.portal-quotes + h2 { margin-bottom: 20px; }
+.portal-quotes { margin-top: 56px; }
+#portalBoard { --edge: var(--gutter); margin-top: 20px; }
+/* Signed in, the board comes up without scrolling past the page title. */
+.signed-in .head .wrap { padding-block: 22px; }
+.signed-in .head h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.signed-in .head p { display: none; }
+.signed-in .head + .section { padding-top: 32px; }
 .portal-quotes details { padding: 18px 22px; margin-top: 14px; border: 1px solid var(--rule); border-radius: 6px; }
 .portal-quotes summary { font-weight: 600; cursor: pointer; }
 .portal-quotes h3 { margin-top: 24px; font-size: 1.1rem; }
@@ -360,15 +365,6 @@ p { text-wrap: pretty; max-width: 62ch; }
 .portal-quotes dd { margin: 0; font-weight: 600; text-align: end; }
 .portal-quotes details p { margin-top: 8px; color: var(--soft); }
 
-.portal-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 28px;
-}
-
-.portal-controls :is(input, select),
 .portal-form :is(input, select, textarea) {
   min-height: 48px;
   padding: 10px 14px;
@@ -386,71 +382,15 @@ p { text-wrap: pretty; max-width: 62ch; }
 .portal-msg.err { color: #b91c1c; font-weight: 600; }
 .portal-msg.ok { color: #047857; font-weight: 600; }
 
-.kanban-board {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  align-items: start;
-}
-
-@media (max-width: 1120px) {
-  .kanban-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-.kanban-col {
-  border-top: 3px solid var(--silver);
-  padding-top: 16px;
-  display: grid;
-  gap: 14px;
-}
-
-.kanban-col[data-status="IN_PROGRESS"] { border-top-color: var(--night); }
-.kanban-col[data-status="DONE"] { border-top-color: #047857; }
-
-.kanban-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.kanban-head h3 { font-size: 1.1rem; }
-.kanban-count { font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; }
-
-.task-item {
-  padding: 16px;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: #fff;
-  display: grid;
-  gap: 8px;
-}
-
-.task-item h4 { font-size: 1rem; line-height: 1.3; font-weight: 700; }
-.task-item p { font-size: .92rem; color: var(--soft); }
-.task-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: .84rem; color: var(--soft); padding-top: 8px; border-top: 1px solid var(--rule); }
-.task-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
-.task-actions button {
-  min-height: 36px;
-  padding: 6px 12px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--tint);
-  color: var(--night);
-  font: inherit;
-  font-size: .85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.task-actions button:hover { background: var(--night); border-color: var(--night); color: #fff; }
-
 .hidden { display: none !important; }
 
 @media (max-width: 820px) {
-  .pay-grid, .portal-auth-grid, .kanban-board { grid-template-columns: minmax(0, 1fr); }
+  .pay-grid, .portal-auth-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
+  .portal-bar .actions { flex-direction: row; gap: 10px; width: 100%; }
+  .portal-bar .button { flex: 1; width: auto; min-height: 46px; padding: 8px 14px; }
   .portal-quotes dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .portal-quotes dd { margin-bottom: 12px; text-align: start; }
 }

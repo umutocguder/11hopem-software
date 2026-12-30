@@ -40,6 +40,8 @@ const assets = {
   css: versioned('assets/css/site.css'),
   js: versioned('assets/js/site.js'),
   portalJs: versioned('assets/js/portal.js'),
+  boardJs: versioned('assets/js/board.js'),
+  boardCss: versioned('assets/css/board.css'),
 };
 const pages = Object.keys(PAGES) as Page[];
 for (const lang of LANGS) {

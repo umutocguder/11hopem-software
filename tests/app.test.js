@@ -358,6 +358,16 @@ test('Legal texts describe what the client portal really stores', () => {
   assert.match(read('legal/data-protection.html'), /fiyat teklifleri Cloudflare/);
   assert.match(read('legal/privacy-policy.html'), /Müşteri Portalı:/);
   assert.match(read('legal/data-protection.html'), /müşteri portalındaki hesap/);
+  assert.match(read('legal/privacy-policy.html'), /iş kartları/);
+});
+
+test('The client board talks only to the board address, never to the shared database', () => {
+  const page = read('tasks.html'), portal = read('assets/js/portal.js');
+  for (const file of ['board.css', 'board.js', 'portal.js']) assert.ok(page.includes(file), `tasks.html must load ${file}`);
+  assert.ok(page.indexOf('board.js') < page.indexOf('portal.js'), 'The board is defined before the portal uses it');
+  assert.match(portal, /\/api\/board/);
+  assert.doesNotMatch(portal, /firestore/i);
+  assert.doesNotMatch(read('assets/js/board.js'), /innerHTML|insertAdjacentHTML/, 'What a client writes is shown as text only');
 });
 
 test('Every published logo is the approved drawing', () => {

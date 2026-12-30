@@ -1,4 +1,4 @@
-// Created by 11Hopem — Real Firebase Auth Tasks Portal & Payment Request Helper
+// Created by 11Hopem — client portal (sign-in, quotes, work board) and the payment request form
 (() => {
   const WHATSAPP = 'https://wa.me/905074902605';
   const SESSION_KEY = '11hopem_fb_session';
@@ -42,7 +42,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Tasks Portal — Real Firebase Auth via /__/firebase/init.json + Firestore
+  // 2. Client portal: Firebase sign-in, then the quotes and the work board from our own Worker
   // ---------------------------------------------------------------------------
   const loginForm = document.getElementById('portalLoginForm');
   const authGate = document.getElementById('authGate');
@@ -50,13 +50,10 @@
   if (!loginForm || !authGate || !workspace) return;
 
   const authMsg = document.getElementById('portalAuthMsg');
-  const boardStatus = document.getElementById('portalBoardStatus');
   const passMsg = document.getElementById('portalPassMsg');
-  const taskMsg = document.getElementById('portalTaskMsg');
 
   let fbConfig = null;
   let session = null;
-  let tasksCache = [];
 
   const setMsg = (el, text, kind = '') => {
     if (!el) return;
@@ -76,180 +73,65 @@
   }
 
   function saveSession(data) {
-    session = data;
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(data));
+    session = { email: data.email, idToken: data.idToken, refreshToken: data.refreshToken, until: Date.now() + (Number(data.expiresIn) || 3600) * 1000 };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  }
+
+  // Firebase sessions last an hour; a board that stays open renews its own.
+  let renewing = null;
+  const renew = () => renewing ??= (async () => {
+    const asked = session, cfg = await loadFirebaseConfig();
+    const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(cfg.apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: asked.refreshToken || '' }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error('Oturum süreniz doldu. Çıkış yapıp yeniden girin.');
+    if (session === asked) saveSession({ email: asked.email, idToken: data.id_token, refreshToken: data.refresh_token, expiresIn: data.expires_in });
+  })().finally(() => { renewing = null; });
+
+  const ERRORS = {
+    401: 'Oturum süreniz doldu. Çıkış yapıp yeniden girin.',
+    404: 'Bu kart artık yok.',
+    409: 'Bu kart üzerinde çalışmaya başladık, değişikliği yorum olarak yazın.',
+    429: 'Çok sık denendi, bir dakika sonra tekrar deneyin.',
+  };
+  /** Asks our own server as the signed-in customer. */
+  async function api(path, body) {
+    if (session.until < Date.now() + 60_000) await renew();
+    const asked = session.email;
+    const res = await fetch(path, {
+      method: body ? 'POST' : 'GET',
+      headers: { Authorization: `Bearer ${session.idToken}`, ...(body && { 'Content-Type': 'application/json' }) },
+      body: body && JSON.stringify(body),
+      cache: 'no-store',
+    });
+    const data = await res.json().catch(() => ({}));
+    if (session?.email !== asked) throw new Error('');
+    if (res.status === 403 && data.error === 'verify') showVerify(true);
+    if (!res.ok) throw new Error(res.status === 403 ? '' : ERRORS[res.status] || 'Bağlantı kurulamadı, biraz sonra tekrar deneyin.');
+    showVerify(false);
+    return data;
   }
 
   function clearSession() {
     session = null;
-    tasksCache = [];
+    board.stop();
     showQuotes([]);
     sessionStorage.removeItem(SESSION_KEY);
+    document.body.classList.remove('signed-in');
     workspace.classList.add('hidden');
     authGate.classList.remove('hidden');
   }
 
-  function parseFsValue(val) {
-    if (!val || typeof val !== 'object') return '';
-    if ('stringValue' in val) return val.stringValue;
-    if ('integerValue' in val) return Number(val.integerValue);
-    if ('doubleValue' in val) return Number(val.doubleValue);
-    if ('booleanValue' in val) return Boolean(val.booleanValue);
-    if ('timestampValue' in val) return val.timestampValue;
-    return '';
-  }
-
-  function toFsFields(obj) {
-    const out = {};
-    for (const [k, v] of Object.entries(obj)) {
-      if (typeof v === 'string') out[k] = { stringValue: v };
-      else if (typeof v === 'number') out[k] = Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
-      else if (typeof v === 'boolean') out[k] = { booleanValue: v };
-    }
-    return out;
-  }
-
-  const STATUS_FLOW = ['BACKLOG', 'IN_PROGRESS', 'TESTING', 'DONE'];
-  const TYPE_LABELS = { BUG: 'Hata', FEATURE: 'Özellik', IMPROVEMENT: 'İyileştirme', HOTFIX: 'Acil' };
-  const PRIORITY_LABELS = { LOW: 'Düşük', NORMAL: 'Normal', HIGH: 'Yüksek', CRITICAL: 'Kritik' };
-
-  function renderBoard() {
-    const filterProj = document.getElementById('filterProject')?.value || 'ALL';
-    const q = (document.getElementById('searchTaskInput')?.value || '').trim().toLowerCase();
-
-    const filtered = tasksCache.filter((t) => {
-      if (filterProj !== 'ALL' && t.projectName !== filterProj) return false;
-      if (q && !`${t.title} ${t.description} ${t.projectName}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
-
-    for (const st of STATUS_FLOW) {
-      const col = document.getElementById(`col-${st}`);
-      const cnt = document.getElementById(`count-${st}`);
-      if (!col || !cnt) continue;
-      col.replaceChildren();
-      const items = filtered.filter((t) => (STATUS_FLOW.includes(t.status) ? t.status : 'BACKLOG') === st);
-      cnt.textContent = String(items.length);
-
-      for (const item of items) {
-        const card = document.createElement('article');
-        card.className = 'task-item';
-
-        const h4 = document.createElement('h4');
-        h4.textContent = item.title || 'Başlıksız görev';
-        card.appendChild(h4);
-
-        if (item.description) {
-          const p = document.createElement('p');
-          p.textContent = item.description;
-          card.appendChild(p);
-        }
-
-        const meta = document.createElement('div');
-        meta.className = 'task-meta';
-        const left = document.createElement('span');
-        left.textContent = `${item.projectName || 'Genel'} · ${TYPE_LABELS[item.type] || 'Görev'}`;
-        const right = document.createElement('span');
-        right.textContent = PRIORITY_LABELS[item.priority] || 'Normal';
-        meta.append(left, right);
-        card.appendChild(meta);
-
-        const idx = STATUS_FLOW.indexOf(st);
-        const actions = document.createElement('div');
-        actions.className = 'task-actions';
-        if (idx > 0) {
-          const backBtn = document.createElement('button');
-          backBtn.type = 'button';
-          backBtn.textContent = '← Geri al';
-          backBtn.addEventListener('click', () => moveTask(item, STATUS_FLOW[idx - 1]));
-          actions.appendChild(backBtn);
-        }
-        if (idx < STATUS_FLOW.length - 1) {
-          const nextBtn = document.createElement('button');
-          nextBtn.type = 'button';
-          nextBtn.textContent = 'İlerlet →';
-          nextBtn.addEventListener('click', () => moveTask(item, STATUS_FLOW[idx + 1]));
-          actions.appendChild(nextBtn);
-        }
-        card.appendChild(actions);
-        col.appendChild(card);
-      }
-    }
-  }
-
-  async function fetchTasks() {
-    if (!session) return;
-    setMsg(boardStatus, 'Görevler yükleniyor...');
-    try {
-      const cfg = await loadFirebaseConfig();
-      const documents = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents`;
-      const headers = { Authorization: `Bearer ${session.idToken}` };
-      let res = await fetch(`${documents}/hopem_tasks?pageSize=200`, { headers });
-      // Only the owner may list every task; the rules let a customer ask for their own.
-      if (res.status === 403) {
-        res = await fetch(`${documents}:runQuery`, {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ structuredQuery: {
-            from: [{ collectionId: 'hopem_tasks' }],
-            where: { fieldFilter: { field: { fieldPath: 'clientEmail' }, op: 'EQUAL', value: { stringValue: session.email } } },
-            limit: 200,
-          } }),
-        });
-      }
-      if (res.status === 401 || res.status === 403) {
-        setMsg(boardStatus, 'Bu hesap için görev okuma yetkisi bulunamadı veya oturum süresi doldu.', 'err');
-        return;
-      }
-      const data = await res.json();
-      const docs = Array.isArray(data) ? data.flatMap((row) => row.document ?? []) : data.documents ?? [];
-      tasksCache = docs.map((d) => {
-        const f = d.fields || {};
-        const docId = d.name.split('/').pop();
-        return {
-          id: parseFsValue(f.id) || docId,
-          title: parseFsValue(f.title),
-          description: parseFsValue(f.description),
-          projectName: parseFsValue(f.projectName) || 'Genel',
-          clientEmail: parseFsValue(f.clientEmail),
-          type: parseFsValue(f.type) || 'BUG',
-          priority: parseFsValue(f.priority) || 'NORMAL',
-          status: parseFsValue(f.status) || 'BACKLOG',
-          createdAt: parseFsValue(f.createdAt) || new Date().toISOString(),
-        };
-      });
-      renderBoard();
-      setMsg(boardStatus, `${tasksCache.length} görev yüklendi.`, 'ok');
-    } catch (err) {
-      setMsg(boardStatus, err.message || 'Görevler yüklenemedi.', 'err');
-    }
-  }
-
-  async function moveTask(task, nextStatus) {
-    if (!session) return;
-    try {
-      const cfg = await loadFirebaseConfig();
-      const updated = {
-        ...task,
-        status: nextStatus,
-        updatedAt: new Date().toISOString(),
-      };
-      const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/hopem_tasks/${encodeURIComponent(task.id)}`;
-      const res = await fetch(url, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${session.idToken}`,
-        },
-        body: JSON.stringify({ fields: toFsFields(updated) }),
-      });
-      if (!res.ok) throw new Error('Durum güncellenemedi (yetki kontrolü).');
-      task.status = nextStatus;
-      renderBoard();
-      setMsg(boardStatus, 'Görev durumu güncellendi.', 'ok');
-    } catch (err) {
-      setMsg(boardStatus, err.message || 'Güncelleme başarısız.', 'err');
-    }
+  const board = window.hopemBoard(document.getElementById('portalBoard'), { load: () => api('/api/board'), send: (change) => api('/api/board', change) });
+  const verifyBox = document.getElementById('portalVerify');
+  const portalData = document.getElementById('portalData');
+  const verifyMsg = document.getElementById('portalVerifyMsg');
+  function showVerify(needed) {
+    verifyBox.classList.toggle('hidden', !needed);
+    portalData.classList.toggle('hidden', needed);
   }
 
   const quoteMsg = document.getElementById('portalQuoteMsg');
@@ -272,22 +154,13 @@
   }
 
   async function fetchQuotes() {
-    const asked = session;
-    verifyBtn.classList.add('hidden');
     setMsg(quoteMsg, 'Teklifler yükleniyor...');
     try {
-      const res = await fetch('/api/quotes', { headers: { Authorization: `Bearer ${asked.idToken}` }, cache: 'no-store' });
-      const quotes = res.ok ? await res.json() : [];
-      if (session !== asked) return; // signed out, or someone else signed in, while waiting
+      const quotes = await api('/api/quotes');
       showQuotes(quotes);
-      if (res.status === 403) {
-        verifyBtn.classList.remove('hidden');
-        setMsg(quoteMsg, 'Teklifinizi görmek için e-posta adresinizi bir kez doğrulayın.');
-      } else if (res.status === 401) setMsg(quoteMsg, 'Oturum süreniz doldu. Çıkış yapıp yeniden girin.', 'err');
-      else if (!res.ok) throw new Error();
-      else setMsg(quoteMsg, quotes.length ? '' : 'Size verilmiş bir teklif henüz yok.');
-    } catch {
-      if (session === asked) setMsg(quoteMsg, 'Teklifler yüklenemedi, biraz sonra tekrar deneyin.', 'err');
+      setMsg(quoteMsg, quotes.length ? '' : 'Size verilmiş bir teklif henüz yok.');
+    } catch (err) {
+      if (session) setMsg(quoteMsg, err.message, 'err');
     }
   }
 
@@ -301,21 +174,27 @@
         body: JSON.stringify({ requestType: 'VERIFY_EMAIL', idToken: session.idToken }),
       });
       if (!res.ok) throw new Error();
-      setMsg(quoteMsg, 'Bağlantı gönderildi. E-postanızdaki bağlantıya tıklayıp bu sayfayı yenileyin.', 'ok');
+      setMsg(verifyMsg, 'Bağlantı gönderildi. E-postanızdaki bağlantıya tıklayıp bu sayfaya dönün.', 'ok');
     } catch {
-      setMsg(quoteMsg, 'E-posta gönderilemedi, biraz sonra tekrar deneyin.', 'err');
+      setMsg(verifyMsg, 'E-posta gönderilemedi, biraz sonra tekrar deneyin.', 'err');
     }
     verifyBtn.disabled = false;
   });
 
   function enterWorkspace() {
     authGate.classList.add('hidden');
+    document.body.classList.add('signed-in');
     workspace.classList.remove('hidden');
     const emailEl = document.getElementById('portalUserEmail');
     if (emailEl) emailEl.textContent = session.email;
-    fetchTasks();
+    board.start();
     fetchQuotes();
   }
+
+  // Back from the e-mail with the verification link: the board asks again by itself, the quotes here.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && session && !verifyBox.classList.contains('hidden')) fetchQuotes();
+  });
 
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -339,7 +218,7 @@
           : (data?.error?.message || 'Giriş yapılamadı.'));
       }
       document.getElementById('portalSecret').value = '';
-      saveSession({ email: data.email, idToken: data.idToken, localId: data.localId });
+      saveSession(data);
       setMsg(authMsg, '');
       enterWorkspace();
     } catch (err) {
@@ -372,14 +251,8 @@
   });
 
   document.getElementById('btnPortalLogout')?.addEventListener('click', clearSession);
-  document.getElementById('btnRefreshTasks')?.addEventListener('click', fetchTasks);
-  document.getElementById('filterProject')?.addEventListener('change', renderBoard);
-  document.getElementById('searchTaskInput')?.addEventListener('input', renderBoard);
 
-  const newTaskBox = document.getElementById('newTaskBox');
   const changePassBox = document.getElementById('changePassBox');
-  document.getElementById('btnToggleNewTask')?.addEventListener('click', () => newTaskBox?.classList.toggle('hidden'));
-  document.getElementById('btnCancelNewTask')?.addEventListener('click', () => newTaskBox?.classList.add('hidden'));
   document.getElementById('btnToggleChangePass')?.addEventListener('click', () => changePassBox?.classList.toggle('hidden'));
   document.getElementById('btnCancelChangePass')?.addEventListener('click', () => changePassBox?.classList.add('hidden'));
 
@@ -400,53 +273,11 @@
       );
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error?.message || 'Şifre güncellenemedi.');
-      saveSession({ ...session, idToken: data.idToken });
+      saveSession({ ...data, email: session.email });
       document.getElementById('newPortalPass').value = '';
       setMsg(passMsg, 'Şifreniz başarıyla güncellendi.', 'ok');
     } catch (err) {
       setMsg(passMsg, err.message || 'Güncelleme hatası.', 'err');
-    }
-  });
-
-  document.getElementById('portalNewTaskForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!session) return;
-    setMsg(taskMsg, 'Görev kaydediliyor...');
-    try {
-      const cfg = await loadFirebaseConfig();
-      const id = `task_${Date.now()}`;
-      const now = new Date().toISOString();
-      const record = {
-        id,
-        title: document.getElementById('taskTitle')?.value.trim() || '',
-        description: document.getElementById('taskDesc')?.value.trim() || '',
-        projectName: document.getElementById('taskProject')?.value || 'Genel',
-        clientEmail: session.email,
-        type: document.getElementById('taskType')?.value || 'BUG',
-        priority: document.getElementById('taskPriority')?.value || 'NORMAL',
-        status: 'BACKLOG',
-        source: 'CLIENT_PORTAL',
-        createdAt: now,
-        updatedAt: now,
-      };
-      const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/hopem_tasks?documentId=${encodeURIComponent(id)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${session.idToken}`,
-        },
-        body: JSON.stringify({ fields: toFsFields(record) }),
-      });
-      if (!res.ok) throw new Error('Görev kaydedilemedi (yetki veya doğrulama hatası).');
-      tasksCache.unshift(record);
-      renderBoard();
-      e.target.reset();
-      newTaskBox?.classList.add('hidden');
-      setMsg(taskMsg, '');
-      setMsg(boardStatus, 'Yeni görev eklendi.', 'ok');
-    } catch (err) {
-      setMsg(taskMsg, err.message || 'Kayıt başarısız.', 'err');
     }
   });
 

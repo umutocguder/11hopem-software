@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Müşteri Görev Portalı | 11Hopem</title>
-<meta name="description" content="11Hopem müşterileri için sunucu doğrulamalı görev, hata bildirimi ve sprint takip portalı.">
+<title>Müşteri portalı | 11Hopem</title>
+<meta name="description" content="11Hopem müşterileri isteklerini kart olarak açar, işin hangi aşamada olduğunu panodan izler ve fiyat tekliflerini görür.">
 <meta name="author" content="11Hopem">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#2b2147">
@@ -14,8 +14,8 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="11Hopem">
-<meta property="og:title" content="Müşteri Görev Portalı | 11Hopem">
-<meta property="og:description" content="11Hopem müşterileri için sunucu doğrulamalı görev, hata bildirimi ve sprint takip portalı.">
+<meta property="og:title" content="Müşteri portalı | 11Hopem">
+<meta property="og:description" content="11Hopem müşterileri isteklerini kart olarak açar, işin hangi aşamada olduğunu panodan izler ve fiyat tekliflerini görür.">
 <meta property="og:image" content="https://www.11hopem.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -25,7 +25,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=998b9f82">
+<link rel="stylesheet" href="/assets/css/site.css?v=f28186cb">
 
 <script src="/assets/js/site.js?v=ed66bbbb" defer></script>
 </head>
@@ -41,9 +41,10 @@
 </div>
 </header>
 <main id="main">
+<link rel="stylesheet" href="/assets/css/board.css?v=e1c6c8dc">
 <section class="head"><div class="wrap">
 <h1>Müşteri portalı</h1>
-<p>Size verilen fiyat teklifini görün, hata ve taleplerinizi açın, işin hangi aşamada olduğunu izleyin.</p>
+<p>İsteğinizi kart olarak açın, hangi aşamada olduğunu panodan izleyin. Fiyat teklifiniz de burada.</p>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -80,7 +81,6 @@
       <span id="portalUserRole" class="portal-pill">Müşteri</span>
     </div>
     <div class="actions">
-      <button type="button" id="btnToggleNewTask" class="button solid">Yeni görev / hata aç</button>
       <button type="button" id="btnToggleChangePass" class="button" style="border-color: var(--rule); color: var(--night);">Şifre değiştir</button>
       <button type="button" id="btnPortalLogout" class="button" style="border-color: var(--rule); color: var(--night);">Çıkış yap</button>
     </div>
@@ -100,82 +100,26 @@
     </form>
   </div>
 
-  <div id="newTaskBox" class="summary-box hidden" style="margin-bottom: 28px;">
-    <h3>Yeni görev veya hata bildirimi</h3>
-    <form id="portalNewTaskForm" class="portal-form">
-      <label for="taskProject">Proje
-        <select id="taskProject" required><option value="ZooTech">ZooTech</option><option value="Miss Betyy">Miss Betyy</option><option value="NMG Sondaj">NMG Sondaj</option><option value="Osman Savaş Akademi">Osman Savaş Akademi</option><option value="Dorya Dizayn">Dorya Dizayn</option><option value="Öçgüder Sigorta">Öçgüder Sigorta</option><option value="YDY Spor Merkezi">YDY Spor Merkezi</option><option value="Tema VIP">Tema VIP</option><option value="Perihan Öçgüder">Perihan Öçgüder</option><option value="Akıllı Sınav Platformu">Akıllı Sınav Platformu</option><option value="Custom Rugs">Custom Rugs</option><option value="11Takes">11Takes</option><option value="11Doors">11Doors</option><option value="11Vows">11Vows</option><option value="11Posts">11Posts</option><option value="11Payoffs">11Payoffs</option><option value="11Prompts">11Prompts</option><option value="11Users">11Users</option><option value="11Replies">11Replies</option><option value="11Pings">11Pings</option><option value="11Votes">11Votes</option><option value="11Stars">11Stars</option><option value="11Portals">11Portals</option><option value="11Menus">11Menus</option><option value="11Links">11Links</option><option value="11Partners">11Partners</option><option value="11Proofs">11Proofs</option><option value="11Audits">11Audits</option><option value="11Meters">11Meters</option><option value="11Specs">11Specs</option><option value="11Cards">11Cards</option><option value="11Clauses">11Clauses</option><option value="11Clouds">11Clouds</option><option value="11Recipes">11Recipes</option><option value="11Quotes">11Quotes</option><option value="11Cohorts">11Cohorts</option><option value="11Welcomes">11Welcomes</option><option value="11Duties">11Duties</option><option value="11Helmets">11Helmets</option><option value="11Clinics">11Clinics</option><option value="11Interviews">11Interviews</option><option value="11Muselum">11Muselum</option><option value="11Hama">11Hama</option><option value="11Hearings">11Hearings</option><option value="Genel">11Hopem Genel</option></select>
-      </label>
-      <label for="taskTitle">Başlık
-        <input id="taskTitle" type="text" maxlength="160" required placeholder="Örn: Sepet ekranında adres doğrulaması">
-      </label>
-      <label for="taskType">Tür
-        <select id="taskType">
-          <option value="BUG">Hata bildirimi</option>
-          <option value="FEATURE">Yeni özellik</option>
-          <option value="IMPROVEMENT">İyileştirme</option>
-          <option value="HOTFIX">Acil düzeltme</option>
-        </select>
-      </label>
-      <label for="taskPriority">Öncelik
-        <select id="taskPriority">
-          <option value="NORMAL">Normal</option>
-          <option value="HIGH">Yüksek</option>
-          <option value="CRITICAL">Kritik</option>
-          <option value="LOW">Düşük</option>
-        </select>
-      </label>
-      <label for="taskDesc">Açıklama
-        <textarea id="taskDesc" rows="4" maxlength="3000" placeholder="Adım adım ne olduğunu ve beklenen davranışı yazın..."></textarea>
-      </label>
-      <div class="actions">
-        <button type="submit" class="button solid">Görevi kaydet</button>
-        <button type="button" id="btnCancelNewTask" class="button" style="border-color: var(--rule); color: var(--night);">Vazgeç</button>
-      </div>
-      <p id="portalTaskMsg" class="portal-msg" role="status" aria-live="polite"></p>
-    </form>
+  <div id="portalVerify" class="summary-box hidden">
+    <h2>E-posta adresinizi doğrulayın</h2>
+    <p>Panonuzu ve teklifinizi yalnız siz görün diye adresinizi bir kez doğruluyoruz.</p>
+    <div class="actions"><button type="button" id="btnVerifyEmail" class="button solid">Doğrulama e-postası gönder</button></div>
+    <p id="portalVerifyMsg" class="portal-msg" role="status" aria-live="polite"></p>
   </div>
 
-  <section class="portal-quotes" aria-labelledby="quotesTitle">
-    <h2 id="quotesTitle">Fiyat teklifleriniz</h2>
-    <p id="portalQuoteMsg" class="portal-msg" role="status" aria-live="polite"></p>
-    <button type="button" id="btnVerifyEmail" class="button solid hidden">Doğrulama e-postası gönder</button>
-    <div id="portalQuotes"></div>
-  </section>
-
-  <h2>İşleriniz</h2>
-  <div class="portal-controls">
-    <select id="filterProject" aria-label="Projeye göre filtrele">
-      <option value="ALL">Tüm projeler</option>
-      <option value="ZooTech">ZooTech</option><option value="Miss Betyy">Miss Betyy</option><option value="NMG Sondaj">NMG Sondaj</option><option value="Osman Savaş Akademi">Osman Savaş Akademi</option><option value="Dorya Dizayn">Dorya Dizayn</option><option value="Öçgüder Sigorta">Öçgüder Sigorta</option><option value="YDY Spor Merkezi">YDY Spor Merkezi</option><option value="Tema VIP">Tema VIP</option><option value="Perihan Öçgüder">Perihan Öçgüder</option><option value="Akıllı Sınav Platformu">Akıllı Sınav Platformu</option><option value="Custom Rugs">Custom Rugs</option><option value="11Takes">11Takes</option><option value="11Doors">11Doors</option><option value="11Vows">11Vows</option><option value="11Posts">11Posts</option><option value="11Payoffs">11Payoffs</option><option value="11Prompts">11Prompts</option><option value="11Users">11Users</option><option value="11Replies">11Replies</option><option value="11Pings">11Pings</option><option value="11Votes">11Votes</option><option value="11Stars">11Stars</option><option value="11Portals">11Portals</option><option value="11Menus">11Menus</option><option value="11Links">11Links</option><option value="11Partners">11Partners</option><option value="11Proofs">11Proofs</option><option value="11Audits">11Audits</option><option value="11Meters">11Meters</option><option value="11Specs">11Specs</option><option value="11Cards">11Cards</option><option value="11Clauses">11Clauses</option><option value="11Clouds">11Clouds</option><option value="11Recipes">11Recipes</option><option value="11Quotes">11Quotes</option><option value="11Cohorts">11Cohorts</option><option value="11Welcomes">11Welcomes</option><option value="11Duties">11Duties</option><option value="11Helmets">11Helmets</option><option value="11Clinics">11Clinics</option><option value="11Interviews">11Interviews</option><option value="11Muselum">11Muselum</option><option value="11Hama">11Hama</option><option value="11Hearings">11Hearings</option>
-      <option value="Genel">11Hopem Genel</option>
-    </select>
-    <input id="searchTaskInput" type="search" aria-label="Görevlerde ara" placeholder="Görevlerde ara...">
-    <button type="button" id="btnRefreshTasks" class="button" style="border-color: var(--rule); color: var(--night);">Yenile</button>
-    <p id="portalBoardStatus" class="portal-msg" role="status" aria-live="polite"></p>
-  </div>
-
-  <div class="kanban-board" id="kanbanBoard">
-    <div class="kanban-col" data-status="BACKLOG">
-      <div class="kanban-head"><h3>Gelen talepler</h3><span class="kanban-count" id="count-BACKLOG">0</span></div>
-      <div class="kanban-list" id="col-BACKLOG"></div>
-    </div>
-    <div class="kanban-col" data-status="IN_PROGRESS">
-      <div class="kanban-head"><h3>Geliştirmede</h3><span class="kanban-count" id="count-IN_PROGRESS">0</span></div>
-      <div class="kanban-list" id="col-IN_PROGRESS"></div>
-    </div>
-    <div class="kanban-col" data-status="TESTING">
-      <div class="kanban-head"><h3>Test ve onay</h3><span class="kanban-count" id="count-TESTING">0</span></div>
-      <div class="kanban-list" id="col-TESTING"></div>
-    </div>
-    <div class="kanban-col" data-status="DONE">
-      <div class="kanban-head"><h3>Tamamlandı</h3><span class="kanban-count" id="count-DONE">0</span></div>
-      <div class="kanban-list" id="col-DONE"></div>
-    </div>
+  <div id="portalData">
+    <h2>İşleriniz</h2>
+    <div id="portalBoard"></div>
+    <section class="portal-quotes" aria-labelledby="quotesTitle">
+      <h2 id="quotesTitle">Fiyat teklifleriniz</h2>
+      <p id="portalQuoteMsg" class="portal-msg" role="status" aria-live="polite"></p>
+      <div id="portalQuotes"></div>
+    </section>
   </div>
 </div>
 </div></section>
-<script src="/assets/js/portal.js?v=cd36aa56" defer></script>
+<script src="/assets/js/board.js?v=f274e3e0" defer></script>
+<script src="/assets/js/portal.js?v=0c93a43d" defer></script>
 </main>
 <footer class="foot">
 <div class="wrap">
