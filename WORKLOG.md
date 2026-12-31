@@ -2,6 +2,14 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2026-12-31] v2.15.1: Yeni kart ve yorumda e-posta haberi
+- **Umut'un isteği:** Müşteri iş panosunda kart açınca haberi olsun. Yorum yazınca da haber gelir; Umut'un kendi yazdıkları ve otomasyon haber göndermez.
+- E-postayı yönetici Worker'ı gönderir (`board@11hopem.com`), alıcı adres gizli ayardadır, bu depoda yazmaz. Gönderim aksarsa kart yine kaydedilir. Bir müşteri için dakikada en çok beş e-posta gider, kalanı panoda görünür.
+- Gizlilik ve KVKK metnine kartların ve yorumların Gmail kutusuna iletildiği yazıldı.
+- Aynı yayında: Kardeşler Beyaz Eşya işler listesinde.
+- `travel-agency` klasörü listede yok: müşterinin adı ve logosu belli değil, uydurma adla yayınlanmadı. Bu yüzden klasör testi bu bilgisayarda düşer.
+- Yayın öncesi dokuz madde: (1) Telif: yeni görsel ya da dışarıdan kod yok. (2) Yasal açık: Gmail aktarımı iki metne yazıldı. (3) Müşteri izinleri: e-posta yalnız Umut'un kutusuna gider. (4) Çerez: değişiklik yok. (5) Metinler: yalnız Türkçe yasal metin değişti. (6) Gerçeklik: gönderim gerçek kutuda denendi. (7) Sızma: oturumsuz, doğrulanmamış ya da başkasının kartına yazan istek e-posta göndermez; başlıktaki satır sonu temizlenir. (8) Geliştirici sorumluluğu: 16 yönetici testi ve 86 site testi geçti, bir test yukarıdaki klasör yüzünden düşüyor. (9) Projeye özel risk: gerçek müşteri hesabıyla uçtan uca deneme ilk hesap açılınca yapılacak.
+
 ### [2026-12-30] v2.15.0: Müşteri portalında ve yönetici sayfasında iş panosu
 - **Umut'un isteği:** Müşteri kullanıcı adı ve şifresiyle girince Trello benzeri bir pano görsün, kart açıp süreci izlesin. Umut bütün kartları yönetici sayfasında toplu ve müşteri müşteri görsün, ilerletsin. Pano sonra otomasyona bağlanacak.
 - `assets/js/board.js` ve `assets/css/board.css`: portalın ve yönetici sayfasının ortak panosu. Aşamalar: Sırada, Yapılıyor, Kontrol ve onay, Tamamlandı. Kartları `/api/board` adresindeki yönetici Worker'ı saklar; portal artık Firestore'a hiç bağlanmaz.

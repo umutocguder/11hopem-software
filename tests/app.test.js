@@ -359,6 +359,7 @@ test('Legal texts describe what the client portal really stores', () => {
   assert.match(read('legal/privacy-policy.html'), /Müşteri Portalı:/);
   assert.match(read('legal/data-protection.html'), /müşteri portalındaki hesap/);
   assert.match(read('legal/privacy-policy.html'), /iş kartları/);
+  assert.match(read('legal/privacy-policy.html'), /kartlar ve yorumlarınız[^<]*Gmail/);
 });
 
 test('The client board talks only to the board address, never to the shared database', () => {
