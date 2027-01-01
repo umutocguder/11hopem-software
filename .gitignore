@@ -37,3 +37,9 @@ id_ed25519*
 # graphify generated knowledge graph
 graphify-out/
 .wrangler/
+
+# Internal console, kept on this machine only
+/ops-console.html
+/status.html
+/tests/ops_console.test.js
+.firebase/
