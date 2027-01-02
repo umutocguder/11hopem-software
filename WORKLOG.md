@@ -2,6 +2,10 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2027-01-02] Yayın klasörüne yalnız gitteki dosyalar girer
+- Bu bilgisayarda kalan ve gitin görmezden geldiği iki eski görsel, yayın klasörü olduğu gibi yüklendiği için canlıya gidiyordu. Çıkarıldılar; `tests/app.test.js` yayın klasöründe gitin gizlediği dosya bulursa durur.
+- Dokuz madde: sayfalar, metinler ve sunucu aynı; yanıtlar v2.16.1 ile aynı. Site sürümü değişmedi.
+
 ### [2027-01-02] Hazırlanan ürün sayfalarında iki söz koda göre düzeltildi
 - `upcoming/worker.ts`: 11Interviews'ta algoritma sorusu yok, "davranış soruları" yazıyor. 11Hearings'te Face ID kilidi yok, yerine dava bilgisinin telefonda durduğu yazıyor (uygulama sunucuya dava verisi göndermiyor). Diğer on söz koda göre doğru.
 - Dokuz madde: yalnız iki cümle değişti; 6. madde (gerçeklik) bu düzeltmenin sebebi, diğerleri v2.16.0 ile aynı. Yalnız `11upcoming` Worker'ı yayınlandı, site sürümü değişmedi.

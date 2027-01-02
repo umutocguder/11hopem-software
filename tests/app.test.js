@@ -6,6 +6,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -134,6 +135,11 @@ test('Published folder holds no keys, personal addresses, fake bank accounts or 
     const target = redirects.find((r) => r.source === page)?.destination;
     assert.ok(target && fs.existsSync(path.join(site, target)), `${page} must redirect to a published page`);
   }
+});
+
+test('Nothing that git ignores is in the published folder', () => {
+  const hidden = execFileSync('git', ['ls-files', '--others', '--ignored', '--exclude-standard', 'public'], { cwd: root, encoding: 'utf-8' });
+  assert.deepEqual(hidden.split('\n').filter((file) => file && !file.includes('/.')), []);
 });
 
 test('Work page shows every live project with its logo in every language', () => {
