@@ -9,7 +9,7 @@ const line = (d: string, width: number, more = '') => `<path d="${d}" fill="none
 export const UPCOMING: Record<string, Upcoming> = {
   '11interviews': {
     name: '11Interviews', line: 'Teknik iş görüşmesine çalışmanın düzenli yolu', story: 'İkincisi soruları soran mikrofondur.',
-    does: [['Soru bankası', 'iOS, Android, web, sunucu, sistem tasarımı ve algoritma soruları.'], ['Süreli deneme', 'Görüşmedeki gibi süre tutarak yanıtlarsın.'], ['Yapay zekâ yorumu', 'Yanıtında neyin eksik kaldığını okursun.']],
+    does: [['Soru bankası', 'iOS, Android, web, sunucu, sistem tasarımı ve davranış soruları.'], ['Süreli deneme', 'Görüşmedeki gibi süre tutarak yanıtlarsın.'], ['Yapay zekâ yorumu', 'Yanıtında neyin eksik kaldığını okursun.']],
     platforms: 'Web, iPhone, Android', waits: 'Yanıtları değerlendiren yapay zekâ henüz bağlı değil.', width: 88,
     sign: fill('M20 72A24 24 0 0 1 68 72V116A24 24 0 0 1 20 116Z') + line('M8 108V116A36 36 0 0 0 80 116V108', 16) + fill('M36 146H52V190H72V208H16V190H36Z'),
   },
@@ -27,7 +27,7 @@ export const UPCOMING: Record<string, Upcoming> = {
   },
   '11hearings': {
     name: '11Hearings', line: 'Avukatlar için duruşma ve süre takvimi', story: 'İkincisi günü kaçmayan duruşmadır.',
-    does: [['Duruşmalar', 'Gün, saat, salon ve celse notu tek takvimde.'], ['Süreler', 'Tebliğ tarihini girince son günü hesaplar.'], ['Dosyalar', 'Müvekkil ve dava bilgisi telefonunda, Face ID arkasında kalır.']],
+    does: [['Duruşmalar', 'Gün, saat, salon ve celse notu tek takvimde.'], ['Süreler', 'Tebliğ tarihini girince son günü hesaplar.'], ['Dosyalar', 'Müvekkil ve dava bilgisi telefonunda durur, sunucumuza gelmez.']],
     platforms: 'iPhone', waits: 'Henüz App Store’da değil.', width: 102,
     sign: `<g transform="translate(46 104) rotate(-45)">${fill('M-20 -38H20V38H-20Z')}${fill('M19 -9H70V9H19Z')}</g>${fill('M0 186H100V208H0Z')}`,
   },

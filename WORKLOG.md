@@ -2,6 +2,10 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2027-01-02] Hazırlanan ürün sayfalarında iki söz koda göre düzeltildi
+- `upcoming/worker.ts`: 11Interviews'ta algoritma sorusu yok, "davranış soruları" yazıyor. 11Hearings'te Face ID kilidi yok, yerine dava bilgisinin telefonda durduğu yazıyor (uygulama sunucuya dava verisi göndermiyor). Diğer on söz koda göre doğru.
+- Dokuz madde: yalnız iki cümle değişti; 6. madde (gerçeklik) bu düzeltmenin sebebi, diğerleri v2.16.0 ile aynı. Yalnız `11upcoming` Worker'ı yayınlandı, site sürümü değişmedi.
+
 ### [2027-01-02] v2.16.1: Ana sayfa açılırken başlık sönüp geri gelmiyor
 - Ana sayfa her açılışta başlığı ve düğmeleri yarım saniye söndürüp geri getiriyor, logonun son harfini sağda bırakıyordu. Açılış alanının boyu `.moves` sınıfıyla uzuyor, yer ölçümü ise bu sınıftan önce yapılıyordu. `site/home.js` artık sınıfı ekledikten sonra ölçer; sırası testle korunur.
 - Yayın öncesi dokuz madde: yeni dosya, metin, çerez, dış istek, form ya da sunucu değişikliği yok; yanıtlar v2.16.0 ile aynı. Açılış, yarım kaydırma, başa dönüş ve ortadan yenileme masaüstü ve telefonda denendi.
