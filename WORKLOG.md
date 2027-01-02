@@ -327,7 +327,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
      - `validateCardExpiry` ve `validateCardCvv` doğrulayıcıları eklendi; ödeme sonrası hassas kart alanları DOM'dan anında temizleniyor.
   2. **DOM XSS Korumaları (`tasks.html`, `ops-console.html`, `status.html`, `assets/js/main.js`)**:
      - `tasks.html` Kanban kart render katmanında kaçışsız `innerHTML` kullanımı `escapeHtml()` ve allowlist (`ALLOWED_PRIORITIES`, `ALLOWED_TYPES`) ile kapatıldı.
-     - `tasks.html` içindeki açık yönetici şifresi (`data-pass="removed"`) genel HTML'den tamamen kaldırıldı.
+     - `tasks.html` içindeki açık yönetici şifresi (`data-pass="(silindi)"`) genel HTML'den tamamen kaldırıldı.
      - `ops-console.html` / `status.html` canlı log akışındaki (`addLogEntry`) kaçışsız `innerHTML` ve inline `onclick` kaldırılıp `escapeHtml()` + `safeExternalUrl()` + güvenli event delegation'a geçirildi.
   3. **Production HTTP Güvenlik Başlıkları (`firebase.json`, `_headers`)**:
      - Firebase Hosting yalnızca `firebase.json` başlıklarını sunduğu için eksik olan `Content-Security-Policy` (Cloudflare Web Analytics beacon dahil), `Strict-Transport-Security`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` başlıkları prod yapılandırmasına eklendi.
@@ -336,7 +336,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
      - `/hopem_users` üzerinde `create` aşamasında `request.resource.data.role == 'client'` ve `isUserImmutableUnchanged()` içinde `role` değiştirilemezliği zorunlu kılınarak yetki yükseltme (privilege escalation) kapatıldı.
      - `isValidLogEntry` içindeki `metadata`/`context` şema doğrulaması hem `map` hem de sınırlı JSON `string` (<= 2000 karakter) kabul edecek şekilde düzeltilerek canlı `TelemetryLogger` yazımlarındaki `403 PERMISSION_DENIED` hataları sıfırlandı.
   5. **Gizlilik & Sahte İletişim Temizliği (`index.html`, `assets/js/main.js`)**:
-     - `index.html` JSON-LD içindeki sahte `info@11hopem.com` e-postaları gerçek `info@example.com` ile değiştirildi.
+     - `index.html` JSON-LD içindeki sahte `info@11hopem.com` e-postaları gerçek `yönetici adresi` ile değiştirildi.
      - Onaysız üçüncü taraf IP takibi yapan `freeipapi.com` çağrısı kaldırıldı (KVKK uyumu + katı CSP uyumu).
 - **Giderilen UI/UX ve İşlevsel Eksikler**:
   1. **Çerez Onay Çubuğu & Paylaşımlı Modallar (`assets/js/main.js`, `scripts/build_multipage_site.py`, `assets/css/style.css`, `assets/js/translations.js`)**:
@@ -483,7 +483,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
      - 6 dildeki (TR, EN, DE, ES, FR, AR) tüm `meta_desc`, `live_subtitle`, `step1_desc`, `eng4_desc`, `consult_desc`, `cb_subtitle`, `proj_portfolio_title`, `proj_portfolio_desc` anahtarları kurumsal marka ifadeleriyle güncellendi.
   5. **Müşteri Ayrımı & İletişim Güvencesi**:
      - Gerçek ticari müşteriler olan "Öçgüderler Sigorta" ve "Perihan Öçgüder Gayrimenkul" referansları ve müşteri yorumu "Mustafa Öçgüder" korundu.
-     - Resmi iletişim e-postası `info@example.com` muhafaza edildi; uydurma `@11hopem.com` adreslerinin bulunmadığı teyit edildi.
+     - Resmi iletişim e-postası `yönetici adresi` muhafaza edildi; uydurma `@11hopem.com` adreslerinin bulunmadığı teyit edildi.
   6. **Kapsamlı Test & Otomasyon**:
      - `tests/portal_and_payment.test.js` içerisine tüm web sayfalarında (root ve `legal/`) "Umut Öçgüder" ve "Umut Bey" geçmediğini denetleyen otomatik test eklendi.
      - `npm run build` ile tüm çok sayfalı HTML'ler ve `public/` dizini yeniden üretildi.
@@ -496,12 +496,12 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
   1. **Trello Çift Sekmeli Giriş & Kayıt Deneyimi (`gorevler.html`)**:
      - Modal arayüzü Trello standartlarında iki sekmeli yapıya (`🔑 Giriş Yap` ve `✨ Kayıt Ol (Çalışma Alanı Aç)`) kavuşturuldu.
      - Kayıt formu: Ad Soyad, Şirket veya Proje Adı (Çalışma Alanı), Kurumsal E-Posta, Telefon Numarası (opsiyonel), Şifre ve Şifre Tekrarı alanlarını kapsar.
-     - Giriş formu: Hem önceden tanımlı partner müşterileri (Zootech, Misbetyy, Öçgüderler vb.), hem yönetici Umut Öçgüder'i (`info@example.com`), hem de dinamik kayıt olan müşterileri destekler. Hızlı demo giriş butonları korunarak geliştirme ve test hızlandırıldı.
+     - Giriş formu: Hem önceden tanımlı partner müşterileri (Zootech, Misbetyy, Öçgüderler vb.), hem yönetici Umut Öçgüder'i (`yönetici adresi`), hem de dinamik kayıt olan müşterileri destekler. Hızlı demo giriş butonları korunarak geliştirme ve test hızlandırıldı.
   2. **İstemci Tarafı Güvenli Kimlik Doğrulama (`src/taskService.js`)**:
      - Tarayıcı ES modüllerinde Node.js `node:crypto` bağımlılık hatasını (`Failed to resolve module specifier`) tamamen ortadan kaldıran saf, sıfır bağımlılıklı senkron `universalSha256(ascii)` fonksiyonu uygulandı.
      - `hashPassword(password, salt)` ile rastgele 16 baytlık tuz (salt) ve SHA-256 ile şifreler şifrelendi.
      - `getUserInitials(name)` ile Trello tarzı 2 harfli büyük baş harf türetimi (örn. 'Umut Öçgüder' -> 'UÖ', 'Misbetyy Butik' -> 'MB') sağlandı.
-     - `registerUser(payload, existingUsers)` ile e-posta biçimi, ad-soyad, şifre uzunluğu (en az 6 karakter), şirket/çalışma alanı adı ve e-posta benzersizliği kontrol edildi; yönetici e-postası `info@example.com` rezervasyonu korundu.
+     - `registerUser(payload, existingUsers)` ile e-posta biçimi, ad-soyad, şifre uzunluğu (en az 6 karakter), şirket/çalışma alanı adı ve e-posta benzersizliği kontrol edildi; yönetici e-postası `yönetici adresi` rezervasyonu korundu.
      - `authenticateUser(identifier, password, existingUsers)` tuzlu hash karşılaştırması ve yetkilendirme akışı ile genişletildi.
   3. **Trello Tarzı Üst Panel & Kullanıcı Avatar Menüsü**:
      - Giriş yapılmadığında üst kısımda çağrı ve yönlendirme afişi (`#guestWelcomeBanner`) gösterilir; "Giriş Yap" ve "Kayıt Ol" butonları sunulur.
@@ -585,7 +585,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
   2. **Müşterilere Özel Görev & Hata Takip Portalı (`src/taskService.js`, `gorevler.html`)**:
      - Trello yerine şirket bünyesinde bağımsız 4 sütunlu Kanban panosu (`Gelen Kutusu & Talepler`, `Geliştirme & İncelemede`, `Test & Kalite Kontrol`, `Tamamlandı & Canlıda`) inşa edildi.
      - Görev kategorileri (`BUG`, `FEATURE`, `IMPROVEMENT`, `HOTFIX`, `AUTO_ERROR`) ve öncelik seviyeleri (`LOW`, `NORMAL`, `HIGH`, `CRITICAL`) tanımlandı.
-     - Güvenli kimlik doğrulama: Yönetici (`info@example.com` + `removed`) ve müşteriler (Zootech, Misbetyy, FitQueen vb. için özel erişim anahtarları) ile oturum açma, durum filtreleme ve görev ilerletme/geri alma mimarisi kuruldu.
+     - Güvenli kimlik doğrulama: Yönetici (`yönetici adresi` + `(silindi)`) ve müşteriler (Zootech, Misbetyy, FitQueen vb. için özel erişim anahtarları) ile oturum açma, durum filtreleme ve görev ilerletme/geri alma mimarisi kuruldu.
      - "İlerlet" ve "Geri Al" butonlarıyla görevler aşamalar arasında geçiş yapabilmekte, her geçişte çözümlenme notları ve zaman damgası işlenmektedir.
   3. **Otomatik Hata Yakalama & Göreve Dönüştürme (`convertErrorsToTasks`)**:
      - "hataları otomatik yakalayıp çözücez" direktifi doğrultusunda, telemetri ve sistem crash loglarını tarayıp `AUTO_ERROR` etiketli kritik görev kartları oluşturan otonom hata dönüştürücü geliştirildi.
@@ -608,8 +608,8 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 ### [2026-10-29 01:50] Tüm `@11hopem.com` E-postalarının Temizlenmesi (`kvkk@`, `privacy@`, `info@`, `contact@`)
 - **Kullanıcı Talebi**: "kvkk@11hopem.com bana ait değil @11hopem.com lu hiçbir şey benim değil bu uydurma mail adreslerini her yerden kaldır"
 - **Yapılan İyileştirmeler**:
-  - Hukuki dokümanlar (`legal/kvkk.html`, `legal/gizlilik-politikasi.html`, `legal/sirket-kunyesi.html`) ve bunların derlenmiş `public/` kopyalarındaki tüm `kvkk@11hopem.com` ve `privacy@11hopem.com` adresleri tamamen kaldırıldı; resmi iletişim ve tebligat adresi olarak yalnızca Umut'un gerçek e-postası `info@example.com` tanımlandı.
-  - `assets/js/main.js` (ve `public/assets/js/main.js`) içerisindeki KVKK aydınlatma modalı Türkçe ve İngilizce metinlerindeki `kvkk@11hopem.com` adresleri `info@example.com` olarak güncellendi.
+  - Hukuki dokümanlar (`legal/kvkk.html`, `legal/gizlilik-politikasi.html`, `legal/sirket-kunyesi.html`) ve bunların derlenmiş `public/` kopyalarındaki tüm `kvkk@11hopem.com` ve `privacy@11hopem.com` adresleri tamamen kaldırıldı; resmi iletişim ve tebligat adresi olarak yalnızca Umut'un gerçek e-postası `yönetici adresi` tanımlandı.
+  - `assets/js/main.js` (ve `public/assets/js/main.js`) içerisindeki KVKK aydınlatma modalı Türkçe ve İngilizce metinlerindeki `kvkk@11hopem.com` adresleri `yönetici adresi` olarak güncellendi.
   - `README.md` içerisindeki kurumsal iletişim adresleri güncellendi.
   - `PRODUCT.md` içerisindeki marka taahhütlerine `@11hopem.com` uzantılı hiçbir e-postanın var olmadığı ve asla yeniden eklenemeyeceği kural olarak işlendi.
   - `scripts/build_multipage_site.py` ve `npm run build` ile tüm `public/` varlıkları güncellendi.
@@ -842,7 +842,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
   - **Zorunlu Alan Doğrulaması**: `event` (string, 1-100 karakter), `timestamp` (string, 1-100 karakter), ve `appId` veya `projectId` (string, 1-100 karakter).
   - **Rate & DoS Koruması**: Doküman anahtar sayısı maksimum 30 (`data.keys().size() <= 30`), opsiyonel metin alanlarına (message, url, userAgent) ve haritalara (metadata, context) sıkı boyut sınırları getirilerek 1MB DoS saldırıları engellendi.
   - **Değiştirilemez Log Güvenliği (Immutability)**: `allow update: if false;` ve `allow delete: if false;` ile geçmiş logların değiştirilmesi ve silinmesi kesin olarak engellendi.
-  - **Yönetici Okuma Yetkilendirmesi (RBAC)**: Sadece doğrulanmış özel haklara (`admin: true`, `role: 'admin'`) veya onaylı yönetici e-postasına (`info@example.com`) sahip yöneticiler ve servis hesapları için okuma (`allow read: if isAdmin();`) izni verildi.
+  - **Yönetici Okuma Yetkilendirmesi (RBAC)**: Sadece doğrulanmış özel haklara (`admin: true`, `role: 'admin'`) veya onaylı yönetici e-postasına (`yönetici adresi`) sahip yöneticiler ve servis hesapları için okuma (`allow read: if isAdmin();`) izni verildi.
   - **Varsayılan Engelleme (Default Deny)**: Eşleşmeyen tüm yollar için `match /{document=**} { allow read, write: if false; }` kuralı uygulandı.
   - **Otomatik Testler**: `tests/firestore_rules.test.js` altında 11 adet simülasyon ve şema testi yazılarak %100 başarı teyit edildi.
 - **Etkilenen Dosyalar**:
@@ -859,7 +859,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
 - **Görev ve Amaç**: Kullanıcının şahsi şirketi olan **11Hopem** için Antigravity üzerinde bağımsız proje alanı açılması, evrensel kural dosyalarının (`AGENTS.md`, `CLAUDE.md`) tanımlanması ve GitHub'a Private (Gizli) olarak bağlanması.
 - **Teknik Kararlar ve Mimari Değişiklikler**:
   - Konum: `/Users/umut/mycodespaces/11hopem-software`
-  - Git reposu `main` dalı ve `Umut Öçgüder <info@example.com>` kimliği ile başlatıldı.
+  - Git reposu `main` dalı ve `Umut Öçgüder <yönetici adresi>` kimliği ile başlatıldı.
   - Antigravity proje yöneticisine bağımsız bir proje olarak tanımlandı.
 - **Etkilenen Dosyalar**:
   - [AGENTS.md](file:///Users/umut/mycodespaces/11hopem-software/AGENTS.md)
@@ -916,7 +916,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
        - Şirketin kanıtlanmış referans mirası: İş Bankası / İşCep (2M+ inceleme), Arçelik HomeWhiz (IoT & MQTT), T.C. Çevre Bakanlığı DOA Platformu (KYC & NFC).
      - **İnteraktif Proje & Teklif Formu**:
        - Ad Soyad, Şirket, E-posta, Telefon, Hizmet Türü, Bütçe Aralığı ve Proje Detayları alanları.
-       - Form doğrulama, dinamik geri bildirim, WhatsApp entegrasyonu ve doğrudan e-posta (`info@example.com`).
+       - Form doğrulama, dinamik geri bildirim, WhatsApp entegrasyonu ve doğrudan e-posta (`yönetici adresi`).
      - **İnteraktif Modal ve Çerez Bildirimi (`assets/js/main.js`)**:
        - Kullanıcıların sayfadan ayrılmadan tüm yasal belgeleri okuyabileceği modal pencereler.
        - KVKK ve GDPR uyumlu, tercihleri `localStorage`'da saklayan çerez onay çubuğu.
@@ -1097,7 +1097,7 @@ Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararl
      - **KVKK / GDPR Önceden İşaretlenmiş Onay Kutusu İhlali**: Formdaki KVKK onay kutusunun önceden seçili (`checked`) gelmesi, KVKK Kurul Kararları (2019/157, 2020/212) ve GDPR Madde 7 uyarınca "açık rıza"yı hukuken geçersiz kılıyordu ve idari para cezası riski oluşturuyordu. Kutu varsayılan olarak boşaltıldı (`required` ancak seçimsiz); kullanıcının aktif irade beyanı zorunlu kılındı.
      - **6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun (ETK) İhlal Önlemi**: Toplanan iletişim verilerinin izinsiz reklam veya bülten için kullanılmayacağına dair yasal taahhüt eklendi.
      - **6102 Sayılı TTK md. 54-63 (Haksız Rekabet) Koruması**: `legal/kullanim-kosullari.html` ve `legal/sirket-kunyesi.html` içine kurucu deneyimlerinin 6102 sayılı TTK md. 54-63 hükümleri çerçevesinde Umut Öçgüder'in geçmiş profesyonel kariyerine dayandığını ve 3. taraf markaların tescilli haklarının saklı olduğunu belirten yasal koruma maddeleri eklendi.
-     - **Şirket Künyesi ve NACE Kodu**: `legal/sirket-kunyesi.html` içerisine NACE 62.01 bilgisayar programlama tanımı ve `info@example.com` resmi tebligat e-posta kanalı eklendi.
+     - **Şirket Künyesi ve NACE Kodu**: `legal/sirket-kunyesi.html` içerisine NACE 62.01 bilgisayar programlama tanımı ve `yönetici adresi` resmi tebligat e-posta kanalı eklendi.
   2. **Siber Güvenlik Denetimi & İyileştirmeler**:
      - **DOM XSS (Cross-Site Scripting) Açığı**: `assets/js/main.js` içerisinde form gönderim geri bildirimine kullanıcıdan gelen `name` ve `email` değişkenleri doğrudan `innerHTML` ile yazılıyordu (`formFeedback.innerHTML = ...`). `escapeHTML()` sanitizasyon fonksiyonu oluşturularak XSS vektörü tamamen engellendi.
      - **Reverse Tabnabbing & Opener Zafiyeti**: `target="_blank"` kullanılan harici bağlantılarda `rel="noopener noreferrer"` eksikliği giderildi (WhatsApp butonları, sosyal medya linkleri, modal linkleri). Kötü niyetli yönlendirme ve `window.opener` istismarı engellendi.

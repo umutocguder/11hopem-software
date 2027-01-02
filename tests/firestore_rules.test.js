@@ -23,7 +23,7 @@ class FirestoreRulesSimulator {
     const token = auth.token || {};
     return token.admin === true ||
            token.role === 'admin' ||
-           (token.email === 'info@example.com' && token.email_verified === true);
+           (token.email === 'owner@example.com' && token.email_verified === true);
   }
 
   static hasRequiredLogFields(data) {
@@ -93,7 +93,7 @@ class FirestoreRulesSimulator {
     const token = auth.token || {};
     if (token.agency === true || token.agency === 'ocguder') return true;
     if (token.role === 'agency' || token.role === 'agent') return true;
-    const allowedEmails = ['info@example.com', 'info@example.com', 'info@example.com'];
+    const allowedEmails = ['owner@example.com', 'agent@example.com', 'agency@example.com'];
     return (allowedEmails.includes(token.email) && token.email_verified === true);
   }
 
@@ -569,13 +569,13 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     // Verified bootstrap admin email
     assert.strictEqual(FirestoreRulesSimulator.isAdmin({
       uid: 'umut-admin',
-      token: { email: 'info@example.com', email_verified: true }
+      token: { email: 'owner@example.com', email_verified: true }
     }), true);
 
     // Unverified email must be rejected
     assert.strictEqual(FirestoreRulesSimulator.isAdmin({
       uid: 'spoofed-admin',
-      token: { email: 'info@example.com', email_verified: false }
+      token: { email: 'owner@example.com', email_verified: false }
     }), false);
   });
 
@@ -592,7 +592,7 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     assert.strictEqual(FirestoreRulesSimulator.isAgency({ uid: 'admin-1', token: { admin: true } }), true);
     assert.strictEqual(FirestoreRulesSimulator.isAgency({
       uid: 'umut-admin',
-      token: { email: 'info@example.com', email_verified: true }
+      token: { email: 'owner@example.com', email_verified: true }
     }), true);
 
     // Agency claim boolean and string
@@ -606,17 +606,17 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     // Verified agency managers bootstrap emails
     assert.strictEqual(FirestoreRulesSimulator.isAgency({
       uid: 'volkan-agent',
-      token: { email: 'info@example.com', email_verified: true }
+      token: { email: 'agent@example.com', email_verified: true }
     }), true);
     assert.strictEqual(FirestoreRulesSimulator.isAgency({
       uid: 'agency-official',
-      token: { email: 'info@example.com', email_verified: true }
+      token: { email: 'agency@example.com', email_verified: true }
     }), true);
 
     // Unverified agency email must be rejected
     assert.strictEqual(FirestoreRulesSimulator.isAgency({
       uid: 'spoofed-agent',
-      token: { email: 'info@example.com', email_verified: false }
+      token: { email: 'agent@example.com', email_verified: false }
     }), false);
   });
 
@@ -724,7 +724,7 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
       authorizedPerson: 'Volkan Öçgüder',
       address: 'Çaybaşı Mah. Baruthane Cad. No: 83/3, Meram / Konya',
       city: 'Konya',
-      email: 'info@example.com',
+      email: 'agent@example.com',
       templates: {
         TRAFIK: 'Sayın {musteri_adi}, {plaka} poliçeniz yenilenmelidir.',
         KASKO: 'Sayın {musteri_adi}, kasko teklifiniz hazırdır.'
@@ -967,7 +967,7 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
     const fullPayment = {
       id: 'PAY-11H-1002',
       clientName: 'Zootech Veteriner Dağıtım Ltd.',
-      clientEmail: 'info@example.com',
+      clientEmail: 'billing@example.com',
       clientPhone: '+90 532 111 22 33',
       projectName: 'Zootech B2B Saha Satış',
       packageId: 'paket-saha',
@@ -1164,7 +1164,7 @@ describe('Cloud Firestore Security Rules - hopem-software-cloud', () => {
       description: 'Captured automatically by telemetry watchdog',
       projectName: 'Misbetyy E-Ticaret',
       clientName: 'Misbetyy Butik',
-      clientEmail: 'info@example.com',
+      clientEmail: 'orders@example.com',
       type: 'AUTO_ERROR',
       status: 'IN_PROGRESS',
       priority: 'CRITICAL',

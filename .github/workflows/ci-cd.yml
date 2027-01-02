@@ -58,8 +58,8 @@ jobs:
 
       - name: Configure Git Author (Rule 2)
         run: |
-          git config user.name "Umut Öçgüder"
-          git config user.email "info@example.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Determine Semantic Version Bump
         id: versioning
