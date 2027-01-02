@@ -306,6 +306,8 @@ test('Home and about pages show the finished logo in the HTML and the intro ends
 
 test('Home page has one section for every shape its script draws, and reads without the script', () => {
   const script = read('assets/js/home.js');
+  assert.match(fs.readFileSync(path.join(root, 'site/home.js'), 'utf-8'), /classList\.add\('moves'\);\s+measure\(\);.*\n\s+let at = goal/,
+    'The opening is measured at its full height before the first picture, or the title fades out and back on every visit');
   const count = (name) => vm.runInNewContext(`(${script.match(new RegExp(`const ${name} = (\\[[\\s\\S]*?\\n?\\])(?:\\.map\\(hex\\))?;`))[1]})`, new Proxy({}, { has: () => true, get: (_, key) => (key === Symbol.unscopables ? undefined : 0) })).length;
   const [, bars] = script.match(/const BARS = (.*);/);
   const [, cities] = script.match(/const CITIES = (.*);/);

@@ -2,6 +2,10 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2027-01-02] v2.16.1: Ana sayfa açılırken başlık sönüp geri gelmiyor
+- Ana sayfa her açılışta başlığı ve düğmeleri yarım saniye söndürüp geri getiriyor, logonun son harfini sağda bırakıyordu. Açılış alanının boyu `.moves` sınıfıyla uzuyor, yer ölçümü ise bu sınıftan önce yapılıyordu. `site/home.js` artık sınıfı ekledikten sonra ölçer; sırası testle korunur.
+- Yayın öncesi dokuz madde: yeni dosya, metin, çerez, dış istek, form ya da sunucu değişikliği yok; yanıtlar v2.16.0 ile aynı. Açılış, yarım kaydırma, başa dönüş ve ortadan yenileme masaüstü ve telefonda denendi.
+
 ### [2027-01-02] v2.16.0: Ürün siteleri tek görünümde
 - **Umut'un isteği:** Kurumsal kimlikten ayrışan ürün siteleri aynı görünüme gelsin. Biten her site ana dala alınıp hemen yayınlandı, Umut gerçek adreslerinde bakıyor.
 - Ortak görünüm `design/brand/` klasöründe: renkler, Archivo, koyu üst şerit, gece-mor geçişli giriş, ikinci 1'in işe dönüştüğü bölüm, yuvarlak düğmeler, alt bilgi ve imza. `scripts/copyBrand.js` sekiz ürüne ve `upcoming/` sayfalarına kopyalar.

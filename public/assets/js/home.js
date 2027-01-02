@@ -348,6 +348,8 @@ function start() {
   let mouseX = 0, mouseY = 0, mx = 0, my = 0;
   addEventListener('pointermove', (e) => { mouseX = (e.clientX / innerWidth) * 2 - 1; mouseY = 1 - (e.clientY / innerHeight) * 2; }, { passive: true });
 
+  if (!calm) root.classList.add('moves');
+  measure(); // home.css gives the opening its full height only with .moves, and `at` must start from the right place
   let at = goal, time = 0, last = 0;
   let scale = Math.min(devicePixelRatio, 1.5), spent = 0, frames = 0;
 
@@ -419,7 +421,6 @@ function start() {
     root.classList.add('live');
     if (!calm) requestAnimationFrame(draw);
   };
-  if (!calm) root.classList.add('moves');
   requestAnimationFrame(draw);
   setTimeout(prepare, 300);
   if (calm) for (const event of ['scroll', 'resize']) addEventListener(event, () => requestAnimationFrame(draw), { passive: true });
