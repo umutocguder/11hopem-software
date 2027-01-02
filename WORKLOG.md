@@ -2,6 +2,14 @@
 
 Bu dosya, 11Hopem kapsamında geliştirilen tüm ürün, mimari ve sistem kararlarını belgeler.
 
+### [2027-01-02] v2.16.0: Ürün siteleri tek görünümde
+- **Umut'un isteği:** Kurumsal kimlikten ayrışan ürün siteleri aynı görünüme gelsin. Biten her site ana dala alınıp hemen yayınlandı, Umut gerçek adreslerinde bakıyor.
+- Ortak görünüm `design/brand/` klasöründe: renkler, Archivo, koyu üst şerit, gece-mor geçişli giriş, ikinci 1'in işe dönüştüğü bölüm, yuvarlak düğmeler, alt bilgi ve imza. `scripts/copyBrand.js` sekiz ürüne ve `upcoming/` sayfalarına kopyalar.
+- Yenilenen adresler: 11Vows, 11Posts, 11Users, 11Takes, 11Doors, 11Payoffs, 11Prompts, 11Replies, 11Suite'in yirmi aracı ve `apps.11hopem.com`, 11Clinics'in kapalı önizlemesi ve "Hazırlanıyor" diyen dört sayfa. Ayrıntı her ürünün kendi günlüğünde.
+- `site/projects.ts`: 11Takes ve 11Vows açıklamaları altı dilde ürünün bugünkü hâliyle eşitlendi. 11Takes video üretmez, çekimi gösterip komutu hazırlar. 11Vows para aktarmaz, takıyı deftere yazar.
+- `upcoming/`: dört sayfa ortak dosyayı kullanır, ikinci 1 o ürünün simgesine dönüşür, sayfaların testi var (`tests/upcoming.test.js`).
+- Yayın öncesi dokuz madde: (1) Telif: simgeler kendi ikon ailemiz, Archivo SIL OFL. (2) Yasal açık: hazırlanan sayfalar veri toplamaz ve satış yapmaz. (3) Müşteri izinleri: müşteri bilgisi değişmedi. (4) Çerez: yeni çerez ya da dış istek yok. (5) Metinler: yasal bağlantılar 11hopem.com'daki sayfalara gider. (6) Gerçeklik: neyin eksik olduğu ilk ekranda yazar, iki ürünün eski açıklaması düzeltildi. (7) Sızma: dört sayfada form ve betik yok, güvenlik kuralı satır içi biçime de izin vermez, başka adresler yönlendirilir. (8) Geliştirici sorumluluğu: testler geçti; masaüstü ve telefonda bakıldı, klavye ve hareketi azalt ayarı çalışır. (9) Projeye özel risk: 11Muselum hukuk görüşü sanılabilir, sayfa yanıtların bilgi için olduğunu yazar.
+
 ### [2026-12-31] v2.15.1: Yeni kart ve yorumda e-posta haberi
 - **Umut'un isteği:** Müşteri iş panosunda kart açınca haberi olsun. Yorum yazınca da haber gelir; Umut'un kendi yazdıkları ve otomasyon haber göndermez.
 - E-postayı yönetici Worker'ı gönderir (`board@11hopem.com`), alıcı adres gizli ayardadır, bu depoda yazmaz. Gönderim aksarsa kart yine kaydedilir. Bir müşteri için dakikada en çok beş e-posta gider, kalanı panoda görünür.

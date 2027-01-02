@@ -11,6 +11,7 @@ Bu depo, Umut Öçgüder'in şahsi şirketi olan **11Hopem**'e ait tescilli proj
 - Müşteri logosu müşterinin kendi sitesindeki ya da uygulamasındaki logonun aynısıdır (`assets/images/clients/*.webp`); yeniden çizilmez. Sitelerin ekran görüntüsü vitrine konmaz.
 - Şirket yalnız mevcut işleri ya da paketleri yapıyormuş gibi anlatılmaz: her tür yazılım, sosyal medya yönetimi, girişimcilere yol gösterme ve danışmanlık.
 - Yeni projede 11hopem.com sormadan yayınlanır (Umut, 28.12.2026). SaaS adı 11 ile başlar, logosu `design/logo/family.ts` içindeki ikon ailesine eklenir.
+- Ürün sitelerinin ortak görünümü `design/brand/` klasöründedir (`brand.css`, `brand.js`, testi). Değişince `node scripts/copyBrand.js` sekiz ürüne ve `upcoming/` sayfalarına kopyalar; sonra her ürünün kendi deposunda test, commit ve yayın gerekir.
 - Sayfa metinleri `site/content/<dil>.ts`, sayfa düzeni `site/pages.ts` dosyasındadır. `public/` elle düzenlenmez.
 - Değişiklik sonrası `npm run build` ile `public/` güncellenmeli, testler (`npm test`) koşturulmalı.
 
